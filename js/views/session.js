@@ -345,7 +345,7 @@ export function renderSession(root, params = {}) {
         correct: opts.indexOf(item.answer),
         onAnswer: (ok) => {
           if (filled) speak(filled.replace(/\(.*?\)/g, ''));
-          grammarFeedback(item, { ok, rating: ok ? 3 : 1, answer: filled ?? item.answer }, done);
+          grammarFeedback(item, { ok, rating: ok ? 3 : 1, mc: true, answer: filled ?? item.answer }, done);
         },
       });
       stage.append(prompt(t('s.choose'), lessonTag, h('p', { class: 'sentence', lang: LANG }, item.q)), mc.el);
@@ -408,7 +408,8 @@ export function renderSession(root, params = {}) {
 
   // ---------- Feedback ----------
   function headline(info) {
-    if (info.mc) return info.ok ? { cls: 'ok', text: sample(PRAISE) } : { cls: 'bad', text: t('fb.wrong') };
+    // Multiple choice is right or wrong; typed answers have a graded verdict.
+    if (info.mc || typeof info.ok === 'boolean') return info.ok ? { cls: 'ok', text: sample(PRAISE) } : { cls: 'bad', text: t('fb.wrong') };
     switch (info.verdict) {
       case 'correct':
         return { cls: 'ok', text: sample(PRAISE) };
