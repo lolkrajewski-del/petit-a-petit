@@ -431,7 +431,13 @@ export function renderSession(root, params = {}) {
     if (info.typed && rating === 1 && info.given) {
       overrides.append(h('button', { class: 'btn ghost small', type: 'button', onclick: () => go(3) }, t('fb.iWasRight')));
     }
-    if (rating === 3) overrides.append(h('button', { class: 'btn ghost small', type: 'button', onclick: () => go(4) }, '😎 ', t('fb.tooEasy')));
+    // Right answers can be re-graded: Hard (it took effort: see it again sooner) or Easy (see it much later).
+    if (rating === 3) {
+      overrides.append(
+        h('button', { class: 'btn ghost small', type: 'button', onclick: () => go(2) }, '😓 ', t('fb.hard')),
+        h('button', { class: 'btn ghost small', type: 'button', onclick: () => go(4) }, '😎 ', t('fb.tooEasy')),
+      );
+    }
     let gone = false;
     const go = (r) => {
       if (gone) return;
