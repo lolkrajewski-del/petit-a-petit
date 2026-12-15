@@ -5,12 +5,15 @@ import { LESSONS, UNIT_LIST, lessonExerciseIds } from '../content.js';
 import { getState, save } from '../store.js';
 import { courseTabs } from './course.js';
 import { renderSession } from './session.js';
+import { courseLevels, levelStatus, lessonLevel } from '../levels.js';
+import { levelHeading } from './levels.js';
 
 const unitNumber = (unitId) => UNIT_LIST.findIndex((u) => u.id === unitId) + 1;
 
 export function renderGrammarList(root) {
   clear(root);
   const done = getState().lessons;
+  const lv = courseLevels().length ? levelStatus() : null;
   root.append(
     pageHeader(t('c.title')),
     courseTabs('grammar'),
@@ -18,15 +21,17 @@ export function renderGrammarList(root) {
     h(
       'div',
       { class: 'link-list' },
-      LESSONS.map((l) => {
+      LESSONS.map((l, i) => {
         const rec = done[l.id];
-        return h(
+        const level = lessonLevel(l);
+        const heading = lv && level && level !== lessonLevel(LESSONS[i - 1] ?? {}) ? levelHeading(lv.levels.find((x) => x.id === level), lv) : '';
+        return [heading, h(
           'a',
           { class: 'link-card', href: `#/grammar/${l.id}` },
           h('span', { class: 'emoji' }, l.emoji),
           h('span', { class: 'grow' }, h('b', {}, tr(l.title)), h('small', {}, t('c.after', { n: unitNumber(l.after) }))),
           rec?.done ? h('span', { class: 'chip status-known' }, '✓ ', Math.round((rec.score ?? 1) * 100), '%') : h('span', { class: 'chev' }, '›'),
-        );
+        )];
       }),
     ),
   );

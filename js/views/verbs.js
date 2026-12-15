@@ -47,12 +47,12 @@ export function renderVerb(root, { id }) {
   const draw = () => {
     clear(table);
     PERSONS.forEach((person, p) => {
-      const { form, say } = COURSE.conj(verb, lastTense, p);
+      const { form, say, cue } = COURSE.conj(verb, lastTense, p);
       table.append(
         h(
           'div',
           { class: 'conj-row' },
-          h('span', { class: 'person' }, person),
+          h('span', { class: 'person' }, cue ?? person),
           h('span', { class: 'form', lang: LANG }, form),
           speakBtn(say),
         ),
@@ -68,7 +68,7 @@ export function renderVerb(root, { id }) {
     clear(tabs);
     tabs.append(
       segmented(
-        TENSES.map((te) => [te.id, tr(te)]),
+        TENSES.map((te) => [te.id, te.level ? `${tr(te)} · ${te.level}` : tr(te)]),
         lastTense,
         (v) => {
           lastTense = v;

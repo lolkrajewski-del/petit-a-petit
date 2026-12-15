@@ -23,8 +23,12 @@ export function initContent(course) {
   COURSE = course;
   LANG = course.lang;
   VOCAB = parseVocab(course.vocab.UNITS, course.vocab.FIELDS);
-  UNIT_LIST = course.vocab.UNITS.map((u) => ({ id: u.id, emoji: u.emoji, title: u.title, items: VOCAB.filter((v) => v.unit === u.id) }));
-  LESSONS = course.LESSONS;
+  UNIT_LIST = course.vocab.UNITS.map((u) => ({ id: u.id, emoji: u.emoji, title: u.title, level: u.level ?? null, items: VOCAB.filter((v) => v.unit === u.id) }));
+  // Lessons in course order: by the unit they follow (stable for lessons after the same unit).
+  const unitIndex = new Map(UNIT_LIST.map((u, i) => [u.id, i]));
+  LESSONS = course.LESSONS.map((l, i) => [unitIndex.get(l.after) ?? 1e9, i, l])
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    .map(([, , l]) => l);
   VERBS = course.VERBS;
   TENSES = course.TENSES;
   PERSONS = course.PERSONS;

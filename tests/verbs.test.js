@@ -28,6 +28,24 @@ test('Italian exercises accept both genders, with or without the pronoun', () =>
   assert.deepEqual(y.accept, ['parla', 'lui parla']);
 });
 
+test('French B1 tenses', () => {
+  const ft = (id, tense) => [0, 1, 2, 3, 4, 5].map((p) => fr.conj(V(fr, id), tense, p).full).join(', ');
+  assert.equal(ft('parler', 'cond'), 'je parlerais, tu parlerais, il parlerait, nous parlerions, vous parleriez, ils parleraient');
+  assert.equal(ft('aller', 'cond'), "j'irais, tu irais, il irait, nous irions, vous iriez, ils iraient");
+  assert.equal(ft('prendre', 'subj'), "que je prenne, que tu prennes, qu'il prenne, que nous prenions, que vous preniez, qu'ils prennent");
+  assert.equal(ft('finir', 'subj'), "que je finisse, que tu finisses, qu'il finisse, que nous finissions, que vous finissiez, qu'ils finissent");
+  assert.equal(ft('etre', 'subj'), "que je sois, que tu sois, qu'il soit, que nous soyons, que vous soyez, qu'ils soient");
+  assert.equal(ft('avoir', 'subj'), "que j'aie, que tu aies, qu'il ait, que nous ayons, que vous ayez, qu'ils aient");
+  assert.equal(ft('boire', 'subj'), "que je boive, que tu boives, qu'il boive, que nous buvions, que vous buviez, qu'ils boivent");
+  assert.equal(ft('faire', 'pqp'), "j'avais fait, tu avais fait, il avait fait, nous avions fait, vous aviez fait, ils avaient fait");
+  assert.equal(ft('aller', 'pqp'), "j'étais allé(e), tu étais allé(e), il était allé, nous étions allé(e)s, vous étiez allé(e)(s), ils étaient allés");
+  // The subjunctive drill shows "que je" as the cue and accepts the answer with or without it.
+  const x = fr.conj(V(fr, 'avoir'), 'subj', 0);
+  assert.equal(x.cue, 'que je');
+  assert.deepEqual(x.accept, ['aie', "j'aie", "que j'aie"]);
+  assert.equal(fr.conj(V(fr, 'parler'), 'pres', 0).cue, undefined);
+});
+
 test('French exercises', () => {
   const x = fr.conj(V(fr, 'aller'), 'pc', 0);
   assert.equal(x.full, 'je suis allé(e)');

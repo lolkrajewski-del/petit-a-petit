@@ -6,6 +6,8 @@ import { STORIES } from './stories.js';
 import { VERBS, TENSES, PERSONS, conjugate, pronounFor } from './verbs.js';
 import { NUMBER_LEVELS } from './numbers.js';
 
+const SUBJ_CUES = ['que je', 'que tu', "qu'il / qu'elle", 'que nous', 'que vous', "qu'ils / qu'elles"];
+
 const PRAISE = ['Parfait !', 'Très bien !', 'Bravo !', 'Excellent !', 'Super !', 'Génial !', 'C’est ça !', 'Impeccable !'];
 
 const TIPS = [
@@ -89,11 +91,17 @@ export default {
   VERBS,
   TENSES,
   PERSONS,
-  /** One conjugation exercise: display form, accepted answers, and what to say aloud. */
+  /**
+   * One conjugation exercise: display form, accepted answers, what to say aloud, and the
+   * cue shown before the gap ("que je" in the subjonctif).
+   */
   conj(verb, tense, p) {
     const form = conjugate(verb, tense, p);
-    const full = pronounFor(p, form) + form;
-    return { form, full, accept: [form, full], say: full.replace(/\(e\)|\(s\)/g, '') };
+    const withPronoun = pronounFor(p, form) + form;
+    const subj = tense === 'subj';
+    const full = subj ? (p === 2 || p === 5 ? "qu'" : 'que ') + withPronoun : withPronoun;
+    const cue = subj ? SUBJ_CUES[p] : undefined;
+    return { form, full, accept: [...new Set([form, withPronoun, full])], say: full.replace(/\(e\)|\(s\)/g, ''), cue };
   },
   NUMBER_LEVELS,
   PRAISE,

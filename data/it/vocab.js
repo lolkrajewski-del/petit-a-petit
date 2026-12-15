@@ -12,6 +12,7 @@ export const FIELDS = ['word', 'pl', 'type', 'emoji', 'ex', 'exPl', 'note'];
 export const UNITS = [
   {
     id: 'u01',
+    level: 'A1',
     emoji: '👋',
     title: { pl: 'Cześć!', en: 'Hello!' },
     items: `
@@ -38,6 +39,7 @@ benvenuto / benvenuta | witaj; witamy | phr | 🎉 | {Benvenuta} in Italia! | Wi
   },
   {
     id: 'u02',
+    level: 'A1',
     emoji: '🧍',
     title: { pl: 'Ja, ty… być i mieć', en: 'I, you… to be & to have' },
     items: `
@@ -65,6 +67,7 @@ polacco / polacca | Polak / Polka; polski | adj | 🇵🇱 | Sono {polacca}. | J
   },
   {
     id: 'u03',
+    level: 'A1',
     emoji: '⚙️',
     title: { pl: 'Najważniejsze czasowniki', en: 'Essential verbs' },
     items: `
@@ -91,6 +94,7 @@ dare | dawać | v | 🎁 | Mi {dai} il sale? | Podasz mi sól? | do, dai, dà, d
   },
   {
     id: 'u04',
+    level: 'A1',
     emoji: '👨‍👩‍👧',
     title: { pl: 'Rodzina', en: 'Family' },
     items: `
@@ -117,6 +121,7 @@ sposato / sposata | żonaty / zamężna | adj | 💍 | Sei {sposata}? | Jesteś 
   },
   {
     id: 'u05',
+    level: 'A1',
     emoji: '☕',
     title: { pl: 'W kawiarni i przy stole', en: 'Café & food' },
     items: `
@@ -144,6 +149,7 @@ il cameriere | kelner | m | 🤵 | Il {cameriere} porta il menù. | Kelner przyn
   },
   {
     id: 'u06',
+    level: 'A1',
     emoji: '🔗',
     title: { pl: 'Małe słowa', en: 'Little words' },
     items: `
@@ -173,6 +179,7 @@ adesso | teraz | adv | ⏱️ | {Adesso} non posso. | Teraz nie mogę. | To samo
   },
   {
     id: 'u07',
+    level: 'A1',
     emoji: '✨',
     title: { pl: 'Magiczne słowa', en: 'Magic words' },
     items: `
@@ -198,6 +205,7 @@ in bocca al lupo | powodzenia | phr | 🐺 | Domani hai l'esame? {In bocca al lu
   },
   {
     id: 'u08',
+    level: 'A1',
     emoji: '🔢',
     title: { pl: 'Liczby', en: 'Numbers' },
     items: `
@@ -223,6 +231,7 @@ mezzo / mezza | pół; połowa | adj | 🌗 | Un chilo e {mezzo}. | Półtora ki
   },
   {
     id: 'u09',
+    level: 'A1',
     emoji: '🗓️',
     title: { pl: 'Czas i dni tygodnia', en: 'Time & days' },
     items: `
@@ -253,6 +262,7 @@ tardi | późno | adv | 🌙 | È {tardi}! | Jest późno! | „In ritardo” = 
   },
   {
     id: 'u10',
+    level: 'A1',
     emoji: '🎁',
     title: { pl: 'Słowa, które już znasz', en: 'Words you already know' },
     items: `
@@ -281,6 +291,7 @@ la cucina | kuchnia | f | 🍳 | La {cucina} italiana è famosa. | Kuchnia włos
   },
   {
     id: 'u11',
+    level: 'A1',
     emoji: '🏙️',
     title: { pl: 'W mieście', en: 'In town' },
     items: `
@@ -308,6 +319,7 @@ chiuso / chiusa | zamknięty / zamknięta | adj | 🔴 | Oggi la banca è {chius
   },
   {
     id: 'u12',
+    level: 'A1',
     emoji: '🎨',
     title: { pl: 'Jaki? Przymiotniki', en: 'Describing words' },
     items: `
@@ -335,6 +347,7 @@ stesso / stessa | ten sam / ta sama | adj | 🟰 | Abbiamo la {stessa} età. | J
   },
   {
     id: 'u13',
+    level: 'A1',
     emoji: '💬',
     title: { pl: 'Przydatne zwroty', en: 'Useful phrases' },
     items: `
@@ -360,6 +373,7 @@ buon compleanno | wszystkiego najlepszego (z okazji urodzin) | phr | 🎂 | {Buo
   },
   {
     id: 'u14',
+    level: 'A2',
     emoji: '⏰',
     title: { pl: 'Mój dzień', en: 'My day' },
     items: `
@@ -387,6 +401,7 @@ di solito | zwykle | adv | 🔄 | {Di solito} bevo il tè. | Zwykle piję herbat
   },
   {
     id: 'u15',
+    level: 'A2',
     emoji: '🏠',
     title: { pl: 'Dom', en: 'Home' },
     items: `
@@ -413,6 +428,7 @@ lo specchio | lustro | m | 🪞 | Mi guardo allo {specchio}. | Przeglądam się 
   },
   {
     id: 'u16',
+    level: 'A2',
     emoji: '🧳',
     title: { pl: 'Podróże', en: 'Travel' },
     items: `
@@ -440,6 +456,7 @@ il sole | słońce | m | ☀️ | Oggi c'è il {sole}. | Dziś świeci słońce.
   },
   {
     id: 'u17',
+    level: 'A2',
     emoji: '🩺',
     title: { pl: 'Ciało i zdrowie', en: 'Body & health' },
     items: `
@@ -467,6 +484,7 @@ la salute | zdrowie | f | 💚 | La {salute} è importante. | Zdrowie jest ważn
   },
   {
     id: 'u18',
+    level: 'A2',
     emoji: '👗',
     title: { pl: 'Kolory i ubrania', en: 'Colours & clothes' },
     items: `
@@ -495,6 +513,7 @@ il regalo | prezent | m | 🎁 | Questo {regalo} è per te. | Ten prezent jest d
   },
   {
     id: 'u19',
+    level: 'A2',
     emoji: '🌿',
     title: { pl: 'Pogoda i przyroda', en: 'Weather & nature' },
     items: `
@@ -520,6 +539,7 @@ il mondo | świat | m | 🌍 | Voglio vedere il {mondo}. | Chcę zobaczyć świa
   },
   {
     id: 'u20',
+    level: 'A2',
     emoji: '🚀',
     title: { pl: 'Więcej czasowników', en: 'More verbs' },
     items: `

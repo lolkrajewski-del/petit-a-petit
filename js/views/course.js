@@ -5,6 +5,8 @@ import { UNIT_LIST, VOCAB } from '../content.js';
 import { statusOf, markKnown, prioritize } from '../srs.js';
 import { normalize, stripAccents } from '../check.js';
 import { posTag, exampleBlock } from './session.js';
+import { courseLevels, levelStatus } from '../levels.js';
+import { levelHeading } from './levels.js';
 
 /** Words / Grammar / Verbs tab bar shared by the Course screens. */
 export function courseTabs(active) {
@@ -32,7 +34,9 @@ export function renderCourse(root) {
     },
   });
 
+  const lv = courseLevels().length ? levelStatus() : null;
   UNIT_LIST.forEach((u, i) => {
+    if (lv && u.level && u.level !== UNIT_LIST[i - 1]?.level) units.append(levelHeading(lv.levels.find((l) => l.id === u.level), lv));
     const learned = u.items.filter((v) => statusOf(v.id) !== 'new').length;
     units.append(
       h(

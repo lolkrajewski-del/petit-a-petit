@@ -32,6 +32,7 @@ function defaults() {
     numbers: {}, // level -> { n, ok }
     stories: {}, // story id -> { read, at, score }
     priority: [], // vocab ids to introduce first
+    levels: {}, // CEFR level id -> when it was reached (and celebrated)
   };
 }
 

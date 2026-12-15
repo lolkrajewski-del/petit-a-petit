@@ -2,24 +2,25 @@
 
 Two small, science-based language courses for Polish speakers, in one offline web app:
 
-| Course | For | Interface |
-|---|---|---|
-| 🇫🇷 **Petit à petit** — French | someone who speaks Polish and English | English or Polish, translations in Polish, English or both |
-| 🇮🇹 **Piano piano** — Italian | someone who speaks only Polish | everything in Polish |
+| Course | Levels | For | Interface |
+|---|---|---|---|
+| 🇫🇷 **Petit à petit** — French | A1 → B1 | someone who speaks Polish and English | English or Polish, translations in Polish, English or both |
+| 🇮🇹 **Piano piano** — Italian | A1 → A2 | someone who speaks only Polish | everything in Polish |
 
 It runs in the browser, installs to the home screen like an app, works offline, and keeps every course's progress separately on the device. There is no account, no server and no tracking.
 
 ## What is inside
 
 - **Daily session** of about 10–20 minutes: new words plus the reviews due today, interleaved with grammar and verb forms.
-- **Vocabulary**: 450 French and 395 Italian words in about 20 units, ordered by frequency. Each word has an emoji, an example sentence with audio, and a note pointing out what Polish (and English) already give you: cognates, false friends, grammar that works the same way.
+- **CEFR levels**: units, lessons, stories and tenses are grouped into A1, A2 and B1. The home screen shows the level you are on, how far into it you are, and the way ahead (A1 ✓ → A2 → B1); the Course lists mark "You are here". A level counts as reached when 90% of its words and grammar exercises have passed a spaced review, and reaching one is celebrated once.
+- **Vocabulary**: 1,028 French words in 47 units (A1 343, A2 374, B1 311) and 395 Italian words in 20 units, ordered by frequency and topic. Each word has an emoji, an example sentence with audio, and a note pointing out what Polish (and English) already give you: cognates, false friends, grammar that works the same way.
 - **Exercises that get harder as a word gets stronger**: recognise it → choose it → type it → hear it → use it in a sentence → say it out loud.
 - **Answer checking that explains the mistake**: missing accent, a small typo, a missing article and a wrong gender are all told apart, and graded differently.
-- **Grammar**: 15 French and 13 Italian micro-lessons that compare the language with Polish. Their exercises join the spaced reviews.
-- **Verbs**: 30 common verbs per course in four tenses, with a conjugation drill.
+- **Grammar**: 41 French micro-lessons (up to the subjunctive, si-clauses, reported speech and the passive) and 13 Italian ones, all comparing the language with Polish. Their exercises join the spaced reviews.
+- **Verbs**: 50 French verbs in seven tenses (présent to subjonctif and plus-que-parfait) and 30 Italian verbs in four, each tense labelled with its level, with a conjugation drill.
 - **Pronunciation**: lessons that explain new sounds through Polish ones, with minimal-pair listening drills (*nono* / *nonno*, *u* / *ou*) and a speaking check.
 - **Numbers**: a listening drill (prices, years, phone numbers, and French *quatre-vingt-dix-neuf*).
-- **Reading and listening**: graded stories with audio, tap-a-word glossary, sentence translations and comprehension questions.
+- **Reading and listening**: graded stories (15 French, 7 Italian) with audio, tap-a-word glossary, sentence translations and comprehension questions.
 - **Shadowing**: listen to a sentence, repeat it, see which words were recognised.
 - **Progress**: streak, reviews per day, forecast, a study calendar, and how much everyday speech the known words cover.
 

@@ -387,7 +387,7 @@ export function renderSession(root, params = {}) {
 
   function conjExercise(item, done) {
     const tense = TENSES.find((x) => x.id === item.tense);
-    const subj = PERSONS[item.p].split(' / ')[0];
+    const subj = (item.cue ?? PERSONS[item.p]).split(' / ')[0];
     const ans = typedAnswer({
       onSubmit: (value) => {
         const res = checkAnswer(value, item.accept[0], item.accept.slice(1));

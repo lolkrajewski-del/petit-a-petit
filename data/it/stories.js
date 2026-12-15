@@ -74,7 +74,7 @@ export const STORIES = [
   {
     id: 'st03',
     emoji: '⏰',
-    level: 'A1',
+    level: 'A2',
     after: 'u14',
     title: 'La giornata di Marco',
     sentences: [
@@ -110,7 +110,7 @@ export const STORIES = [
   {
     id: 'st04',
     emoji: '🚆',
-    level: 'A1',
+    level: 'A2',
     after: 'u16',
     title: 'Alla stazione',
     sentences: [
@@ -151,7 +151,7 @@ export const STORIES = [
   {
     id: 'st05',
     emoji: '🤒',
-    level: 'A1',
+    level: 'A2',
     after: 'u17',
     title: 'Dal medico',
     sentences: [
@@ -188,7 +188,7 @@ export const STORIES = [
   {
     id: 'st06',
     emoji: '🍅',
-    level: 'A1',
+    level: 'A2',
     after: 'u18',
     title: 'Al mercato',
     sentences: [

@@ -6,6 +6,8 @@ import { LESSONS, UNIT_LIST, COURSE } from '../content.js';
 import { STORIES } from '../content.js';
 import { SOUNDS } from '../content.js';
 import { navigate } from '../router.js';
+import { courseLevels, levelStatus, takeNewlyReached } from '../levels.js';
+import { levelCard, levelUpCard } from './levels.js';
 
 export function renderHome(root) {
   clear(root);
@@ -17,9 +19,23 @@ export function renderHome(root) {
   const hello = hour >= 5 && hour < 18 ? COURSE.greet.day : COURSE.greet.evening;
   const n = streak();
 
+  const lv = courseLevels().length ? levelStatus() : null;
   root.append(
-    h('header', { class: 'home-header' }, h('h1', {}, hello), n ? h('span', { class: 'chip streak' }, '🔥 ', t('home.streak', { n })) : null),
+    h(
+      'header',
+      { class: 'home-header' },
+      h('h1', {}, hello),
+      h(
+        'span',
+        { class: 'row gap-s' },
+        n ? h('span', { class: 'chip streak' }, '🔥 ', t('home.streak', { n })) : null,
+        lv ? h('a', { class: 'chip level-chip', href: '#/progress' }, t('lvl.level', { lvl: lv.current.id })) : null,
+      ),
+    ),
   );
+  if (lv) {
+    for (const l of takeNewlyReached(lv.levels)) root.append(levelUpCard(l, lv.levels[lv.levels.indexOf(l) + 1] ?? null));
+  }
 
   // Today's session
   if (c.due + c.newLeft > 0) {
@@ -52,6 +68,8 @@ export function renderHome(root) {
       ),
     );
   }
+
+  if (lv) root.append(levelCard(lv));
 
   // Progress snapshot
   const cov = coverage(vs.known);

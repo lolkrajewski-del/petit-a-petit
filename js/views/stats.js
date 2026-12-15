@@ -1,5 +1,7 @@
 // Progress: stat tiles, review history, forecast, study calendar and unit progress.
 import { h, clear, pageHeader, progressBar } from '../ui.js';
+import { courseLevels, levelStatus } from '../levels.js';
+import { levelList } from './levels.js';
 import { t, tr, lang } from '../i18n.js';
 import { getState, streak, dayKey } from '../store.js';
 import { vocabStats, coverage, forecast, trueRetention, statusOf } from '../srs.js';
@@ -129,6 +131,9 @@ export function renderStats(root) {
       snd.n ? tile(`${Math.round((snd.ok / snd.n) * 100)}%`, t('st.sounds')) : null,
     ),
   );
+
+  // CEFR levels
+  if (courseLevels().length) root.append(h('h3', { class: 'section-title' }, t('lvl.levels')), levelList(levelStatus()));
 
   // Reviews over the last 30 days (today emphasised).
   const now = Date.now();
