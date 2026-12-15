@@ -1,0 +1,135 @@
+// App shell: hash router, bottom navigation, theme, offline support.
+import { settings } from './store.js';
+import { COURSES, chosenCourseId, activateCourse, switchCourse } from './course.js';
+import { t } from './i18n.js';
+import { h, clear } from './ui.js';
+import { setKeyHandler } from './router.js';
+import { stopSpeaking } from './speech.js';
+import { applyTheme } from './theme.js';
+import { renderHome } from './views/home.js';
+import { renderSession } from './views/session.js';
+import { renderCourse, renderUnit } from './views/course.js';
+import { renderGrammarList, renderLesson, renderLessonPractice } from './views/grammar.js';
+import { renderVerbs, renderVerb, renderVerbPractice } from './views/verbs.js';
+import { renderPractice } from './views/practice.js';
+import { renderSounds, renderSound } from './views/sounds.js';
+import { renderNumbers, renderNumberDrill } from './views/numbers.js';
+import { renderStories, renderStory } from './views/read.js';
+import { renderShadow } from './views/shadow.js';
+import { renderStats } from './views/stats.js';
+import { renderSettings } from './views/settings.js';
+import { renderScience } from './views/science.js';
+
+// [pattern, render(root, params), nav tab, focus mode (hide navigation)]
+const ROUTES = [
+  [/^\/?$/, (r) => renderHome(r), 'today'],
+  [/^\/session(?:\/(\d+))?$/, (r, [extra]) => renderSession(r, { extra }), 'today', true],
+  [/^\/course$/, (r) => renderCourse(r), 'course'],
+  [/^\/unit\/([\w-]+)$/, (r, [id]) => renderUnit(r, { id }), 'course'],
+  [/^\/grammar$/, (r) => renderGrammarList(r), 'course'],
+  [/^\/grammar\/([\w-]+)$/, (r, [id]) => renderLesson(r, { id }), 'course'],
+  [/^\/lesson-practice\/([\w-]+)$/, (r, [id]) => renderLessonPractice(r, { id }), 'course', true],
+  [/^\/verbs$/, (r) => renderVerbs(r), 'course'],
+  [/^\/verbs\/([\w-]+)$/, (r, [id]) => renderVerb(r, { id }), 'course'],
+  [/^\/verb-practice\/([\w-]+)\/(\w+)$/, (r, [id, tense]) => renderVerbPractice(r, { id, tense }), 'course', true],
+  [/^\/practice$/, (r) => renderPractice(r), 'practice'],
+  [/^\/sounds$/, (r) => renderSounds(r), 'practice'],
+  [/^\/sounds\/([\w-]+)$/, (r, [id]) => renderSound(r, { id }), 'practice'],
+  [/^\/numbers$/, (r) => renderNumbers(r), 'practice'],
+  [/^\/numbers\/(\w+)$/, (r, [level]) => renderNumberDrill(r, { level }), 'practice', true],
+  [/^\/read$/, (r) => renderStories(r), 'practice'],
+  [/^\/read\/([\w-]+)$/, (r, [id]) => renderStory(r, { id }), 'practice'],
+  [/^\/shadow$/, (r) => renderShadow(r), 'practice'],
+  [/^\/progress$/, (r) => renderStats(r), 'progress'],
+  [/^\/settings$/, (r) => renderSettings(r), 'settings'],
+  [/^\/science$/, (r) => renderScience(r), 'settings'],
+];
+
+const NAV = [
+  ['today', '#/', '🏠', 'nav.today'],
+  ['course', '#/course', '📚', 'nav.course'],
+  ['practice', '#/practice', '🎧', 'nav.practice'],
+  ['progress', '#/progress', '📈', 'nav.progress'],
+  ['settings', '#/settings', '⚙️', 'nav.settings'],
+];
+
+const main = document.getElementById('app');
+const nav = document.getElementById('nav');
+
+function drawNav(active) {
+  clear(nav).append(
+    ...NAV.map(([id, href, icon, key]) =>
+      h('a', { href, class: id === active ? 'on' : '', 'aria-current': id === active ? 'page' : null }, h('span', { class: 'nav-icon', 'aria-hidden': 'true' }, icon), h('span', {}, t(key))),
+    ),
+  );
+}
+
+function route() {
+  stopSpeaking();
+  setKeyHandler(null);
+  const path = decodeURIComponent(location.hash.replace(/^#/, '')) || '/';
+  const match = ROUTES.map(([re, render, tab, focus]) => ({ m: path.match(re), render, tab, focus })).find((x) => x.m);
+  const { m, render, tab, focus } = match ?? { m: [], render: renderHome, tab: 'today' };
+  const onboarding = !settings().onboarded;
+  document.body.classList.toggle('focus-mode', !!focus || onboarding);
+  main.className = 'view';
+  drawNav(tab);
+  try {
+    render(main, m.slice(1));
+  } catch (e) {
+    console.error(e);
+    clear(main).append(h('div', { class: 'card' }, h('h2', {}, 'Oups !'), h('p', {}, String(e.message)), h('a', { class: 'btn', href: '#/' }, 'OK')));
+  }
+  if (!focus) window.scrollTo(0, 0);
+  main.focus({ preventScroll: true });
+}
+
+/** First visit: choose the language to learn (shown in Polish and English). */
+function renderCoursePicker() {
+  document.body.classList.add('focus-mode');
+  clear(main).append(
+    h(
+      'div',
+      { class: 'onboarding' },
+      h('div', { class: 'big-emoji' }, '👋'),
+      h('h1', {}, 'Cześć! · Hi!'),
+      h('p', { class: 'lead' }, 'Jakiego języka chcesz się uczyć?', h('br'), h('small', {}, 'Which language do you want to learn?')),
+      h(
+        'div',
+        { class: 'stack' },
+        COURSES.map((c) =>
+          h(
+            'button',
+            { class: 'btn block big course-btn', type: 'button', onclick: () => switchCourse(c.id) },
+            h('span', { class: 'emoji' }, c.flag),
+            h('span', { class: 'grow' }, c.native, h('small', {}, c.for.pl), h('small', {}, c.for.en)),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+async function start() {
+  const id = chosenCourseId();
+  if (!id) return renderCoursePicker();
+  await activateCourse(id);
+  document.documentElement.lang = settings().uiLang;
+  applyTheme();
+  window.addEventListener('hashchange', route);
+  window.addEventListener('app:relabel', () => drawNav('settings'));
+  route();
+}
+
+start().catch((e) => {
+  console.error(e);
+  main.textContent = `Error: ${e.message}`;
+});
+
+// Ask the browser not to evict our data (helps on Safari / iOS).
+navigator.storage?.persist?.().catch(() => {});
+
+// Offline support. Skipped on localhost so development always loads fresh files.
+if ('serviceWorker' in navigator && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+  navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('Service worker not registered', e));
+}

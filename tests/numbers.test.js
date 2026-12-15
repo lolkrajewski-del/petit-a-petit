@@ -1,0 +1,54 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { numberAnswerMatches, generateNumber } from '../js/numbers.js';
+import { numberToFrench } from '../data/fr/numbers.js';
+import { numberToItalian } from '../data/it/numbers.js';
+import { seeded, loadCourse, COURSE_IDS } from './_env.js';
+
+test('French number words', () => {
+  const cases = {
+    0: 'zéro', 1: 'un', 17: 'dix-sept', 21: 'vingt et un', 70: 'soixante-dix', 71: 'soixante et onze', 80: 'quatre-vingts',
+    81: 'quatre-vingt-un', 91: 'quatre-vingt-onze', 99: 'quatre-vingt-dix-neuf', 200: 'deux cents', 201: 'deux cent un',
+    1000: 'mille', 2025: 'deux mille vingt-cinq',
+  };
+  for (const [n, w] of Object.entries(cases)) assert.equal(numberToFrench(Number(n)), w, `${n}`);
+});
+
+test('Italian number words', () => {
+  const cases = {
+    0: 'zero', 3: 'tre', 13: 'tredici', 17: 'diciassette', 21: 'ventuno', 23: 'ventitré', 28: 'ventotto', 33: 'trentatré',
+    48: 'quarantotto', 80: 'ottanta', 99: 'novantanove', 100: 'cento', 103: 'centotré', 108: 'centotto', 180: 'centottanta',
+    200: 'duecento', 999: 'novecentonovantanove', 1000: 'mille', 1001: 'milleuno', 1986: 'millenovecentottantasei',
+    2003: 'duemilatré', 2025: 'duemilaventicinque', 21000: 'ventunomila', 1000000: 'un milione',
+  };
+  for (const [n, w] of Object.entries(cases)) assert.equal(numberToItalian(Number(n)), w, `${n}`);
+  assert.throws(() => numberToItalian(-1));
+});
+
+test('typed numbers: spaces, thousands dots, euro signs and decimals', () => {
+  assert.ok(numberAnswerMatches('1 500', '1500'));
+  assert.ok(numberAnswerMatches('1.500', '1500'));
+  assert.ok(numberAnswerMatches('12,5', '12,50'));
+  assert.ok(numberAnswerMatches('12.50', '12,50'));
+  assert.ok(numberAnswerMatches('12,50 €', '12,50'));
+  assert.ok(numberAnswerMatches('7 euros', '7'));
+  assert.ok(numberAnswerMatches('7,00', '7'));
+  assert.ok(numberAnswerMatches('349 935 8312', '3499358312'));
+  assert.ok(!numberAnswerMatches('12,05', '12,50'));
+  assert.ok(!numberAnswerMatches('15', '50'));
+});
+
+for (const id of COURSE_IDS) {
+  test(`${id}: every drill level gives a question whose answer matches what is shown`, async () => {
+    const { NUMBER_LEVELS } = await loadCourse(id);
+    const random = seeded(7);
+    for (const level of NUMBER_LEVELS) {
+      for (let i = 0; i < 200; i++) {
+        const q = generateNumber(NUMBER_LEVELS, level.id, random);
+        assert.ok(q.say && typeof q.say === 'string', `${level.id} say`);
+        assert.ok(numberAnswerMatches(q.show, q.answer), `${level.id}: ${q.show} vs ${q.answer}`);
+        assert.ok(/^\d+(,\d\d)?$/.test(q.answer), `${level.id}: ${q.answer}`);
+      }
+    }
+  });
+}

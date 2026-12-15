@@ -1,0 +1,289 @@
+// Tiny DOM toolkit and shared UI pieces.
+import { speak, canListen, listen } from './speech.js';
+import { settings } from './store.js';
+import { t } from './i18n.js';
+import { genderOf, LANG, COURSE } from './content.js';
+import { speechMatches } from './check.js';
+
+export function h(tag, props, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props ?? {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'html') el.innerHTML = v;
+    else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'value' || k === 'checked' || k === 'disabled' || k === 'selected') el[k] = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+
+export function clear(el) {
+  while (el.firstChild) el.firstChild.remove();
+  return el;
+}
+
+export function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export const sample = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+let toastTimer;
+export function toast(msg) {
+  let el = document.getElementById('toast');
+  if (!el) {
+    el = h('div', { id: 'toast', role: 'status' });
+    document.body.append(el);
+  }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/** 🔊 button that speaks French text. */
+export function speakBtn(text, { slow = false, label, cls = '' } = {}) {
+  return h(
+    'button',
+    {
+      class: `icon-btn speak ${cls}`,
+      type: 'button',
+      'aria-label': label ?? `Play: ${text}`,
+      onclick: (e) => {
+        e.stopPropagation();
+        speak(text, { slow });
+      },
+    },
+    slow ? '🐢' : '🔊',
+  );
+}
+
+/** French word styled by gender (blue = masculine, red = feminine). */
+export function frWord(item, cls = '') {
+  const g = genderOf(item);
+  return h('span', { class: `fr ${g ? `g-${g}` : ''} ${cls}`, lang: LANG }, item.fr);
+}
+
+export function genderTag(item) {
+  const g = genderOf(item);
+  if (!g) return null;
+  const plural = item.type.endsWith('pl');
+  return h('span', { class: `tag g-${g}` }, g === 'm' ? 'masc.' : 'fem.', plural ? ' pl.' : '');
+}
+
+/** Translation mode, falling back to Polish when there is no English (or vice versa). */
+function transMode(obj) {
+  const mode = settings().transLang;
+  if (!obj.en) return 'pl';
+  if (!obj.pl) return 'en';
+  return mode;
+}
+
+/** Translation of an item according to the user's preference. */
+export function meaning(item) {
+  const mode = transMode(item);
+  if (mode === 'en') return item.en;
+  if (mode === 'pl') return item.pl;
+  return `${item.pl} · ${item.en}`;
+}
+
+/** Meaning rendered as main + secondary line. */
+export function meaningEl(item, cls = '') {
+  const mode = transMode(item);
+  if (mode === 'both') return h('span', { class: `meaning ${cls}` }, h('span', {}, item.pl), h('small', {}, item.en));
+  return h('span', { class: `meaning ${cls}` }, mode === 'en' ? item.en : item.pl);
+}
+
+/** { en, pl } split into a main line and an optional secondary line. */
+export function meaningParts(item) {
+  const mode = transMode(item);
+  if (mode === 'both') return { main: item.pl, sub: item.en };
+  return { main: mode === 'en' ? item.en : item.pl };
+}
+
+export const exampleTranslation = (ex) => meaning(ex);
+
+
+
+/** A row of buttons that insert accented letters into an input (mobile keyboards hide them). */
+export function accentBar(input) {
+  return h(
+    'div',
+    { class: 'accents', 'aria-label': 'Accented letters' },
+    COURSE.accents.map((ch) =>
+      h(
+        'button',
+        {
+          type: 'button',
+          tabindex: '-1',
+          onmousedown: (e) => e.preventDefault(),
+          onclick: () => {
+            const c = ch === '’' ? "'" : ch;
+            const start = input.selectionStart ?? input.value.length;
+            const end = input.selectionEnd ?? input.value.length;
+            input.value = input.value.slice(0, start) + c + input.value.slice(end);
+            input.setSelectionRange(start + 1, start + 1);
+            input.focus();
+            input.dispatchEvent(new Event('input'));
+          },
+        },
+        ch,
+      ),
+    ),
+  );
+}
+
+/**
+ * Multiple choice. options: [{ main, sub?, fr? }]; calls onAnswer(correct, index) once.
+ * Returns { el, choose(index) } so keyboard shortcuts can pick options.
+ */
+export function multipleChoice({ options, correct, onAnswer }) {
+  let answered = false;
+  const buttons = options.map((opt, i) =>
+    h(
+      'button',
+      { class: 'option', type: 'button', onclick: () => choose(i) },
+      h('span', { class: 'key' }, String(i + 1)),
+      h('span', { class: 'opt-text', lang: opt.fr ? LANG : null }, opt.main, opt.sub ? h('small', {}, opt.sub) : null),
+    ),
+  );
+  function choose(i) {
+    if (answered || i < 0 || i >= buttons.length) return;
+    answered = true;
+    buttons.forEach((b, j) => {
+      b.disabled = true;
+      if (j === correct) b.classList.add('correct');
+      else if (j === i) b.classList.add('wrong');
+    });
+    onAnswer(i === correct, i);
+  }
+  return { el: h('div', { class: 'options' }, buttons), choose };
+}
+
+/** Text answer with accent bar. onSubmit(value) is called on Enter / Check. */
+export function typedAnswer({ onSubmit, placeholder = '', hint = null, onHint }) {
+  const input = h('input', {
+    class: 'answer-input',
+    type: 'text',
+    lang: LANG,
+    autocomplete: 'off',
+    autocapitalize: 'off',
+    autocorrect: 'off',
+    spellcheck: 'false',
+    placeholder,
+    enterkeyhint: 'done',
+  });
+  const hintLine = h('div', { class: 'hint-line' });
+  let submitted = false;
+  const submit = () => {
+    if (submitted) return;
+    submitted = true;
+    input.disabled = true;
+    onSubmit(input.value);
+  };
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      e.stopPropagation();
+      submit();
+    }
+  });
+  const actions = h(
+    'div',
+    { class: 'row gap' },
+    hint
+      ? h(
+          'button',
+          {
+            class: 'btn ghost small',
+            type: 'button',
+            onclick: (e) => {
+              hintLine.textContent = hint;
+              e.currentTarget.remove();
+              onHint?.();
+              input.focus();
+            },
+          },
+          '💡 ',
+          t('s.hint'),
+        )
+      : null,
+    h('span', { class: 'spacer' }),
+    h('button', { class: 'btn primary', type: 'button', onclick: submit }, t('s.check')),
+  );
+  const el = h('div', { class: 'typed' }, input, accentBar(input), hintLine, actions);
+  setTimeout(() => input.focus({ preventScroll: true }), 60);
+  return { el, input, submit };
+}
+
+/** 🎤 "Say it" control for the production effect. */
+export function sayIt(expected) {
+  if (!settings().speaking || !canListen()) return null;
+  const out = h('span', { class: 'say-result' });
+  const btn = h(
+    'button',
+    {
+      class: 'btn ghost small',
+      type: 'button',
+      onclick: async () => {
+        btn.disabled = true;
+        out.textContent = t('fb.listening');
+        out.className = 'say-result';
+        try {
+          const heard = await listen();
+          if (speechMatches(heard, expected)) {
+            out.textContent = `✅ ${t('fb.sayGood')}`;
+            out.classList.add('ok');
+          } else {
+            out.textContent = heard.length ? `${t('fb.heard')}: “${heard[0]}” — ${t('fb.sayAgain')}` : t('fb.sayAgain');
+            out.classList.add('meh');
+          }
+        } catch {
+          out.textContent = t('fb.micError');
+        }
+        btn.disabled = false;
+      },
+    },
+    '🎤 ',
+    t('fb.sayIt'),
+  );
+  return h('div', { class: 'say-it' }, btn, out);
+}
+
+/** Make every <b class="say"> inside an element tappable to hear it. */
+export function wireSayables(root) {
+  root.querySelectorAll('.say').forEach((el) => {
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('lang', LANG);
+    el.addEventListener('click', () => speak(el.textContent));
+  });
+}
+
+export function progressBar(fraction, cls = '') {
+  return h('div', { class: `progress ${cls}` }, h('div', { class: 'bar', style: { width: `${Math.round(Math.min(1, Math.max(0, fraction)) * 100)}%` } }));
+}
+
+export function card(...children) {
+  return h('section', { class: 'card' }, ...children);
+}
+
+export function pageHeader(title, { back } = {}) {
+  return h(
+    'header',
+    { class: 'page-header' },
+    back ? h('a', { class: 'back', href: back }, t('c.back')) : null,
+    h('h1', {}, title),
+  );
+}

@@ -1,0 +1,213 @@
+import { h, clear, card, progressBar } from '../ui.js';
+import { t, tr, TIPS } from '../i18n.js';
+import { settings, updateSettings, streak, getState } from '../store.js';
+import { counts, vocabStats, coverage, upcomingNew, forecast } from '../srs.js';
+import { LESSONS, UNIT_LIST, COURSE } from '../content.js';
+import { STORIES } from '../content.js';
+import { SOUNDS } from '../content.js';
+import { navigate } from '../router.js';
+
+export function renderHome(root) {
+  clear(root);
+  if (!settings().onboarded) return renderOnboarding(root);
+
+  const c = counts();
+  const vs = vocabStats();
+  const hour = new Date().getHours();
+  const hello = hour >= 5 && hour < 18 ? COURSE.greet.day : COURSE.greet.evening;
+  const n = streak();
+
+  root.append(
+    h('header', { class: 'home-header' }, h('h1', {}, hello), n ? h('span', { class: 'chip streak' }, '🔥 ', t('home.streak', { n })) : null),
+  );
+
+  // Today's session
+  if (c.due + c.newLeft > 0) {
+    const minutes = Math.max(1, Math.ceil((c.due * 8 + c.newLeft * 45) / 60));
+    root.append(
+      h(
+        'section',
+        { class: 'card hero' },
+        h('h2', {}, t('home.session')),
+        h(
+          'div',
+          { class: 'hero-counts' },
+          h('div', {}, h('b', {}, String(c.due)), h('span', {}, t('home.reviews'))),
+          h('div', {}, h('b', {}, String(c.newLeft)), h('span', {}, t('home.newWords'))),
+          h('div', {}, h('b', {}, t('home.minutes', { n: minutes })), h('span', {}, '⏱️')),
+        ),
+        h('a', { class: 'btn primary block big', href: '#/session' }, '▶ ', t('home.start')),
+      ),
+    );
+  } else {
+    const tomorrow = forecast(2)[1];
+    root.append(
+      h(
+        'section',
+        { class: 'card hero done' },
+        h('h2', {}, t('home.allDone')),
+        h('p', {}, t('home.allDoneSub')),
+        h('p', { class: 'muted' }, t('home.tomorrow', { n: tomorrow })),
+        upcomingNew(1).length ? h('a', { class: 'btn block', href: '#/session/5' }, '➕ ', t('home.more')) : null,
+      ),
+    );
+  }
+
+  // Progress snapshot
+  const cov = coverage(vs.known);
+  root.append(
+    h(
+      'section',
+      { class: 'card stats-row', onclick: () => navigate('#/progress') },
+      h('div', {}, h('b', {}, String(vs.known)), h('span', {}, t('home.known'))),
+      h('div', {}, h('b', {}, `${Math.round(cov * 100)}%`), h('span', {}, t('home.coverage'))),
+      h('div', { class: 'grow' }, progressBar(vs.known / vs.total)),
+    ),
+  );
+
+  // Next up
+  const nextItems = [];
+  const lesson = suggestLesson();
+  if (lesson) nextItems.push(link(`#/grammar/${lesson.id}`, lesson.emoji, t('home.grammar'), tr(lesson.title)));
+  const sound = SOUNDS.find((s) => !getState().sounds[s.id]?.n) ?? null;
+  if (sound) nextItems.push(link(`#/sounds/${sound.id}`, sound.emoji, t('home.sounds'), tr(sound.title)));
+  const story = suggestStory();
+  if (story) nextItems.push(link(`#/read/${story.id}`, story.emoji, t('home.read'), story.title));
+  nextItems.push(link('#/numbers', '🔢', t('home.numbers'), COURSE.numbersTeaser));
+  root.append(h('h3', { class: 'section-title' }, t('home.nextUp')), h('div', { class: 'link-list' }, nextItems));
+
+  // Tip of the day
+  const dayIndex = Math.floor(Date.now() / 86_400_000);
+  root.append(card(h('div', { class: 'label' }, '💡 ', t('home.tip')), h('p', {}, tr(TIPS[dayIndex % TIPS.length]))));
+
+  const standalone = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone;
+  if (!standalone) root.append(h('p', { class: 'muted small center' }, t('home.install')));
+  root.append(h('p', { class: 'center' }, h('a', { href: '#/science' }, t('home.why'))));
+}
+
+function link(href, emoji, label, title) {
+  return h('a', { class: 'link-card', href }, h('span', { class: 'emoji' }, emoji), h('span', {}, h('small', {}, label), h('b', {}, title)), h('span', { class: 'chev' }, '›'));
+}
+
+function currentUnitIndex() {
+  const next = upcomingNew(1)[0];
+  if (!next) return UNIT_LIST.length;
+  return UNIT_LIST.findIndex((u) => u.id === next.unit);
+}
+
+function suggestLesson() {
+  const cur = currentUnitIndex();
+  const done = getState().lessons;
+  return LESSONS.find((l) => !done[l.id]?.done && UNIT_LIST.findIndex((u) => u.id === l.after) <= cur + 1) ?? null;
+}
+
+function suggestStory() {
+  const cur = currentUnitIndex();
+  const read = getState().stories;
+  return STORIES.find((s) => !read[s.id]?.read && UNIT_LIST.findIndex((u) => u.id === s.after) <= cur) ?? null;
+}
+
+// ---------- First-run onboarding ----------
+function renderOnboarding(root) {
+  let step = 0;
+  const draw = () => {
+    clear(root);
+    const st = settings();
+    const wrap = h('div', { class: 'onboarding' });
+    if (step === 0) {
+      wrap.append(
+        h('div', { class: 'big-emoji' }, COURSE.mascot),
+        h('h1', {}, COURSE.welcome),
+        h('p', { class: 'lead' }, t('ob.intro')),
+      );
+      if (COURSE.uiLangs.length > 1) {
+        wrap.append(
+          h('div', { class: 'label' }, t('ob.lang')),
+          segmented(
+            COURSE.uiLangs.map((l) => [l, LANG_NAMES[l]]),
+            st.uiLang,
+            (v) => {
+              updateSettings({ uiLang: v });
+              document.documentElement.lang = v;
+              draw();
+            },
+          ),
+        );
+      }
+      if (COURSE.transLangs.length > 1) {
+        wrap.append(
+          h('div', { class: 'label' }, t('ob.trans')),
+          segmented(
+            COURSE.transLangs.map((l) => [l, l === 'both' ? t('ob.both') : LANG_NAMES[l]]),
+            st.transLang,
+            (v) => {
+              updateSettings({ transLang: v });
+              draw();
+            },
+          ),
+        );
+      }
+    } else if (step === 1) {
+      wrap.append(
+        h('div', { class: 'big-emoji' }, '🎯'),
+        h('h1', {}, t('ob.goal')),
+        h('p', { class: 'lead' }, t('ob.goalHint')),
+        segmented(
+          [
+            [5, `${t('ob.relaxed')} · 5`],
+            [10, `${t('ob.regular')} · 10`],
+            [20, `${t('ob.intense')} · 20`],
+          ],
+          st.newPerDay,
+          (v) => {
+            updateSettings({ newPerDay: Number(v) });
+            draw();
+          },
+          'vertical',
+        ),
+      );
+    } else {
+      wrap.append(
+        h('div', { class: 'big-emoji' }, '🧠'),
+        h('h1', {}, t('ob.how')),
+        h('ul', { class: 'how' }, ['ob.how1', 'ob.how2', 'ob.how3', 'ob.how4'].map((k) => h('li', {}, t(k)))),
+        h('p', { class: 'muted' }, t('ob.known')),
+      );
+    }
+    const last = step === 2;
+    wrap.append(
+      h(
+        'button',
+        {
+          class: 'btn primary block big',
+          type: 'button',
+          onclick: () => {
+            if (last) {
+              updateSettings({ onboarded: true });
+              navigate('#/');
+            } else {
+              step++;
+              draw();
+            }
+          },
+        },
+        last ? t('ob.start') : t('ob.next'),
+      ),
+      h('div', { class: 'dots' }, [0, 1, 2].map((i) => h('span', { class: i === step ? 'on' : '' }))),
+    );
+    root.append(wrap);
+  };
+  draw();
+}
+
+export const LANG_NAMES = { en: 'English', pl: 'Polski' };
+
+export function segmented(options, value, onChange, cls = '') {
+  return h(
+    'div',
+    { class: `segmented ${cls}`, role: 'radiogroup' },
+    options.map(([v, label]) =>
+      h('button', { type: 'button', role: 'radio', 'aria-checked': String(String(v) === String(value)), class: String(v) === String(value) ? 'on' : '', onclick: () => onChange(v) }, label),
+    ),
+  );
+}

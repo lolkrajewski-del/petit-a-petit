@@ -1,0 +1,97 @@
+// Verb tables for the 30 most useful verbs, with tense practice that feeds spaced repetition.
+import { h, clear, shuffle, speakBtn, meaningEl, pageHeader } from '../ui.js';
+import { t, tr } from '../i18n.js';
+import { VERBS, LANG } from '../content.js';
+import { TENSES, PERSONS, COURSE } from '../content.js';
+import { getState } from '../store.js';
+import { courseTabs } from './course.js';
+import { renderSession } from './session.js';
+import { segmented } from './home.js';
+
+const formIds = (verbId, tense) => PERSONS.map((_, p) => `c:${verbId}:${tense}:${p}`);
+const inReviews = (verbId) => Object.keys(getState().cards).filter((k) => k.startsWith(`c:${verbId}:`)).length;
+
+export function renderVerbs(root) {
+  clear(root);
+  root.append(
+    pageHeader(t('c.title')),
+    courseTabs('verbs'),
+    h('p', { class: 'muted' }, t('v.intro')),
+    h(
+      'div',
+      { class: 'verb-grid' },
+      VERBS.map((v) => {
+        const n = inReviews(v.id);
+        return h(
+          'a',
+          { class: 'verb-card', href: `#/verbs/${v.id}` },
+          h('b', { lang: LANG }, v.inf),
+          meaningEl(v, 'small'),
+          n ? h('span', { class: 'chip status-known' }, `${n} ${t('v.inReviews')}`) : null,
+        );
+      }),
+    ),
+  );
+}
+
+let lastTense = null;
+
+export function renderVerb(root, { id }) {
+  const verb = VERBS.find((v) => v.id === id);
+  clear(root);
+  if (!verb) return root.append(pageHeader('?', { back: '#/verbs' }));
+  if (!TENSES.some((x) => x.id === lastTense)) lastTense = TENSES[0].id;
+  const table = h('div', { class: 'conj-table' });
+  const action = h('div', { class: 'stack' });
+
+  const draw = () => {
+    clear(table);
+    PERSONS.forEach((person, p) => {
+      const { form, say } = COURSE.conj(verb, lastTense, p);
+      table.append(
+        h(
+          'div',
+          { class: 'conj-row' },
+          h('span', { class: 'person' }, person),
+          h('span', { class: 'form', lang: LANG }, form),
+          speakBtn(say),
+        ),
+      );
+    });
+    clear(action);
+    const practised = formIds(id, lastTense).some((k) => getState().cards[k]);
+    action.append(h('a', { class: 'btn primary block', href: `#/verb-practice/${id}/${lastTense}` }, '✍️ ', practised ? t('v.practiseAgain') : t('v.practise')));
+  };
+
+  const tabs = h('div');
+  const drawTabs = () => {
+    clear(tabs);
+    tabs.append(
+      segmented(
+        TENSES.map((te) => [te.id, tr(te)]),
+        lastTense,
+        (v) => {
+          lastTense = v;
+          drawTabs();
+          draw();
+        },
+        'tenses',
+      ),
+    );
+  };
+  drawTabs();
+  draw();
+
+  root.append(
+    pageHeader(verb.inf, { back: '#/verbs' }),
+    h('div', { class: 'row gap verb-head' }, speakBtn(verb.inf), meaningEl(verb), h('span', { class: 'tag' }, `${t('v.aux')}: ${verb.aux}`)),
+    tabs,
+    table,
+    action,
+  );
+}
+
+export function renderVerbPractice(root, { id, tense }) {
+  if (!VERBS.some((v) => v.id === id) || !TENSES.some((te) => te.id === tense)) return renderVerbs(root);
+  renderSession(root, { ids: shuffle(formIds(id, tense)), backHref: `#/verbs/${id}` });
+}

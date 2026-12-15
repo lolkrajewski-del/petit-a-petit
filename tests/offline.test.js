@@ -1,0 +1,32 @@
+// The service worker must cache every file the app needs to start offline.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+
+const root = new URL('../', import.meta.url);
+const sw = readFileSync(new URL('sw.js', root), 'utf8');
+const coreSrc = sw.slice(sw.indexOf('const CORE'), sw.indexOf('];', sw.indexOf('const CORE')) + 2);
+const CORE = new Function(`${coreSrc}; return CORE;`)();
+
+test('every cached file exists', () => {
+  for (const f of CORE) if (f !== './') assert.ok(existsSync(new URL(f, root)), f);
+});
+
+test('every module and course file is cached', () => {
+  const expected = [
+    ...readdirSync(new URL('js/', root)).filter((f) => f.endsWith('.js')).map((f) => `js/${f}`),
+    ...readdirSync(new URL('js/views/', root)).map((f) => `js/views/${f}`),
+    ...readdirSync(new URL('data/', root), { withFileTypes: true }).flatMap((d) =>
+      d.isDirectory() ? readdirSync(new URL(`data/${d.name}/`, root)).map((f) => `data/${d.name}/${f}`) : [`data/${d.name}`],
+    ),
+  ];
+  assert.deepEqual(expected.filter((f) => !CORE.includes(f)), []);
+});
+
+test('manifests point at existing icons and start in their course', () => {
+  for (const [file, id] of [['manifest.webmanifest', 'fr'], ['manifest-it.webmanifest', 'it']]) {
+    const m = JSON.parse(readFileSync(new URL(file, root), 'utf8'));
+    assert.equal(m.start_url, `./?course=${id}`);
+    for (const icon of m.icons) assert.ok(existsSync(new URL(icon.src, root)), icon.src);
+  }
+});

@@ -1,0 +1,121 @@
+// Italian course, for a learner who speaks only Polish: every explanation, translation,
+// note and interface text is in Polish.
+import { UNITS, FIELDS } from './vocab.js';
+import { LESSONS } from './grammar.js';
+import { SOUNDS } from './sounds.js';
+import { STORIES } from './stories.js';
+import { VERBS, TENSES, PERSONS, conj } from './verbs.js';
+import { NUMBER_LEVELS } from './numbers.js';
+
+const PRAISE = ['Perfetto!', 'Brava!', 'Ottimo!', 'Esatto!', 'Benissimo!', 'Giusto!', 'Fantastico!', 'Bravissima!'];
+
+const TIPS = [
+  { pl: 'Wypowiadaj każdą odpowiedź na głos. Wypowiedziane słowo zapamiętuje się lepiej niż przeczytane (efekt produkcji).' },
+  { pl: 'Trudność z przypomnieniem to nie porażka: wysiłek przy przypominaniu właśnie wzmacnia pamięć.' },
+  { pl: 'Dziesięć minut codziennie jest lepsze niż godzina raz w tygodniu. Rozłożenie nauki w czasie to najsilniejszy znany efekt pamięciowy.' },
+  { pl: 'Sen utrwala to, czego się nauczyłaś. Krótka sesja wieczorem to świetny nawyk.' },
+  { pl: 'Ucz się rzeczowników z rodzajnikiem: „la casa”, nie samo „casa”. Rodzaj to część słowa.' },
+  { pl: 'Wiele włoskich słów masz za darmo: -zione = -cja (stazione), -ica = -yka (musica), -tà = -ość (qualità), -ico = -yczny (fantastico).' },
+  { pl: 'Włoski czyta się tak, jak się pisze. Gdy opanujesz zasady c, g, ch, gh, gn i gli, przeczytasz na głos każde słowo.' },
+  { pl: 'Słuchaj włoskiego, który w większości rozumiesz: piosenek z tekstem, wolnych podcastów, filmów z polskimi napisami. Zrozumiały materiał napędza naukę.' },
+  { pl: 'Twoje wyczucie aspektu (czytałam / przeczytałam) to prawie dokładnie różnica między imperfetto a passato prossimo. To prawdziwa przewaga!' },
+  { pl: 'Po polsku mówisz „poszłam”, a nie „poszedłem” — włoski robi to samo: „sono andata”. Rodzaj w czasie przeszłym przyjdzie ci naturalnie.' },
+  { pl: 'Nawyk staje się automatyczny po około dwóch miesiącach (Lally i in., 2010). Połącz sesję z czymś codziennym, np. poranną kawą.' },
+  { pl: 'Ustaw w Ustawieniach „Różne głosy”: słuchanie wielu osób szybciej trenuje ucho.' },
+];
+
+// Interface text that names the language. Everything else comes from the shared Polish dictionary.
+const UI_PL = {
+  'home.coverage': 'codziennego włoskiego',
+  'ob.intro': 'Kurs włoskiego oparty na badaniach naukowych, w krótkich sesjach. Wszystkie wyjaśnienia są po polsku.',
+  'ob.how3': '🇵🇱 Kurs wykorzystuje to, co już wiesz: słowa podobne do polskich, podobieństwa do polskiej gramatyki (rodzaj w czasie przeszłym, aspekt, podwójne przeczenie) i „fałszywych przyjaciół”.',
+  'ob.known': 'Znasz już trochę włoskiego? W zakładce Kurs możesz oznaczyć całe rozdziały jako znane.',
+  'ob.start': 'Cominciamo! (Zaczynajmy)',
+  's.chooseFr': 'Jak to powiedzieć po włosku?',
+  's.typeFr': 'Napisz po włosku',
+  's.translate': 'Przetłumacz na włoski',
+  's.withArticle': 'z rodzajnikiem (il / la / lo / l’)',
+  's.done': 'Brava!',
+  'c.search': 'Szukaj po włosku lub po polsku…',
+  'c.grammarIntro': 'Krótkie lekcje porównujące włoski z polskim. Ćwiczenia z lekcji trafiają do twoich powtórek.',
+  'p.soundsSub': 'Usłysz i wymów włoskie dźwięki — wyjaśnione przez polskie.',
+  'p.numbersSub': 'Wytrenuj ucho do włoskich liczb (novantanove!).',
+  'snd.noVoice': 'Nie znaleziono włoskiego głosu. iPhone/iPad: Ustawienia → Dostępność → Treść mówiona → Głosy → włoski. Android: zainstaluj włoską syntezę mowy (Ustawienia → Zamiana tekstu na mowę). Chrome na komputerze zwykle ma go wbudowanego.',
+  'st.coverage': 'codziennego włoskiego',
+  'set.voice': 'Włoski głos',
+  'set.voices': 'Włoskie głosy na tym urządzeniu: {n}',
+};
+
+// The "Why this works" page: the same research, with Italian examples in place of French ones.
+const SCIENCE_PL = {
+  '✍️': 'Wydobywanie odpowiedzi z pamięci wzmacnia ją dużo bardziej niż ponowne czytanie. W klasycznym badaniu studenci sprawdzani ze słówek obcego języka pamiętali po tygodniu około 80%, a ci, którzy tylko je powtarzali czytając — około 35%. Dlatego prawie wszystko tutaj wymaga samodzielnej odpowiedzi, a pisanie po włosku pojawia się coraz częściej, im lepiej znasz słowo.',
+  '📊': 'Niewielka liczba słów wykonuje większość pracy: mniej więcej 1000 najczęstszych rodzin wyrazów to około 80% codziennej mowy. Kurs zaczyna od nich i od gotowych zwrotów („vorrei”, „c’è”, „mi piace”), dzięki którym szybko brzmisz płynnie.',
+  '🇵🇱': 'Słowa podobne w różnych językach (wyrazy pokrewne) przyswaja się szybciej i wolniej zapomina — ale uczący się często ich nie zauważają, dopóki ktoś ich nie wskaże. Notatki podkreślają wyrazy pokrewne (-zione = -cja, -ica = -yka), słowa, które polski wziął z włoskiego (pomidor, kalafior, makaron, konto, kasa, opera), fałszywych przyjaciół (camera ≠ kamera, cena ≠ cena, parenti ≠ rodzice) oraz gramatykę działającą jak polska: rodzaj w czasie przeszłym (sono andata = poszłam), aspekt (imperfetto ≈ niedokonany), podwójne przeczenie, „mi piace” jak „podoba mi się”, czasowniki z „się” i pomijanie zaimków.',
+  '👂': 'Dorośli mogą nauczyć się słyszeć nowe różnice dźwięków (jak włoskie nono i nonno) dzięki krótkim ćwiczeniom rozpoznawania z wieloma słowami i głosami. Poprawia to nie tylko słuch, ale też wymowę. Tak działają ćwiczenia wymowy, a wyjaśnienia opierają się na polskich dźwiękach (ce = cze, gi = dżi, gn = ń, sci = szi).',
+  '🗣️': 'Słowa wypowiedziane na głos zapamiętuje się lepiej niż tylko przeczytane (efekt produkcji). Ćwiczenia mówienia i shadowing (powtarzanie zdań zaraz po lektorze) uczą też włoskiej melodii zdania.',
+};
+
+function science(base) {
+  return base.map((s) => {
+    const pl = SCIENCE_PL[s.icon];
+    if (!pl) return s;
+    const out = { ...s, body: { ...s.body, pl } };
+    if (s.icon === '🇵🇱') out.title = { ...s.title, pl: 'Budowanie na polskim' };
+    if (s.icon === '📊') out.refs = s.refs.map((r) => (r.includes('Frequency Dictionary of French') ? 'De Mauro (2016). Il Nuovo vocabolario di base della lingua italiana. Internazionale.' : r));
+    return out;
+  });
+}
+
+export default {
+  id: 'it',
+  lang: 'it',
+  bcp47: 'it-IT',
+  voiceRe: /^it([-_]|$)/i,
+  flag: '🇮🇹',
+  native: 'Italiano',
+  app: 'Piano piano',
+  manifest: 'manifest-it.webmanifest',
+  mascot: '🍝',
+  greet: { day: 'Buongiorno!', evening: 'Buonasera!' },
+  welcome: 'Benvenuta!',
+  voiceTest: 'Ciao! Mi chiamo Giulia. Piacere!',
+  rateTest: 'Allora, va bene questa velocità?',
+  touchIcon: 'icons/it-180.png',
+  numbersTeaser: 'novantanove…',
+  accents: ['à', 'è', 'é', 'ì', 'ò', 'ù', '’'],
+  storageKey: 'petit-a-petit.it.v1',
+  uiLangs: ['pl'],
+  transLangs: ['pl'],
+  defaults: { uiLang: 'pl', transLang: 'pl' },
+
+  // Answer checking: articles, and which ones show gender (l', le… are left out of the
+  // map where they don't, or don't uniquely, mark gender).
+  articles: {
+    re: /^(il |lo |la |i |gli |le |l'|un |uno |una |un'|del |dello |della |dei |degli |delle |dell')/,
+    gender: { il: 'm', lo: 'm', i: 'm', gli: 'm', un: 'm', uno: 'm', del: 'm', dello: 'm', dei: 'm', degli: 'm', la: 'f', le: 'f', una: 'f', "un'": 'f', della: 'f', delle: 'f' },
+  },
+  // Word lookup while reading: elided articles and prepositions, and other endings to try.
+  elision: /^(l|un|dell|all|dall|nell|sull|quest|quell|c|d|m|t|s|v|anch|com|dov|qualcos|sant)'/,
+  baseForms: (w) => {
+    const out = [];
+    const stem = w.slice(0, -1);
+    if (/[aeio]$/.test(w)) for (const v of ['o', 'a', 'e']) if (stem + v !== w) out.push(stem + v);
+    if (/(ch|gh)[ie]$/.test(w)) out.push(w.slice(0, -2) + 'o', w.slice(0, -2) + 'a');
+    if (/[aeiou]$/.test(w)) out.push(stem + 'are', stem + 'ere', stem + 'ire');
+    return out;
+  },
+
+  vocab: { UNITS, FIELDS },
+  LESSONS,
+  SOUNDS,
+  STORIES,
+  VERBS,
+  TENSES,
+  PERSONS,
+  conj,
+  NUMBER_LEVELS,
+  PRAISE,
+  TIPS,
+  ui: { pl: UI_PL },
+  science,
+};
