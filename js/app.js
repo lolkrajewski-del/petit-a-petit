@@ -53,6 +53,7 @@ const NAV = [
   ['settings', '#/settings', '⚙️', 'nav.settings'],
 ];
 
+let updateWaiting = false; // set when a new version of the app has been installed
 const main = document.getElementById('app');
 const nav = document.getElementById('nav');
 
@@ -71,6 +72,7 @@ function route() {
   const match = ROUTES.map(([re, render, tab, focus]) => ({ m: path.match(re), render, tab, focus })).find((x) => x.m);
   const { m, render, tab, focus } = match ?? { m: [], render: renderHome, tab: 'today' };
   const onboarding = !settings().onboarded;
+  if (updateWaiting && !focus) return location.reload(); // a new version is ready: load it between screens
   document.body.classList.toggle('focus-mode', !!focus || onboarding);
   main.className = 'view';
   drawNav(tab);
@@ -132,5 +134,23 @@ navigator.storage?.persist?.().catch(() => {});
 
 // Offline support. Skipped on localhost so development always loads fresh files.
 if ('serviceWorker' in navigator && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
-  navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('Service worker not registered', e));
+  navigator.serviceWorker
+    .register('./sw.js')
+    .then((reg) => {
+      // An app on the home screen can stay open for days: look for a new version whenever it comes back.
+      document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && reg.update().catch(() => {}));
+    })
+    .catch((e) => console.warn('Service worker not registered', e));
+  // A new version has taken over, but this page still runs the old code. Reload now, or, in the middle
+  // of a session or drill, as soon as the learner leaves it.
+  let hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) {
+      hadController = true; // the first install took over: this page is already current
+      return;
+    }
+    if (updateWaiting) return;
+    updateWaiting = true;
+    if (!document.body.classList.contains('focus-mode')) location.reload();
+  });
 }

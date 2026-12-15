@@ -51,7 +51,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => Promise.allSettled(CORE.map((url) => cache.add(url))))
+      // cache: 'reload' skips the browser's HTTP cache, which could still hold the previous version's files.
+      .then((cache) => Promise.allSettled(CORE.map((url) => cache.add(new Request(url, { cache: 'reload' })))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -72,7 +73,8 @@ self.addEventListener('fetch', (event) => {
     caches.open(CACHE).then(async (cache) => {
       // ?course=… start URLs share the cached page.
       const cached = await cache.match(req, { ignoreSearch: req.mode === 'navigate' });
-      const fresh = fetch(req)
+      // Revalidate with the server (a cheap 304 when nothing changed) instead of trusting the HTTP cache.
+      const fresh = fetch(req.mode === 'navigate' ? new Request(req.url, { cache: 'no-cache' }) : new Request(req, { cache: 'no-cache' }))
         .then((res) => {
           if (res.ok) cache.put(req.mode === 'navigate' ? './' : req, res.clone());
           return res;
