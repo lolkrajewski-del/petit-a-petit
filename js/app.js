@@ -2,7 +2,7 @@
 import { settings } from './store.js';
 import { COURSES, chosenCourseId, activateCourse, switchCourse } from './course.js';
 import { t } from './i18n.js';
-import { h, clear } from './ui.js';
+import { h, clear, toast } from './ui.js';
 import { setKeyHandler } from './router.js';
 import { stopSpeaking } from './speech.js';
 import { applyTheme } from './theme.js';
@@ -118,6 +118,7 @@ async function start() {
   applyTheme();
   window.addEventListener('hashchange', route);
   window.addEventListener('app:relabel', () => drawNav('settings'));
+  window.addEventListener('app:novoice', () => toast(`🔇 ${t('snd.noVoice')}`, 9000));
   route();
 }
 

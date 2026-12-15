@@ -222,6 +222,7 @@ const EN = {
   'set.resetConfirm': 'Delete all progress on this device? This cannot be undone.',
   'set.science': 'The science behind this app',
   'set.voices': '{n} French voices on this device',
+  'set.voiceTip': 'Sounds robotic? Download a natural French voice, then reopen the app. iPhone: Settings → Accessibility → Spoken Content → Voices → French (e.g. Audrey or Thomas, Enhanced). Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices. Android: Settings → Text-to-speech → Google → install French.',
   'set.saved': 'Saved',
 };
 
@@ -446,6 +447,7 @@ const PL = {
   'set.resetConfirm': 'Usunąć wszystkie postępy z tego urządzenia? Tego nie da się cofnąć.',
   'set.science': 'Nauka stojąca za aplikacją',
   'set.voices': 'Francuskie głosy na tym urządzeniu: {n}',
+  'set.voiceTip': 'Głos brzmi sztucznie? Pobierz naturalny francuski głos i otwórz aplikację ponownie. iPhone: Ustawienia → Dostępność → Treść mówiona → Głosy → francuski (np. Audrey lub Thomas, wersja rozszerzona). Mac: Ustawienia systemowe → Dostępność → Treść mówiona → Głos systemowy → Zarządzaj głosami. Android: Ustawienia → Zamiana tekstu na mowę → Google → zainstaluj francuski.',
   'set.saved': 'Zapisano',
 };
 

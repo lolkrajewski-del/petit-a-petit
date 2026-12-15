@@ -40,7 +40,7 @@ export function shuffle(arr) {
 export const sample = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 let toastTimer;
-export function toast(msg) {
+export function toast(msg, ms = 2600) {
   let el = document.getElementById('toast');
   if (!el) {
     el = h('div', { id: 'toast', role: 'status' });
@@ -49,7 +49,7 @@ export function toast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
 }
 
 /** 🔊 button that speaks French text. */

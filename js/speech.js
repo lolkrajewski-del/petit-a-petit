@@ -9,6 +9,41 @@ let voices = [];
 let voiceRe = /^fr([-_]|$)/i;
 let bcp47 = 'fr-FR';
 
+// Apple's Eloquence voices (Eddy, Flo, Grandma… and Jacques, its French "Reed") are 1990s formant synthesisers: robotic, and some
+// browsers quietly play them with the system's English voice. The others are joke voices. They are
+// kept for anyone who picks one by hand, but never chosen automatically.
+const POOR_VOICE =
+  /^(eddy|flo|grandma|grandpa|jacques|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox)\b|eloquence/i;
+
+const sameLocale = (v, tag) => v.lang.replace('_', '-').toLowerCase() === tag.toLowerCase();
+
+/** How suitable a voice is for the course: below 0 means robotic or a novelty. */
+export function scoreVoice(v, tag) {
+  if (POOR_VOICE.test(v.name) || /eloquence/i.test(v.voiceURI ?? '')) return -10;
+  let s = 0;
+  if (sameLocale(v, tag)) s += 4; // fr-FR before fr-CA, it-IT before it-CH
+  if (/premium|enhanced|natural|neural/i.test(`${v.name} ${v.voiceURI ?? ''}`)) s += 3;
+  if (/google/i.test(v.name)) s += 2;
+  if (v.localService) s += 1;
+  return s;
+}
+
+/** The device's voices for a language, best first (the sort is stable, so ties keep the device's order). */
+export function rankVoices(list, re, tag) {
+  return list
+    .filter((v) => re.test(v.lang))
+    .map((v) => [v, scoreVoice(v, tag)])
+    .sort((a, b) => b[1] - a[1])
+    .map(([v]) => v);
+}
+
+/** Voices for "Vary voices": the natural ones, in the main accent when there are at least two. */
+export function varyPool(ranked, tag) {
+  const good = ranked.filter((v) => scoreVoice(v, tag) >= 0);
+  const main = good.filter((v) => sameLocale(v, tag));
+  return main.length >= 2 ? main : good.length ? good : ranked;
+}
+
 /** Switch to the course language, e.g. (/^it([-_]|$)/i, 'it-IT'). */
 export function setVoiceLanguage(re, tag) {
   voiceRe = re;
@@ -18,20 +53,7 @@ export function setVoiceLanguage(re, tag) {
 
 function loadVoices() {
   if (!synth) return;
-  voices = synth
-    .getVoices()
-    .filter((v) => voiceRe.test(v.lang))
-    .sort((a, b) => score(b) - score(a));
-}
-
-function score(v) {
-  let s = 0;
-  if (v.lang.replace('_', '-').toLowerCase() === bcp47.toLowerCase()) s += 4;
-  if (/premium|enhanced|natural|neural/i.test(v.name)) s += 3;
-  if (/google/i.test(v.name)) s += 2;
-  if (v.localService) s += 1;
-  if (/eloquence|grandma|grandpa|rocko|shelley|sandy|flo|reed/i.test(v.name)) s -= 5; // novelty voices
-  return s;
+  voices = rankVoices(synth.getVoices(), voiceRe, bcp47);
 }
 
 if (synth) {
@@ -43,12 +65,26 @@ export const canSpeak = () => !!synth;
 /** Voices for the course language, best first. */
 export const targetVoices = () => voices;
 
+/** Chrome lists its voices a moment after the page loads. Resolves once they are there (or after `ms`). */
+export function voicesReady(ms = 1500) {
+  if (!synth || synth.getVoices().length) return Promise.resolve();
+  return new Promise((resolve) => {
+    const t0 = Date.now();
+    const tick = () => {
+      if (synth.getVoices().length || Date.now() - t0 > ms) {
+        loadVoices();
+        resolve();
+      } else setTimeout(tick, 100);
+    };
+    tick();
+  });
+}
+
 function pickVoice(mode) {
   if (!voices.length) loadVoices();
   if (!voices.length) return null;
   if (mode === 'vary') {
-    const good = voices.filter((v) => score(v) >= 0);
-    const pool = good.length ? good : voices;
+    const pool = varyPool(voices, bcp47);
     return pool[Math.floor(Math.random() * pool.length)];
   }
   if (mode && mode !== 'auto') return voices.find((v) => v.name === mode) ?? voices[0];
@@ -64,14 +100,23 @@ export function speakable(text) {
     .trim();
 }
 
+let warnedNoVoice = false;
+
 /** Speak text in the course language. Resolves when finished (or immediately if speech is unavailable). */
 export function speak(text, opts = {}) {
   if (!synth || !text) return Promise.resolve();
   const st = settings();
   synth.cancel();
+  const voice = pickVoice(opts.voice ?? st.voice);
+  if (!voice && synth.getVoices().length) {
+    // The device has voices, but none for this language: the browser would read the text with an
+    // English (or Polish) voice and teach the wrong sounds. Stay silent and say why, once.
+    if (!warnedNoVoice) window.dispatchEvent(new CustomEvent('app:novoice'));
+    warnedNoVoice = true;
+    return Promise.resolve();
+  }
   const u = new SpeechSynthesisUtterance(speakable(text));
   u.lang = bcp47;
-  const voice = pickVoice(opts.voice ?? st.voice);
   if (voice) {
     u.voice = voice;
     u.lang = voice.lang;

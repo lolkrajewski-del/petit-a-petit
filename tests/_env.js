@@ -1,11 +1,17 @@
 // Minimal browser stand-ins so app modules can be imported in Node.
 const data = new Map();
-globalThis.localStorage ??= {
-  getItem: (k) => (data.has(k) ? data.get(k) : null),
-  setItem: (k, v) => data.set(k, String(v)),
-  removeItem: (k) => data.delete(k),
-  clear: () => data.clear(),
-};
+// Always the in-memory stand-in: Node 25's own localStorage does nothing without --localstorage-file
+// (and warns when read), so it is replaced without being touched.
+Object.defineProperty(globalThis, 'localStorage', {
+  configurable: true,
+  writable: true,
+  value: {
+    getItem: (k) => (data.has(k) ? data.get(k) : null),
+    setItem: (k, v) => data.set(k, String(v)),
+    removeItem: (k) => data.delete(k),
+    clear: () => data.clear(),
+  },
+});
 
 /** A small deterministic random generator (mulberry32), for repeatable tests. */
 export function seeded(seed = 1) {

@@ -2,7 +2,7 @@
 import { h, clear, pageHeader, toast } from '../ui.js';
 import { t } from '../i18n.js';
 import { settings, updateSettings, exportData, importData, resetAll } from '../store.js';
-import { speak, targetVoices, canListen } from '../speech.js';
+import { speak, targetVoices, canListen, canSpeak, voicesReady } from '../speech.js';
 import { segmented, LANG_NAMES } from './home.js';
 import { COURSE } from '../content.js';
 import { COURSES, switchCourse } from '../course.js';
@@ -28,10 +28,12 @@ export function renderSettings(root) {
     );
 
   const voices = targetVoices();
+  // Chrome lists its voices a moment after loading: redraw once they arrive.
+  if (!voices.length && canSpeak()) voicesReady().then(() => targetVoices().length && root.isConnected && location.hash.startsWith('#/settings') && rerender());
   const voiceSelect = h(
     'select',
     { onchange: (e) => set({ voice: e.target.value }) },
-    h('option', { value: 'auto', selected: st.voice === 'auto' }, t('set.voiceAuto')),
+    h('option', { value: 'auto', selected: st.voice === 'auto' }, voices.length ? `${t('set.voiceAuto')} (${voices[0].name})` : t('set.voiceAuto')),
     voices.length > 1 ? h('option', { value: 'vary', selected: st.voice === 'vary' }, t('set.voiceVary')) : null,
     voices.map((v) => h('option', { value: v.name, selected: st.voice === v.name }, `${v.name} (${v.lang})`)),
   );
@@ -143,7 +145,7 @@ export function renderSettings(root) {
       field(
         t('set.voice'),
         h('div', { class: 'row gap' }, voiceSelect, h('button', { class: 'btn', type: 'button', onclick: () => speak(COURSE.voiceTest) }, '🔊 ', t('set.test'))),
-        voices.length ? t('set.voices', { n: voices.length }) : t('snd.noVoice'),
+        voices.length ? `${t('set.voices', { n: voices.length })}. ${t('set.voiceTip')}` : t('snd.noVoice'),
       ),
       field(
         t('set.rate'),

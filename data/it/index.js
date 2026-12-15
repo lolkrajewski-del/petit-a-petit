@@ -44,6 +44,7 @@ const UI_PL = {
   'st.coverage': 'codziennego włoskiego',
   'set.voice': 'Włoski głos',
   'set.voices': 'Włoskie głosy na tym urządzeniu: {n}',
+  'set.voiceTip': 'Głos brzmi sztucznie? Pobierz naturalny włoski głos i otwórz aplikację ponownie. iPhone/iPad: Ustawienia → Dostępność → Treść mówiona → Głosy → włoski (np. Alice lub Federica, wersja rozszerzona). Android: Ustawienia → Zamiana tekstu na mowę → Google → zainstaluj włoski.',
 };
 
 // The "Why this works" page: the same research, with Italian examples in place of French ones.
