@@ -1,9 +1,8 @@
 import { h, clear, card, progressBar } from '../ui.js';
 import { t, tr, TIPS } from '../i18n.js';
 import { settings, updateSettings, streak, getState } from '../store.js';
-import { counts, vocabStats, coverage, upcomingNew, forecast } from '../srs.js';
-import { LESSONS, UNIT_LIST, COURSE } from '../content.js';
-import { STORIES } from '../content.js';
+import { counts, vocabStats, coverage, upcomingNew, forecast, suggestedLesson, suggestedStory } from '../srs.js';
+import { COURSE } from '../content.js';
 import { SOUNDS } from '../content.js';
 import { navigate } from '../router.js';
 import { courseLevels, levelStatus, takeNewlyReached } from '../levels.js';
@@ -85,11 +84,11 @@ export function renderHome(root) {
 
   // Next up
   const nextItems = [];
-  const lesson = suggestLesson();
+  const lesson = suggestedLesson();
   if (lesson) nextItems.push(link(`#/grammar/${lesson.id}`, lesson.emoji, t('home.grammar'), tr(lesson.title)));
   const sound = SOUNDS.find((s) => !getState().sounds[s.id]?.n) ?? null;
   if (sound) nextItems.push(link(`#/sounds/${sound.id}`, sound.emoji, t('home.sounds'), tr(sound.title)));
-  const story = suggestStory();
+  const story = suggestedStory();
   if (story) nextItems.push(link(`#/read/${story.id}`, story.emoji, t('home.read'), story.title));
   nextItems.push(link('#/numbers', '🔢', t('home.numbers'), COURSE.numbersTeaser));
   root.append(h('h3', { class: 'section-title' }, t('home.nextUp')), h('div', { class: 'link-list' }, nextItems));
@@ -105,24 +104,6 @@ export function renderHome(root) {
 
 function link(href, emoji, label, title) {
   return h('a', { class: 'link-card', href }, h('span', { class: 'emoji' }, emoji), h('span', {}, h('small', {}, label), h('b', {}, title)), h('span', { class: 'chev' }, '›'));
-}
-
-function currentUnitIndex() {
-  const next = upcomingNew(1)[0];
-  if (!next) return UNIT_LIST.length;
-  return UNIT_LIST.findIndex((u) => u.id === next.unit);
-}
-
-function suggestLesson() {
-  const cur = currentUnitIndex();
-  const done = getState().lessons;
-  return LESSONS.find((l) => !done[l.id]?.done && UNIT_LIST.findIndex((u) => u.id === l.after) <= cur + 1) ?? null;
-}
-
-function suggestStory() {
-  const cur = currentUnitIndex();
-  const read = getState().stories;
-  return STORIES.find((s) => !read[s.id]?.read && UNIT_LIST.findIndex((u) => u.id === s.after) <= cur) ?? null;
 }
 
 // ---------- First-run onboarding ----------

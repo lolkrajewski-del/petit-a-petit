@@ -1,7 +1,7 @@
 // Study logic on top of FSRS: what is due, what is new, how answers are graded.
 import { review, createCard, State, Rating, cardRetrievability, DAY, dayStart } from './fsrs.js';
 import { getState, settings, save, bumpDay, day } from './store.js';
-import { VOCAB, getItem } from './content.js';
+import { VOCAB, getItem, UNIT_LIST, LESSONS, STORIES, lessonExerciseIds } from './content.js';
 
 const fsrsOpts = () => ({ retention: settings().retention });
 
@@ -43,6 +43,35 @@ export function upcomingNew(limit = 10) {
     }
   }
   return out;
+}
+
+/** Index of the unit the next new word belongs to (UNIT_LIST.length when every word has been met). */
+export function currentUnitIndex() {
+  const next = upcomingNew(1)[0];
+  if (!next) return UNIT_LIST.length;
+  return UNIT_LIST.findIndex((u) => u.id === next.unit);
+}
+
+const unitIndex = (id) => UNIT_LIST.findIndex((u) => u.id === id);
+
+/** Next grammar lesson to read: the first not done that belongs to the current or next unit. */
+export function suggestedLesson() {
+  const cur = currentUnitIndex();
+  const done = getState().lessons;
+  return LESSONS.find((l) => !done[l.id]?.done && unitIndex(l.after) <= cur + 1) ?? null;
+}
+
+/** A grammar lesson the daily session can bring in: its unit is finished and some exercises were never practised. */
+export function lessonForSession() {
+  const cur = currentUnitIndex();
+  const st = getState();
+  return LESSONS.find((l) => !st.lessons[l.id]?.done && unitIndex(l.after) < cur && lessonExerciseIds(l.id).some((id) => !st.cards[id])) ?? null;
+}
+
+export function suggestedStory() {
+  const cur = currentUnitIndex();
+  const read = getState().stories;
+  return STORIES.find((s) => !read[s.id]?.read && unitIndex(s.after) <= cur) ?? null;
 }
 
 export function newQuotaLeft() {

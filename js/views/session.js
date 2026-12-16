@@ -1,14 +1,15 @@
 // The daily study session: new words are introduced in small groups, then everything
-// is practised with exercises that get harder as the memory gets stronger
-// (recognise → choose → type → fill the gap → dictation).
-import { h, clear, shuffle, sample, speakBtn, frWord, genderTag, meaning, meaningEl, meaningParts, exampleTranslation, multipleChoice, typedAnswer, sayIt, progressBar } from '../ui.js';
+// is practised with varied exercises that get harder as the memory gets stronger
+// (match and choose → listen → put the sentence together → type → fill the gap → dictation).
+// Once a unit is finished, its grammar lesson joins the session and its exercises are mixed in.
+import { h, clear, shuffle, sample, speakBtn, frWord, genderTag, meaning, meaningEl, meaningParts, exampleTranslation, multipleChoice, typedAnswer, sayIt, progressBar, wireSayables } from '../ui.js';
 import { t, tr, PRAISE } from '../i18n.js';
 import { speak, canSpeak, targetVoices, stopSpeaking } from '../speech.js';
-import { VOCAB, LESSONS, getItem, isNoun, LANG } from '../content.js';
-import { dueCards, upcomingNew, newQuotaLeft, grade, getCard } from '../srs.js';
-import { State } from '../fsrs.js';
-import { checkAnswer, verdictRating } from '../check.js';
-import { settings, streak } from '../store.js';
+import { VOCAB, LESSONS, getItem, isNoun, LANG, COURSE, lessonExerciseIds } from '../content.js';
+import { dueCards, upcomingNew, newQuotaLeft, grade, getCard, lessonForSession, suggestedStory } from '../srs.js';
+import { checkAnswer, verdictRating, normalize } from '../check.js';
+import { settings, streak, getState, save, dayKey } from '../store.js';
+import { pickExercise, buildQueue, breakIndex, answersIn, sentenceTiles, genderQuiz } from '../exercises.js';
 import { TENSES, PERSONS } from '../content.js';
 import { setKeyHandler, navigate } from '../router.js';
 
@@ -31,32 +32,25 @@ export function posTag(item) {
   return POS[item.type] ? h('span', { class: 'tag' }, tr(POS[item.type])) : null;
 }
 
-function buildQueue(due, news) {
-  const reviews = due.map((c) => ({ kind: 'test', id: c.id }));
-  const q = [];
-  let ri = 0;
-  for (let i = 0; i < news.length; i += 3) {
-    q.push(...reviews.slice(ri, ri + 4));
-    ri += 4;
-    const group = news.slice(i, i + 3);
-    group.forEach((item) => q.push({ kind: 'intro', id: item.id }));
-    group.forEach((item) => q.push({ kind: 'test', id: item.id }));
-  }
-  q.push(...reviews.slice(ri));
-  return q;
-}
-
 export function renderSession(root, params = {}) {
   // params.ids: practise a fixed list (grammar lesson, verb tense) instead of the daily queue
   const custom = Array.isArray(params.ids);
   const extra = Number(params.extra) || 0;
   const queue = custom
     ? params.ids.map((id) => ({ kind: 'test', id }))
-    : buildQueue(dueCards().slice(0, 400), upcomingNew(extra || newQuotaLeft()));
+    : buildQueue(
+        dueCards().slice(0, 400).map((c) => c.id),
+        upcomingNew(extra || newQuotaLeft()).map((v) => v.id),
+      );
+  // Once a day, a grammar lesson whose unit is finished comes in partway through.
+  const lessonOffer = custom ? null : lessonForSession();
+  if (lessonOffer && getState().lessonOffered !== dayKey()) queue.splice(breakIndex(queue), 0, { kind: 'lesson', id: lessonOffer.id });
+  let lessonRun = null; // the lesson being practised in this session: { id, answered, correct, seen }
+  let lastType = null; // previous exercise type, so the next one differs
   const exitHref = params.backHref ?? '#/';
   const stats = { answered: 0, correct: 0, newLearned: 0, started: Date.now() };
   const failsInSession = new Map();
-  const total = () => stats.answered + queue.filter((e) => e.kind === 'test').length;
+  const total = () => stats.answered + queue.reduce((n, e) => n + answersIn(e), 0);
 
   clear(root);
   const bar = progressBar(0);
@@ -82,11 +76,13 @@ export function renderSession(root, params = {}) {
     updateProgress();
     const entry = queue.shift();
     if (!entry) return finish();
-    const item = getItem(entry.id);
-    if (!item) return next();
     clear(stage);
     stage.scrollTop = 0;
     window.scrollTo(0, 0);
+    if (entry.kind === 'lesson') return showLesson(entry.id);
+    if (entry.kind === 'match') return showMatch(entry.ids);
+    const item = getItem(entry.id);
+    if (!item) return next();
     if (entry.kind === 'intro') showIntro(item);
     else showTest(item);
   }
@@ -94,6 +90,15 @@ export function renderSession(root, params = {}) {
   function finish() {
     stopSpeaking();
     setKeyHandler(null);
+    if (lessonRun) {
+      // The lesson counts as done once every exercise has been practised at least once.
+      const st = getState();
+      if (lessonExerciseIds(lessonRun.id).every((id) => st.cards[id])) {
+        st.lessons[lessonRun.id] = { done: true, at: Date.now(), score: lessonRun.answered ? lessonRun.correct / lessonRun.answered : 0 };
+        save(true);
+      }
+      lessonRun = null;
+    }
     if (!stats.answered) return navigate(exitHref);
     clear(stage);
     header.remove();
@@ -129,6 +134,7 @@ export function renderSession(root, params = {}) {
           tile(minutes, t('s.minutes')),
         ),
         h('p', { class: 'center' }, '🔥 ', t('home.streak', { n: streak() })),
+        storyLink(),
         h('div', { class: 'stack' }, h('a', { class: 'btn primary block', href: '#/' }, t('s.backHome')), h('a', { class: 'btn block', href: '#/session/5' }, t('s.more'))),
       ),
     );
@@ -163,51 +169,45 @@ export function renderSession(root, params = {}) {
   }
 
   // ---------- Exercises ----------
+  /** Save an answer; an item still in short-term learning comes back later in this session. */
+  function record(item, rating, ms) {
+    const isNewCard = !getCard(item.id);
+    const updated = grade(item.id, rating, { ms });
+    stats.answered++;
+    if (rating > 1) stats.correct++;
+    if (isNewCard && item.kind === 'vocab') stats.newLearned++;
+    if (lessonRun && item.lesson === lessonRun.id && !lessonRun.seen.has(item.id)) {
+      lessonRun.seen.add(item.id);
+      lessonRun.answered++;
+      if (rating > 1) lessonRun.correct++;
+    }
+    // A lesson's exercises get one pass, as when practising the lesson on its own page; they return as reviews.
+    const lessonPass = lessonRun && item.lesson === lessonRun.id;
+    if (!custom && !lessonPass && updated.due - Date.now() < 30 * 60_000) {
+      const fails = (failsInSession.get(item.id) ?? 0) + (rating === 1 ? 1 : 0);
+      failsInSession.set(item.id, fails);
+      if (fails < 5) {
+        const gap = rating === 1 ? 3 : 6;
+        queue.splice(Math.min(queue.length, gap), 0, { kind: 'test', id: item.id });
+      }
+    }
+  }
+
   function showTest(item) {
     const card = getCard(item.id);
     const started = Date.now();
-    const done = (rating, info) => {
-      const ms = Date.now() - started;
-      const isNewCard = !card;
-      const updated = grade(item.id, rating, { ms });
-      stats.answered++;
-      if (rating > 1) stats.correct++;
-      if (isNewCard && item.kind === 'vocab') stats.newLearned++;
-      // Still in short-term learning? Bring it back later in this session.
-      if (!custom && updated.due - Date.now() < 30 * 60_000) {
-        const fails = (failsInSession.get(item.id) ?? 0) + (rating === 1 ? 1 : 0);
-        failsInSession.set(item.id, fails);
-        if (fails < 5) {
-          const gap = rating === 1 ? 3 : 6;
-          queue.splice(Math.min(queue.length, gap), 0, { kind: 'test', id: item.id });
-        }
-      }
-      void info;
+    const done = (rating) => {
+      record(item, rating, Date.now() - started);
       next();
     };
-    if (item.kind === 'grammar') return grammarExercise(item, done);
-    if (item.kind === 'conj') return conjExercise(item, done);
-    const type = pickExerciseType(item, card);
-    ({ recog, listen: listenEx, choose, produce, cloze, dictation })[type](item, done);
-  }
-
-  function pickExerciseType(item, card) {
-    const audio = audioOK();
-    const hasCloze = !!item.ex?.target;
-    if (!card || card.state === State.New) return 'recog';
-    if (card.state === State.Learning) return card.step === 0 ? (audio && Math.random() < 0.5 ? 'listen' : 'choose') : 'produce';
-    if (card.state === State.Relearning) return 'produce';
-    const r = Math.random();
-    if (card.s < 4) {
-      if (r < 0.45) return 'produce';
-      if (r < 0.65 && hasCloze) return 'cloze';
-      if (r < 0.85 && audio) return 'listen';
-      return r < 0.85 ? 'produce' : 'choose';
+    if (item.kind === 'grammar' || item.kind === 'conj') {
+      // Counted as the word exercise they look like, so a word doesn't get the same kind of question next.
+      lastType = item.kind === 'conj' || item.exType === 'type' ? 'produce' : item.exType === 'cloze' ? 'cloze' : 'choose';
+      return item.kind === 'grammar' ? grammarExercise(item, done) : conjExercise(item, done);
     }
-    if (r < 0.45) return 'produce';
-    if (r < 0.75 && hasCloze) return 'cloze';
-    if (audio) return 'dictation';
-    return 'produce';
+    const type = pickExercise(item, card, { audio: audioOK(), last: lastType, swap: COURSE.articles?.swap });
+    lastType = type;
+    ({ recog, listen: listenEx, choose, produce, cloze, dictation, build, gender, hear })[type](item, done);
   }
 
   function prompt(label, ...content) {
@@ -330,6 +330,248 @@ export function renderSession(root, params = {}) {
     });
     stage.append(prompt(t('s.dictation'), bigListen(item.fr)), ans.el, dontKnow(() => feedback(item, { verdict: 'wrong', rating: 1, given: '', typed: true }, done)));
     speak(item.fr);
+    setKeyHandler(null);
+  }
+
+  // example sentence: put its words in order (two extra words don't belong)
+  function build(item, done) {
+    const ex = item.ex;
+    const words = sentenceTiles(ex.plain);
+    const inSentence = new Set(words.map((w) => w.toLowerCase()));
+    const spare = new Set(
+      nearby(item, (v) => v.ex?.plain, 12)
+        .flatMap((v) => sentenceTiles(v.ex.plain, { min: 1, max: 99 }) ?? [])
+        .filter((w) => !inSentence.has(w.toLowerCase())),
+    );
+    const tiles = shuffle([...words, ...shuffle([...spare]).slice(0, 2)]);
+    const line = h('div', { class: 'build-line', lang: LANG });
+    const chosen = []; // { word, src }
+    let answered = false;
+    const check = h('button', { class: 'btn primary', type: 'button', disabled: true, onclick: () => submit() }, t('s.check'));
+    const unpick = (i) => {
+      if (answered) return;
+      chosen[i].src.classList.remove('used');
+      chosen.splice(i, 1);
+      redraw();
+    };
+    const redraw = () => {
+      clear(line);
+      chosen.forEach((c, i) => line.append(h('button', { class: 'wtile', type: 'button', onclick: () => unpick(i) }, c.word)));
+      check.disabled = !chosen.length;
+    };
+    const bank = h(
+      'div',
+      { class: 'build-bank', lang: LANG },
+      tiles.map((w) => {
+        const b = h('button', {
+          class: 'wtile',
+          type: 'button',
+          onclick: () => {
+            if (answered || b.classList.contains('used')) return;
+            b.classList.add('used');
+            chosen.push({ word: w, src: b });
+            redraw();
+          },
+        }, w);
+        return b;
+      }),
+    );
+    const giveUp = dontKnow(() => submit(true));
+    function submit(skip = false) {
+      if (answered || (!skip && !chosen.length)) return;
+      answered = true;
+      const given = skip ? '' : chosen.map((c) => c.word).join(' ');
+      const ok = !skip && normalize(given) === normalize(words.join(' '));
+      line.classList.add(ok ? 'ok' : 'bad');
+      [check, giveUp, ...bank.children, ...line.children].forEach((b) => (b.disabled = true));
+      speak(ex.plain);
+      feedback(item, { ok, rating: ok ? 3 : 1, typed: true, given, verdict: ok ? 'correct' : 'wrong' }, done);
+    }
+    stage.append(
+      prompt(t('s.build'), h('p', { class: 'sentence big' }, exampleTranslation(ex))),
+      line,
+      bank,
+      h('div', { class: 'row gap' }, giveUp, h('span', { class: 'spacer' }), check),
+    );
+    setKeyHandler((e) => {
+      if (e.key === 'Enter') submit();
+      else if (e.key === 'Backspace' && chosen.length) unpick(chosen.length - 1);
+    });
+  }
+
+  // noun without its article: which one?
+  function gender(item, done) {
+    const q = genderQuiz(item, COURSE.articles?.swap);
+    const opts = shuffle([q.article, q.other]);
+    const mc = multipleChoice({
+      options: opts.map((o) => ({ main: o, fr: true })),
+      correct: opts.indexOf(q.article),
+      onAnswer: (ok) => {
+        speak(item.fr);
+        feedback(item, { ok, rating: ok ? 3 : 1, mc: true }, done);
+      },
+    });
+    stage.append(
+      prompt(t('s.gender'), h('div', { class: 'big-emoji' }, item.emoji), h('div', { class: 'word-line' }, h('span', { class: 'fr huge', lang: LANG }, '___ ', q.rest)), meaningEl(item)),
+      mc.el,
+    );
+    mcKeys(mc);
+  }
+
+  // example sentence, heard → what it means
+  function hear(item, done) {
+    const ex = item.ex;
+    const others = nearby(item, (v) => v.ex?.plain && meaning(v.ex) !== meaning(ex), 30);
+    const opts = shuffle([item, ...shuffle(others).slice(0, 3)]);
+    const mc = multipleChoice({
+      options: opts.map((o) => meaningParts(o.ex)),
+      correct: opts.indexOf(item),
+      onAnswer: (ok) => feedback(item, { ok, rating: ok ? 3 : 1, mc: true }, done),
+    });
+    stage.append(prompt(t('s.hear'), bigListen(ex.plain)), mc.el);
+    speak(ex.plain);
+    mcKeys(mc, replayOn(ex.plain));
+  }
+
+  // new words (plus a couple already met): match each word to its meaning
+  function showMatch(ids) {
+    const items = ids.map(getItem).filter(Boolean);
+    const all = [...items, ...matchFillers(items, 5 - items.length)];
+    if (all.length < 3) {
+      queue.unshift(...items.map((i) => ({ kind: 'test', id: i.id })));
+      return next();
+    }
+    lastType = 'match';
+    const started = Date.now();
+    const missed = new Set();
+    let selected = null;
+    let left = all.length;
+    const pick = (side, it, el) => {
+      if (el.disabled) return;
+      if (!selected || selected.side === side) {
+        selected?.el.classList.remove('selected');
+        selected = { side, it, el };
+        el.classList.add('selected');
+        if (side === 'fr') speak(it.fr);
+        return;
+      }
+      const other = selected;
+      selected = null;
+      other.el.classList.remove('selected');
+      const word = side === 'fr' ? it : other.it;
+      const sense = side === 'fr' ? other.it : it;
+      if (word === sense || meaning(word) === meaning(sense)) {
+        for (const b of [other.el, el]) {
+          b.classList.add('correct');
+          b.disabled = true;
+        }
+        if (side === 'fr') speak(word.fr);
+        if (--left === 0) setTimeout(matchDone, 450);
+      } else {
+        // Counts against the item she was looking for a partner for (the one tapped first).
+        missed.add(other.it.id);
+        for (const b of [other.el, el]) {
+          b.classList.add('wrong');
+          setTimeout(() => b.classList.remove('wrong'), 700);
+        }
+      }
+    };
+    const button = (side, it) => {
+      const parts = meaningParts(it);
+      const el = h(
+        'button',
+        { class: 'option', type: 'button' },
+        side === 'fr'
+          ? h('span', { class: 'opt-text', lang: LANG }, it.fr)
+          : h('span', { class: 'opt-text' }, parts.main, parts.sub ? h('small', {}, parts.sub) : null),
+      );
+      el.addEventListener('click', () => pick(side, it, el));
+      return el;
+    };
+    const grid = h(
+      'div',
+      { class: 'match-grid' },
+      h('div', { class: 'match-col' }, shuffle(all).map((it) => button('fr', it))),
+      h('div', { class: 'match-col' }, shuffle(all).map((it) => button('meaning', it))),
+    );
+    stage.append(prompt(t('s.match')), grid);
+    setKeyHandler(null);
+
+    function matchDone() {
+      const ms = Math.round((Date.now() - started) / items.length);
+      const again = items.filter((i) => missed.has(i.id));
+      let gone = false;
+      const go = () => {
+        if (gone) return;
+        gone = true;
+        items.forEach((i) => record(i, missed.has(i.id) ? 1 : 3, ms));
+        next();
+      };
+      const panel = h(
+        'div',
+        { class: `feedback ${again.length ? 'almost' : 'ok'}` },
+        h('div', { class: 'headline' }, again.length ? `🟡 ${t('s.matchAgain')}` : `✅ ${sample(PRAISE)}`),
+        again.length
+          ? h('div', { class: 'answer-card' }, again.map((i) => h('div', { class: 'word-line' }, h('span', { class: 'emoji' }, i.emoji), frWord(i, 'big'), speakBtn(i.fr), meaningEl(i))))
+          : null,
+        h('div', { class: 'row gap wrap feedback-actions' }, h('span', { class: 'spacer' }), h('button', { class: 'btn primary', type: 'button', onclick: go }, t('s.continue'))),
+      );
+      stage.append(panel);
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      setTimeout(() => setKeyHandler((e) => e.key === 'Enter' && go()), 50);
+    }
+  }
+
+  /** Words met recently that can fill out a matching round (not graded: they aren't due). */
+  function matchFillers(items, n) {
+    if (n <= 0) return [];
+    const cards = getState().cards;
+    const meanings = new Set(items.map(meaning));
+    const forms = new Set(items.map((i) => i.fr));
+    const recent = VOCAB.filter((v) => cards[v.id] && !meanings.has(meaning(v)) && !forms.has(v.fr))
+      .sort((a, b) => cards[b.id].last - cards[a.id].last)
+      .slice(0, 12);
+    const out = [];
+    for (const v of shuffle(recent)) {
+      if (out.length >= n) break;
+      if (!out.some((o) => o.fr === v.fr || meaning(o) === meaning(v))) out.push(v);
+    }
+    return out;
+  }
+
+  // ---------- Grammar lesson inside the session ----------
+  function showLesson(id) {
+    const lesson = LESSONS.find((l) => l.id === id);
+    const ids = lessonExerciseIds(id).filter((x) => !getCard(x));
+    if (!lesson || !ids.length) return next();
+    getState().lessonOffered = dayKey();
+    save();
+    const body = h('article', { class: 'lesson-body', html: lesson.body });
+    wireSayables(body);
+    const practise = () => {
+      lessonRun = { id, answered: 0, correct: 0, seen: new Set() };
+      const order = shuffle(ids);
+      // A few exercises right away, the rest mixed in with the words that follow.
+      order.slice(4).forEach((x, i) => queue.splice(Math.min(queue.length, 2 + i * 3), 0, { kind: 'test', id: x }));
+      queue.unshift(...order.slice(0, 4).map((x) => ({ kind: 'test', id: x })));
+      next();
+    };
+    stage.append(
+      h(
+        'div',
+        { class: 'lesson-break' },
+        h('div', { class: 'badge' }, '📘 ', t('s.grammarBreak')),
+        h('h2', {}, lesson.emoji, ' ', tr(lesson.title)),
+        h('p', { class: 'muted' }, t('s.grammarBreakSub')),
+        body,
+        h(
+          'div',
+          { class: 'stack' },
+          h('button', { class: 'btn primary block big', type: 'button', onclick: practise }, '✍️ ', t('c.practise'), ` (${ids.length})`),
+          h('button', { class: 'btn ghost block', type: 'button', onclick: () => next() }, t('s.later')),
+        ),
+      ),
+    );
     setKeyHandler(null);
   }
 
@@ -490,6 +732,26 @@ function tile(value, label) {
   return h('div', { class: 'tile' }, h('b', {}, String(value)), h('span', {}, label));
 }
 
+/** After the daily session: a story to read, for a change from flashcards. */
+function storyLink() {
+  const story = suggestedStory();
+  if (!story) return null;
+  return h(
+    'a',
+    { class: 'link-card', href: `#/read/${story.id}` },
+    h('span', { class: 'emoji' }, story.emoji),
+    h('span', {}, h('small', {}, t('home.read')), h('b', {}, story.title)),
+    h('span', { class: 'chev' }, '›'),
+  );
+}
+
+/** Course words closest in course order to `item` that pass `keep`. */
+function nearby(item, keep, n = 30) {
+  return VOCAB.filter((v) => v.id !== item.id && keep(v))
+    .sort((a, b) => Math.abs(a.order - item.order) - Math.abs(b.order - item.order))
+    .slice(0, n);
+}
+
 const meaningOption = (o) => meaningParts(o);
 
 const category = (type) => (['m', 'f', 'mpl', 'fpl'].includes(type) ? 'n' : type === 'v' ? 'v' : type === 'adj' ? 'a' : 'o');
@@ -497,8 +759,7 @@ const category = (type) => (['m', 'f', 'mpl', 'fpl'].includes(type) ? 'n' : type
 function distractors(item, n = 3) {
   const cat = category(item.type);
   const same = (a, b) => a != null && a === b;
-  const pool = VOCAB.filter((v) => v.id !== item.id && v.fr !== item.fr && !same(v.en, item.en) && v.pl !== item.pl && category(v.type) === cat);
-  const near = [...pool].sort((a, b) => Math.abs(a.order - item.order) - Math.abs(b.order - item.order)).slice(0, 30);
+  const near = nearby(item, (v) => v.fr !== item.fr && !same(v.en, item.en) && v.pl !== item.pl && category(v.type) === cat);
   return shuffle(near).slice(0, n);
 }
 

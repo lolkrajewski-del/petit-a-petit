@@ -79,6 +79,8 @@ export default {
   articles: {
     re: /^(le |la |les |l'|un |une |des |du |de la |de l'|au |aux )/,
     gender: { le: 'm', un: 'm', du: 'm', au: 'm', la: 'f', une: 'f', 'de la': 'f' },
+    // The same noun with the other gender's article, for "le or la?" questions.
+    swap: (article) => ({ le: 'la', la: 'le', un: 'une', une: 'un' })[article] ?? null,
   },
   // Word lookup while reading: elided articles/pronouns, and plural/feminine endings to strip.
   elision: /^(l|d|j|qu|n|s|m|t|c|jusqu|lorsqu|puisqu)'/,

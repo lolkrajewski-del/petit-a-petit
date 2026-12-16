@@ -94,6 +94,12 @@ export default {
   articles: {
     re: /^(il |lo |la |i |gli |le |l'|un |uno |una |un'|del |dello |della |dei |degli |delle |dell')/,
     gender: { il: 'm', lo: 'm', i: 'm', gli: 'm', un: 'm', uno: 'm', del: 'm', dello: 'm', dei: 'm', degli: 'm', la: 'f', le: 'f', una: 'f', "un'": 'f', della: 'f', delle: 'f' },
+    // The same noun with the other gender's article, for "il or la?" questions
+    // (masculine takes lo / uno before z, s + consonant, gn, ps, x, y).
+    swap: (article, rest) => {
+      const lo = /^(z|s[^aeiouàèéìòù]|gn|ps|x|y)/i.test(rest);
+      return ({ il: 'la', lo: 'la', la: lo ? 'lo' : 'il', un: 'una', uno: 'una', una: lo ? 'uno' : 'un' })[article] ?? null;
+    },
   },
   // Word lookup while reading: elided articles and prepositions, and other endings to try.
   elision: /^(l|un|dell|all|dall|nell|sull|quest|quell|c|d|m|t|s|v|anch|com|dov|qualcos|sant)'/,

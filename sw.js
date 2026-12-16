@@ -18,6 +18,7 @@ const CORE = [
   'js/check.js',
   'js/content.js',
   'js/course.js',
+  'js/exercises.js',
   'js/fsrs.js',
   'js/i18n.js',
   'js/levels.js',

@@ -996,6 +996,93 @@ select,
   color: var(--text);
 }
 
+/* Matching pairs */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.match-col .option {
+  justify-content: center;
+  text-align: center;
+  min-height: 58px;
+  padding: 8px 10px;
+}
+.option.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.match-col .option.correct {
+  opacity: 0.55;
+}
+
+/* Sentence builder */
+.build-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  min-height: 104px;
+  padding: 10px 2px;
+  border-bottom: 2px solid var(--line);
+  background: repeating-linear-gradient(to bottom, transparent 0 50px, var(--line) 50px 51px, transparent 51px 52px);
+}
+.build-line.ok {
+  border-bottom-color: var(--ok);
+}
+.build-line.bad {
+  border-bottom-color: var(--bad);
+}
+.build-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 14px;
+}
+.wtile {
+  font: inherit;
+  font-size: 1.08rem;
+  color: var(--text);
+  padding: 8px 13px;
+  min-height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  border-bottom-width: 3px;
+  background: var(--surface);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.wtile:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.wtile.used {
+  visibility: hidden;
+}
+.wtile:disabled {
+  cursor: default;
+}
+
+/* Grammar lesson inside the daily session */
+.lesson-break {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lesson-break .badge {
+  align-self: flex-start;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.lesson-break h2 {
+  margin: 4px 0 0;
+}
+
 .typed {
   display: flex;
   flex-direction: column;
