@@ -1,6 +1,7 @@
 // Offline support: serve files from the cache at once and refresh them in the
-// background (stale-while-revalidate). Bump VERSION when the file list changes.
-const VERSION = 'v2';
+// background (stale-while-revalidate). The deploy replaces 'v1' with the commit id,
+// so every release gets a new cache. Leave it as 'v1' here.
+const VERSION = 'v1';
 const CACHE = `petit-a-petit-${VERSION}`;
 
 const CORE = [

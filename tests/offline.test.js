@@ -30,3 +30,11 @@ test('manifests point at existing icons and start in their course', () => {
     for (const icon of m.icons) assert.ok(existsSync(new URL(icon.src, root)), icon.src);
   }
 });
+
+test('the deploy copies every cached file and can stamp the cache version', () => {
+  const workflow = readFileSync(new URL('.github/workflows/pages.yml', root), 'utf8');
+  const copied = workflow.match(/cp -r ([^\n]+) _site\//)[1].split(/\s+/);
+  for (const f of CORE) if (f !== './') assert.ok(copied.includes(f.split('/')[0]), `${f} is not copied by the deploy`);
+  // The deploy replaces exactly this line with the commit id.
+  assert.match(sw, /^const VERSION = 'v1';$/m);
+});
