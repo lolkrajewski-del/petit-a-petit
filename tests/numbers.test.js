@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { numberAnswerMatches, generateNumber } from '../js/numbers.js';
 import { numberToFrench } from '../data/fr/numbers.js';
 import { numberToItalian } from '../data/it/numbers.js';
+import { numberToSpanish } from '../data/es/numbers.js';
+import { numberToGreek } from '../data/el/numbers.js';
 import { seeded, loadCourse, COURSE_IDS } from './_env.js';
 
 test('French number words', () => {
@@ -23,6 +25,32 @@ test('Italian number words', () => {
   };
   for (const [n, w] of Object.entries(cases)) assert.equal(numberToItalian(Number(n)), w, `${n}`);
   assert.throws(() => numberToItalian(-1));
+});
+
+test('Spanish number words', () => {
+  const cases = {
+    0: 'cero', 1: 'uno', 15: 'quince', 16: 'dieciséis', 21: 'veintiuno', 22: 'veintidós', 30: 'treinta', 31: 'treinta y uno',
+    99: 'noventa y nueve', 100: 'cien', 101: 'ciento uno', 115: 'ciento quince', 200: 'doscientos', 500: 'quinientos',
+    700: 'setecientos', 777: 'setecientos setenta y siete', 900: 'novecientos', 1000: 'mil', 1001: 'mil uno',
+    1985: 'mil novecientos ochenta y cinco', 2025: 'dos mil veinticinco', 21000: 'veintiún mil', 31000: 'treinta y un mil',
+    101000: 'ciento un mil', 1000000: 'un millón', 2500000: 'dos millones quinientos mil',
+  };
+  for (const [n, w] of Object.entries(cases)) assert.equal(numberToSpanish(Number(n)), w, `${n}`);
+  // Before a noun, "uno" shortens: un euro, veintiún euros, treinta y un euros.
+  assert.equal(numberToSpanish(1, { beforeNoun: true }), 'un');
+  assert.equal(numberToSpanish(21, { beforeNoun: true }), 'veintiún');
+  assert.equal(numberToSpanish(31, { beforeNoun: true }), 'treinta y un');
+  assert.throws(() => numberToSpanish(-1));
+});
+
+test('Greek number words', () => {
+  const cases = {
+    0: 'μηδέν', 1: 'ένα', 3: 'τρία', 13: 'δεκατρία', 21: 'είκοσι ένα', 77: 'εβδομήντα επτά', 100: 'εκατό', 101: 'εκατόν ένα',
+    200: 'διακόσια', 1000: 'χίλια', 1985: 'χίλια εννιακόσια ογδόντα πέντε', 2024: 'δύο χιλιάδες είκοσι τέσσερα',
+    3000: 'τρεις χιλιάδες', 13000: 'δεκατρείς χιλιάδες', 21000: 'είκοσι μία χιλιάδες',
+    234567: 'διακόσιες τριάντα τέσσερις χιλιάδες πεντακόσια εξήντα επτά', 1000000: 'ένα εκατομμύριο',
+  };
+  for (const [n, w] of Object.entries(cases)) assert.equal(numberToGreek(Number(n)), w, `${n}`);
 });
 
 test('typed numbers: spaces, thousands dots, euro signs and decimals', () => {

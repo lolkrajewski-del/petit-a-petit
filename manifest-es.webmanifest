@@ -1,0 +1,17 @@
+{
+  "name": "Poco a poco — Spanish",
+  "short_name": "Poco a poco",
+  "description": "Science-based Spanish for Polish and English speakers.",
+  "id": "./?course=es",
+  "start_url": "./?course=es",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f3",
+  "theme_color": "#c8202f",
+  "lang": "en",
+  "icons": [
+    { "src": "icons/es-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/es-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/es-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

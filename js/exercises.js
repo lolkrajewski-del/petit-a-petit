@@ -17,7 +17,7 @@ export function sentenceTiles(plain, { min = 3, max = 9 } = {}) {
 
 /** Article question for a singular noun ("la maison" → la or le?); null when it doesn't apply. */
 export function genderQuiz(item, swap) {
-  if (!swap || !['m', 'f'].includes(item.type) || /[/()]/.test(item.fr)) return null;
+  if (!swap || !['m', 'f', 'n'].includes(item.type) || /[/()]/.test(item.fr)) return null;
   const m = item.fr.match(/^(\S+) (\S.*)$/);
   if (!m) return null;
   const other = swap(m[1].toLowerCase(), m[2]);

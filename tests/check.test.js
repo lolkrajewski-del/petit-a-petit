@@ -65,3 +65,22 @@ test('speech matching is forgiving about articles and accents', () => {
   assert.ok(speechMatches(['citta'], 'la città'));
   assert.ok(!speechMatches(['il gatto'], 'la città'));
 });
+
+test('Greek: articles, gender, final sigma and answers typed in Latin letters', async () => {
+  const el = await loadCourse('el');
+  setArticleRules(el.articles);
+  assert.equal(verdict('το σπίτι', 'το σπίτι'), 'correct');
+  assert.equal(verdict('το σπιτι', 'το σπίτι'), 'accent');
+  assert.equal(verdict('σπίτι', 'το σπίτι'), 'article');
+  assert.equal(verdict('η σπίτι', 'το σπίτι'), 'gender');
+  assert.equal(verdict('ο καφέσ', 'ο καφές'), 'correct');
+  assert.equal(verdict('Τι κάνεις;', 'τι κάνεις'), 'correct');
+  // Greeklish is accepted as "almost": kalimera, efharisto, 8alassa…
+  for (const [typed, answer] of [['kalimera', 'καλημέρα'], ['efharisto', 'ευχαριστώ'], ['eyxaristw', 'ευχαριστώ'], ['geia sou', 'γεια σου'],
+    ['8alassa', 'η θάλασσα'], ['thalassa', 'η θάλασσα'], ['bira', 'η μπίρα'], ['to spiti', 'το σπίτι']]) {
+    assert.equal(verdict(typed, answer), 'latin', typed);
+  }
+  assert.equal(verdict('kafes', 'το νερό'), 'wrong');
+  assert.equal(verdictRating('latin'), 2);
+  setArticleRules(fr.articles);
+});

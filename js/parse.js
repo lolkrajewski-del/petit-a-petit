@@ -1,9 +1,9 @@
 // Turns the compact one-line-per-word vocabulary format into study items.
 // Each course lists its column order (FIELDS) next to its UNITS.
 
-export const TYPES = new Set(['m', 'f', 'mpl', 'fpl', 'v', 'adj', 'adv', 'prep', 'conj', 'pron', 'det', 'num', 'int', 'phr']);
+export const TYPES = new Set(['m', 'f', 'n', 'mpl', 'fpl', 'npl', 'v', 'adj', 'adv', 'prep', 'conj', 'pron', 'det', 'num', 'int', 'phr']);
 
-/** Stable id from the word itself (first alternative, no accents or punctuation). */
+/** Stable id from the word itself (first alternative, no accents or punctuation; Greek letters kept). */
 export function slugify(word) {
   return word
     .split(/\s+\/\s+/)[0]
@@ -12,7 +12,8 @@ export function slugify(word) {
     .replace(/[̀-ͯ]/g, '')
     .replace(/œ/g, 'oe')
     .replace(/[…?!.]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/ς/g, 'σ')
+    .replace(/[^a-z0-9α-ω]+/g, '-')
     .replace(/^-|-$/g, '');
 }
 

@@ -89,6 +89,7 @@ const EN = {
   'fb.typo': 'Almost! Small typo.',
   'fb.article': 'Almost! Don’t forget the article.',
   'fb.gender': 'Careful — wrong gender.',
+  'fb.latin': 'Right! Next time try typing it in the alphabet of the language.',
   'fb.wrong': 'Not quite.',
   'fb.wrongSub': 'Mistakes help: the right answer will stick better now.',
   'fb.iWasRight': 'My answer was right',
@@ -126,7 +127,7 @@ const EN = {
   'status.known': 'known',
   'status.mastered': 'mastered',
 
-  'v.intro': 'The 30 most useful verbs. Practising a tense adds its six forms to your reviews.',
+  'v.intro': 'The {n} most useful verbs. Practising a tense adds its six forms to your reviews.',
   'v.practise': 'Practise & add to reviews',
   'v.practiseAgain': 'Practise again',
   'v.inReviews': 'in reviews',
@@ -323,6 +324,7 @@ const PL = {
   'fb.typo': 'Prawie! Mała literówka.',
   'fb.article': 'Prawie! Nie zapomnij o rodzajniku.',
   'fb.gender': 'Uwaga — zły rodzaj.',
+  'fb.latin': 'Dobrze! Następnym razem spróbuj napisać to alfabetem tego języka.',
   'fb.wrong': 'Nie tym razem.',
   'fb.wrongSub': 'Błędy pomagają: teraz poprawna odpowiedź lepiej zapadnie w pamięć.',
   'fb.iWasRight': 'Moja odpowiedź była dobra',
@@ -360,7 +362,7 @@ const PL = {
   'status.known': 'znane',
   'status.mastered': 'opanowane',
 
-  'v.intro': '30 najbardziej przydatnych czasowników. Ćwiczenie czasu dodaje jego sześć form do powtórek.',
+  'v.intro': '{n} najbardziej przydatnych czasowników. Ćwiczenie czasu dodaje jego sześć form do powtórek.',
   'v.practise': 'Ćwicz i dodaj do powtórek',
   'v.practiseAgain': 'Ćwicz ponownie',
   'v.inReviews': 'w powtórkach',

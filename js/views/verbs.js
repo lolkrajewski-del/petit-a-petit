@@ -1,8 +1,8 @@
-// Verb tables for the 30 most useful verbs, with tense practice that feeds spaced repetition.
+// Verb tables for the most useful verbs, with tense practice that feeds spaced repetition.
 import { h, clear, shuffle, speakBtn, meaningEl, pageHeader } from '../ui.js';
 import { t, tr } from '../i18n.js';
 import { VERBS, LANG } from '../content.js';
-import { TENSES, PERSONS, COURSE } from '../content.js';
+import { PERSONS, COURSE, tensesOf } from '../content.js';
 import { getState } from '../store.js';
 import { courseTabs } from './course.js';
 import { renderSession } from './session.js';
@@ -16,7 +16,7 @@ export function renderVerbs(root) {
   root.append(
     pageHeader(t('c.title')),
     courseTabs('verbs'),
-    h('p', { class: 'muted' }, t('v.intro')),
+    h('p', { class: 'muted' }, t('v.intro', { n: VERBS.length })),
     h(
       'div',
       { class: 'verb-grid' },
@@ -40,7 +40,8 @@ export function renderVerb(root, { id }) {
   const verb = VERBS.find((v) => v.id === id);
   clear(root);
   if (!verb) return root.append(pageHeader('?', { back: '#/verbs' }));
-  if (!TENSES.some((x) => x.id === lastTense)) lastTense = TENSES[0].id;
+  const tenses = tensesOf(verb);
+  if (!tenses.some((x) => x.id === lastTense)) lastTense = tenses[0].id;
   const table = h('div', { class: 'conj-table' });
   const action = h('div', { class: 'stack' });
 
@@ -68,7 +69,7 @@ export function renderVerb(root, { id }) {
     clear(tabs);
     tabs.append(
       segmented(
-        TENSES.map((te) => [te.id, te.level ? `${tr(te)} · ${te.level}` : tr(te)]),
+        tenses.map((te) => [te.id, te.level ? `${tr(te)} · ${te.level}` : tr(te)]),
         lastTense,
         (v) => {
           lastTense = v;
@@ -84,7 +85,7 @@ export function renderVerb(root, { id }) {
 
   root.append(
     pageHeader(verb.inf, { back: '#/verbs' }),
-    h('div', { class: 'row gap verb-head' }, speakBtn(verb.inf), meaningEl(verb), h('span', { class: 'tag' }, `${t('v.aux')}: ${verb.aux}`)),
+    h('div', { class: 'row gap verb-head' }, speakBtn(verb.inf), meaningEl(verb), verb.aux ? h('span', { class: 'tag' }, `${t('v.aux')}: ${verb.aux}`) : null),
     tabs,
     table,
     action,
@@ -92,6 +93,7 @@ export function renderVerb(root, { id }) {
 }
 
 export function renderVerbPractice(root, { id, tense }) {
-  if (!VERBS.some((v) => v.id === id) || !TENSES.some((te) => te.id === tense)) return renderVerbs(root);
+  const verb = VERBS.find((v) => v.id === id);
+  if (!verb || !tensesOf(verb).some((te) => te.id === tense)) return renderVerbs(root);
   renderSession(root, { ids: shuffle(formIds(id, tense)), backHref: `#/verbs/${id}` });
 }

@@ -3,7 +3,7 @@ import { h, clear, pageHeader } from '../ui.js';
 import { t } from '../i18n.js';
 import { getState } from '../store.js';
 import { SOUNDS } from '../content.js';
-import { STORIES } from '../content.js';
+import { STORIES, VERBS } from '../content.js';
 import { canListen } from '../speech.js';
 
 export function renderPractice(root) {
@@ -29,7 +29,7 @@ export function renderPractice(root) {
       item('#/numbers', '🔢', t('p.numbers'), t('p.numbersSub')),
       item('#/shadow', '🗣️', t('p.shadow'), t('p.shadowSub'), canListen() ? null : '🎤 ✕'),
       item('#/grammar', '📘', t('c.grammar'), t('c.grammarIntro')),
-      item('#/verbs', '🔁', t('c.verbs'), t('v.intro')),
+      item('#/verbs', '🔁', t('c.verbs'), t('v.intro', { n: VERBS.length })),
     ),
   );
 }

@@ -41,11 +41,16 @@ for (const id of COURSE_IDS) {
   });
 }
 
-test('the Polish-only course never shows French in Polish text', async () => {
-  const it = await loadCourse('it');
-  const words = /francu|French/i;
-  for (const k of Object.keys(DICT.pl)) {
-    if (!words.test(DICT.pl[k])) continue;
-    assert.ok(it.ui.pl[k], `Italian course needs a Polish override for "${k}": ${DICT.pl[k]}`);
-  }
-});
+for (const id of COURSE_IDS.filter((x) => x !== 'fr')) {
+  test(`${id}: the course never shows French in its interface text`, async () => {
+    const c = await loadCourse(id);
+    const words = /francu|French|Bravo !|Commençons|\ble \/ la\b/i;
+    for (const l of c.uiLangs) {
+      for (const k of Object.keys(DICT[l])) {
+        if (!words.test(DICT[l][k])) continue;
+        assert.ok(c.ui?.[l]?.[k], `${id} needs a ${l} override for "${k}": ${DICT[l][k]}`);
+        assert.ok(!words.test(c.ui[l][k]), `${id} ${l} "${k}" still mentions French: ${c.ui[l][k]}`);
+      }
+    }
+  });
+}

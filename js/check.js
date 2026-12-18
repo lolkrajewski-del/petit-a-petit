@@ -7,9 +7,14 @@
 let ARTICLE_RE = /^(le |la |les |l'|un |une |des |du |de la |de l'|au |aux )/;
 let ARTICLE_GENDER = { le: 'm', un: 'm', du: 'm', au: 'm', la: 'f', une: 'f', 'de la': 'f' };
 
-export function setArticleRules({ re, gender }) {
+// Courses in another alphabet (Greek) can accept answers typed in Latin letters:
+// { native(text) → sound key, typed(latinText) → possible sound keys }.
+let LATIN = null;
+
+export function setArticleRules({ re, gender, latin }) {
   ARTICLE_RE = re;
   ARTICLE_GENDER = gender;
+  LATIN = latin ?? null;
 }
 
 export function normalize(s) {
@@ -17,12 +22,13 @@ export function normalize(s) {
     .toLowerCase()
     .replace(/[‘’ʼ`´]/g, "'")
     .replace(/œ/g, 'oe')
+    .replace(/ς/g, 'σ')
     .replace(/æ/g, 'ae')
     .replace(/[…]|\.\.\./g, ' ')
     .replace(/[«»"“”]/g, ' ')
     .replace(/[-‐‑]/g, ' ')
     .replace(/\s*'\s*/g, "'")
-    .replace(/[.!?¿¡;:,]/g, ' ')
+    .replace(/[.!?¿¡;:,·;·]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -95,6 +101,7 @@ function typoBudget(len) {
  *   typo     – one small slip                        -> Hard
  *   article  – right word, article missing           -> Hard
  *   gender   – right word, wrong article (le vs la)  -> Again (gender is part of the word)
+ *   latin    – right, but typed in Latin letters     -> Hard (Greek "kalimera" for καλημέρα)
  *   wrong
  */
 export function checkAnswer(input, expectedDisplay, extraAccepted = []) {
@@ -133,6 +140,15 @@ export function checkAnswer(input, expectedDisplay, extraAccepted = []) {
     const a0 = stripAccents(a);
     if (levenshtein(g0, a0) <= typoBudget(a0.length)) return { verdict: 'typo', expected };
   }
+  // Typed in Latin letters, in a course with another alphabet
+  if (LATIN && /[a-z]/.test(g0)) {
+    const keys = LATIN.typed(g0);
+    for (const a of accepted) {
+      for (const target of new Set([LATIN.native(a), LATIN.native(stripArticle(a))])) {
+        if (keys.some((k) => levenshtein(k, target) <= typoBudget(target.length))) return { verdict: 'latin', expected };
+      }
+    }
+  }
   return { verdict: 'wrong', expected };
 }
 
@@ -144,6 +160,7 @@ export function verdictRating(verdict) {
     case 'accent':
     case 'typo':
     case 'article':
+    case 'latin':
       return 2;
     default:
       return 1;

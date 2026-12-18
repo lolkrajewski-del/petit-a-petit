@@ -25,5 +25,5 @@ export function seeded(seed = 1) {
   };
 }
 
-export const COURSE_IDS = ['fr', 'it'];
+export const COURSE_IDS = ['fr', 'it', 'es', 'el'];
 export const loadCourse = async (id) => (await import(`../data/${id}/index.js`)).default;

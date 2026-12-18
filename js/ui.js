@@ -69,7 +69,7 @@ export function speakBtn(text, { slow = false, label, cls = '' } = {}) {
   );
 }
 
-/** French word styled by gender (blue = masculine, red = feminine). */
+/** Word styled by gender (blue = masculine, red = feminine, purple = neuter). */
 export function frWord(item, cls = '') {
   const g = genderOf(item);
   return h('span', { class: `fr ${g ? `g-${g}` : ''} ${cls}`, lang: LANG }, item.fr);
@@ -79,7 +79,7 @@ export function genderTag(item) {
   const g = genderOf(item);
   if (!g) return null;
   const plural = item.type.endsWith('pl');
-  return h('span', { class: `tag g-${g}` }, g === 'm' ? 'masc.' : 'fem.', plural ? ' pl.' : '');
+  return h('span', { class: `tag g-${g}` }, ({ m: 'masc.', f: 'fem.', n: 'neut.' })[g], plural ? ' pl.' : '');
 }
 
 /** Translation mode, falling back to Polish when there is no English (or vice versa). */

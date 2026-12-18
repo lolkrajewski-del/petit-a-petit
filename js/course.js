@@ -25,6 +25,22 @@ export const COURSES = [
     for: { en: 'for speakers of Polish (everything in Polish)', pl: 'dla osób mówiących po polsku (wszystko po polsku)' },
     load: () => import('../data/it/index.js'),
   },
+  {
+    id: 'es',
+    flag: '🇪🇸',
+    native: 'Español',
+    name: { en: 'Spanish', pl: 'Hiszpański' },
+    for: { en: 'for speakers of Polish and English', pl: 'dla osób mówiących po polsku i angielsku' },
+    load: () => import('../data/es/index.js'),
+  },
+  {
+    id: 'el',
+    flag: '🇬🇷',
+    native: 'Ελληνικά',
+    name: { en: 'Greek', pl: 'Grecki' },
+    for: { en: 'for speakers of Polish and English', pl: 'dla osób mówiących po polsku i angielsku' },
+    load: () => import('../data/el/index.js'),
+  },
 ];
 
 const known = (id) => COURSES.some((c) => c.id === id);

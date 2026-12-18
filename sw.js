@@ -1,6 +1,6 @@
 // Offline support: serve files from the cache at once and refresh them in the
 // background (stale-while-revalidate). Bump VERSION when the file list changes.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `petit-a-petit-${VERSION}`;
 
 const CORE = [
@@ -8,12 +8,18 @@ const CORE = [
   'index.html',
   'manifest.webmanifest',
   'manifest-it.webmanifest',
+  'manifest-es.webmanifest',
+  'manifest-el.webmanifest',
   'css/style.css',
   'icons/icon.svg',
   'icons/fr-180.png',
   'icons/fr-192.png',
   'icons/it-180.png',
   'icons/it-192.png',
+  'icons/es-180.png',
+  'icons/es-192.png',
+  'icons/el-180.png',
+  'icons/el-192.png',
   'js/app.js',
   'js/check.js',
   'js/content.js',
@@ -45,7 +51,7 @@ const CORE = [
   'js/views/stats.js',
   'js/views/verbs.js',
   'data/science.js',
-  ...['index', 'vocab', 'grammar', 'sounds', 'stories', 'verbs', 'numbers'].flatMap((f) => [`data/fr/${f}.js`, `data/it/${f}.js`]),
+  ...['index', 'vocab', 'grammar', 'sounds', 'stories', 'verbs', 'numbers'].flatMap((f) => [`data/fr/${f}.js`, `data/it/${f}.js`, `data/es/${f}.js`, `data/el/${f}.js`]),
 ];
 
 self.addEventListener('install', (event) => {

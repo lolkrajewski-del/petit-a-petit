@@ -54,13 +54,13 @@ for (const [id, c] of Object.entries(courses)) {
   });
 
   test(`${id}: nouns carry an article of the right gender`, () => {
-    const nouns = vocab.filter((x) => ['m', 'f', 'mpl', 'fpl'].includes(x.type));
+    const nouns = vocab.filter((x) => ['m', 'f', 'n', 'mpl', 'fpl', 'npl'].includes(x.type));
     // A few nouns are rightly learned bare (French "lundi", "monsieur").
     const bare = nouns.filter((v) => !c.articles.re.test(v.fr));
     assert.ok(bare.length <= 10, `${id}: nouns without article: ${bare.map((v) => v.fr)}`);
     for (const v of nouns) {
       const m = v.fr.match(c.articles.re);
-      const g = m && c.articles.gender[m[0].trim()];
+      const g = m && !c.articles.femEl?.test(v.fr) && c.articles.gender[m[0].trim()];
       if (g) assert.equal(g, v.type[0], `${id} ${v.fr}: article says ${g}, type says ${v.type}`);
     }
   });

@@ -5,6 +5,8 @@ import { loadCourse, COURSE_IDS } from './_env.js';
 
 const it = await loadCourse('it');
 const fr = await loadCourse('fr');
+const es = await loadCourse('es');
+const el = await loadCourse('el');
 const V = (course, id) => course.VERBS.find((v) => v.id === id);
 const table = (verb, tense) => [0, 1, 2, 3, 4, 5].map((p) => itConj(verb, tense, p)).join(', ');
 
@@ -53,6 +55,65 @@ test('French exercises', () => {
   assert.equal(fr.conj(V(fr, 'avoir'), 'pres', 0).full, "j'ai");
 });
 
+test('Spanish tenses', () => {
+  const st = (id, tense) => [0, 1, 2, 3, 4, 5].map((p) => es.conj(V(es, id), tense, p).form).join(', ');
+  assert.equal(st('hablar', 'pres'), 'hablo, hablas, habla, hablamos, habláis, hablan');
+  assert.equal(st('vivir', 'pres'), 'vivo, vives, vive, vivimos, vivís, viven');
+  assert.equal(st('hablar', 'indef'), 'hablé, hablaste, habló, hablamos, hablasteis, hablaron');
+  assert.equal(st('buscar', 'indef'), 'busqué, buscaste, buscó, buscamos, buscasteis, buscaron');
+  assert.equal(st('comer', 'indef'), 'comí, comiste, comió, comimos, comisteis, comieron');
+  assert.equal(st('ser', 'indef'), 'fui, fuiste, fue, fuimos, fuisteis, fueron');
+  assert.equal(st('dormir', 'indef'), 'dormí, dormiste, durmió, dormimos, dormisteis, durmieron');
+  assert.equal(st('hablar', 'imp'), 'hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban');
+  assert.equal(st('vivir', 'imp'), 'vivía, vivías, vivía, vivíamos, vivíais, vivían');
+  assert.equal(st('ir', 'imp'), 'iba, ibas, iba, íbamos, ibais, iban');
+  assert.equal(st('hablar', 'fut'), 'hablaré, hablarás, hablará, hablaremos, hablaréis, hablarán');
+  assert.equal(st('tener', 'fut'), 'tendré, tendrás, tendrá, tendremos, tendréis, tendrán');
+  assert.equal(st('oir', 'fut'), 'oiré, oirás, oirá, oiremos, oiréis, oirán');
+  assert.equal(st('hacer', 'cond'), 'haría, harías, haría, haríamos, haríais, harían');
+  assert.equal(st('hacer', 'perf'), 'he hecho, has hecho, ha hecho, hemos hecho, habéis hecho, han hecho');
+  assert.equal(st('volver', 'pqp'), 'había vuelto, habías vuelto, había vuelto, habíamos vuelto, habíais vuelto, habían vuelto');
+  assert.equal(st('hablar', 'subj'), 'hable, hables, hable, hablemos, habléis, hablen');
+  assert.equal(st('tener', 'subj'), 'tenga, tengas, tenga, tengamos, tengáis, tengan');
+  assert.equal(st('querer', 'subj'), 'quiera, quieras, quiera, queramos, queráis, quieran');
+  assert.equal(st('jugar', 'subj'), 'juegue, juegues, juegue, juguemos, juguéis, jueguen');
+  assert.equal(st('empezar', 'subj'), 'empiece, empieces, empiece, empecemos, empecéis, empiecen');
+  assert.equal(st('pedir', 'subj'), 'pida, pidas, pida, pidamos, pidáis, pidan');
+  assert.equal(st('dormir', 'subj'), 'duerma, duermas, duerma, durmamos, durmáis, duerman');
+  assert.equal(st('ir', 'subj'), 'vaya, vayas, vaya, vayamos, vayáis, vayan');
+});
+
+test('Spanish exercises accept the form with or without a pronoun', () => {
+  const x = es.conj(V(es, 'hablar'), 'pres', 2);
+  assert.equal(x.full, 'él habla');
+  assert.deepEqual(x.accept, ['habla', 'él habla', 'ella habla', 'usted habla']);
+  assert.equal(x.cue, undefined);
+  // The subjunctive is drilled after "que", which may be typed or left out.
+  const y = es.conj(V(es, 'ser'), 'subj', 0);
+  assert.equal(y.cue, 'que yo');
+  assert.equal(y.full, 'que yo sea');
+  assert.deepEqual(y.accept, ['sea', 'yo sea', 'que sea', 'que yo sea']);
+});
+
+test('Greek tenses', () => {
+  const gt = (id, tense) => [0, 1, 2, 3, 4, 5].map((p) => el.conj(V(el, id), tense, p).form).join(', ');
+  assert.equal(gt('grafo', 'pres'), 'γράφω, γράφεις, γράφει, γράφουμε, γράφετε, γράφουν');
+  assert.equal(gt('grafo', 'fut'), 'θα γράψω, θα γράψεις, θα γράψει, θα γράψουμε, θα γράψετε, θα γράψουν');
+  assert.equal(gt('grafo', 'aor'), 'έγραψα, έγραψες, έγραψε, γράψαμε, γράψατε, έγραψαν');
+  assert.equal(gt('grafo', 'imp'), 'έγραφα, έγραφες, έγραφε, γράφαμε, γράφατε, έγραφαν');
+  assert.equal(gt('grafo', 'perf'), 'έχω γράψει, έχεις γράψει, έχει γράψει, έχουμε γράψει, έχετε γράψει, έχουν γράψει');
+  assert.equal(gt('agapao', 'pres'), 'αγαπάω, αγαπάς, αγαπάει, αγαπάμε, αγαπάτε, αγαπούν');
+  assert.equal(gt('agapao', 'aor'), 'αγάπησα, αγάπησες, αγάπησε, αγαπήσαμε, αγαπήσατε, αγάπησαν');
+  assert.equal(gt('eimai', 'imp'), 'ήμουν, ήσουν, ήταν, ήμασταν, ήσασταν, ήταν');
+  assert.equal(gt('erchomai', 'pres'), 'έρχομαι, έρχεσαι, έρχεται, ερχόμαστε, έρχεστε, έρχονται');
+  assert.equal(gt('erchomai', 'aor'), 'ήρθα, ήρθες, ήρθε, ήρθαμε, ήρθατε, ήρθαν');
+  assert.equal(gt('troo', 'pres'), 'τρώω, τρως, τρώει, τρώμε, τρώτε, τρώνε');
+  // "είμαι" has no future of its own, so it only lists the tenses it has.
+  assert.deepEqual(V(el, 'eimai').tenses, ['pres', 'imp', 'cfut', 'cond']);
+  const x = el.conj(V(el, 'grafo'), 'pres', 2);
+  assert.deepEqual(x.accept, ['γράφει', 'αυτός γράφει', 'αυτή γράφει', 'αυτό γράφει']);
+});
+
 for (const id of COURSE_IDS) {
   test(`${id}: every verb has every form`, async () => {
     const c = await loadCourse(id);
@@ -60,7 +121,7 @@ for (const id of COURSE_IDS) {
     for (const verb of c.VERBS) {
       assert.equal(verb.pres.length, 6, verb.id);
       assert.ok(verb.pl, `${verb.id} has a Polish meaning`);
-      for (const tense of c.TENSES) {
+      for (const tense of c.TENSES.filter((x) => !verb.tenses || verb.tenses.includes(x.id))) {
         for (let p = 0; p < 6; p++) {
           const x = c.conj(verb, tense.id, p);
           assert.ok(x.form && x.full && x.say, `${verb.id} ${tense.id} ${p}`);

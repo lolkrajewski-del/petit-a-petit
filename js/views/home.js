@@ -15,7 +15,9 @@ export function renderHome(root) {
   const c = counts();
   const vs = vocabStats();
   const hour = new Date().getHours();
-  const hello = hour >= 5 && hour < 18 ? COURSE.greet.day : COURSE.greet.evening;
+  // Spanish splits the day in three (buenos días / buenas tardes / buenas noches).
+  const g = COURSE.greet;
+  const hello = hour < 5 ? g.evening : hour < (g.afternoon ? 14 : 18) ? g.day : g.afternoon && hour < 21 ? g.afternoon : g.evening;
   const n = streak();
 
   const lv = courseLevels().length ? levelStatus() : null;

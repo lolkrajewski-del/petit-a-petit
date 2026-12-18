@@ -19,6 +19,7 @@
   --bad-soft: #fbe5e3;
   --masc: #2a62c9;
   --fem: #c5304a;
+  --neut: #7a46c2;
   --shadow: 0 1px 2px rgba(20, 20, 30, 0.06), 0 4px 14px rgba(20, 20, 30, 0.05);
   --radius: 16px;
   --nav-h: 64px;
@@ -56,6 +57,7 @@
     --bad-soft: #432020;
     --masc: #7fb0ff;
     --fem: #ff8fa3;
+  --neut: #c6a4ff;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     --chart-surface: #1d2028;
     --series-1: #338ced;
@@ -88,6 +90,7 @@
   --bad-soft: #432020;
   --masc: #7fb0ff;
   --fem: #ff8fa3;
+  --neut: #c6a4ff;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   --chart-surface: #1d2028;
   --series-1: #338ced;
@@ -398,6 +401,10 @@ small {
   background: color-mix(in srgb, var(--fem) 15%, transparent);
   color: var(--fem);
 }
+.tag.g-n {
+  background: color-mix(in srgb, var(--neut) 15%, transparent);
+  color: var(--neut);
+}
 .status-known,
 .status-mastered {
   background: var(--ok-soft);
@@ -428,6 +435,9 @@ small {
 }
 .fr.g-f {
   color: var(--fem);
+}
+.fr.g-n {
+  color: var(--neut);
 }
 .fr.big {
   font-size: 1.5rem;

@@ -658,6 +658,7 @@ export function renderSession(root, params = {}) {
       case 'accent':
       case 'typo':
       case 'article':
+      case 'latin':
         return { cls: 'almost', text: t(`fb.${info.verdict}`) };
       case 'gender':
         return { cls: 'bad', text: t('fb.gender') };
@@ -754,7 +755,7 @@ function nearby(item, keep, n = 30) {
 
 const meaningOption = (o) => meaningParts(o);
 
-const category = (type) => (['m', 'f', 'mpl', 'fpl'].includes(type) ? 'n' : type === 'v' ? 'v' : type === 'adj' ? 'a' : 'o');
+const category = (type) => (isNoun({ type }) ? 'n' : type === 'v' ? 'v' : type === 'adj' ? 'a' : 'o');
 
 function distractors(item, n = 3) {
   const cat = category(item.type);
