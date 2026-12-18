@@ -84,3 +84,15 @@ test('Greek: articles, gender, final sigma and answers typed in Latin letters', 
   assert.equal(verdictRating('latin'), 2);
   setArticleRules(fr.articles);
 });
+
+test('Polish: no articles, and missing Polish letters (ł, ś, ż…) count as accent slips', async () => {
+  const pl = await loadCourse('pl');
+  setArticleRules(pl.articles);
+  assert.equal(verdict('dziękuję', 'dziękuję'), 'correct');
+  assert.equal(verdict('dziekuje', 'dziękuję'), 'accent');
+  assert.equal(verdict('lozko', 'łóżko'), 'accent');
+  assert.equal(verdict('zolw', 'żółw'), 'accent');
+  assert.equal(verdict('Dzień dobry!', 'dzień dobry'), 'correct');
+  assert.equal(verdict('kot', 'pies'), 'wrong');
+  setArticleRules(fr.articles);
+});

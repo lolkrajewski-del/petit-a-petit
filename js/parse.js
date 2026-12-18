@@ -11,6 +11,7 @@ export function slugify(word) {
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .replace(/œ/g, 'oe')
+    .replace(/ł/g, 'l')
     .replace(/[…?!.]/g, '')
     .replace(/ς/g, 'σ')
     .replace(/[^a-z0-9α-ω]+/g, '-')
@@ -47,10 +48,11 @@ export function parseVocab(units, fields) {
         order: order++,
         fr: f.word,
         en: f.en ?? null,
-        pl: f.pl,
+        // pl = the learner's own language: Polish, or Greek in the course for Greek speakers.
+        pl: f.pl ?? f.el,
         type: f.type,
         emoji: f.emoji,
-        ex: { fr: f.ex, en: f.exEn ?? null, pl: f.exPl, target: m ? m[1] : null, plain: f.ex.replace(/[{}]/g, '') },
+        ex: { fr: f.ex, en: f.exEn ?? null, pl: f.exPl ?? f.exEl, target: m ? m[1] : null, plain: f.ex.replace(/[{}]/g, '') },
         note: f.note === '-' ? '' : f.note,
       });
     }

@@ -28,7 +28,8 @@ test('courses have distinct ids, storage keys and existing files', () => {
     assert.ok(exists(c.touchIcon), c.touchIcon);
     assert.ok(c.uiLangs.includes(c.defaults.uiLang ?? 'en') || c.uiLangs.length > 1);
     assert.ok(c.accents.length > 0 && c.PRAISE.length > 0 && c.TIPS.length > 0);
-    for (const tip of c.TIPS) assert.ok(tip.pl, 'every tip has Polish');
+    // Texts the interface shows exist in every interface language of the course.
+    for (const tip of c.TIPS) for (const l of c.uiLangs) assert.ok(tip[l], `every tip has ${l}`);
   }
 });
 
@@ -42,10 +43,10 @@ for (const [id, c] of Object.entries(courses)) {
     assert.ok(vocab.length >= 300, `${vocab.length} words`);
     const numbered = vocab.filter((v) => /-\d+$/.test(v.id));
     assert.ok(numbered.length <= 3, `ids that needed numbering: ${numbered.map((v) => v.id)}`);
-    for (const u of c.vocab.UNITS) assert.ok(u.title.pl, `${u.id} has a Polish title`);
+    for (const u of c.vocab.UNITS) for (const l of c.uiLangs) assert.ok(u.title[l], `${u.id} has a title in ${l}`);
     for (const v of vocab) {
       const where = `${id} ${v.id}`;
-      assert.ok(v.pl && v.emoji, `${where}: Polish meaning and emoji`);
+      assert.ok(v.pl && v.emoji, `${where}: meaning in the learner's language, and emoji`);
       if (!polishOnly) assert.ok(v.en, `${where}: English meaning`);
       assert.ok(oneGap(v.ex.fr), `${where}: example needs exactly one {target}: ${v.ex.fr}`);
       assert.ok(v.ex.pl, `${where}: example translation`);
@@ -53,7 +54,8 @@ for (const [id, c] of Object.entries(courses)) {
     }
   });
 
-  test(`${id}: nouns carry an article of the right gender`, () => {
+  // Polish has no articles: its nouns are practised with ten / ta / to instead.
+  if (!c.articles.demo) test(`${id}: nouns carry an article of the right gender`, () => {
     const nouns = vocab.filter((x) => ['m', 'f', 'n', 'mpl', 'fpl', 'npl'].includes(x.type));
     // A few nouns are rightly learned bare (French "lundi", "monsieur").
     const bare = nouns.filter((v) => !c.articles.re.test(v.fr));
@@ -69,7 +71,7 @@ for (const [id, c] of Object.entries(courses)) {
     unique(c.LESSONS.map((l) => l.id), 'lesson id');
     for (const l of c.LESSONS) {
       assert.ok(unitIds.has(l.after), `${l.id}: unknown unit ${l.after}`);
-      assert.ok(l.title.pl && l.body.includes('<'), `${l.id}: title and body`);
+      assert.ok(c.uiLangs.every((x) => l.title[x]) && l.body.includes('<'), `${l.id}: title and body`);
       assert.equal((l.body.match(/<div/g) ?? []).length, (l.body.match(/<\/div>/g) ?? []).length, `${l.id}: unbalanced <div>`);
       assert.ok(l.exercises.length >= 5, `${l.id}: at least 5 exercises`);
       l.exercises.forEach((ex, i) => {
@@ -79,7 +81,7 @@ for (const [id, c] of Object.entries(courses)) {
           unique(ex.options, `${where} option`);
         } else if (ex.type === 'cloze') {
           assert.ok(oneGap(ex.fr ?? ex[c.lang]), `${where}: cloze needs exactly one {gap}`);
-          assert.ok(ex.pl, `${where}: Polish translation`);
+          assert.ok(ex.pl, `${where}: translation in the learner's language`);
         } else if (ex.type === 'type') {
           assert.ok(ex.pl && ex.answer, `${where}: prompt and answer`);
         } else assert.fail(`${where}: unknown type ${ex.type}`);
@@ -91,7 +93,7 @@ for (const [id, c] of Object.entries(courses)) {
   test(`${id}: pronunciation lessons`, () => {
     unique(c.SOUNDS.map((s) => s.id), 'sound id');
     for (const s of c.SOUNDS) {
-      assert.ok(s.title.pl && s.pl && s.body && s.words.length, s.id);
+      assert.ok(c.uiLangs.every((x) => s.title[x]) && s.pl && s.body && s.words.length, s.id);
       assert.ok(!/class="say">[^<]*-[^<]*</.test(s.body) || id === 'fr', `${s.id}: hyphenated text marked as speakable`);
       for (const group of s.pairs) {
         assert.ok(group.length >= 2, `${s.id}: a pair group needs 2+ words`);

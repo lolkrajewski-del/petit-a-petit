@@ -32,7 +32,7 @@ for (const id of COURSE_IDS) {
   });
 }
 
-for (const id of ['fr', 'es', 'el']) test(`${id}: covers A1 to B1 with words, grammar and stories at each level`, async () => {
+for (const id of ['fr', 'es', 'el', 'pl']) test(`${id}: covers A1 to B1 with words, grammar and stories at each level`, async () => {
   const c = await loadCourse(id);
   initContent(c);
   assert.deepEqual(courseLevels(), ['A1', 'A2', 'B1']);

@@ -1,7 +1,7 @@
 // App shell: hash router, bottom navigation, theme, offline support.
 import { settings } from './store.js';
 import { COURSES, chosenCourseId, activateCourse, switchCourse } from './course.js';
-import { t } from './i18n.js';
+import { t, lang } from './i18n.js';
 import { h, clear, toast } from './ui.js';
 import { setKeyHandler } from './router.js';
 import { stopSpeaking } from './speech.js';
@@ -116,7 +116,7 @@ async function start() {
   const id = chosenCourseId();
   if (!id) return renderCoursePicker();
   await activateCourse(id);
-  document.documentElement.lang = settings().uiLang;
+  document.documentElement.lang = lang();
   applyTheme();
   window.addEventListener('hashchange', route);
   window.addEventListener('app:relabel', () => drawNav('settings'));

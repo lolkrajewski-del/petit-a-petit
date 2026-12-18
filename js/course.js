@@ -41,6 +41,14 @@ export const COURSES = [
     for: { en: 'for speakers of Polish and English', pl: 'dla osób mówiących po polsku i angielsku' },
     load: () => import('../data/el/index.js'),
   },
+  {
+    id: 'pl',
+    flag: '🇵🇱',
+    native: 'Polski',
+    name: { en: 'Polish', pl: 'Polski' },
+    for: { en: 'for speakers of Greek and English', pl: 'dla osób mówiących po grecku i angielsku' },
+    load: () => import('../data/pl/index.js'),
+  },
 ];
 
 const known = (id) => COURSES.some((c) => c.id === id);

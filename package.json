@@ -2,7 +2,7 @@
   "name": "petit-a-petit",
   "version": "1.0.0",
   "private": true,
-  "description": "Science-based French, Italian, Spanish and Greek courses for Polish speakers: spaced repetition (FSRS), retrieval practice, listening and speaking.",
+  "description": "Science-based French, Italian, Spanish and Greek courses for Polish speakers, and Polish for Greek speakers: spaced repetition (FSRS), retrieval practice, listening and speaking.",
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs 8080",

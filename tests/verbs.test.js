@@ -7,6 +7,7 @@ const it = await loadCourse('it');
 const fr = await loadCourse('fr');
 const es = await loadCourse('es');
 const el = await loadCourse('el');
+const pl = await loadCourse('pl');
 const V = (course, id) => course.VERBS.find((v) => v.id === id);
 const table = (verb, tense) => [0, 1, 2, 3, 4, 5].map((p) => itConj(verb, tense, p)).join(', ');
 
@@ -112,6 +113,35 @@ test('Greek tenses', () => {
   assert.deepEqual(V(el, 'eimai').tenses, ['pres', 'imp', 'cfut', 'cond']);
   const x = el.conj(V(el, 'grafo'), 'pres', 2);
   assert.deepEqual(x.accept, ['γράφει', 'αυτός γράφει', 'αυτή γράφει', 'αυτό γράφει']);
+});
+
+test('Polish tenses: aspect pairs and gendered past forms', () => {
+  const pt = (id, tense) => [0, 1, 2, 3, 4, 5].map((p) => pl.conj(V(pl, id), tense, p).form).join(', ');
+  assert.equal(pt('pisac', 'pres'), 'piszę, piszesz, pisze, piszemy, piszecie, piszą');
+  assert.equal(pt('czytac', 'pres'), 'czytam, czytasz, czyta, czytamy, czytacie, czytają');
+  assert.equal(pt('brac', 'pres'), 'biorę, bierzesz, bierze, bierzemy, bierzecie, biorą');
+  assert.equal(pt('pisac', 'pfut'), 'napiszę, napiszesz, napisze, napiszemy, napiszecie, napiszą');
+  assert.equal(pt('isc', 'pfut'), 'pójdę, pójdziesz, pójdzie, pójdziemy, pójdziecie, pójdą');
+  assert.equal(pt('byc', 'past'), 'byłem / byłam, byłeś / byłaś, był / była / było, byliśmy / byłyśmy, byliście / byłyście, byli / były');
+  assert.equal(pt('moc', 'past'), 'mogłem / mogłam, mogłeś / mogłaś, mógł / mogła / mogło, mogliśmy / mogłyśmy, mogliście / mogłyście, mogli / mogły');
+  assert.equal(pt('brac', 'ppast'), 'wziąłem / wzięłam, wziąłeś / wzięłaś, wziął / wzięła / wzięło, wzięliśmy / wzięłyśmy, wzięliście / wzięłyście, wzięli / wzięły');
+  assert.equal(pt('chciec', 'cond'), 'chciałbym / chciałabym, chciałbyś / chciałabyś, chciałby / chciałaby / chciałoby, chcielibyśmy / chciałybyśmy, chcielibyście / chciałybyście, chcieliby / chciałyby');
+  assert.equal(pt('robic', 'fut'), 'będę robić, będziesz robić, będzie robić, będziemy robić, będziecie robić, będą robić');
+  assert.equal(pt('uczyc-sie', 'pres'), 'uczę się, uczysz się, uczy się, uczymy się, uczycie się, uczą się');
+  assert.equal(V(pl, 'robic').pfInf, 'zrobić');
+  assert.equal(V(pl, 'uczyc-sie').pfInf, 'nauczyć się');
+  // "być" has no perfective, so it skips the perfective tenses.
+  assert.deepEqual(V(pl, 'byc').tenses, ['pres', 'past', 'fut', 'cond']);
+});
+
+test('Polish exercises accept either gender, with or without a matching pronoun', () => {
+  const x = pl.conj(V(pl, 'byc'), 'past', 0);
+  assert.deepEqual(x.accept, ['byłem', 'byłam', 'ja byłem', 'ja byłam']);
+  assert.equal(x.say, 'ja byłem');
+  const y = pl.conj(V(pl, 'byc'), 'past', 2);
+  assert.ok(y.accept.includes('ona była') && !y.accept.includes('ona był'));
+  const z = pl.conj(V(pl, 'robic'), 'fut', 0);
+  assert.deepEqual(z.accept.slice(0, 3), ['będę robić', 'będę robił', 'będę robiła']);
 });
 
 for (const id of COURSE_IDS) {

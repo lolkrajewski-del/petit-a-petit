@@ -34,7 +34,7 @@ export function normalize(s) {
 }
 
 export function stripAccents(s) {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
 }
 
 export function levenshtein(a, b) {

@@ -16,8 +16,14 @@ export function sentenceTiles(plain, { min = 3, max = 9 } = {}) {
 }
 
 /** Article question for a singular noun ("la maison" → la or le?); null when it doesn't apply. */
-export function genderQuiz(item, swap) {
-  if (!swap || !['m', 'f', 'n'].includes(item.type) || /[/()]/.test(item.fr)) return null;
+export function genderQuiz(item, swap, demo = null) {
+  if (!['m', 'f', 'n'].includes(item.type) || /[/()]/.test(item.fr)) return null;
+  // No articles (Polish): ask "ten, ta or to?" before the bare noun.
+  if (demo) {
+    const article = demo[item.type];
+    return { article, rest: item.fr, other: Object.values(demo).find((d) => d !== article), options: Object.values(demo) };
+  }
+  if (!swap) return null;
   const m = item.fr.match(/^(\S+) (\S.*)$/);
   if (!m) return null;
   const other = swap(m[1].toLowerCase(), m[2]);
@@ -46,7 +52,7 @@ export function stageOf(card) {
  * Exercise for a word. `last` (the previous exercise type) is avoided when anything else fits,
  * so the same kind of question doesn't come twice in a row.
  */
-export function pickExercise(item, card, { audio = false, last = null, swap = null, rand = Math.random } = {}) {
+export function pickExercise(item, card, { audio = false, last = null, swap = null, demo = null, rand = Math.random } = {}) {
   const stage = stageOf(card);
   if (stage === 'new') return 'recog';
   const can = {
@@ -58,7 +64,7 @@ export function pickExercise(item, card, { audio = false, last = null, swap = nu
     cloze: !!item.ex?.target,
     build: !!sentenceTiles(item.ex?.plain),
     hear: audio && !!item.ex?.plain,
-    gender: !!genderQuiz(item, swap),
+    gender: !!genderQuiz(item, swap, demo),
   };
   let options = Object.entries(WEIGHTS[stage]).filter(([type]) => can[type]);
   const fresh = options.filter(([type]) => type !== last);

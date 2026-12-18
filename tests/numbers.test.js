@@ -5,6 +5,7 @@ import { numberToFrench } from '../data/fr/numbers.js';
 import { numberToItalian } from '../data/it/numbers.js';
 import { numberToSpanish } from '../data/es/numbers.js';
 import { numberToGreek } from '../data/el/numbers.js';
+import { numberToPolish } from '../data/pl/numbers.js';
 import { seeded, loadCourse, COURSE_IDS } from './_env.js';
 
 test('French number words', () => {
@@ -25,6 +26,16 @@ test('Italian number words', () => {
   };
   for (const [n, w] of Object.entries(cases)) assert.equal(numberToItalian(Number(n)), w, `${n}`);
   assert.throws(() => numberToItalian(-1));
+});
+
+test('Polish number words: thousands and money agree with the number', () => {
+  const cases = {
+    0: 'zero', 11: 'jedenaście', 21: 'dwadzieścia jeden', 45: 'czterdzieści pięć', 100: 'sto', 215: 'dwieście piętnaście',
+    999: 'dziewięćset dziewięćdziesiąt dziewięć', 1000: 'tysiąc', 1001: 'tysiąc jeden', 2000: 'dwa tysiące', 2025: 'dwa tysiące dwadzieścia pięć',
+    5000: 'pięć tysięcy', 12000: 'dwanaście tysięcy', 22000: 'dwadzieścia dwa tysiące', 21000: 'dwadzieścia jeden tysięcy',
+    1000000: 'milion', 3000000: 'trzy miliony',
+  };
+  for (const [n, w] of Object.entries(cases)) assert.equal(numberToPolish(Number(n)), w, `${n}`);
 });
 
 test('Spanish number words', () => {
@@ -60,6 +71,8 @@ test('typed numbers: spaces, thousands dots, euro signs and decimals', () => {
   assert.ok(numberAnswerMatches('12.50', '12,50'));
   assert.ok(numberAnswerMatches('12,50 €', '12,50'));
   assert.ok(numberAnswerMatches('7 euros', '7'));
+  assert.ok(numberAnswerMatches('12,50 zł', '12,50'));
+  assert.ok(numberAnswerMatches('5 złotych', '5'));
   assert.ok(numberAnswerMatches('7,00', '7'));
   assert.ok(numberAnswerMatches('349 935 8312', '3499358312'));
   assert.ok(!numberAnswerMatches('12,05', '12,50'));

@@ -11,6 +11,7 @@ const CORE = [
   'manifest-it.webmanifest',
   'manifest-es.webmanifest',
   'manifest-el.webmanifest',
+  'manifest-pl.webmanifest',
   'css/style.css',
   'icons/icon.svg',
   'icons/fr-180.png',
@@ -21,6 +22,8 @@ const CORE = [
   'icons/es-192.png',
   'icons/el-180.png',
   'icons/el-192.png',
+  'icons/pl-180.png',
+  'icons/pl-192.png',
   'js/app.js',
   'js/check.js',
   'js/content.js',
@@ -52,7 +55,7 @@ const CORE = [
   'js/views/stats.js',
   'js/views/verbs.js',
   'data/science.js',
-  ...['index', 'vocab', 'grammar', 'sounds', 'stories', 'verbs', 'numbers'].flatMap((f) => [`data/fr/${f}.js`, `data/it/${f}.js`, `data/es/${f}.js`, `data/el/${f}.js`]),
+  ...['index', 'vocab', 'grammar', 'sounds', 'stories', 'verbs', 'numbers'].flatMap((f) => [`data/fr/${f}.js`, `data/it/${f}.js`, `data/es/${f}.js`, `data/el/${f}.js`, `data/pl/${f}.js`]),
 ];
 
 self.addEventListener('install', (event) => {

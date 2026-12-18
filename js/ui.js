@@ -79,6 +79,8 @@ export function genderTag(item) {
   const g = genderOf(item);
   if (!g) return null;
   const plural = item.type.endsWith('pl');
+  // Polish plurals don't follow the singular genders: just "pl." there.
+  if (plural && COURSE.pluralTag) return h('span', { class: 'tag' }, COURSE.pluralTag);
   return h('span', { class: `tag g-${g}` }, ({ m: 'masc.', f: 'fem.', n: 'neut.' })[g], plural ? ' pl.' : '');
 }
 

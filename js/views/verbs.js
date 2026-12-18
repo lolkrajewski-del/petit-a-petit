@@ -85,7 +85,15 @@ export function renderVerb(root, { id }) {
 
   root.append(
     pageHeader(verb.inf, { back: '#/verbs' }),
-    h('div', { class: 'row gap verb-head' }, speakBtn(verb.inf), meaningEl(verb), verb.aux ? h('span', { class: 'tag' }, `${t('v.aux')}: ${verb.aux}`) : null),
+    h(
+      'div',
+      { class: 'row gap verb-head' },
+      speakBtn(verb.inf),
+      meaningEl(verb),
+      verb.aux ? h('span', { class: 'tag' }, `${t('v.aux')}: ${verb.aux}`) : null,
+      // Polish aspect pairs: robić → zrobić.
+      verb.pfInf ? h('span', { class: 'tag', lang: LANG }, `${t('v.pf')}: ${verb.pfInf}`) : null,
+    ),
     tabs,
     table,
     action,

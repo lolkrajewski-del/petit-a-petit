@@ -47,12 +47,21 @@ test('article questions only for singular nouns with a gendered article', () => 
   assert.equal(genderQuiz({ type: 'f', fr: 'la scuola' }, it).other, 'lo');
 });
 
+test('Polish nouns are quizzed with ten / ta / to, the word itself unchanged', () => {
+  const demo = courses.pl.articles.demo;
+  const q = genderQuiz({ type: 'f', fr: 'kawa' }, null, demo);
+  assert.equal(q.article, 'ta');
+  assert.equal(q.rest, 'kawa');
+  assert.deepEqual([...q.options].sort(), ['ta', 'ten', 'to']);
+  assert.equal(genderQuiz({ type: 'v', fr: 'robić' }, null, demo), null);
+});
+
 for (const id of COURSE_IDS) {
   test(`${id}: the wrong article in an article question has the other gender`, () => {
-    const { swap, gender } = courses[id].articles;
+    const { swap, gender, demo } = courses[id].articles;
     let n = 0;
     for (const v of vocabOf(id)) {
-      const q = genderQuiz(v, swap);
+      const q = genderQuiz(v, swap, demo);
       if (!q) continue;
       n++;
       const g = gender[q.article.toLowerCase()];

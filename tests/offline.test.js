@@ -24,7 +24,7 @@ test('every module and course file is cached', () => {
 });
 
 test('manifests point at existing icons and start in their course', () => {
-  for (const [file, id] of [['manifest.webmanifest', 'fr'], ['manifest-it.webmanifest', 'it'], ['manifest-es.webmanifest', 'es'], ['manifest-el.webmanifest', 'el']]) {
+  for (const [file, id] of [['manifest.webmanifest', 'fr'], ['manifest-it.webmanifest', 'it'], ['manifest-es.webmanifest', 'es'], ['manifest-el.webmanifest', 'el'], ['manifest-pl.webmanifest', 'pl']]) {
     const m = JSON.parse(readFileSync(new URL(file, root), 'utf8'));
     assert.equal(m.start_url, `./?course=${id}`);
     for (const icon of m.icons) assert.ok(existsSync(new URL(icon.src, root)), icon.src);

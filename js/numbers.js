@@ -14,7 +14,7 @@ export function generateNumber(levels, levelId, random = Math.random) {
 /** Compare typed digits with the answer, ignoring spaces, thousands dots, "€" and "euros". */
 export function numberAnswerMatches(input, answer) {
   const clean = (s) => {
-    let x = String(s).toLowerCase().replace(/\s|€|euros?/g, '');
+    let x = String(s).toLowerCase().replace(/\s|€|euros?|zł(otych|ote|oty)?/g, '');
     if (/^\d+\.\d{1,2}$/.test(x)) x = x.replace('.', ','); // 12.50 → 12,50
     x = x.replace(/\./g, ''); // 1.500 → 1500
     x = x.replace(/,(\d)$/, (_, d) => `,${d}0`); // 12,5 → 12,50

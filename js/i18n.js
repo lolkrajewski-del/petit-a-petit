@@ -132,6 +132,7 @@ const EN = {
   'v.practiseAgain': 'Practise again',
   'v.inReviews': 'in reviews',
   'v.aux': 'auxiliary',
+  'v.pf': 'perfective',
 
   'p.title': 'Practice',
   'p.sounds': 'Pronunciation',
@@ -367,6 +368,7 @@ const PL = {
   'v.practiseAgain': 'Ćwicz ponownie',
   'v.inReviews': 'w powtórkach',
   'v.aux': 'posiłkowy',
+  'v.pf': 'dokonany',
 
   'p.title': 'Ćwiczenia',
   'p.sounds': 'Wymowa',
@@ -473,7 +475,11 @@ const PL = {
 
 export const DICT = { en: EN, pl: PL };
 
-export const lang = () => (settings().uiLang === 'pl' ? 'pl' : 'en');
+// A course with one interface language (Italian: Polish; Polish for Greeks: English) always uses it.
+export const lang = () => {
+  if (courseLangs.length === 1) return courseLangs[0];
+  return settings().uiLang === 'pl' ? 'pl' : 'en';
+};
 
 /** Interface text. The course may override strings that name its language. */
 export function t(key, vars = {}) {
@@ -490,11 +496,13 @@ export function tr(obj) {
 
 // Course-specific texts (set when a course is activated).
 let courseUI = { en: {}, pl: {} };
+let courseLangs = ['en', 'pl'];
 export let PRAISE = [];
 export let TIPS = [];
 
 export function setCourseText(course) {
   courseUI = { en: {}, pl: {}, ...(course.ui ?? {}) };
+  courseLangs = course.uiLangs ?? ['en', 'pl'];
   PRAISE = course.PRAISE;
   TIPS = course.TIPS;
 }

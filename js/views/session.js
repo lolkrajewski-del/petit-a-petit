@@ -205,7 +205,7 @@ export function renderSession(root, params = {}) {
       lastType = item.kind === 'conj' || item.exType === 'type' ? 'produce' : item.exType === 'cloze' ? 'cloze' : 'choose';
       return item.kind === 'grammar' ? grammarExercise(item, done) : conjExercise(item, done);
     }
-    const type = pickExercise(item, card, { audio: audioOK(), last: lastType, swap: COURSE.articles?.swap });
+    const type = pickExercise(item, card, { audio: audioOK(), last: lastType, swap: COURSE.articles?.swap, demo: COURSE.articles?.demo });
     lastType = type;
     ({ recog, listen: listenEx, choose, produce, cloze, dictation, build, gender, hear })[type](item, done);
   }
@@ -255,7 +255,8 @@ export function renderSession(root, params = {}) {
       options: opts.map((o) => ({ main: o.fr, fr: true })),
       correct: opts.indexOf(item),
       onAnswer: (ok) => {
-        speak(item.fr);
+        // Polish: say "ta kawa", so the gender word is heard with the noun.
+        speak(COURSE.articles?.demo ? `${q.article} ${q.rest}` : item.fr);
         feedback(item, { ok, rating: ok ? 3 : 1, mc: true }, done);
       },
     });
@@ -282,7 +283,7 @@ export function renderSession(root, params = {}) {
         t('s.typeFr'),
         h('div', { class: 'big-emoji' }, item.emoji),
         meaningEl(item, 'large'),
-        isNoun(item) ? h('div', { class: 'sublabel' }, t('s.withArticle')) : posTag(item),
+        isNoun(item) && !COURSE.articles?.demo ? h('div', { class: 'sublabel' }, t('s.withArticle')) : posTag(item),
       ),
       ans.el,
       dontKnow(() => {
@@ -401,13 +402,14 @@ export function renderSession(root, params = {}) {
 
   // noun without its article: which one?
   function gender(item, done) {
-    const q = genderQuiz(item, COURSE.articles?.swap);
-    const opts = shuffle([q.article, q.other]);
+    const q = genderQuiz(item, COURSE.articles?.swap, COURSE.articles?.demo);
+    const opts = shuffle(q.options ?? [q.article, q.other]);
     const mc = multipleChoice({
       options: opts.map((o) => ({ main: o, fr: true })),
       correct: opts.indexOf(q.article),
       onAnswer: (ok) => {
-        speak(item.fr);
+        // Polish: say "ta kawa", so the gender word is heard with the noun.
+        speak(COURSE.articles?.demo ? `${q.article} ${q.rest}` : item.fr);
         feedback(item, { ok, rating: ok ? 3 : 1, mc: true }, done);
       },
     });
@@ -766,7 +768,7 @@ function distractors(item, n = 3) {
 
 function hintFor(item) {
   const words = item.fr.split(' / ')[0].split(' ');
-  if (isNoun(item) && words.length > 1) return `${t('s.hintStarts')} “${words[0]} ${words[1][0]}…”`;
+  if (isNoun(item) && !COURSE.articles?.demo && words.length > 1) return `${t('s.hintStarts')} “${words[0]} ${words[1][0]}…”`;
   return `${t('s.hintStarts')} “${item.fr[0]}…”`;
 }
 

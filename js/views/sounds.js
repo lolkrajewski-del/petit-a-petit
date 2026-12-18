@@ -2,7 +2,7 @@
 // Training: many words, several voices, immediate feedback) and a speaking check.
 import { h, clear, shuffle, sample, pageHeader, wireSayables, sayIt, progressBar, multipleChoice } from '../ui.js';
 import { t, tr, PRAISE } from '../i18n.js';
-import { SOUNDS, LANG } from '../content.js';
+import { SOUNDS, LANG, COURSE } from '../content.js';
 import { getState, save, settings } from '../store.js';
 import { speak, canSpeak, targetVoices, canListen, stopSpeaking } from '../speech.js';
 import { setKeyHandler } from '../router.js';
@@ -57,7 +57,7 @@ export function renderSound(root, { id }) {
   root.append(
     pageHeader(`${lesson.emoji} ${tr(lesson.title)}`, { back: '#/sounds' }),
     noVoiceWarning(),
-    h('div', { class: 'callout pl' }, '🇵🇱 ', lesson.pl),
+    h('div', { class: 'callout pl' }, `${COURSE.nativeFlag ?? '🇵🇱'} `, lesson.pl),
     body,
     h('h3', { class: 'section-title' }, '🔊 ', t('snd.examples')),
     h(

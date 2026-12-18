@@ -139,7 +139,7 @@ function renderOnboarding(root) {
         wrap.append(
           h('div', { class: 'label' }, t('ob.trans')),
           segmented(
-            COURSE.transLangs.map((l) => [l, l === 'both' ? t('ob.both') : LANG_NAMES[l]]),
+            COURSE.transLangs.map((l) => [l, l === 'both' ? t('ob.both') : langName(l)]),
             st.transLang,
             (v) => {
               updateSettings({ transLang: v });
@@ -202,6 +202,9 @@ function renderOnboarding(root) {
 }
 
 export const LANG_NAMES = { en: 'English', pl: 'Polski' };
+
+/** "pl" is the learner's own language: Polish, or what the course names (Ελληνικά). */
+export const langName = (l) => (l === 'pl' ? COURSE.nativeName ?? LANG_NAMES.pl : LANG_NAMES[l]);
 
 export function segmented(options, value, onChange, cls = '') {
   return h(

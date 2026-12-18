@@ -96,6 +96,7 @@ function buildLookup() {
       }
     }
     add(verb.pp, entry);
+    add(verb.pfInf, entry);
   }
   // Last, words that only appear inside a phrase ("γεια" in "γεια σου"), if nothing else claimed them.
   for (const v of VOCAB) {

@@ -3,7 +3,7 @@ import { h, clear, pageHeader, toast } from '../ui.js';
 import { t } from '../i18n.js';
 import { settings, updateSettings, exportData, importData, resetAll } from '../store.js';
 import { speak, targetVoices, canListen, canSpeak, voicesReady } from '../speech.js';
-import { segmented, LANG_NAMES } from './home.js';
+import { segmented, LANG_NAMES, langName } from './home.js';
 import { COURSE } from '../content.js';
 import { COURSES, switchCourse } from '../course.js';
 import { tr } from '../i18n.js';
@@ -105,7 +105,7 @@ export function renderSettings(root) {
       COURSE.transLangs.length < 2 ? null : field(
         t('set.trans'),
         segmented(
-          COURSE.transLangs.map((l) => [l, l === 'both' ? t('ob.both') : LANG_NAMES[l]]),
+          COURSE.transLangs.map((l) => [l, l === 'both' ? t('ob.both') : langName(l)]),
           st.transLang,
           (v) => set({ transLang: v }, true),
         ),
