@@ -23,6 +23,29 @@ test('Italian tenses', () => {
   assert.equal(table(V(it, 'andare'), 'pc'), 'sono andato/a, sei andato/a, è andato/a, siamo andati/e, siete andati/e, sono andati/e');
 });
 
+test('Italian B1 tenses', () => {
+  assert.equal(table(V(it, 'parlare'), 'cond'), 'parlerei, parleresti, parlerebbe, parleremmo, parlereste, parlerebbero');
+  assert.equal(table(V(it, 'volere'), 'cond'), 'vorrei, vorresti, vorrebbe, vorremmo, vorreste, vorrebbero');
+  assert.equal(table(V(it, 'parlare'), 'cong'), 'parli, parli, parli, parliamo, parliate, parlino');
+  assert.equal(table(V(it, 'prendere'), 'cong'), 'prenda, prenda, prenda, prendiamo, prendiate, prendano');
+  assert.equal(table(V(it, 'capire'), 'cong'), 'capisca, capisca, capisca, capiamo, capiate, capiscano');
+  assert.equal(table(V(it, 'cercare'), 'cong'), 'cerchi, cerchi, cerchi, cerchiamo, cerchiate, cerchino');
+  assert.equal(table(V(it, 'essere'), 'cong'), 'sia, sia, sia, siamo, siate, siano');
+  assert.equal(table(V(it, 'andare'), 'cong'), 'vada, vada, vada, andiamo, andiate, vadano');
+  assert.equal(table(V(it, 'dovere'), 'cong'), 'debba, debba, debba, dobbiamo, dobbiate, debbano');
+  assert.equal(table(V(it, 'avere'), 'cimp'), 'avessi, avessi, avesse, avessimo, aveste, avessero');
+  assert.equal(table(V(it, 'essere'), 'cimp'), 'fossi, fossi, fosse, fossimo, foste, fossero');
+  assert.equal(table(V(it, 'fare'), 'cimp'), 'facessi, facessi, facesse, facessimo, faceste, facessero');
+  assert.equal(table(V(it, 'mangiare'), 'trap'), 'avevo mangiato, avevi mangiato, aveva mangiato, avevamo mangiato, avevate mangiato, avevano mangiato');
+  assert.equal(table(V(it, 'andare'), 'trap'), 'ero andato/a, eri andato/a, era andato/a, eravamo andati/e, eravate andati/e, erano andati/e');
+  // The congiuntivo is drilled after "che", which may be typed or left out.
+  const x = it.conj(V(it, 'essere'), 'cong', 1);
+  assert.equal(x.cue, 'che tu');
+  assert.deepEqual(x.accept, ['sia', 'tu sia', 'che sia', 'che tu sia']);
+  assert.equal(it.conj(V(it, 'avere'), 'cimp', 0).full, 'se io avessi');
+  assert.equal(it.conj(V(it, 'avere'), 'pres', 0).cue, undefined);
+});
+
 test('Italian exercises accept both genders, with or without the pronoun', () => {
   const x = it.conj(V(it, 'andare'), 'pc', 0);
   assert.deepEqual(x.accept, ['sono andato', 'sono andata', 'io sono andato', 'io sono andata']);

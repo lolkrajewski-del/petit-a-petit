@@ -24,6 +24,74 @@ const TIPS = [
   { pl: 'Ustaw w Ustawieniach „Różne głosy”: słuchanie wielu osób szybciej trenuje ucho.' },
 ];
 
+// Small words shown when tapped in a story. Words with two everyday readings get both here,
+// so that "legge" (czyta) isn't explained only as "la legge" (prawo). Accents are ignored in lookups.
+const GLOSSARY = {
+  il: 'rodzajnik męski („ten”)',
+  lo: 'rodzajnik męski; go, to',
+  la: 'rodzajnik żeński („ta”); ją',
+  i: 'rodzajnik, liczba mnoga („ci, te”)',
+  gli: 'rodzajnik, liczba mnoga („ci, te”); jemu, im',
+  le: 'rodzajnik, liczba mnoga („te”); jej, pani; je',
+  un: 'jakiś; jeden',
+  una: 'jakaś; jedna',
+  uno: 'jakiś; jeden',
+  "c'è": 'jest (gdzieś)',
+  "dov'è": 'gdzie jest',
+  al: 'do, w (a + il)',
+  alla: 'do, w (a + la)',
+  alle: 'do; o godzinie (a + le)',
+  ai: 'do, w (a + i)',
+  del: 'dopełniacz: czyj, czego (di + il)',
+  della: 'dopełniacz: czyj, czego (di + la)',
+  dei: 'dopełniacz; kilka (di + i)',
+  delle: 'dopełniacz; kilka (di + le)',
+  dal: 'od, z, u (da + il)',
+  dalla: 'od, z, u (da + la)',
+  nel: 'w (in + il)',
+  nella: 'w (in + la)',
+  sul: 'na (su + il)',
+  sulla: 'na (su + la)',
+  sui: 'na (su + i)',
+  mi: 'mnie, mi; się (ja)',
+  ti: 'ciebie, ci; się (ty)',
+  si: 'się; tak (sì, z akcentem)',
+  ci: 'nas, nam; tam; o tym',
+  vi: 'was, wam',
+  ne: 'tego, z tego; o tym',
+  me: 'mnie',
+  te: 'ciebie, tobie',
+  che: 'że; który; co',
+  chi: 'kto; kogo',
+  e: 'i (e); jest (è, z akcentem)',
+  se: 'jeśli, gdyby; czy',
+  ad: 'do, w (a przed samogłoską)',
+  mio: 'mój',
+  mia: 'moja',
+  miei: 'moi, moje',
+  tuo: 'twój',
+  tua: 'twoja',
+  suo: 'jego, jej; pana, pani',
+  sua: 'jego, jej; pana, pani',
+  nostro: 'nasz',
+  questo: 'ten; to',
+  questa: 'ta',
+  quello: 'tamten; to',
+  quella: 'tamta',
+  più: 'bardziej; więcej',
+  poi: 'potem',
+  solo: 'tylko; sam',
+  tutto: 'wszystko; cały',
+  tutta: 'cała',
+  tutti: 'wszyscy; wszystkie',
+  tutte: 'wszystkie',
+  fa: 'robi (fare); temu',
+  sei: 'jesteś (essere); sześć',
+  legge: 'czytać: czyta (leggere); la legge = prawo',
+  chiamo: 'nazywać się (chiamarsi: mi chiamo); dzwonić, wołać (chiamare)',
+  Marco: 'imię: Marek',
+};
+
 // Interface text that names the language. Everything else comes from the shared Polish dictionary.
 const UI_PL = {
   'home.coverage': 'codziennego włoskiego',
@@ -105,6 +173,7 @@ export default {
   // Word lookup while reading: elided articles and prepositions, and other endings to try.
   elision: /^(l|un|dell|all|dall|nell|sull|quest|quell|c|d|m|t|s|v|anch|com|dov|qualcos|sant)'/,
   baseForms: (w) => {
+    if (w.length < 3) return []; // "ma" and "a" are words of their own, not forms of "me" or "e"
     const out = [];
     const stem = w.slice(0, -1);
     if (/[aeio]$/.test(w)) for (const v of ['o', 'a', 'e']) if (stem + v !== w) out.push(stem + v);
@@ -113,6 +182,7 @@ export default {
     return out;
   },
 
+  glossary: GLOSSARY,
   vocab: { UNITS, FIELDS },
   LESSONS,
   SOUNDS,
