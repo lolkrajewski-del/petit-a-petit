@@ -85,6 +85,7 @@ export function renderSettings(root) {
         ),
         t('set.courseHint'),
       ),
+      field(t('set.level'), h('a', { class: 'btn block', href: '#/placement' }, '🎯 ', t('plc.title')), t('set.levelHint')),
     ),
     h(
       'section',
@@ -110,6 +111,8 @@ export function renderSettings(root) {
           (v) => set({ transLang: v }, true),
         ),
       ),
+      toggle(t('set.quick'), 'quick'),
+      h('p', { class: 'muted small' }, t('set.quickHint')),
       field(
         t('set.newPerDay'),
         segmented(

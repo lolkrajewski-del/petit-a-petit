@@ -24,6 +24,7 @@ export function renderPractice(root) {
     h(
       'div',
       { class: 'stack' },
+      item('#/placement', '🎯', t('plc.title'), t('plc.sub')),
       item('#/sounds', '👄', t('p.sounds'), t('p.soundsSub'), `${soundsDone} / ${SOUNDS.length}`),
       item('#/read', '📖', t('p.read'), t('p.readSub'), `${storiesRead} / ${STORIES.length}`),
       item('#/numbers', '🔢', t('p.numbers'), t('p.numbersSub')),

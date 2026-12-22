@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { numberAnswerMatches, generateNumber } from '../js/numbers.js';
+import { numberAnswerMatches, generateNumber, numberOptions } from '../js/numbers.js';
 import { numberToFrench } from '../data/fr/numbers.js';
 import { numberToItalian } from '../data/it/numbers.js';
 import { numberToSpanish } from '../data/es/numbers.js';
@@ -93,3 +93,18 @@ for (const id of COURSE_IDS) {
     }
   });
 }
+
+test('number choices: four different ones, the right one included', async () => {
+  const rand = seeded(21);
+  for (const id of COURSE_IDS) {
+    const { NUMBER_LEVELS } = await loadCourse(id);
+    for (const l of NUMBER_LEVELS) {
+      for (let i = 0; i < 100; i++) {
+        const q = generateNumber(NUMBER_LEVELS, l.id, rand);
+        const opts = numberOptions(q, 4, rand);
+        assert.equal(new Set(opts).size, 4, `${id} ${l.id}: ${opts}`);
+        assert.ok(opts.includes(q.show));
+      }
+    }
+  }
+});

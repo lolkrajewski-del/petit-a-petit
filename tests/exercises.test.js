@@ -7,7 +7,7 @@ import { State } from '../js/fsrs.js';
 import { initContent, LESSONS, UNIT_LIST, lessonExerciseIds } from '../js/content.js';
 import { load, getState } from '../js/store.js';
 import { markKnown, lessonForSession } from '../js/srs.js';
-import { sentenceTiles, genderQuiz, pickExercise, stageOf, buildQueue, breakIndex, answersIn, WEIGHTS } from '../js/exercises.js';
+import { sentenceTiles, genderQuiz, pickExercise, stageOf, buildQueue, breakIndex, answersIn, WEIGHTS, QUICK_WEIGHTS } from '../js/exercises.js';
 
 const courses = Object.fromEntries(await Promise.all(COURSE_IDS.map(async (id) => [id, await loadCourse(id)])));
 const vocabOf = (id) => parseVocab(courses[id].vocab.UNITS, courses[id].vocab.FIELDS);
@@ -129,6 +129,21 @@ test('known words are mostly typed, but not only typed', () => {
       if (TYPING.includes(last)) typed++;
     }
     assert.ok(typed / 2000 > 0.4 && typed / 2000 < 0.7, `${stage}: ${typed / 20}% typed`);
+  }
+});
+
+test('quick mode never asks for typing, and known words are mostly said aloud or put in context', () => {
+  const swap = courses.it.articles.swap;
+  const noun = { type: 'f', fr: 'la casa', ex: { plain: 'La casa è molto grande.', target: 'casa' } };
+  const rand = seeded(13);
+  for (const [stage, c] of Object.entries(STAGES)) {
+    let spoken = 0;
+    for (let i = 0; i < 1000; i++) {
+      const type = pickExercise(noun, c, { audio: i % 2 === 0, swap, quick: true, rand });
+      assert.ok(type in QUICK_WEIGHTS[stage] && ![...TYPING, 'build'].includes(type), `${stage}: ${type}`);
+      if (type === 'say' || type === 'saySentence') spoken++;
+    }
+    if (stage !== 'first') assert.ok(spoken > 300, `${stage}: ${spoken / 10}% spoken`);
   }
 });
 

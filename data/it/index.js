@@ -5,7 +5,7 @@ import { LESSONS } from './grammar.js';
 import { SOUNDS } from './sounds.js';
 import { STORIES } from './stories.js';
 import { VERBS, TENSES, PERSONS, conj } from './verbs.js';
-import { NUMBER_LEVELS } from './numbers.js';
+import { NUMBER_LEVELS, numberToItalian } from './numbers.js';
 
 const PRAISE = ['Perfetto!', 'Brava!', 'Ottimo!', 'Esatto!', 'Benissimo!', 'Giusto!', 'Fantastico!', 'Bravissima!'];
 
@@ -49,7 +49,7 @@ const UI_PL = {
 
 // The "Why this works" page: the same research, with Italian examples in place of French ones.
 const SCIENCE_PL = {
-  '✍️': 'Wydobywanie odpowiedzi z pamięci wzmacnia ją dużo bardziej niż ponowne czytanie. W klasycznym badaniu studenci sprawdzani ze słówek obcego języka pamiętali po tygodniu około 80%, a ci, którzy tylko je powtarzali czytając — około 35%. Dlatego prawie wszystko tutaj wymaga samodzielnej odpowiedzi, a pisanie po włosku pojawia się coraz częściej, im lepiej znasz słowo.',
+  '✍️': 'Wydobywanie odpowiedzi z pamięci wzmacnia ją dużo bardziej niż ponowne czytanie. W klasycznym badaniu studenci sprawdzani ze słówek obcego języka pamiętali po tygodniu około 80%, a ci, którzy tylko je powtarzali czytając — około 35%. Dlatego prawie wszystko tutaj wymaga samodzielnej odpowiedzi, a im lepiej znasz słowo, tym częściej mówisz je po włosku z pamięci, zamiast wybierać z listy.',
   '📊': 'Niewielka liczba słów wykonuje większość pracy: mniej więcej 1000 najczęstszych rodzin wyrazów to około 80% codziennej mowy. Kurs zaczyna od nich i od gotowych zwrotów („vorrei”, „c’è”, „mi piace”), dzięki którym szybko brzmisz płynnie.',
   '🇵🇱': 'Słowa podobne w różnych językach (wyrazy pokrewne) przyswaja się szybciej i wolniej zapomina — ale uczący się często ich nie zauważają, dopóki ktoś ich nie wskaże. Notatki podkreślają wyrazy pokrewne (-zione = -cja, -ica = -yka), słowa, które polski wziął z włoskiego (pomidor, kalafior, makaron, konto, kasa, opera), fałszywych przyjaciół (camera ≠ kamera, cena ≠ cena, parenti ≠ rodzice) oraz gramatykę działającą jak polska: rodzaj w czasie przeszłym (sono andata = poszłam), aspekt (imperfetto ≈ niedokonany), podwójne przeczenie, „mi piace” jak „podoba mi się”, czasowniki z „się” i pomijanie zaimków.',
   '👂': 'Dorośli mogą nauczyć się słyszeć nowe różnice dźwięków (jak włoskie nono i nonno) dzięki krótkim ćwiczeniom rozpoznawania z wieloma słowami i głosami. Poprawia to nie tylko słuch, ale też wymowę. Tak działają ćwiczenia wymowy, a wyjaśnienia opierają się na polskich dźwiękach (ce = cze, gi = dżi, gn = ń, sci = szi).',
@@ -87,7 +87,8 @@ export default {
   storageKey: 'petit-a-petit.it.v1',
   uiLangs: ['pl'],
   transLangs: ['pl'],
-  defaults: { uiLang: 'pl', transLang: 'pl' },
+  // The learner wants fast, spoken practice: no typing unless she turns it on in Settings.
+  defaults: { uiLang: 'pl', transLang: 'pl', quick: true },
 
   // Answer checking: articles, and which ones show gender (l', le… are left out of the
   // map where they don't, or don't uniquely, mark gender).
@@ -121,6 +122,7 @@ export default {
   PERSONS,
   conj,
   NUMBER_LEVELS,
+  numberWords: (n) => (n < 1e6 ? numberToItalian(n) : String(n)),
   PRAISE,
   TIPS,
   ui: { pl: UI_PL },

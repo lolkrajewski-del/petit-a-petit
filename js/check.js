@@ -167,6 +167,21 @@ export function verdictRating(verdict) {
   }
 }
 
+const wordsOf = (s) => stripAccents(normalize(s)).split(' ').filter(Boolean);
+
+/** Share of the expected words found in the best transcript, and which ones. */
+export function wordMatch(expected, transcripts) {
+  const exp = wordsOf(expected);
+  let best = { ratio: 0, hits: exp.map(() => false) };
+  for (const tr of transcripts) {
+    const got = new Set(wordsOf(tr));
+    const hits = exp.map((w) => got.has(w));
+    const ratio = exp.length ? hits.filter(Boolean).length / exp.length : 0;
+    if (ratio > best.ratio) best = { ratio, hits };
+  }
+  return best;
+}
+
 /** Loose match used for speech recognition (ignores accents, articles, punctuation). */
 export function speechMatches(transcripts, expectedDisplay) {
   const accepted = expandAnswers(expectedDisplay).map((a) => stripAccents(stripArticle(a)));

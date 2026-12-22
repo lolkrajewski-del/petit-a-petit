@@ -4,6 +4,7 @@ import { settings, updateSettings, streak, getState } from '../store.js';
 import { counts, vocabStats, coverage, upcomingNew, forecast, suggestedLesson, suggestedStory } from '../srs.js';
 import { COURSE } from '../content.js';
 import { SOUNDS } from '../content.js';
+import { suggestPlacement } from '../placement.js';
 import { navigate } from '../router.js';
 import { courseLevels, levelStatus, takeNewlyReached } from '../levels.js';
 import { levelCard, levelUpCard } from './levels.js';
@@ -40,7 +41,7 @@ export function renderHome(root) {
 
   // Today's session
   if (c.due + c.newLeft > 0) {
-    const minutes = Math.max(1, Math.ceil((c.due * 8 + c.newLeft * 45) / 60));
+    const minutes = Math.max(1, Math.ceil((settings().quick ? c.due * 5 + c.newLeft * 30 : c.due * 8 + c.newLeft * 45) / 60));
     root.append(
       h(
         'section',
@@ -71,6 +72,7 @@ export function renderHome(root) {
   }
 
   if (lv) root.append(levelCard(lv));
+  if (suggestPlacement()) root.append(link('#/placement', '🎯', t('plc.cardTitle'), t('plc.cardSub')));
 
   // Progress snapshot
   const cov = coverage(vs.known);
@@ -173,6 +175,7 @@ function renderOnboarding(root) {
         h('h1', {}, t('ob.how')),
         h('ul', { class: 'how' }, ['ob.how1', 'ob.how2', 'ob.how3', 'ob.how4'].map((k) => h('li', {}, t(k)))),
         h('p', { class: 'muted' }, t('ob.known')),
+        h('a', { class: 'btn block', href: '#/placement' }, '🎯 ', t('plc.title')),
       );
     }
     const last = step === 2;

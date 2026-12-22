@@ -1,10 +1,10 @@
-// Number listening drills: hear a number, type the digits.
+// Number listening drills: hear a number, type the digits (or choose them, in quick mode).
 import { LANG } from '../content.js';
-import { h, clear, sample, pageHeader, progressBar } from '../ui.js';
+import { h, clear, sample, pageHeader, progressBar, multipleChoice } from '../ui.js';
 import { t, tr, PRAISE } from '../i18n.js';
-import { generateNumber, numberAnswerMatches } from '../numbers.js';
+import { generateNumber, numberAnswerMatches, numberOptions } from '../numbers.js';
 import { NUMBER_LEVELS } from '../content.js';
-import { getState, save } from '../store.js';
+import { getState, save, settings } from '../store.js';
 import { speak, stopSpeaking } from '../speech.js';
 import { setKeyHandler } from '../router.js';
 import { noVoiceWarning } from './sounds.js';
@@ -68,9 +68,11 @@ export function renderNumberDrill(root, { level }) {
 
     function check() {
       if (answered || !input.value.trim()) return;
+      grade(numberAnswerMatches(input.value, q.answer));
+    }
+    function grade(right) {
       answered = true;
       round++;
-      const right = numberAnswerMatches(input.value, q.answer);
       if (right) ok++;
       input.disabled = true;
       checkBtn.disabled = true;
@@ -79,6 +81,10 @@ export function renderNumberDrill(root, { level }) {
         h('div', {}, right ? `✅ ${sample(PRAISE)}` : `❌ ${q.show}`),
         h('div', { class: 'words', lang: LANG }, `${t('num.words')}: `, h('b', {}, q.say)),
       );
+      if (quick && right) {
+        setTimeout(() => fb.isConnected && nextRound(), 1300);
+        return;
+      }
       cont.hidden = false;
       setTimeout(() => setKeyHandler((e) => e.key === 'Enter' && nextRound()), 50);
     }
@@ -90,16 +96,20 @@ export function renderNumberDrill(root, { level }) {
       }
     });
 
+    const quick = settings().quick;
+    const opts = quick ? numberOptions(q) : [];
+    const mc = quick ? multipleChoice({ options: opts.map((o) => ({ main: o })), correct: opts.indexOf(q.show), onAnswer: grade }) : null;
+
     root.append(
       h('div', { class: 'session-header' }, h('a', { class: 'btn ghost small', href: '#/numbers' }, '✕'), progressBar(round / ROUNDS), h('span', { class: 'counter' }, `${round + 1} / ${ROUNDS}`)),
-      h('div', { class: 'prompt' }, h('div', { class: 'label' }, t('num.type')), h('p', { class: 'sublabel' }, tr(lvl))),
+      h('div', { class: 'prompt' }, h('div', { class: 'label' }, quick ? t('num.choose') : t('num.type')), h('p', { class: 'sublabel' }, tr(lvl))),
       h(
         'div',
         { class: 'big-listen' },
         h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => play() }, '🔊'),
         h('button', { class: 'btn ghost small', type: 'button', onclick: () => play(true) }, '🐢 ', t('s.slow')),
       ),
-      h('div', { class: 'row gap' }, input, checkBtn),
+      quick ? mc.el : h('div', { class: 'row gap' }, input, checkBtn),
       fb,
       cont,
     );
@@ -107,10 +117,10 @@ export function renderNumberDrill(root, { level }) {
       if (e.key === ' ') {
         e.preventDefault();
         play();
-      }
+      } else if (mc && Number(e.key) >= 1) mc.choose(Number(e.key) - 1);
     });
     setTimeout(() => {
-      input.focus({ preventScroll: true });
+      if (!quick) input.focus({ preventScroll: true });
       play();
     }, 250);
   };

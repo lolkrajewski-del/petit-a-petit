@@ -70,8 +70,11 @@ export function lessonForSession() {
 
 export function suggestedStory() {
   const cur = currentUnitIndex();
-  const read = getState().stories;
-  return STORIES.find((s) => !read[s.id]?.read && unitIndex(s.after) <= cur) ?? null;
+  const { stories: read, placement } = getState();
+  const open = STORIES.filter((s) => !read[s.id]?.read && unitIndex(s.after) <= cur);
+  // After the placement test, start with stories near the learner's level, not the very first ones.
+  const from = (placement?.unit ?? 0) - 2;
+  return open.find((s) => unitIndex(s.after) >= from) ?? open[open.length - 1] ?? null;
 }
 
 export function newQuotaLeft() {
@@ -97,13 +100,28 @@ export function grade(id, rating, { ms = 0, now = Date.now() } = {}) {
   return after;
 }
 
-/** Mark items as already known: scheduled as if answered "Easy", to be confirmed later. */
-export function markKnown(ids, now = Date.now()) {
+/**
+ * Mark items as already known: scheduled as if answered "Easy", to be confirmed later.
+ * `spread` (many items at once, after the placement test) shares the checks out over about
+ * four weeks from the day after tomorrow, in the order given, instead of all on one day.
+ * `refresh`: also clear items already met that are overdue or stuck in learning, for someone
+ * coming back after a long break who knows them by now. Items not due yet keep their schedule.
+ */
+export function markKnown(ids, now = Date.now(), { spread = false, refresh = false } = {}) {
   const st = getState();
-  for (const id of ids) {
-    if (st.cards[id]) continue;
-    st.cards[id] = review(createCard(id), Rating.Easy, now, fsrsOpts());
-  }
+  const stale = (c) => refresh && (c.state !== State.Review || c.due <= now);
+  const fresh = ids.filter((id) => !st.cards[id] || stale(st.cards[id]));
+  const perDay = Math.max(8, Math.ceil(fresh.length / 26));
+  fresh.forEach((id, i) => {
+    const old = st.cards[id];
+    const card = review(createCard(id), Rating.Easy, now, fsrsOpts());
+    if (old) Object.assign(card, { reps: old.reps, lapses: old.lapses, s: Math.max(card.s, old.s) });
+    if (spread) {
+      card.ivl = 2 + Math.floor(i / perDay);
+      card.due = dayStart(now) + card.ivl * DAY;
+    }
+    st.cards[id] = card;
+  });
   save(true);
 }
 

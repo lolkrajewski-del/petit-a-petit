@@ -41,6 +41,15 @@ export const WEIGHTS = {
   mature: { produce: 25, cloze: 20, dictation: 15, build: 15, hear: 10, gender: 10, listen: 5 },
 };
 
+// Quick mode: nothing is typed. Producing still dominates, but aloud (say, saySentence); the rest is choosing.
+export const QUICK_WEIGHTS = {
+  first: { choose: 35, listen: 30, say: 25, recog: 10 },
+  learning: { say: 40, gap: 30, hear: 15, listen: 15 },
+  relearning: { say: 40, gap: 35, choose: 25 },
+  young: { say: 35, gap: 25, hear: 15, gender: 10, listen: 10, saySentence: 5 },
+  mature: { say: 25, saySentence: 25, gap: 20, hear: 20, gender: 10 },
+};
+
 export function stageOf(card) {
   if (!card || card.state === State.New) return 'new';
   if (card.state === State.Learning) return card.step === 0 ? 'first' : 'learning';
@@ -52,7 +61,7 @@ export function stageOf(card) {
  * Exercise for a word. `last` (the previous exercise type) is avoided when anything else fits,
  * so the same kind of question doesn't come twice in a row.
  */
-export function pickExercise(item, card, { audio = false, last = null, swap = null, demo = null, rand = Math.random } = {}) {
+export function pickExercise(item, card, { audio = false, last = null, swap = null, demo = null, quick = false, rand = Math.random } = {}) {
   const stage = stageOf(card);
   if (stage === 'new') return 'recog';
   const can = {
@@ -65,11 +74,14 @@ export function pickExercise(item, card, { audio = false, last = null, swap = nu
     build: !!sentenceTiles(item.ex?.plain),
     hear: audio && !!item.ex?.plain,
     gender: !!genderQuiz(item, swap, demo),
+    say: true,
+    gap: !!item.ex?.target,
+    saySentence: !!sentenceTiles(item.ex?.plain),
   };
-  let options = Object.entries(WEIGHTS[stage]).filter(([type]) => can[type]);
+  let options = Object.entries((quick ? QUICK_WEIGHTS : WEIGHTS)[stage]).filter(([type]) => can[type]);
   const fresh = options.filter(([type]) => type !== last);
   if (fresh.length) options = fresh;
-  if (!options.length) return 'produce';
+  if (!options.length) return quick ? 'say' : 'produce';
   let r = rand() * options.reduce((sum, [, w]) => sum + w, 0);
   for (const [type, w] of options) {
     r -= w;

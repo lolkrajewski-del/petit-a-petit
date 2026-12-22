@@ -45,6 +45,11 @@ Each design choice comes from well-replicated research; the app's *Why this work
 | Comprehensible input | Graded stories built from course words | Krashen, 1985 |
 | Habit formation | A small daily goal, a streak, and short tips on how to study | Lally et al., 2010 |
 
+## Placement test and quick mode
+
+- **Placement test** (home screen, Practice and Settings): up to 24 adaptive multiple-choice questions on words, listening and grammar, then a suggested starting unit the learner can change. Earlier units count as known and come back for spread-out checks; overdue words below the new level are cleared, and existing progress is kept. It can be retaken at any time, for example after a long break.
+- **Quick mode** (Settings; on by default in the Italian course): no typing. Answers are said aloud, checked by the microphone or by the learner, or chosen from look-alike options, and right answers move on by themselves.
+
 ## Using it
 
 Open the site, choose a course, and add it to the home screen:

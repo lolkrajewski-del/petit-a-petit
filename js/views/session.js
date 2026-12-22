@@ -1,15 +1,17 @@
 // The daily study session: new words are introduced in small groups, then everything
 // is practised with varied exercises that get harder as the memory gets stronger
 // (match and choose → listen → put the sentence together → type → fill the gap → dictation).
+// In quick mode nothing is typed: answers are said aloud or chosen, and the session moves on by itself.
 // Once a unit is finished, its grammar lesson joins the session and its exercises are mixed in.
-import { h, clear, shuffle, sample, speakBtn, frWord, genderTag, meaning, meaningEl, meaningParts, exampleTranslation, multipleChoice, typedAnswer, sayIt, progressBar, wireSayables } from '../ui.js';
+import { h, clear, shuffle, sample, toast, speakBtn, frWord, genderTag, meaning, meaningEl, meaningParts, exampleTranslation, multipleChoice, typedAnswer, sayIt, progressBar, wireSayables } from '../ui.js';
 import { t, tr, PRAISE } from '../i18n.js';
-import { speak, canSpeak, targetVoices, stopSpeaking } from '../speech.js';
+import { speak, canSpeak, targetVoices, stopSpeaking, canListen, listen } from '../speech.js';
 import { VOCAB, LESSONS, getItem, isNoun, LANG, COURSE, lessonExerciseIds } from '../content.js';
-import { dueCards, upcomingNew, newQuotaLeft, grade, getCard, lessonForSession, suggestedStory } from '../srs.js';
-import { checkAnswer, verdictRating, normalize } from '../check.js';
+import { dueCards, upcomingNew, newQuotaLeft, grade, getCard, markKnown, lessonForSession, suggestedStory } from '../srs.js';
+import { checkAnswer, verdictRating, normalize, speechMatches, wordMatch } from '../check.js';
+import { nearby, distractors, gapOptions } from '../quiz.js';
 import { settings, streak, getState, save, dayKey } from '../store.js';
-import { pickExercise, buildQueue, breakIndex, answersIn, sentenceTiles, genderQuiz } from '../exercises.js';
+import { pickExercise, buildQueue, breakIndex, answersIn, sentenceTiles, genderQuiz, stageOf } from '../exercises.js';
 import { TENSES, PERSONS } from '../content.js';
 import { setKeyHandler, navigate } from '../router.js';
 
@@ -46,6 +48,10 @@ export function renderSession(root, params = {}) {
   const lessonOffer = custom ? null : lessonForSession();
   if (lessonOffer && getState().lessonOffered !== dayKey()) queue.splice(breakIndex(queue), 0, { kind: 'lesson', id: lessonOffer.id });
   let lessonRun = null; // the lesson being practised in this session: { id, answered, correct, seen }
+  const quick = settings().quick;
+  let micOff = !settings().speaking || !canListen(); // also set when the microphone turns out not to work
+  let spoken = Promise.resolve(); // what is being read aloud right now
+  const say = (text) => (spoken = speak(text));
   let lastType = null; // previous exercise type, so the next one differs
   const exitHref = params.backHref ?? '#/';
   const stats = { answered: 0, correct: 0, newLearned: 0, started: Date.now() };
@@ -155,6 +161,7 @@ export function renderSession(root, params = {}) {
         exampleBlock(item),
         item.note ? h('p', { class: 'note' }, '💡 ', item.note) : null,
         h('button', { class: 'btn primary block', type: 'button', onclick: () => next() }, t('s.gotIt')),
+        h('button', { class: 'btn ghost small', type: 'button', onclick: () => skipKnown(item) }, '😎 ', t('s.known')),
       ),
     );
     if (settings().autoplay) speak(item.fr);
@@ -166,6 +173,18 @@ export function renderSession(root, params = {}) {
       }
     });
     void ex;
+  }
+
+  /** A new word already known: skip its questions; it comes back for a check in about two weeks. */
+  function skipKnown(item) {
+    markKnown([item.id]);
+    for (let i = queue.length - 1; i >= 0; i--) {
+      const e = queue[i];
+      if (e.kind === 'match') e.ids = e.ids.filter((id) => id !== item.id);
+      if (e.id === item.id || (e.kind === 'match' && !e.ids.length)) queue.splice(i, 1);
+    }
+    toast(t('s.knownDone'));
+    next();
   }
 
   // ---------- Exercises ----------
@@ -205,9 +224,10 @@ export function renderSession(root, params = {}) {
       lastType = item.kind === 'conj' || item.exType === 'type' ? 'produce' : item.exType === 'cloze' ? 'cloze' : 'choose';
       return item.kind === 'grammar' ? grammarExercise(item, done) : conjExercise(item, done);
     }
-    const type = pickExercise(item, card, { audio: audioOK(), last: lastType, swap: COURSE.articles?.swap, demo: COURSE.articles?.demo });
+    hard = quick && stageOf(card) === 'mature';
+    const type = pickExercise(item, card, { audio: audioOK(), last: lastType, swap: COURSE.articles?.swap, demo: COURSE.articles?.demo, quick });
     lastType = type;
-    ({ recog, listen: listenEx, choose, produce, cloze, dictation, build, gender, hear })[type](item, done);
+    ({ recog, listen: listenEx, choose, produce, cloze, dictation, build, gender, hear, say: sayWord, gap: gapChoice, saySentence })[type](item, done);
   }
 
   function prompt(label, ...content) {
@@ -222,41 +242,43 @@ export function renderSession(root, params = {}) {
     });
   }
 
+  // In quick mode, wrong options for well-known words are look-alikes.
+  let hard = false;
+
   // FR word → meaning
   function recog(item, done) {
-    const opts = shuffle([item, ...distractors(item)]);
+    const opts = shuffle([item, ...distractors(item, 3, { hard })]);
     const mc = multipleChoice({
       options: opts.map(meaningOption),
       correct: opts.indexOf(item),
       onAnswer: (ok) => feedback(item, { ok, rating: ok ? 3 : 1, mc: true }, done),
     });
     stage.append(prompt(t('s.whatMeans'), h('div', { class: 'word-line' }, frWord(item, 'huge'), speakBtn(item.fr))), mc.el);
-    if (settings().autoplay) speak(item.fr);
+    if (settings().autoplay) say(item.fr);
     mcKeys(mc, replayOn(item.fr));
   }
 
   // audio → meaning
   function listenEx(item, done) {
-    const opts = shuffle([item, ...distractors(item)]);
+    const opts = shuffle([item, ...distractors(item, 3, { hard })]);
     const mc = multipleChoice({
       options: opts.map(meaningOption),
       correct: opts.indexOf(item),
       onAnswer: (ok) => feedback(item, { ok, rating: ok ? 3 : 1, mc: true }, done),
     });
     stage.append(prompt(t('s.listenChoose'), bigListen(item.fr)), mc.el);
-    speak(item.fr);
+    say(item.fr);
     mcKeys(mc, replayOn(item.fr));
   }
 
   // meaning → choose FR
   function choose(item, done) {
-    const opts = shuffle([item, ...distractors(item)]);
+    const opts = shuffle([item, ...distractors(item, 3, { hard })]);
     const mc = multipleChoice({
       options: opts.map((o) => ({ main: o.fr, fr: true })),
       correct: opts.indexOf(item),
       onAnswer: (ok) => {
-        // Polish: say "ta kawa", so the gender word is heard with the noun.
-        speak(COURSE.articles?.demo ? `${q.article} ${q.rest}` : item.fr);
+        say(item.fr);
         feedback(item, { ok, rating: ok ? 3 : 1, mc: true }, done);
       },
     });
@@ -409,7 +431,7 @@ export function renderSession(root, params = {}) {
       correct: opts.indexOf(q.article),
       onAnswer: (ok) => {
         // Polish: say "ta kawa", so the gender word is heard with the noun.
-        speak(COURSE.articles?.demo ? `${q.article} ${q.rest}` : item.fr);
+        say(COURSE.articles?.demo ? `${q.article} ${q.rest}` : item.fr);
         feedback(item, { ok, rating: ok ? 3 : 1, mc: true }, done);
       },
     });
@@ -420,6 +442,126 @@ export function renderSession(root, params = {}) {
     mcKeys(mc);
   }
 
+  // sentence with a gap → choose the missing word
+  function gapChoice(item, done) {
+    const ex = item.ex;
+    const opts = gapOptions(item);
+    const mc = multipleChoice({
+      options: opts.map((o) => ({ main: o, fr: true })),
+      correct: opts.indexOf(ex.target),
+      onAnswer: (ok) => {
+        say(ex.plain);
+        feedback(item, { ok, rating: ok ? 3 : 1, mc: true, flash: [ex.plain, exampleTranslation(ex)] }, done);
+      },
+    });
+    stage.append(prompt(t('s.cloze'), h('p', { class: 'sentence', lang: LANG }, gapped(ex.fr)), h('p', { class: 'translation' }, exampleTranslation(ex))), mc.el);
+    mcKeys(mc);
+  }
+
+  // meaning → say the word aloud
+  function sayWord(item, done) {
+    sayAloud({
+      label: t('s.say'),
+      content: [h('div', { class: 'big-emoji' }, item.emoji), meaningEl(item, 'large')],
+      answer: item.fr,
+      matches: (heard) => speechMatches(heard, item.fr),
+      show: () => h('div', { class: 'answer-card' }, h('div', { class: 'word-line' }, frWord(item, 'big'), speakBtn(item.fr), speakBtn(item.fr, { slow: true })), exampleBlock(item)),
+      onRight: () => feedback(item, { ok: true, rating: 3, mc: true }, done),
+      done,
+    });
+  }
+
+  // example sentence, translated → say it aloud
+  function saySentence(item, done) {
+    const ex = item.ex;
+    sayAloud({
+      label: t('s.saySentence'),
+      content: [h('p', { class: 'sentence big' }, exampleTranslation(ex)), h('p', { class: 'sublabel' }, item.emoji)],
+      answer: ex.plain,
+      matches: (heard) => wordMatch(ex.plain, heard).ratio >= 0.8,
+      show: () => h('div', { class: 'answer-card' }, exampleBlock(item)),
+      onRight: () => feedback(item, { ok: true, rating: 3, mc: true, flash: [ex.plain, exampleTranslation(ex)] }, done),
+      done,
+    });
+  }
+
+  /**
+   * Say an answer aloud. The microphone checks it where the browser can; otherwise (or when it
+   * mishears) the learner reveals the answer and says how it went.
+   */
+  function sayAloud({ label, content, answer, matches, show, onRight, done }) {
+    const out = h('p', { class: 'say-result center', role: 'status' });
+    let over = false;
+    const mic = micOff
+      ? null
+      : h('button', { class: 'listen-btn mic-btn', type: 'button', 'aria-label': t('s.tapSpeak'), onclick: () => startMic() }, '🎤');
+    const micLabel = mic ? h('p', { class: 'sublabel' }, t('s.tapSpeak')) : null;
+    const reveal = h('button', { class: `btn block ${mic ? '' : 'primary big'}`, type: 'button', onclick: () => showAnswer() }, '👁️ ', t('s.showAnswer'));
+    async function startMic() {
+      if (over || mic.disabled) return;
+      mic.disabled = true;
+      mic.classList.add('on');
+      out.className = 'say-result center';
+      out.textContent = t('fb.listening');
+      let heard = null;
+      try {
+        // Recognisers write numbers as digits ("2 caffè"): spell them out before comparing.
+        heard = (await listen()).map((x) => (COURSE.numberWords ? x.replace(/\d+/g, (n) => COURSE.numberWords(Number(n))) : x));
+      } catch {
+        micOff = true; // blocked or unsupported (e.g. in some installed apps): don't offer it again
+      }
+      if (over || !stage.isConnected || !mic.isConnected) return;
+      mic.disabled = false;
+      mic.classList.remove('on');
+      if (heard && matches(heard)) {
+        over = true;
+        mic.disabled = reveal.disabled = true;
+        out.textContent = '';
+        say(answer);
+        return onRight();
+      }
+      if (heard) {
+        out.classList.add('meh');
+        out.textContent = heard.length ? `${t('fb.heard')}: “${heard[0]}” — ${t('fb.sayAgain')}` : t('fb.sayAgain');
+        return;
+      }
+      out.textContent = `${t('fb.micError')} ${t('s.sayAnyway')}`;
+      mic.remove();
+      micLabel.remove();
+      reveal.classList.add('primary', 'big');
+    }
+    function showAnswer() {
+      if (over) return;
+      over = true;
+      say(answer);
+      mic?.remove();
+      micLabel?.remove();
+      out.remove();
+      const rate = (rating, emoji, text, cls = '') => h('button', { class: `btn ${cls}`, type: 'button', onclick: () => done(rating) }, h('span', {}, emoji), ' ', text);
+      const panel = h(
+        'div',
+        { class: 'feedback' },
+        show(),
+        h('div', { class: 'label center' }, t('s.howWasIt')),
+        h('div', { class: 'self-grade' }, rate(1, '❌', t('s.didnt')), rate(2, '🟡', t('s.almost')), rate(3, '✅', t('s.knew'), 'primary')),
+      );
+      reveal.replaceWith(panel);
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      setKeyHandler((e) => {
+        if (['1', '2', '3'].includes(e.key)) done(Number(e.key));
+        else if (e.key === 'Enter') done(3);
+      });
+    }
+    stage.append(prompt(`🗣️ ${label}`, ...content), h('div', { class: 'big-listen' }, mic, micLabel, out), reveal);
+    setKeyHandler((e) => {
+      if (e.key === 'Enter') showAnswer();
+      else if (e.key === ' ' && mic) {
+        e.preventDefault();
+        startMic();
+      }
+    });
+  }
+
   // example sentence, heard → what it means
   function hear(item, done) {
     const ex = item.ex;
@@ -428,10 +570,10 @@ export function renderSession(root, params = {}) {
     const mc = multipleChoice({
       options: opts.map((o) => meaningParts(o.ex)),
       correct: opts.indexOf(item),
-      onAnswer: (ok) => feedback(item, { ok, rating: ok ? 3 : 1, mc: true }, done),
+      onAnswer: (ok) => feedback(item, { ok, rating: ok ? 3 : 1, mc: true, flash: [ex.plain, exampleTranslation(ex)] }, done),
     });
     stage.append(prompt(t('s.hear'), bigListen(ex.plain)), mc.el);
-    speak(ex.plain);
+    say(ex.plain);
     mcKeys(mc, replayOn(ex.plain));
   }
 
@@ -509,6 +651,7 @@ export function renderSession(root, params = {}) {
         items.forEach((i) => record(i, missed.has(i.id) ? 1 : 3, ms));
         next();
       };
+      if (quick && !again.length) return stage.isConnected && go();
       const panel = h(
         'div',
         { class: `feedback ${again.length ? 'almost' : 'ok'}` },
@@ -588,12 +731,50 @@ export function renderSession(root, params = {}) {
         options: opts.map((o) => ({ main: o, fr: true })),
         correct: opts.indexOf(item.answer),
         onAnswer: (ok) => {
-          if (filled) speak(filled.replace(/\(.*?\)/g, ''));
+          if (filled) say(filled.replace(/\(.*?\)/g, ''));
           grammarFeedback(item, { ok, rating: ok ? 3 : 1, mc: true, answer: filled ?? item.answer }, done);
         },
       });
       stage.append(prompt(t('s.choose'), lessonTag, h('p', { class: 'sentence', lang: LANG }, item.q)), mc.el);
       mcKeys(mc);
+    } else if (item.exType === 'cloze' && quick && item.options) {
+      const target = item.fr.match(/\{([^}]+)\}/)[1];
+      const plain = item.fr.replace(/[{}]/g, '');
+      const opts = shuffle(item.options);
+      const mc = multipleChoice({
+        options: opts.map((o) => ({ main: o, fr: true })),
+        correct: opts.indexOf(target),
+        onAnswer: (ok) => {
+          say(plain);
+          grammarFeedback(item, { ok, rating: ok ? 3 : 1, mc: true, answer: plain }, done);
+        },
+      });
+      stage.append(
+        prompt(
+          t('s.cloze'),
+          lessonTag,
+          h('p', { class: 'sentence', lang: LANG }, gapped(item.fr)),
+          item.hint ? h('p', { class: 'sublabel' }, '(', item.hint, ')') : null,
+          h('p', { class: 'translation' }, exampleTranslation(item)),
+        ),
+        mc.el,
+      );
+      mcKeys(mc);
+    } else if (quick) {
+      // Translate aloud: the whole sentence, or the answer to a "type it" exercise.
+      const cloze = item.exType === 'cloze';
+      const plain = cloze ? item.fr.replace(/[{}]/g, '') : capitalize(item.answer.split(' / ')[0]);
+      const accepted = cloze ? [plain] : item.answer.split(' / ');
+      sayAloud({
+        label: t('s.saySentence'),
+        content: [lessonTag, h('p', { class: 'sentence big' }, exampleTranslation(item)), cloze && item.hint ? h('p', { class: 'sublabel' }, '(', item.hint, ')') : null],
+        answer: plain,
+        // Grammar is about the small words, so every word has to be there.
+        matches: (heard) => accepted.some((a) => wordMatch(a, heard).ratio === 1),
+        show: () => h('div', { class: 'answer-card' }, h('div', { class: 'word-line' }, h('span', { class: 'fr big', lang: LANG }, plain), speakBtn(plain))),
+        onRight: () => grammarFeedback(item, { ok: true, rating: 3, mc: true, answer: plain }, done),
+        done,
+      });
     } else if (item.exType === 'cloze') {
       const target = item.fr.match(/\{([^}]+)\}/)[1];
       const plain = item.fr.replace(/[{}]/g, '');
@@ -632,6 +813,26 @@ export function renderSession(root, params = {}) {
   function conjExercise(item, done) {
     const tense = TENSES.find((x) => x.id === item.tense);
     const subj = (item.cue ?? PERSONS[item.p]).split(' / ')[0];
+    const conjPrompt = () =>
+      prompt(
+        t('s.conj'),
+        h('p', { class: 'sentence', lang: LANG }, h('b', {}, subj), ' ____'),
+        h('p', { class: 'sublabel' }, h('b', { lang: LANG }, item.verb.inf), ` (${meaning(item.verb)}) · `, tr(tense)),
+      );
+    if (quick) {
+      const others = PERSONS.map((_, p) => COURSE.conj(item.verb, item.tense, p).form).filter((f) => f !== item.form);
+      const opts = shuffle([item.form, ...shuffle([...new Set(others)]).slice(0, 3)]);
+      const mc = multipleChoice({
+        options: opts.map((o) => ({ main: o, fr: true })),
+        correct: opts.indexOf(item.form),
+        onAnswer: (ok) => {
+          say(item.say);
+          grammarFeedback(item, { ok, rating: ok ? 3 : 1, mc: true, answer: item.full, say: item.say }, done);
+        },
+      });
+      stage.append(conjPrompt(), mc.el);
+      return mcKeys(mc);
+    }
     const ans = typedAnswer({
       onSubmit: (value) => {
         const res = checkAnswer(value, item.accept[0], item.accept.slice(1));
@@ -639,14 +840,7 @@ export function renderSession(root, params = {}) {
         grammarFeedback(item, { verdict: res.verdict, rating: verdictRating(res.verdict), given: value, answer: item.full, say: item.say }, done);
       },
     });
-    stage.append(
-      prompt(
-        t('s.conj'),
-        h('p', { class: 'sentence', lang: LANG }, h('b', {}, subj), ' ____'),
-        h('p', { class: 'sublabel' }, h('b', { lang: LANG }, item.verb.inf), ` (${meaning(item.verb)}) · `, tr(tense)),
-      ),
-      ans.el,
-    );
+    stage.append(conjPrompt(), ans.el);
     setKeyHandler(null);
   }
 
@@ -667,6 +861,40 @@ export function renderSession(root, params = {}) {
       default:
         return { cls: 'bad', text: t('fb.wrong') };
     }
+  }
+
+  /**
+   * Quick mode, right answer: show it for a moment, let the audio finish, then move on.
+   * Tapping it stops the clock and opens the full card.
+   */
+  function flash(info, main, sub, body, done) {
+    let settled = false;
+    const go = () => {
+      if (settled || !stage.isConnected || !strip.isConnected) return;
+      settled = true;
+      done(info.rating);
+    };
+    const strip = h(
+      'button',
+      {
+        class: 'feedback ok flash',
+        type: 'button',
+        onclick: () => {
+          if (settled) return;
+          settled = true;
+          strip.remove();
+          feedbackShell(info, body, done);
+        },
+      },
+      h('span', { class: 'headline' }, '✅ ', sample(PRAISE)),
+      h('span', {}, h('b', { lang: LANG }, main), sub ? ` — ${sub}` : ''),
+      h('small', { class: 'muted' }, t('s.tapToStop')),
+    );
+    stage.append(strip);
+    strip.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    Promise.all([wait(1100), Promise.race([spoken, wait(3500)])]).then(go);
+    setTimeout(() => !settled && strip.isConnected && setKeyHandler((e) => e.key === 'Enter' && go()), 50);
   }
 
   function feedbackShell(info, body, done) {
@@ -714,6 +942,7 @@ export function renderSession(root, params = {}) {
       item.note ? h('p', { class: 'note' }, '💡 ', item.note) : null,
       sayIt(item.fr),
     );
+    if (quick && info.ok) return flash(info, ...(info.flash ?? [item.fr, meaning(item)]), body, done);
     feedbackShell(info, body, done);
   }
 
@@ -724,6 +953,7 @@ export function renderSession(root, params = {}) {
       h('div', { class: 'word-line' }, h('span', { class: 'fr big', lang: LANG }, info.answer), speakBtn(info.say ?? String(info.answer).replace(/\(.*?\)/g, ''))),
       item.kind === 'grammar' ? h('a', { class: 'small-link', href: `#/grammar/${item.lesson}` }, '📘 ', tr(LESSONS.find((l) => l.id === item.lesson).title)) : null,
     );
+    if (quick && info.ok) return flash(info, String(info.answer), null, body, done);
     feedbackShell({ ...info, typed: info.given !== undefined }, body, done);
   }
 
@@ -748,23 +978,7 @@ function storyLink() {
   );
 }
 
-/** Course words closest in course order to `item` that pass `keep`. */
-function nearby(item, keep, n = 30) {
-  return VOCAB.filter((v) => v.id !== item.id && keep(v))
-    .sort((a, b) => Math.abs(a.order - item.order) - Math.abs(b.order - item.order))
-    .slice(0, n);
-}
-
 const meaningOption = (o) => meaningParts(o);
-
-const category = (type) => (isNoun({ type }) ? 'n' : type === 'v' ? 'v' : type === 'adj' ? 'a' : 'o');
-
-function distractors(item, n = 3) {
-  const cat = category(item.type);
-  const same = (a, b) => a != null && a === b;
-  const near = nearby(item, (v) => v.fr !== item.fr && !same(v.en, item.en) && v.pl !== item.pl && category(v.type) === cat);
-  return shuffle(near).slice(0, n);
-}
 
 function hintFor(item) {
   const words = item.fr.split(' / ')[0].split(' ');

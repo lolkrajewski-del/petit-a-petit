@@ -5,7 +5,7 @@ import { VOCAB, LANG } from '../content.js';
 import { STORIES } from '../content.js';
 import { getState, settings } from '../store.js';
 import { speak, canListen, listen, stopSpeaking } from '../speech.js';
-import { normalize, stripAccents } from '../check.js';
+import { normalize, stripAccents, wordMatch } from '../check.js';
 import { noVoiceWarning } from './sounds.js';
 
 /** Sentences to shadow: examples of words already met, plus sentences from stories. */
@@ -20,19 +20,6 @@ function sentencePool() {
 }
 
 const words = (s) => stripAccents(normalize(s)).split(' ').filter(Boolean);
-
-/** Share of the expected words found in the best transcript, and which ones. */
-export function wordMatch(expected, transcripts) {
-  const exp = words(expected);
-  let best = { ratio: 0, hits: exp.map(() => false) };
-  for (const tr of transcripts) {
-    const got = new Set(words(tr));
-    const hits = exp.map((w) => got.has(w));
-    const ratio = exp.length ? hits.filter(Boolean).length / exp.length : 0;
-    if (ratio > best.ratio) best = { ratio, hits };
-  }
-  return best;
-}
 
 export function renderShadow(root) {
   const pool = sentencePool();

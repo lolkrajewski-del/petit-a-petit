@@ -15,6 +15,7 @@ export const DEFAULT_SETTINGS = {
   rate: 0.9,
   autoplay: true,
   speaking: true,
+  quick: false, // no typing: say answers aloud or choose them, and move on by itself after right ones
   theme: 'auto', // auto | light | dark
   onboarded: false,
 };
@@ -32,6 +33,7 @@ function defaults() {
     numbers: {}, // level -> { n, ok }
     stories: {}, // story id -> { read, at, score }
     priority: [], // vocab ids to introduce first
+    placement: null, // last placement test: { at, unit, asked, correct }
     levels: {}, // CEFR level id -> when it was reached (and celebrated)
   };
 }
