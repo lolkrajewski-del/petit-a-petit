@@ -15,6 +15,52 @@
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icons/fr-180.png" />
     <link rel="stylesheet" href="css/style.css" />
+    <!-- Fetch every module at once instead of discovering them import by import. tests/offline.test.js keeps the lists complete. -->
+    <link rel="modulepreload" href="js/app.js" />
+    <link rel="modulepreload" href="js/check.js" />
+    <link rel="modulepreload" href="js/content.js" />
+    <link rel="modulepreload" href="js/course.js" />
+    <link rel="modulepreload" href="js/exercises.js" />
+    <link rel="modulepreload" href="js/fsrs.js" />
+    <link rel="modulepreload" href="js/i18n.js" />
+    <link rel="modulepreload" href="js/levels.js" />
+    <link rel="modulepreload" href="js/numbers.js" />
+    <link rel="modulepreload" href="js/parse.js" />
+    <link rel="modulepreload" href="js/placement.js" />
+    <link rel="modulepreload" href="js/quiz.js" />
+    <link rel="modulepreload" href="js/router.js" />
+    <link rel="modulepreload" href="js/speech.js" />
+    <link rel="modulepreload" href="js/srs.js" />
+    <link rel="modulepreload" href="js/store.js" />
+    <link rel="modulepreload" href="js/theme.js" />
+    <link rel="modulepreload" href="js/ui.js" />
+    <link rel="modulepreload" href="js/views/course.js" />
+    <link rel="modulepreload" href="js/views/grammar.js" />
+    <link rel="modulepreload" href="js/views/home.js" />
+    <link rel="modulepreload" href="js/views/levels.js" />
+    <link rel="modulepreload" href="js/views/numbers.js" />
+    <link rel="modulepreload" href="js/views/placement.js" />
+    <link rel="modulepreload" href="js/views/practice.js" />
+    <link rel="modulepreload" href="js/views/read.js" />
+    <link rel="modulepreload" href="js/views/science.js" />
+    <link rel="modulepreload" href="js/views/session.js" />
+    <link rel="modulepreload" href="js/views/settings.js" />
+    <link rel="modulepreload" href="js/views/shadow.js" />
+    <link rel="modulepreload" href="js/views/sounds.js" />
+    <link rel="modulepreload" href="js/views/stats.js" />
+    <link rel="modulepreload" href="js/views/verbs.js" />
+    <link rel="modulepreload" href="data/science.js" />
+    <script>
+      // The course's own files too: the same choice as chosenCourseId() in js/course.js.
+      (() => {
+        const known = ['fr', 'it', 'es', 'el', 'pl'];
+        const id = [new URLSearchParams(location.search).get('course'), localStorage.getItem('petit-a-petit.course')].find((x) => known.includes(x));
+        if (!id) return;
+        for (const f of ['index', 'vocab', 'grammar', 'sounds', 'stories', 'verbs', 'numbers']) {
+          document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: `data/${id}/${f}.js` }));
+        }
+      })();
+    </script>
   </head>
   <body>
     <main id="app" class="view" tabindex="-1">

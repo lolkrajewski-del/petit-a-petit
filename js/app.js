@@ -126,7 +126,7 @@ async function start() {
   route();
 }
 
-start().catch((e) => {
+const started = start().catch((e) => {
   console.error(e);
   main.textContent = `Error: ${e.message}`;
 });
@@ -136,8 +136,9 @@ navigator.storage?.persist?.().catch(() => {});
 
 // Offline support. Skipped on localhost so development always loads fresh files.
 if ('serviceWorker' in navigator && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
-  navigator.serviceWorker
-    .register('./sw.js')
+  // Installing downloads every course: let the first screen load before that.
+  started
+    .then(() => navigator.serviceWorker.register('./sw.js'))
     .then((reg) => {
       // An app on the home screen can stay open for days: look for a new version whenever it comes back.
       document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && reg.update().catch(() => {}));

@@ -1,6 +1,6 @@
-// Offline support: serve files from the cache at once and refresh them in the
-// background (stale-while-revalidate). The deploy replaces 'v1' with the commit id,
-// so every release gets a new cache. Leave it as 'v1' here.
+// Offline support: serve files from the cache, without asking the server again. The deploy
+// replaces 'v1' with the commit id, so every release installs a new worker with a fresh, complete
+// cache, and the files within one version never change. Leave it as 'v1' here.
 const VERSION = 'v1';
 const CACHE = `petit-a-petit-${VERSION}`;
 
@@ -65,8 +65,16 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      // cache: 'reload' skips the browser's HTTP cache, which could still hold the previous version's files.
-      .then((cache) => Promise.allSettled(CORE.map((url) => cache.add(new Request(url, { cache: 'reload' })))))
+      .then((cache) =>
+        Promise.allSettled(
+          CORE.map(async (url) => {
+            // cache: 'reload' skips the browser's HTTP cache and ?v=… the server's, which could both still
+            // hold the previous version's files.
+            const res = await fetch(`${url}?v=${VERSION}`, { cache: 'reload' });
+            if (res.ok) await cache.put(url, res);
+          }),
+        ),
+      )
       .then(() => self.skipWaiting()),
   );
 });
@@ -87,18 +95,12 @@ self.addEventListener('fetch', (event) => {
     caches.open(CACHE).then(async (cache) => {
       // ?course=… start URLs share the cached page.
       const cached = await cache.match(req, { ignoreSearch: req.mode === 'navigate' });
-      // Revalidate with the server (a cheap 304 when nothing changed) instead of trusting the HTTP cache.
-      const fresh = fetch(req.mode === 'navigate' ? new Request(req.url, { cache: 'no-cache' }) : new Request(req, { cache: 'no-cache' }))
-        .then((res) => {
-          if (res.ok) cache.put(req.mode === 'navigate' ? './' : req, res.clone());
-          return res;
-        })
-        .catch(() => cached);
-      if (cached) {
-        event.waitUntil(fresh);
-        return cached;
-      }
-      return fresh;
+      if (cached) return cached;
+      // Not cached (the install missed it, or it isn't in CORE): fetch it and keep it.
+      // 'no-cache' because the HTTP cache could still hold the previous version's file.
+      const res = await fetch(req.mode === 'navigate' ? req.url : req, { cache: 'no-cache' });
+      if (res.ok) event.waitUntil(cache.put(req.mode === 'navigate' ? './' : req, res.clone()));
+      return res;
     }),
   );
 });

@@ -2,7 +2,7 @@
 import { h, clear, sample, speakBtn, pageHeader, multipleChoice, meaning } from '../ui.js';
 import { t, PRAISE } from '../i18n.js';
 import { STORIES, LANG } from '../content.js';
-import { UNIT_LIST, lookupWord } from '../content.js';
+import { UNIT_LIST, lookupWord, prepareLookup } from '../content.js';
 import { getState, save, settings } from '../store.js';
 import { speak, stopSpeaking } from '../speech.js';
 import { noVoiceWarning } from './sounds.js';
@@ -192,4 +192,5 @@ export function renderStory(root, { id }) {
     quiz,
     finishBtn,
   );
+  setTimeout(prepareLookup, 100); // once the story is on screen, so the first tap answers at once
 }

@@ -23,6 +23,15 @@ test('every module and course file is cached', () => {
   assert.deepEqual(expected.filter((f) => !CORE.includes(f)), []);
 });
 
+test('the page preloads every module, and the course files', () => {
+  const html = readFileSync(new URL('index.html', root), 'utf8');
+  const preloaded = [...html.matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(preloaded.toSorted(), CORE.filter((f) => /^js\/|^data\/[^/]+\.js$/.test(f)).toSorted());
+  const [courses, files] = [...html.matchAll(/\[('\w+'(?:, '\w+')+)\]/g)].map((m) => m[1].replaceAll("'", '').split(', '));
+  const expected = CORE.filter((f) => /^data\/\w+\//.test(f)).toSorted();
+  assert.deepEqual(courses.flatMap((c) => files.map((f) => `data/${c}/${f}.js`)).toSorted(), expected);
+});
+
 test('manifests point at existing icons and start in their course', () => {
   for (const [file, id] of [['manifest.webmanifest', 'fr'], ['manifest-it.webmanifest', 'it'], ['manifest-es.webmanifest', 'es'], ['manifest-el.webmanifest', 'el'], ['manifest-pl.webmanifest', 'pl']]) {
     const m = JSON.parse(readFileSync(new URL(file, root), 'utf8'));

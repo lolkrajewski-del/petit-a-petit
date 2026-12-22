@@ -19,7 +19,7 @@ export let STORIES = [];
 export let NUMBER_LEVELS = [];
 
 let ITEMS = new Map();
-let lookupIndex = new Map();
+let lookupIndex = null; // built the first time a word is looked up
 
 export function initContent(course) {
   COURSE = course;
@@ -47,7 +47,7 @@ export function initContent(course) {
       ITEMS.set(id, { ...ex, fr: ex.fr ?? ex[course.lang], id, kind: 'grammar', lesson: lesson.id, exType: ex.type });
     });
   }
-  buildLookup();
+  lookupIndex = null;
 }
 
 /** Look up any studyable item by id (vocab "v:…", grammar "g:…", conjugation "c:verb:tense:person"). */
@@ -73,7 +73,9 @@ export const isNoun = (item) => ['m', 'f', 'n', 'mpl', 'fpl', 'npl'].includes(it
 export const genderOf = (item) => (isNoun(item) ? item.type[0] : null);
 
 // ---- Word lookup for reading (tap a word to see what it means) ----
-function buildLookup() {
+/** Build the index if needed. It takes a moment on a phone, so it is left out of the start of the app. */
+export function prepareLookup() {
+  if (lookupIndex) return;
   lookupIndex = new Map();
   const add = (form, entry) => {
     const key = stripAccents(normalize(form));
@@ -123,6 +125,7 @@ export function lookupWord(raw, storyGlossary = {}) {
     const g = fromGloss(c);
     if (g) return g;
   }
+  prepareLookup();
   for (const c of candidates) {
     const hit = lookupIndex.get(stripAccents(c));
     if (hit) return hit;
