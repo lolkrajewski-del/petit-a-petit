@@ -30,7 +30,7 @@ export function renderCourse(root) {
       if (!q) return;
       const hits = searchVocab(q);
       if (!hits.length) results.append(h('p', { class: 'muted center' }, t('c.noResults')));
-      results.append(hits.slice(0, 50).map(wordRow));
+      results.append(...hits.slice(0, 50).map(wordRow));
     },
   });
 
