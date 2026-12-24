@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="112" fill="#1f8a4c"/>
-  <g transform="translate(256 256) scale(1.0) translate(-256 -256)">
-    <path d="M136 96h240a48 48 0 0 1 48 48v172a48 48 0 0 1-48 48H252l-72 60v-60h-44a48 48 0 0 1-48-48V144a48 48 0 0 1 48-48z" fill="#ffffff"/>
-    <text x="256" y="282" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="190" fill="#1f8a4c">è</text>
-    <rect x="184" y="318" width="48" height="14" fill="#0f6b38"/><rect x="232" y="318" width="48" height="14" fill="#d9e3dc"/><rect x="280" y="318" width="48" height="14" fill="#d93a3a"/>
+  <!-- è (Sofia Sans Extra Condensed Black) at the foot of the stairs -->
+  <clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath><g clip-path="url(#c)">
+  <path fill="#0b6b43" d="M0 0h512v512H0z"/>
+  <path fill="#ffb1c0" d="M0 424H302V300H407V176H512V512H0Z"/>
+  <path transform="translate(61.0 420.9) scale(0.5231)" fill="#fff" d="M196 6Q109 6 66.5 -36Q24 -78 24 -167L24 -325Q24 -411 68.5 -457Q113 -503 195 -503Q284 -503 327 -457.5Q370 -412 370 -317L370 -229Q370 -215 357 -215L165 -215L165 -155Q165 -126 172 -114.5Q179 -103 196 -103Q213 -103 220.5 -113.5Q228 -124 227 -148Q227 -160 238 -160L350 -160Q362 -160 362 -148Q364 -69 323 -31.5Q282 6 196 6ZM165 -298L229 -298L229 -348Q229 -372 221.5 -383.5Q214 -395 197 -395Q181 -395 173 -383.5Q165 -372 165 -348ZM195 -557Q183 -557 176 -567L92 -693Q88 -700 90 -704.5Q92 -709 97 -709L196 -709Q206 -709 212 -699L279 -571Q282 -565 280 -561Q278 -557 271 -557Z"/>
   </g>
 </svg>
