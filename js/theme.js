@@ -5,11 +5,14 @@ const media = typeof window !== 'undefined' ? window.matchMedia?.('(prefers-colo
 
 export function applyTheme() {
   const pref = settings().theme;
-  const dark = pref === 'dark' || (pref === 'auto' && media?.matches);
-  const root = document.documentElement;
-  if (pref === 'auto') delete root.dataset.theme;
-  else root.dataset.theme = pref;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#14161c' : '#fbf8f3');
+  document.documentElement.dataset.theme = pref === 'dark' || (pref === 'auto' && media?.matches) ? 'dark' : 'light';
+  tintBrowser();
+}
+
+/** The browser's own bar takes the colour at the top of the screen. */
+export function tintBrowser() {
+  const top = document.querySelector('.flood-top, .page-header') ?? document.body;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(top).backgroundColor);
 }
 
 media?.addEventListener?.('change', applyTheme);

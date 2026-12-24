@@ -1,6 +1,6 @@
 // Placement test: short, adaptive, nothing to type. Ends with a suggested starting unit that the
 // learner can change before anything is saved.
-import { h, clear, shuffle, progressBar, speakBtn, meaningEl, meaning, meaningParts, exampleTranslation, pageHeader, toast } from '../ui.js';
+import { h, clear, shuffle, progressBar, speakBtn, meaningEl, meaning, meaningParts, exampleTranslation, pageHeader, toast, fit } from '../ui.js';
 import { icon } from '../icons.js';
 import { t, tr } from '../i18n.js';
 import { UNIT_LIST, LESSONS, LANG, getItem } from '../content.js';
@@ -20,10 +20,10 @@ export function renderPlacement(root) {
       'div',
       { class: 'onboarding' },
       h('div', { class: 'big-emoji' }, '🎯'),
-      h('h1', {}, t('plc.title')),
+      h('h1', { style: fit(t('plc.title')) }, t('plc.title')),
       h('p', { class: 'lead' }, t('plc.intro')),
       h('ul', { class: 'how' }, ['plc.how1', 'plc.how2', 'plc.how3'].map((k) => h('li', {}, t(k)))),
-      h('button', { class: 'btn primary block big', type: 'button', onclick: () => runTest(root) }, '▶ ', t('plc.start')),
+      h('button', { class: 'btn primary block big', type: 'button', onclick: () => runTest(root) }, t('plc.start')),
       h('a', { class: 'btn ghost block', href: '#/' }, t('s.later')),
     ),
   );
@@ -37,10 +37,10 @@ function runTest(root) {
   const audio = canSpeak() && targetVoices().length > 0;
   let last = null;
 
-  const bar = progressBar(0);
+  const bar = progressBar(0, 'stairs');
   const stage = h('div', { class: 'stage' });
   clear(root).append(
-    h('div', { class: 'session' }, h('div', { class: 'session-header' }, h('a', { class: 'btn ghost small', href: '#/' }, '✕ ', t('s.quit')), bar), stage),
+    h('div', { class: 'session' }, h('div', { class: 'session-header' }, h('a', { class: 'icon-btn quit', href: '#/', 'aria-label': t('s.quit') }, icon('close')), bar), stage),
   );
 
   function next() {
@@ -85,7 +85,7 @@ function runTest(root) {
     stage.append(
       h('div', { class: 'prompt' }, head),
       h('div', { class: 'options' }, buttons),
-      h('button', { class: 'btn ghost block', type: 'button', onclick: () => pick(-1) }, '🤷 ', t('s.dontKnow')),
+      h('button', { class: 'btn ghost block', type: 'button', onclick: () => pick(-1) }, t('s.dontKnow')),
     );
     if (play) speak(play);
     setKeyHandler((e) => {
@@ -121,7 +121,7 @@ function question(item, type) {
       'div',
       { class: 'big-listen' },
       h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => speak(text) }, icon('sound')),
-      h('button', { class: 'btn ghost small', type: 'button', onclick: () => speak(text, { slow: true }) }, '🐢 ', t('s.slow')),
+      h('button', { class: 'slow-btn', type: 'button', onclick: () => speak(text, { slow: true }) }, h('span', { 'aria-hidden': 'true' }, '🐢'), t('s.slow')),
     );
   const strings = (list, right) => ({ options: list.map((o) => ({ main: o, fr: true })), correct: list.indexOf(right) });
 
@@ -219,7 +219,8 @@ export function renderStepBack(root) {
     onChange: (i) => {
       start = i;
       effect.textContent = t('plc.backEffect', { n: assumed.slice(i).flat().length });
-      apply.textContent = `↩️ ${t('plc.apply', { unit: unitName(i) })}`;
+      apply.textContent = t('plc.apply', { unit: unitName(i) });
+      apply.setAttribute('style', fit(apply.textContent));
     },
   });
   root.append(h('div', { class: 'stack' }, h('p', {}, t('plc.backIntro')), h('div', { class: 'card' }, picker, effect), apply, h('p', { class: 'muted small' }, t('plc.backNote'))));
@@ -248,7 +249,8 @@ function renderResult(root, { k, answers }) {
   });
   const draw = () => {
     advice.textContent = start >= n ? t('plc.all') : start === 0 ? t('plc.zero') : t('plc.advice', { n: start });
-    apply.textContent = start >= n ? `▶ ${t('plc.applyAll')}` : `▶ ${t('plc.apply', { unit: unitName(start) })}`;
+    apply.textContent = start >= n ? t('plc.applyAll') : t('plc.apply', { unit: unitName(start) });
+    apply.setAttribute('style', fit(apply.textContent));
   };
   const levels = [...new Set(UNIT_LIST.map((u) => u.level))];
   // The learner decides: any unit can be the starting point.
@@ -283,7 +285,7 @@ function renderResult(root, { k, answers }) {
       apply,
       h('p', { class: 'muted small' }, t(returning ? 'plc.keepNote' : 'plc.checkNote')),
       missed.length ? h('details', { class: 'plc-missed' }, h('summary', {}, t('plc.missed', { n: missed.length })), missed.map((a) => missedRow(getItem(a.id)))) : null,
-      h('div', { class: 'row gap wrap center-row' }, h('button', { class: 'btn ghost small', type: 'button', onclick: () => renderPlacement(root) }, '🔁 ', t('plc.again')), h('a', { class: 'btn ghost small', href: '#/' }, t('plc.dontApply'))),
+      h('div', { class: 'row gap wrap center-row' }, h('button', { class: 'btn ghost small', type: 'button', onclick: () => renderPlacement(root) }, t('plc.again')), h('a', { class: 'btn ghost small', href: '#/' }, t('plc.dontApply'))),
     ),
   );
 }
@@ -292,5 +294,5 @@ function missedRow(item) {
   if (item.kind === 'vocab') return h('div', { class: 'plc-miss' }, speakBtn(item.fr), h('b', { lang: LANG }, item.fr), h('span', {}, meaning(item)));
   const text = item.exType === 'mc' ? (item.q.includes('___') ? item.q.replace('___', item.answer) : `${item.q} → ${item.answer}`) : item.fr.replace(/[{}]/g, '');
   const lesson = LESSONS.find((l) => l.id === item.lesson);
-  return h('div', { class: 'plc-miss' }, speakBtn(text.replace(/\(.*?\)/g, '')), h('b', { lang: LANG }, text), h('a', { href: `#/grammar/${lesson.id}` }, `📘 ${tr(lesson.title)}`));
+  return h('div', { class: 'plc-miss' }, speakBtn(text.replace(/\(.*?\)/g, '')), h('b', { lang: LANG }, text), h('a', { href: `#/grammar/${lesson.id}` }, `${tr(lesson.title)}`));
 }

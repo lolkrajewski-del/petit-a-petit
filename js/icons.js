@@ -10,6 +10,8 @@ const PATHS = {
   translate: '<path d="M4 5h16v11.5h-8.5L7.5 20v-3.5H4V5Z"/><path d="M8 9h8M8 12.5h5"/>',
   mic: '<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  arrow: '<path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
 };
 
 export function icon(name) {

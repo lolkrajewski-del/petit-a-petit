@@ -60,7 +60,7 @@ export function renderSound(root, { id }) {
     noVoiceWarning(),
     h('div', { class: 'callout pl' }, `${COURSE.nativeFlag ?? '🇵🇱'} `, lesson.pl),
     body,
-    h('h3', { class: 'section-title' }, '🔊 ', t('snd.examples')),
+    h('h3', { class: 'section-title' }, t('snd.examples')),
     h(
       'div',
       { class: 'chips' },
@@ -74,14 +74,13 @@ export function renderSound(root, { id }) {
       h(
         'button',
         { class: 'btn primary block big', type: 'button', onclick: () => runDrill(root, lesson) },
-        '👂 ',
         t('snd.drill'),
         acc != null ? ` · ${acc}%` : '',
       ),
     );
   }
   if (canListen() && settings().speaking) {
-    actions.append(h('button', { class: 'btn block', type: 'button', onclick: () => runSpeaking(root, lesson) }, '🎤 ', t('snd.speak')));
+    actions.append(h('button', { class: 'btn block', type: 'button', onclick: () => runSpeaking(root, lesson) }, t('snd.speak')));
   }
   root.append(actions);
 }
@@ -111,10 +110,10 @@ function runDrill(root, lesson) {
       onAnswer: (right) => {
         trial++;
         if (right) ok++;
-        verdict.textContent = right ? `✅ ${sample(PRAISE)}` : `❌ ${target}`;
+        verdict.textContent = right ? `✓ ${sample(PRAISE)}` : `✕ ${target}`;
         verdict.className = `feedback-line ${right ? 'ok' : 'bad'}`;
         // Let the learner hear the contrast between the words of the group.
-        compare.append(...options.map((o) => h('button', { class: 'chip-btn', type: 'button', lang: LANG, onclick: () => speak(o.word) }, '🔊 ', o.word)));
+        compare.append(...options.map((o) => h('button', { class: 'chip-btn', type: 'button', lang: LANG, onclick: () => speak(o.word) }, o.word)));
         cont.hidden = false;
         setKeyHandler((e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -125,13 +124,13 @@ function runDrill(root, lesson) {
       },
     });
     root.append(
-      h('div', { class: 'session-header' }, h('a', { class: 'btn ghost small', href: `#/sounds/${lesson.id}` }, '✕'), progressBar(trial / TRIALS), h('span', { class: 'counter' }, `${trial + 1} / ${TRIALS}`)),
+      h('div', { class: 'session-header' }, h('a', { class: 'icon-btn quit', href: `#/sounds/${lesson.id}`, 'aria-label': t('s.quit') }, icon('close')), progressBar(trial / TRIALS, 'stairs'), h('span', { class: 'counter' }, `${trial + 1} / ${TRIALS}`)),
       h('div', { class: 'prompt' }, h('div', { class: 'label' }, t('s.listenChoose')), h('p', { class: 'sublabel' }, t('snd.drillSub'))),
       h(
         'div',
         { class: 'big-listen' },
         h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => play() }, icon('sound')),
-        h('button', { class: 'btn ghost small', type: 'button', onclick: () => play(true) }, '🐢 ', t('s.slow')),
+        h('button', { class: 'slow-btn', type: 'button', onclick: () => play(true) }, h('span', { 'aria-hidden': 'true' }, '🐢'), t('s.slow')),
       ),
       mc.el,
       verdict,
@@ -164,7 +163,7 @@ function runDrill(root, lesson) {
         h(
           'div',
           { class: 'stack' },
-          h('button', { class: 'btn primary block', type: 'button', onclick: () => runDrill(root, lesson) }, '🔁 ', t('snd.again')),
+          h('button', { class: 'btn primary block', type: 'button', onclick: () => runDrill(root, lesson) }, t('snd.again')),
           h('a', { class: 'btn block', href: `#/sounds/${lesson.id}` }, t('c.back')),
         ),
       ),
@@ -178,7 +177,7 @@ function runDrill(root, lesson) {
 function runSpeaking(root, lesson) {
   clear(root);
   root.append(
-    pageHeader(`🎤 ${t('snd.speak')}`, { back: `#/sounds/${lesson.id}` }),
+    pageHeader(t('snd.speak'), { back: `#/sounds/${lesson.id}` }),
     h('p', { class: 'muted' }, t('sh.explain')),
     h(
       'div',

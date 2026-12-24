@@ -1,5 +1,5 @@
 // Progress: stat tiles, review history, forecast, study calendar and unit progress.
-import { h, clear, pageHeader, progressBar } from '../ui.js';
+import { h, clear, progressBar } from '../ui.js';
 import { courseLevels, levelStatus } from '../levels.js';
 import { levelList } from './levels.js';
 import { t, tr, lang } from '../i18n.js';
@@ -13,7 +13,7 @@ const fmtDay = (ts) => new Intl.DateTimeFormat(lang() === 'pl' ? 'pl-PL' : 'en-G
 const fmtNum = (n) => new Intl.NumberFormat(lang() === 'pl' ? 'pl-PL' : 'en-GB').format(n);
 
 function tile(value, label, note) {
-  return h('div', { class: 'stat-tile' }, h('span', { class: 'stat-label' }, label), h('b', { class: 'stat-value' }, value), note ? h('small', { class: 'muted' }, note) : null);
+  return h('div', { class: 'stat-tile' }, h('span', { class: 'stat-label' }, label), h('b', { class: 'stat-value' }, value, note ? h('small', {}, ` ${note}`) : null));
 }
 
 /** Round up to a clean axis maximum (1, 2, 5 × 10^k). */
@@ -108,14 +108,13 @@ export function renderStats(root) {
   const snd = Object.values(st.sounds).reduce((a, r) => ({ n: a.n + r.n, ok: a.ok + r.ok }), { n: 0, ok: 0 });
 
   root.append(
-    pageHeader(t('nav.progress')),
     h(
-      'div',
-      { class: 'hero-figure card' },
-      h('span', { class: 'stat-label' }, t('st.coverage')),
-      h('b', {}, `${Math.round(coverage(vs.known) * 100)}%`),
-      progressBar(coverage(vs.known)),
-      h('small', { class: 'muted' }, t('st.coverageNote')),
+      'header',
+      { class: 'page-header flood hero-figure' },
+      h('h1', {}, t('nav.progress')),
+      h('p', {}, h('b', {}, `${Math.round(coverage(vs.known) * 100)}%`), ' ', t('st.coverage')),
+      progressBar(coverage(vs.known), 'stairs'),
+      h('small', {}, t('st.coverageNote')),
     ),
     h(
       'div',
@@ -133,7 +132,7 @@ export function renderStats(root) {
   );
 
   // CEFR levels
-  if (courseLevels().length) root.append(h('h3', { class: 'section-title' }, t('lvl.levels')), levelList(levelStatus()));
+  if (courseLevels().length) root.append(h('h2', { class: 'section-title' }, t('lvl.levels')), levelList(levelStatus()));
 
   // Reviews over the last 30 days (today emphasised).
   const now = Date.now();
@@ -157,7 +156,7 @@ export function renderStats(root) {
 
   // Units
   root.append(
-    h('h3', { class: 'section-title' }, t('st.units')),
+    h('h2', { class: 'section-title' }, t('st.units')),
     h(
       'div',
       { class: 'card unit-progress' },

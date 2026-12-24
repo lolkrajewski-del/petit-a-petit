@@ -61,7 +61,7 @@ export function renderVerb(root, { id }) {
     });
     clear(action);
     const practised = formIds(id, lastTense).some((k) => getState().cards[k]);
-    action.append(h('a', { class: 'btn primary block', href: `#/verb-practice/${id}/${lastTense}` }, '✍️ ', practised ? t('v.practiseAgain') : t('v.practise')));
+    action.append(h('a', { class: 'btn primary block', href: `#/verb-practice/${id}/${lastTense}` }, practised ? t('v.practiseAgain') : t('v.practise')));
   };
 
   const tabs = h('div');

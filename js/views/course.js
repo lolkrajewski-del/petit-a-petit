@@ -113,7 +113,7 @@ function wordRow(item) {
     details.hidden = !details.hidden;
     e.currentTarget.setAttribute('aria-expanded', String(!details.hidden));
   };
-  const details = h('div', { class: 'word-details', hidden: true }, isNoun(item) ? null : posTag(item), exampleBlock(item), item.note ? h('p', { class: 'note' }, '💡 ', item.note) : null);
+  const details = h('div', { class: 'word-details', hidden: true }, isNoun(item) ? null : posTag(item), exampleBlock(item), item.note ? h('p', { class: 'note' }, item.note) : null);
   return h(
     'div',
     { class: 'word-row' },
@@ -170,7 +170,6 @@ export function renderUnit(root, { id }) {
               toast(t('c.prioritized'));
             },
           },
-          '⏭️ ',
           t('c.studyNext'),
         ),
         h(
@@ -207,7 +206,6 @@ export function renderUnit(root, { id }) {
             renderUnit(root, { id });
           },
         },
-        '↩️ ',
         t('c.unmark'),
       ),
     );

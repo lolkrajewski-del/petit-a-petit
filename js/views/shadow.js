@@ -62,34 +62,33 @@ export function renderShadow(root) {
                 );
                 const pct = Math.round(m.ratio * 100);
                 result.className = `feedback-line ${pct >= 80 ? 'ok' : pct >= 50 ? 'almost' : 'bad'}`;
-                result.textContent = `${pct >= 80 ? '✅' : pct >= 50 ? '🟡' : '🔁'} ${t('sh.match', { p: pct })}${heard[0] ? ` — “${heard[0]}”` : ''}`;
+                result.textContent = `${t('sh.match', { p: pct })}${heard[0] ? ` — “${heard[0]}”` : ''}`;
               } catch {
                 result.textContent = t('fb.micError');
               }
               speakBtn.disabled = false;
             },
           },
-          '🎤 ',
           t('sh.speak'),
         )
       : null;
 
     root.append(
-      pageHeader(`🗣️ ${t('p.shadow')}`, { back: '#/practice' }),
+      pageHeader(t('p.shadow'), { back: '#/practice' }),
       noVoiceWarning(),
       h('p', { class: 'muted' }, t('sh.explain')),
-      canListen() && settings().speaking ? '' : h('div', { class: 'callout' }, '🎤 ', t('sh.noMic')),
+      canListen() && settings().speaking ? '' : h('div', { class: 'callout' }, t('sh.noMic')),
       h(
         'section',
         { class: 'card shadow-card' },
         sentence,
-        h('button', { class: 'btn ghost small', type: 'button', onclick: () => (trans.hidden = !trans.hidden) }, '💬 ', t('r.translations')),
+        h('button', { class: 'btn ghost small', type: 'button', onclick: () => (trans.hidden = !trans.hidden) }, t('r.translations')),
         trans,
       ),
       h(
         'div',
         { class: 'row gap wrap center-row' },
-        h('button', { class: 'btn big', type: 'button', onclick: () => speak(s.fr) }, '🔊 ', t('sh.listen')),
+        h('button', { class: 'btn big', type: 'button', onclick: () => speak(s.fr) }, t('sh.listen')),
         h('button', { class: 'btn ghost', type: 'button', onclick: () => speak(s.fr, { slow: true }) }, '🐢'),
         settings().speaking ? speakBtn : null,
       ),

@@ -7,7 +7,7 @@ import { h, clear, toast } from './ui.js';
 import { icon } from './icons.js';
 import { setKeyHandler } from './router.js';
 import { stopSpeaking } from './speech.js';
-import { applyTheme } from './theme.js';
+import { applyTheme, tintBrowser } from './theme.js';
 import { renderHome } from './views/home.js';
 import { renderSession } from './views/session.js';
 import { renderCourse, renderUnit } from './views/course.js';
@@ -63,9 +63,8 @@ const main = document.getElementById('app');
 const nav = document.getElementById('nav');
 
 function drawNav(active) {
-  const course = COURSES.find((c) => c.id === chosenCourseId());
   clear(nav).append(
-    h('div', { class: 'nav-brand' }, h('span', { 'aria-hidden': 'true' }, course.flag), ' ', COURSE.app), // wide screens only
+    h('div', { class: 'nav-brand' }, COURSE.app), // wide screens only
     ...NAV.map(([id, href, glyph, key]) =>
       h('a', { href, class: id === active ? 'on' : '', 'aria-current': id === active ? 'page' : null }, icon(glyph), h('span', {}, t(key))),
     ),
@@ -108,28 +107,29 @@ function route() {
     clear(main).append(h('div', { class: 'card' }, h('h2', {}, 'Oups !'), h('p', {}, String(e.message)), h('a', { class: 'btn', href: '#/' }, 'OK')));
   }
   window.scrollTo(0, top);
+  tintBrowser();
   main.focus({ preventScroll: true });
 }
 
 /** First visit: choose the language to learn (shown in Polish and English). */
 function renderCoursePicker() {
+  applyTheme();
   document.body.classList.add('focus-mode');
   clear(main).append(
     h(
       'div',
-      { class: 'onboarding' },
-      h('div', { class: 'big-emoji' }, '👋'),
-      h('h1', {}, 'Cześć! · Hi!'),
+      { class: 'onboarding picker' },
+      h('h1', { style: '--n:6' }, 'Cześć! Hi!'),
       h('p', { class: 'lead' }, 'Jakiego języka chcesz się uczyć?', h('br'), h('small', {}, 'Which language do you want to learn?')),
       h(
         'div',
-        { class: 'stack' },
+        { class: 'course-list' },
         COURSES.map((c) =>
           h(
             'button',
-            { class: 'btn block big course-btn', type: 'button', onclick: () => switchCourse(c.id) },
-            h('span', { class: 'emoji' }, c.flag),
-            h('span', { class: 'grow' }, c.native, h('small', {}, c.for.pl), h('small', {}, c.for.en)),
+            { class: 'course-btn', type: 'button', 'data-course': c.id, onclick: () => switchCourse(c.id) },
+            h('b', {}, c.native),
+            h('small', {}, c.for.pl, h('br'), c.for.en),
           ),
         ),
       ),

@@ -73,22 +73,22 @@ export function renderSettings(root) {
             h(
               'button',
               {
-                class: `btn course-btn ${c.id === COURSE.id ? 'on' : ''}`,
+                class: `course-btn ${c.id === COURSE.id ? 'on' : ''}`,
                 type: 'button',
+                'data-course': c.id,
                 'aria-pressed': String(c.id === COURSE.id),
                 onclick: () => c.id !== COURSE.id && switchCourse(c.id),
               },
-              h('span', { class: 'emoji' }, c.flag),
-              h('span', { class: 'grow' }, c.native),
-              c.id === COURSE.id ? h('span', { 'aria-hidden': 'true' }, '✓') : '',
+              h('b', {}, c.native),
+              c.id === COURSE.id ? icon('check') : '',
             ),
           ),
         ),
         t('set.courseHint'),
       ),
-      field(t('set.level'), h('a', { class: 'btn block', href: '#/placement' }, '🎯 ', t('plc.title')), t('set.levelHint')),
+      field(t('set.level'), h('a', { class: 'btn block', href: '#/placement' }, t('plc.title')), t('set.levelHint')),
       assumedByUnit().some((ids) => ids.length)
-        ? field(t('plc.backCard'), h('a', { class: 'btn block', href: '#/placement/back' }, '↩️ ', t('plc.backTitle')), t('set.backHint'))
+        ? field(t('plc.backCard'), h('a', { class: 'btn block', href: '#/placement/back' }, t('plc.backTitle')), t('set.backHint'))
         : null,
     ),
     h(
@@ -215,10 +215,9 @@ export function renderSettings(root) {
               setTimeout(() => URL.revokeObjectURL(a.href), 1000);
             },
           },
-          '⬇️ ',
           t('set.export'),
         ),
-        h('button', { class: 'btn', type: 'button', onclick: () => fileInput.click() }, '⬆️ ', t('set.import')),
+        h('button', { class: 'btn', type: 'button', onclick: () => fileInput.click() }, t('set.import')),
         fileInput,
       ),
       h(
@@ -233,11 +232,10 @@ export function renderSettings(root) {
             navigate('#/');
           },
         },
-        '🗑️ ',
         t('set.reset'),
       ),
     ),
-    h('p', { class: 'center' }, h('a', { href: '#/science' }, '🔬 ', t('set.science'))),
+    h('p', { class: 'center' }, h('a', { href: '#/science' }, t('set.science'))),
     h('p', { class: 'center muted small' }, COURSE.app),
   );
 }

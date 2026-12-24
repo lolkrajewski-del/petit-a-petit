@@ -6,8 +6,8 @@
   "start_url": "./?course=it",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fbf8f3",
-  "theme_color": "#1f8a4c",
+  "background_color": "#0b6b43",
+  "theme_color": "#0b6b43",
   "lang": "pl",
   "icons": [
     { "src": "icons/it-192.png", "sizes": "192x192", "type": "image/png" },

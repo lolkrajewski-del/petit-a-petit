@@ -81,6 +81,7 @@ export async function activateCourse(id) {
   setCourseText(course);
   load(course);
   document.title = course.app;
+  document.documentElement.dataset.course = id; // the colour of its icon, for the main panels
   document.querySelector('link[rel="manifest"]')?.setAttribute('href', course.manifest);
   document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', course.app);
   document.querySelector('link[rel="apple-touch-icon"]')?.setAttribute('href', course.touchIcon);

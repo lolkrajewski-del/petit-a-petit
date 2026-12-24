@@ -113,10 +113,22 @@ export function speakBtn(text, { slow = false, label, cls = '' } = {}) {
   );
 }
 
+/**
+ * How many letters the longest line of a text has when it is set as large as it fits (long texts
+ * go over two or three lines). The stylesheet turns it into a font size.
+ */
+export function fit(text) {
+  const s = String(text);
+  const width = (x) => x.length + (x.match(/[mwωμ]/gi)?.length ?? 0) * 0.5; // these are half as wide again
+  const longest = Math.max(...s.split(/\s+/).map(width));
+  const lines = s.length <= 13 ? 1 : s.length <= 28 ? 2 : 3;
+  return `--n:${Math.max(3, longest, lines === 1 ? width(s) : Math.ceil(width(s) / lines) + lines)}`;
+}
+
 /** Word styled by gender (blue = masculine, red = feminine, purple = neuter). */
 export function frWord(item, cls = '') {
   const g = genderOf(item);
-  return h('span', { class: `fr ${g ? `g-${g}` : ''} ${cls}`, lang: LANG }, item.fr);
+  return h('span', { class: `fr ${g ? `g-${g}` : ''} ${cls}`, lang: LANG, style: fit(item.fr) }, item.fr);
 }
 
 export function genderTag(item) {
@@ -147,8 +159,8 @@ export function meaning(item) {
 /** Meaning rendered as main + secondary line. */
 export function meaningEl(item, cls = '') {
   const mode = transMode(item);
-  if (mode === 'both') return h('span', { class: `meaning ${cls}` }, h('span', {}, item.pl), h('small', {}, item.en));
-  return h('span', { class: `meaning ${cls}` }, mode === 'en' ? item.en : item.pl);
+  const main = mode === 'en' ? item.en : item.pl;
+  return h('span', { class: `meaning ${cls}`, style: fit(main) }, h('span', {}, main), mode === 'both' ? h('small', {}, item.en) : null);
 }
 
 /** { en, pl } split into a main line and an optional secondary line. */
@@ -159,6 +171,9 @@ export function meaningParts(item) {
 }
 
 export const exampleTranslation = (ex) => meaning(ex);
+
+/** The sentence to put into the other language, set large: the learner's first language, then the second. */
+export const bigSentence = (ex) => meaningEl(ex, 'sentence big');
 
 /** A row of buttons that insert accented letters into an input (mobile keyboards hide them). */
 export function accentBar(input) {
@@ -245,7 +260,7 @@ export function typedAnswer({ onSubmit, placeholder = '', hint = null, onHint })
   });
   const actions = h(
     'div',
-    { class: 'row gap' },
+    { class: 'row gap answer-row' },
     hint
       ? h(
           'button',
@@ -259,11 +274,9 @@ export function typedAnswer({ onSubmit, placeholder = '', hint = null, onHint })
               input.focus();
             },
           },
-          '💡 ',
           t('s.hint'),
         )
       : null,
-    h('span', { class: 'spacer' }),
     h('button', { class: 'btn primary', type: 'button', onclick: submit }, t('s.check')),
   );
   const el = h('div', { class: 'typed' }, input, accentBar(input), hintLine, actions);
@@ -287,7 +300,7 @@ export function sayIt(expected) {
         try {
           const heard = await listen();
           if (speechMatches(heard, expected)) {
-            out.textContent = `✅ ${t('fb.sayGood')}`;
+            out.textContent = `✓ ${t('fb.sayGood')}`;
             out.classList.add('ok');
           } else {
             out.textContent = heard.length ? `${t('fb.heard')}: “${heard[0]}” — ${t('fb.sayAgain')}` : t('fb.sayAgain');
@@ -299,7 +312,6 @@ export function sayIt(expected) {
         btn.disabled = false;
       },
     },
-    '🎤 ',
     t('fb.sayIt'),
   );
   return h('div', { class: 'say-it', role: 'status' }, btn, out);
@@ -328,11 +340,14 @@ export function card(...children) {
   return h('section', { class: 'card' }, ...children);
 }
 
+/** The top of a screen: its title on the course's colour. An emoji in front of the title becomes the picture. */
 export function pageHeader(title, { back } = {}) {
+  const [, picture, text] = title.match(/^(\p{Extended_Pictographic}\S*)\s+(.+)$/u) ?? [null, null, title];
   return h(
     'header',
-    { class: 'page-header' },
+    { class: 'page-header flood' },
     back ? h('a', { class: 'back', href: back }, t('c.back')) : null,
-    h('h1', {}, title),
+    picture ? h('span', { class: 'picture', 'aria-hidden': 'true' }, picture) : null,
+    h('h1', { style: fit(text) }, text),
   );
 }

@@ -79,7 +79,7 @@ export function renderNumberDrill(root, { level }) {
       checkBtn.disabled = true;
       fb.className = `feedback-line ${right ? 'ok' : 'bad'}`;
       clear(fb).append(
-        h('div', {}, right ? `✅ ${sample(PRAISE)}` : `❌ ${q.show}`),
+        h('div', {}, right ? `✓ ${sample(PRAISE)}` : `✕ ${q.show}`),
         h('div', { class: 'words', lang: LANG }, `${t('num.words')}: `, h('b', {}, q.say)),
       );
       if (quick && right) {
@@ -102,13 +102,13 @@ export function renderNumberDrill(root, { level }) {
     const mc = quick ? multipleChoice({ options: opts.map((o) => ({ main: o })), correct: opts.indexOf(q.show), onAnswer: grade }) : null;
 
     root.append(
-      h('div', { class: 'session-header' }, h('a', { class: 'btn ghost small', href: '#/numbers' }, '✕'), progressBar(round / ROUNDS), h('span', { class: 'counter' }, `${round + 1} / ${ROUNDS}`)),
+      h('div', { class: 'session-header' }, h('a', { class: 'icon-btn quit', href: '#/numbers', 'aria-label': t('s.quit') }, icon('close')), progressBar(round / ROUNDS, 'stairs'), h('span', { class: 'counter' }, `${round + 1} / ${ROUNDS}`)),
       h('div', { class: 'prompt' }, h('div', { class: 'label' }, quick ? t('num.choose') : t('num.type')), h('p', { class: 'sublabel' }, tr(lvl))),
       h(
         'div',
         { class: 'big-listen' },
         h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => play() }, icon('sound')),
-        h('button', { class: 'btn ghost small', type: 'button', onclick: () => play(true) }, '🐢 ', t('s.slow')),
+        h('button', { class: 'slow-btn', type: 'button', onclick: () => play(true) }, h('span', { 'aria-hidden': 'true' }, '🐢'), t('s.slow')),
       ),
       quick ? mc.el : h('div', { class: 'row gap' }, input, checkBtn),
       fb,
@@ -142,7 +142,7 @@ export function renderNumberDrill(root, { level }) {
         h(
           'div',
           { class: 'stack' },
-          h('button', { class: 'btn primary block', type: 'button', onclick: () => renderNumberDrill(root, { level }) }, '🔁 ', t('snd.again')),
+          h('button', { class: 'btn primary block', type: 'button', onclick: () => renderNumberDrill(root, { level }) }, t('snd.again')),
           h('a', { class: 'btn block', href: '#/numbers' }, t('c.back')),
         ),
       ),

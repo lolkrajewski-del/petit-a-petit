@@ -55,8 +55,8 @@ export function renderLesson(root, { id }) {
     h(
       'div',
       { class: 'stack sticky-actions' },
-      h('a', { class: 'btn primary block big', href: `#/lesson-practice/${id}` }, '✍️ ', t('c.practise'), ` (${lesson.exercises.length})`),
-      rec?.done && nextLesson ? h('a', { class: 'btn block', href: `#/grammar/${nextLesson.id}` }, nextLesson.emoji, ' ', tr(nextLesson.title), ' →') : null,
+      h('a', { class: 'btn primary block big', href: `#/lesson-practice/${id}` }, t('c.practise'), ` (${lesson.exercises.length})`),
+      rec?.done && nextLesson ? h('a', { class: 'btn block', href: `#/grammar/${nextLesson.id}` }, tr(nextLesson.title), ' →') : null,
       assumed.length
         ? h(
             'button',
@@ -69,7 +69,6 @@ export function renderLesson(root, { id }) {
                 renderLesson(root, { id });
               },
             },
-            '↩️ ',
             t('c.unmark'),
           )
         : null,

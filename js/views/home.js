@@ -1,4 +1,5 @@
-import { h, clear, card } from '../ui.js';
+import { h, clear, fit } from '../ui.js';
+import { icon } from '../icons.js';
 import { t, tr, lang, TIPS } from '../i18n.js';
 import { settings, updateSettings, streak, getState, day, dayKey } from '../store.js';
 import { DAY, dayStart } from '../fsrs.js';
@@ -8,7 +9,7 @@ import { SOUNDS } from '../content.js';
 import { suggestPlacement, suggestStepBack } from '../placement.js';
 import { navigate } from '../router.js';
 import { courseLevels, levelStatus, takeNewlyReached } from '../levels.js';
-import { levelCard, levelUpCard } from './levels.js';
+import { levelSummary, levelUpCard } from './levels.js';
 
 export function renderHome(root) {
   clear(root);
@@ -23,68 +24,24 @@ export function renderHome(root) {
   const n = streak();
 
   const lv = courseLevels().length ? levelStatus() : null;
-  root.append(
-    h(
-      'header',
-      { class: 'home-header' },
-      h('h1', {}, hello),
-      n ? h('span', { class: 'chip streak' }, '🔥 ', t('home.streak', { n })) : null,
-    ),
-  );
-  if (lv) {
-    for (const l of takeNewlyReached(lv.levels)) root.append(levelUpCard(l, lv.levels[lv.levels.indexOf(l) + 1] ?? null));
-  }
+  const ups = lv ? takeNewlyReached(lv.levels).map((l) => levelUpCard(l, lv.levels[lv.levels.indexOf(l) + 1] ?? null)) : [];
 
-  // Today's session
-  if (c.due + c.newLeft > 0) {
-    const minutes = Math.max(1, Math.ceil((settings().quick ? c.due * 5 + c.newLeft * 30 : c.due * 8 + c.newLeft * 45) / 60));
-    root.append(
-      h(
-        'section',
-        { class: 'card hero' },
-        h('div', { class: 'hero-head' }, h('h2', {}, t('home.session')), h('span', { class: 'hero-time' }, t('home.minutes', { n: minutes }))),
-        h(
-          'div',
-          { class: 'hero-counts' },
-          h('div', {}, h('b', {}, String(c.due)), h('span', {}, t('home.reviews'))),
-          h('div', {}, h('b', {}, String(c.newLeft)), h('span', {}, t('home.newWords'))),
-        ),
-        h('a', { class: 'btn primary block big', href: '#/session' }, t('home.start')),
-        day().rev ? h('p', { class: 'hero-done' }, '✓ ', t('home.today', { n: day().rev })) : null,
-      ),
-    );
-  } else {
-    const tomorrow = forecast(2)[1];
-    root.append(
-      h(
-        'section',
-        { class: 'card hero done' },
-        h('h2', {}, t('home.allDone')),
-        h('p', {}, t('home.allDoneSub')),
-        h('p', { class: 'muted' }, t('home.tomorrow', { n: tomorrow })),
-        upcomingNew(1).length ? h('a', { class: 'btn block', href: '#/session/5' }, '➕ ', t('home.more')) : null,
-      ),
-    );
-  }
-
-  if (lv) root.append(levelCard(lv));
-  if (suggestPlacement()) root.append(link('#/placement', '🎯', t('plc.cardTitle'), t('plc.cardSub')));
-  else if (suggestStepBack()) root.append(link('#/placement/back', '↩️', t('plc.backCard'), t('plc.backTitle')));
-
-  // Progress snapshot
-  const cov = coverage(vs.known);
-  root.append(
-    h(
-      'a',
-      { class: 'card snapshot', href: '#/progress' },
-      weekStrip(),
-      h(
-        'div',
-        { class: 'stats-row' },
-        h('div', {}, h('b', {}, String(vs.known)), h('span', {}, t('home.known'))),
-        h('div', {}, h('b', {}, `${Math.round(cov * 100)}%`), h('span', {}, t('home.coverage'))),
-      ),
-    ),
+  // Today's session: the week is a staircase that grows out of the Start button
+  const minutes = Math.max(1, Math.ceil((settings().quick ? c.due * 5 + c.newLeft * 30 : c.due * 8 + c.newLeft * 45) / 60));
+  const open = c.due + c.newLeft > 0;
+  const fact = (n, label) => (n ? h('div', {}, h('b', {}, String(n)), ' ', h('span', {}, label)) : null);
+  const start = (href, label) => h('a', { class: 'start', href }, h('span', { style: fit(label) }, label), icon('arrow'));
+  const more = !open && upcomingNew(1).length > 0;
+  const title = open ? hello : t('home.allDone').replace(/\s*\p{Extended_Pictographic}+$/u, '');
+  const hero = h(
+    'section',
+    { class: 'hero flood flood-top' },
+    h('p', { class: 'streak' }, open ? '' : `${hello} `, n ? h('span', {}, t('home.streak', { n })) : null),
+    h('h1', { style: fit(title) }, title),
+    open
+      ? h('div', { class: 'facts' }, fact(c.due, t('home.reviews')), fact(c.newLeft, t('home.newWords')), h('p', {}, t('home.minutes', { n: minutes }), day().rev ? ` · ${t('home.today', { n: day().rev })}` : ''))
+      : h('div', { class: 'facts' }, h('p', {}, t('home.allDoneSub')), h('p', {}, h('strong', {}, t('home.tomorrow', { n: forecast(2)[1] })))),
+    h('div', { class: 'climb' }, weekStrip(), open ? start('#/session', t('home.start')) : more ? start('#/session/5', t('home.more')) : null),
   );
 
   // Next up
@@ -96,18 +53,40 @@ export function renderHome(root) {
   const story = suggestedStory();
   if (story) nextItems.push(link(`#/read/${story.id}`, story.emoji, t('home.read'), story.title));
   nextItems.push(link('#/numbers', '🔢', t('home.numbers'), COURSE.numbersTeaser));
-  root.append(h('h3', { class: 'section-title' }, t('home.nextUp')), h('div', { class: 'link-list two' }, nextItems));
+  if (suggestPlacement()) nextItems.unshift(link('#/placement', '🎯', t('plc.cardTitle'), t('plc.cardSub')));
+  else if (suggestStepBack()) nextItems.unshift(link('#/placement/back', '↩️', t('plc.backCard'), t('plc.backTitle')));
+
+  // Progress: the level letters fill up
+  const progress = h(
+    'a',
+    { class: 'snapshot', href: '#/progress' },
+    lv ? levelSummary(lv) : null,
+    h('p', { class: 'figures' }, h('span', {}, h('b', {}, String(vs.known)), ' ', t('home.known')), h('span', {}, h('b', {}, `${Math.round(coverage(vs.known) * 100)}%`), ' ', t('home.coverage'))),
+  );
 
   // Tip of the day
   const dayIndex = Math.floor(Date.now() / 86_400_000);
-  root.append(card(h('div', { class: 'label' }, '💡 ', t('home.tip')), h('p', {}, tr(TIPS[dayIndex % TIPS.length]))));
+  const tip = h('section', { class: 'tip' }, h('h2', { class: 'label' }, t('home.tip')), h('p', {}, tr(TIPS[dayIndex % TIPS.length])), h('a', { href: '#/science' }, t('home.why')));
 
   const standalone = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone;
-  if (!standalone) root.append(h('p', { class: 'muted small center' }, t('home.install')));
-  root.append(h('p', { class: 'center' }, h('a', { href: '#/science' }, t('home.why'))));
+  root.classList.add('home');
+  root.append(
+    hero,
+    h(
+      'div',
+      { class: 'home-rest' },
+      ups,
+      h('h2', { class: 'section-title' }, t('home.nextUp')),
+      h('div', { class: 'link-list' }, nextItems),
+      h('h2', { class: 'section-title' }, t('nav.progress')),
+      progress,
+      tip,
+      standalone ? null : h('p', { class: 'muted small' }, t('home.install')),
+    ),
+  );
 }
 
-/** The last seven days, today last: which ones had some study in them. */
+/** The last seven days as seven steps, today last and highest: filled when there was some study. */
 function weekStrip() {
   const { days } = getState();
   const noon = dayStart(Date.now()) + DAY / 2; // the middle of the day, so a clock change can't skip one
@@ -120,10 +99,9 @@ function weekStrip() {
       const n = days[dayKey(ts)]?.rev ?? 0;
       return h(
         'li',
-        { class: `${n ? 'on' : ''} ${ago ? '' : 'today'}` },
+        { class: `${n ? 'on' : ''} ${ago ? '' : 'today'}`, style: `--step:${6 - ago}` },
         h('span', { class: 'sr-only' }, `${name(ts, 'long')}: ${n}`),
-        h('small', { 'aria-hidden': 'true' }, name(ts, 'short')),
-        h('span', { class: 'dot', 'aria-hidden': 'true' }, n ? '✓' : ''),
+        h('span', { 'aria-hidden': 'true' }, name(ts, 'short')),
       );
     }),
   );
@@ -143,7 +121,7 @@ function renderOnboarding(root) {
     if (step === 0) {
       wrap.append(
         h('div', { class: 'big-emoji' }, COURSE.mascot),
-        h('h1', {}, COURSE.welcome),
+        h('h1', { style: fit(COURSE.welcome) }, COURSE.welcome),
         h('p', { class: 'lead' }, t('ob.intro')),
       );
       if (COURSE.uiLangs.length > 1) {
@@ -176,7 +154,7 @@ function renderOnboarding(root) {
     } else if (step === 1) {
       wrap.append(
         h('div', { class: 'big-emoji' }, '🎯'),
-        h('h1', {}, t('ob.goal')),
+        h('h1', { style: fit(t('ob.goal')) }, t('ob.goal')),
         h('p', { class: 'lead' }, t('ob.goalHint')),
         segmented(
           [
@@ -195,10 +173,10 @@ function renderOnboarding(root) {
     } else {
       wrap.append(
         h('div', { class: 'big-emoji' }, '🧠'),
-        h('h1', {}, t('ob.how')),
+        h('h1', { style: fit(t('ob.how')) }, t('ob.how')),
         h('ul', { class: 'how' }, ['ob.how1', 'ob.how2', 'ob.how3', 'ob.how4'].map((k) => h('li', {}, t(k)))),
         h('p', { class: 'muted' }, t('ob.known')),
-        h('a', { class: 'btn block', href: '#/placement' }, '🎯 ', t('plc.title')),
+        h('a', { class: 'btn block', href: '#/placement' }, t('plc.title')),
       );
     }
     const last = step === 2;

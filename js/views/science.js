@@ -7,7 +7,7 @@ import { COURSE } from '../content.js';
 export function renderScience(root) {
   clear(root);
   root.append(
-    pageHeader(`🔬 ${t('set.science')}`, { back: '#/' }),
+    pageHeader(t('set.science'), { back: '#/' }),
     ...(COURSE.science?.(SCIENCE) ?? SCIENCE).map((s) =>
       h(
         'section',

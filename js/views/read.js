@@ -117,7 +117,7 @@ export function renderStory(root, { id }) {
     }
     rows.forEach((r) => r.row.classList.remove('active'));
     playing = false;
-    playBtn.textContent = `▶ ${t('r.playAll')}`;
+    playBtn.textContent = t('r.playAll');
   }
 
   const playBtn = h(
@@ -132,7 +132,7 @@ export function renderStory(root, { id }) {
         } else playFrom(0);
       },
     },
-    `▶ ${t('r.playAll')}`,
+    t('r.playAll'),
   );
   const transBtn = h(
     'button',
@@ -171,7 +171,7 @@ export function renderStory(root, { id }) {
   const quiz = h(
     'section',
     { class: 'quiz' },
-    h('h3', { class: 'section-title' }, '❓ ', t('r.quiz')),
+    h('h3', { class: 'section-title' }, t('r.quiz')),
     story.questions.map((q) => {
       const line = h('div', { class: 'feedback-line' });
       const mc = multipleChoice({
@@ -180,7 +180,7 @@ export function renderStory(root, { id }) {
         onAnswer: (right) => {
           answered++;
           if (right) score++;
-          line.textContent = right ? `✅ ${sample(PRAISE)}` : '❌';
+          line.textContent = right ? `✓ ${sample(PRAISE)}` : '✕';
           line.className = `feedback-line ${right ? 'ok' : 'bad'}`;
           if (answered === story.questions.length) finishBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         },

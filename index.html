@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Petit à petit</title>
     <meta name="description" content="Science-based language courses: French, Italian, Spanish and Greek for Polish speakers, and Polish for Greek speakers, with spaced repetition, listening and speaking practice." />
-    <meta name="theme-color" content="#fbf8f3" />
+    <meta name="theme-color" content="#1f3bd6" />
     <meta name="color-scheme" content="light dark" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -15,6 +15,8 @@
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icons/fr-180.png" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="preload" href="css/fonts/display-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="css/fonts/text-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Fetch every module at once instead of discovering them import by import. tests/offline.test.js keeps the lists complete. -->
     <link rel="modulepreload" href="js/app.js" />
     <link rel="modulepreload" href="js/check.js" />
@@ -57,6 +59,7 @@
         const known = ['fr', 'it', 'es', 'el', 'pl'];
         const id = [new URLSearchParams(location.search).get('course'), localStorage.getItem('petit-a-petit.course')].find((x) => known.includes(x));
         if (!id) return;
+        document.documentElement.dataset.course = id; // its colours, from the first paint
         for (const f of ['index', 'vocab', 'grammar', 'sounds', 'stories', 'verbs', 'numbers']) {
           document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: `data/${id}/${f}.js` }));
         }

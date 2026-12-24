@@ -3,11 +3,11 @@
 // (match and choose → listen → put the sentence together → type → fill the gap → dictation).
 // In quick mode nothing is typed: answers are said aloud or chosen, and the session moves on by itself.
 // Once a unit is finished, its grammar lesson joins the session and its exercises are mixed in.
-import { h, clear, shuffle, sample, toast, speakBtn, frWord, genderTag, meaning, meaningEl, meaningParts, exampleTranslation, multipleChoice, typedAnswer, sayIt, progressBar, wireSayables, revealTop } from '../ui.js';
+import { h, clear, shuffle, sample, toast, speakBtn, frWord, genderTag, meaning, meaningEl, meaningParts, exampleTranslation, bigSentence, multipleChoice, typedAnswer, sayIt, progressBar, wireSayables, revealTop, fit } from '../ui.js';
 import { icon } from '../icons.js';
 import { t, tr, PRAISE } from '../i18n.js';
 import { speak, canSpeak, targetVoices, stopSpeaking, canListen, listen } from '../speech.js';
-import { VOCAB, LESSONS, getItem, isNoun, LANG, COURSE, lessonExerciseIds } from '../content.js';
+import { VOCAB, LESSONS, getItem, isNoun, genderOf, LANG, COURSE, lessonExerciseIds } from '../content.js';
 import { dueCards, upcomingNew, newQuotaLeft, grade, getCard, markKnown, lessonForSession, suggestedStory } from '../srs.js';
 import { checkAnswer, verdictRating, normalize, speechMatches, wordMatch } from '../check.js';
 import { nearby, distractors, gapOptions } from '../quiz.js';
@@ -61,12 +61,12 @@ export function renderSession(root, params = {}) {
   const total = () => stats.answered + queue.reduce((n, e) => n + answersIn(e), 0);
 
   clear(root);
-  const bar = progressBar(0);
+  const bar = progressBar(0, 'stairs');
   const counter = h('span', { class: 'counter' });
   const header = h(
     'div',
     { class: 'session-header' },
-    h('button', { class: 'btn ghost small', type: 'button', onclick: () => finish() }, '✕ ', t('s.quit')),
+    h('button', { class: 'icon-btn quit', type: 'button', 'aria-label': t('s.quit'), title: t('s.quit'), onclick: () => finish() }, icon('close')),
     bar,
     counter,
   );
@@ -120,8 +120,7 @@ export function renderSession(root, params = {}) {
         h(
           'div',
           { class: 'summary' },
-          h('div', { class: 'big-emoji' }, pct >= 80 ? '🎉' : '💪'),
-          h('h1', {}, t('s.done')),
+          h('header', { class: 'page-header flood cheer' }, h('span', { class: 'picture' }, pct >= 80 ? '🎉' : '💪'), h('h1', { style: fit(t('s.done')) }, t('s.done'))),
           h('div', { class: 'tiles' }, tile(`${stats.correct} / ${stats.answered}`, t('s.accuracy'))),
           h('p', { class: 'center' }, t('c.lessonAdded')),
           trickyWords(missedIds),
@@ -134,8 +133,7 @@ export function renderSession(root, params = {}) {
       h(
         'div',
         { class: 'summary' },
-        h('div', { class: 'big-emoji' }, pct >= 80 ? '🎉' : pct >= 60 ? '💪' : '🌱'),
-        h('h1', {}, t('s.done')),
+        h('header', { class: 'page-header flood cheer' }, h('span', { class: 'picture' }, pct >= 80 ? '🎉' : pct >= 60 ? '💪' : '🌱'), h('h1', { style: fit(t('s.done')) }, t('s.done')), h('p', {}, t('home.streak', { n: streak() }))),
         h(
           'div',
           { class: 'tiles' },
@@ -144,7 +142,6 @@ export function renderSession(root, params = {}) {
           tile(stats.newLearned, t('s.newLearned')),
           tile(minutes, t('s.minutes')),
         ),
-        h('p', { class: 'center' }, '🔥 ', t('home.streak', { n: streak() })),
         trickyWords(missedIds),
         storyLink(),
         h('div', { class: 'stack' }, h('a', { class: 'btn primary block', href: '#/' }, t('s.backHome')), h('a', { class: 'btn block', href: '#/session/5' }, t('s.more'))),
@@ -157,18 +154,18 @@ export function renderSession(root, params = {}) {
     stage.append(
       h(
         'div',
-        { class: 'intro' },
-        h('div', { class: 'badge' }, '✨ ', t('s.new')),
+        { class: `intro g-${genderOf(item) ?? 'none'}` }, // the whole screen takes the colour of the gender
+        h('div', { class: 'badge' }, t('s.new')),
         h('div', { class: 'big-emoji' }, item.emoji),
         h('div', { class: 'word-line' }, frWord(item, 'huge'), speakBtn(item.fr), speakBtn(item.fr, { slow: true })),
         h('div', { class: 'chips' }, posTag(item)),
         meaningEl(item, 'large'),
         exampleBlock(item),
-        item.note ? h('p', { class: 'note' }, '💡 ', item.note) : null,
+        item.note ? h('p', { class: 'note' }, item.note) : null,
         h(
           'div',
           { class: 'action-bar' },
-          h('button', { class: 'btn ghost small', type: 'button', onclick: () => skipKnown(item) }, '😎 ', t('s.known')),
+          h('button', { class: 'btn ghost small', type: 'button', onclick: () => skipKnown(item) }, t('s.known')),
           h('button', { class: 'btn primary main', type: 'button', onclick: () => next() }, t('s.gotIt')),
         ),
       ),
@@ -420,10 +417,10 @@ export function renderSession(root, params = {}) {
       feedback(item, { ok, rating: ok ? 3 : 1, typed: true, given, verdict: ok ? 'correct' : 'wrong' }, done);
     }
     stage.append(
-      prompt(t('s.build'), h('p', { class: 'sentence big' }, exampleTranslation(ex))),
+      prompt(t('s.build'), bigSentence(ex)),
       line,
       bank,
-      h('div', { class: 'row gap' }, giveUp, h('span', { class: 'spacer' }), check),
+      h('div', { class: 'row gap answer-row' }, giveUp, check),
     );
     setKeyHandler((e) => {
       if (e.key === 'Enter') submit();
@@ -445,7 +442,7 @@ export function renderSession(root, params = {}) {
       },
     });
     stage.append(
-      prompt(t('s.gender'), h('div', { class: 'big-emoji' }, item.emoji), h('div', { class: 'word-line' }, h('span', { class: 'fr huge', lang: LANG }, '___ ', q.rest)), meaningEl(item)),
+      prompt(t('s.gender'), h('div', { class: 'big-emoji' }, item.emoji), h('div', { class: 'word-line' }, h('span', { class: 'fr huge', lang: LANG, style: fit(`___ ${q.rest}`) }, '___ ', q.rest)), meaningEl(item)),
       mc.el,
     );
     mcKeys(mc);
@@ -485,7 +482,7 @@ export function renderSession(root, params = {}) {
     const ex = item.ex;
     sayAloud({
       label: t('s.saySentence'),
-      content: [h('p', { class: 'sentence big' }, exampleTranslation(ex)), h('p', { class: 'sublabel' }, item.emoji)],
+      content: [bigSentence(ex), h('p', { class: 'sublabel' }, item.emoji)],
       answer: ex.plain,
       matches: (heard) => wordMatch(ex.plain, heard).ratio >= 0.8,
       show: () => h('div', { class: 'answer-card' }, exampleBlock(item)),
@@ -505,7 +502,7 @@ export function renderSession(root, params = {}) {
       ? null
       : h('button', { class: 'listen-btn mic-btn', type: 'button', 'aria-label': t('s.tapSpeak'), onclick: () => startMic() }, icon('mic'));
     const micLabel = mic ? h('p', { class: 'sublabel' }, t('s.tapSpeak')) : null;
-    const reveal = h('button', { class: `btn block ${mic ? '' : 'primary big'}`, type: 'button', onclick: () => showAnswer() }, '👁️ ', t('s.showAnswer'));
+    const reveal = h('button', { class: `btn block ${mic ? '' : 'primary big'}`, type: 'button', onclick: () => showAnswer() }, t('s.showAnswer'));
     async function startMic() {
       if (over || mic.disabled) return;
       mic.disabled = true;
@@ -546,13 +543,13 @@ export function renderSession(root, params = {}) {
       mic?.remove();
       micLabel?.remove();
       out.remove();
-      const rate = (rating, emoji, text, cls = '') => h('button', { class: `btn ${cls}`, type: 'button', onclick: () => done(rating) }, h('span', {}, emoji), ' ', text);
+      const rate = (rating, cls, text) => h('button', { class: `btn ${cls}`, type: 'button', onclick: () => done(rating) }, text);
       const panel = h(
         'div',
         { class: 'feedback' },
         show(),
         h('div', { class: 'label center' }, t('s.howWasIt')),
-        h('div', { class: 'action-bar self-grade' }, rate(1, '❌', t('s.didnt')), rate(2, '🟡', t('s.almost')), rate(3, '✅', t('s.knew'), 'primary')),
+        h('div', { class: 'action-bar self-grade' }, rate(1, 'bad', t('s.didnt')), rate(2, 'almost', t('s.almost')), rate(3, 'ok', t('s.knew'))),
       );
       reveal.replaceWith(panel);
       revealTop(panel);
@@ -561,7 +558,7 @@ export function renderSession(root, params = {}) {
         else if (e.key === 'Enter') done(3);
       });
     }
-    stage.append(prompt(`🗣️ ${label}`, ...content), h('div', { class: 'big-listen' }, mic, micLabel, out), reveal);
+    stage.append(prompt(`${label}`, ...content), h('div', { class: 'big-listen' }, mic, micLabel, out), reveal);
     setKeyHandler((e) => {
       if (e.key === 'Enter') showAnswer();
       else if (e.key === ' ' && mic) {
@@ -664,7 +661,7 @@ export function renderSession(root, params = {}) {
       const panel = h(
         'div',
         { class: `feedback ${again.length ? 'almost' : 'ok'}` },
-        h('div', { class: 'headline' }, again.length ? `🟡 ${t('s.matchAgain')}` : `✅ ${sample(PRAISE)}`),
+        h('div', { class: 'headline' }, icon(again.length ? 'close' : 'check'), again.length ? t('s.matchAgain') : sample(PRAISE)),
         again.length
           ? h('div', { class: 'answer-card' }, again.map((i) => h('div', { class: 'word-line' }, h('span', { class: 'emoji' }, i.emoji), frWord(i, 'big'), speakBtn(i.fr), meaningEl(i))))
           : null,
@@ -714,14 +711,14 @@ export function renderSession(root, params = {}) {
       h(
         'div',
         { class: 'lesson-break' },
-        h('div', { class: 'badge' }, '📘 ', t('s.grammarBreak')),
+        h('div', { class: 'badge' }, t('s.grammarBreak')),
         h('h2', {}, lesson.emoji, ' ', tr(lesson.title)),
         h('p', { class: 'muted' }, t('s.grammarBreakSub')),
         body,
         h(
           'div',
           { class: 'stack' },
-          h('button', { class: 'btn primary block big', type: 'button', onclick: practise }, '✍️ ', t('c.practise'), ` (${ids.length})`),
+          h('button', { class: 'btn primary block big', type: 'button', onclick: practise }, t('c.practise'), ` (${ids.length})`),
           h('button', { class: 'btn ghost block', type: 'button', onclick: () => next() }, t('s.later')),
         ),
       ),
@@ -776,7 +773,7 @@ export function renderSession(root, params = {}) {
       const accepted = cloze ? [plain] : item.answer.split(' / ');
       sayAloud({
         label: t('s.saySentence'),
-        content: [lessonTag, h('p', { class: 'sentence big' }, exampleTranslation(item)), cloze && item.hint ? h('p', { class: 'sublabel' }, '(', item.hint, ')') : null],
+        content: [lessonTag, bigSentence(item), cloze && item.hint ? h('p', { class: 'sublabel' }, '(', item.hint, ')') : null],
         answer: plain,
         // Grammar is about the small words, so every word has to be there.
         matches: (heard) => accepted.some((a) => wordMatch(a, heard).ratio === 1),
@@ -814,7 +811,7 @@ export function renderSession(root, params = {}) {
           grammarFeedback(item, { verdict: res.verdict, rating: verdictRating(res.verdict), given: value, answer: capitalize(first) }, done);
         },
       });
-      stage.append(prompt(t('s.translate'), lessonTag, h('p', { class: 'sentence' }, exampleTranslation(item))), ans.el);
+      stage.append(prompt(t('s.translate'), lessonTag, bigSentence(item)), ans.el);
       setKeyHandler(null);
     }
   }
@@ -896,7 +893,7 @@ export function renderSession(root, params = {}) {
           feedbackShell(info, body, done);
         },
       },
-      h('span', { class: 'headline' }, '✅ ', sample(PRAISE)),
+      h('span', { class: 'headline' }, icon('check'), sample(PRAISE)),
       h('span', {}, h('b', { lang: LANG }, main), sub ? ` — ${sub}` : ''),
       h('small', { class: 'muted' }, t('s.tapToStop')),
     );
@@ -918,8 +915,8 @@ export function renderSession(root, params = {}) {
     // Right answers can be re-graded: Hard (it took effort: see it again sooner) or Easy (see it much later).
     if (rating === 3) {
       overrides.append(
-        h('button', { class: 'btn ghost small', type: 'button', onclick: () => go(2) }, '😓 ', t('fb.hard')),
-        h('button', { class: 'btn ghost small', type: 'button', onclick: () => go(4) }, '😎 ', t('fb.tooEasy')),
+        h('button', { class: 'btn ghost small', type: 'button', onclick: () => go(2) }, t('fb.hard')),
+        h('button', { class: 'btn ghost small', type: 'button', onclick: () => go(4) }, t('fb.tooEasy')),
       );
     }
     let gone = false;
@@ -932,7 +929,7 @@ export function renderSession(root, params = {}) {
     const panel = h(
       'div',
       { class: `feedback ${hl.cls}` },
-      h('div', { class: 'headline' }, hl.cls === 'ok' ? '✅ ' : hl.cls === 'almost' ? '🟡 ' : '❌ ', hl.text),
+      h('div', { class: 'headline' }, icon(hl.cls === 'bad' ? 'close' : 'check'), hl.text),
       info.typed && info.given && info.verdict !== 'correct' ? h('div', { class: 'given' }, t('s.yourAnswer'), ': ', h('s', { lang: LANG }, info.given)) : null,
       hl.cls === 'bad' && !comforted ? h('div', { class: 'sublabel' }, t('fb.wrongSub')) : null,
       body,
@@ -953,7 +950,7 @@ export function renderSession(root, params = {}) {
       h('div', { class: 'word-line' }, h('span', { class: 'emoji' }, item.emoji), frWord(item, 'big'), speakBtn(item.fr), speakBtn(item.fr, { slow: true }), posTag(item)),
       meaningEl(item),
       exampleBlock(item),
-      item.note ? h('p', { class: 'note' }, '💡 ', item.note) : null,
+      item.note ? h('p', { class: 'note' }, item.note) : null,
       sayIt(item.fr),
     );
     if (quick && info.ok) return flash(info, ...(info.flash ?? [item.fr, meaning(item)]), body, done);
@@ -965,7 +962,7 @@ export function renderSession(root, params = {}) {
       'div',
       { class: 'answer-card' },
       h('div', { class: 'word-line' }, h('span', { class: 'fr big', lang: LANG }, info.answer), speakBtn(info.say ?? String(info.answer).replace(/\(.*?\)/g, ''))),
-      item.kind === 'grammar' ? h('a', { class: 'small-link', href: `#/grammar/${item.lesson}` }, '📘 ', tr(LESSONS.find((l) => l.id === item.lesson).title)) : null,
+      item.kind === 'grammar' ? h('a', { class: 'small-link', href: `#/grammar/${item.lesson}` }, tr(LESSONS.find((l) => l.id === item.lesson).title)) : null,
     );
     if (quick && info.ok) return flash(info, String(info.answer), null, body, done);
     feedbackShell({ ...info, typed: info.given !== undefined }, body, done);
@@ -976,7 +973,7 @@ export function renderSession(root, params = {}) {
 
 // ---------- helpers ----------
 function tile(value, label) {
-  return h('div', { class: 'tile' }, h('b', {}, String(value)), h('span', {}, label));
+  return h('div', { class: 'tile' }, h('b', {}, String(value)), ' ', h('span', {}, label));
 }
 
 /** At the end: the words answered wrong at least once, to look at and hear again. */
@@ -1034,7 +1031,7 @@ function bigListen(text) {
     'div',
     { class: 'big-listen' },
     h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => speak(text) }, icon('sound')),
-    h('button', { class: 'btn ghost small', type: 'button', onclick: () => speak(text, { slow: true }) }, '🐢 ', t('s.slow')),
+    h('button', { class: 'slow-btn', type: 'button', onclick: () => speak(text, { slow: true }) }, h('span', { 'aria-hidden': 'true' }, '🐢'), t('s.slow')),
   );
 }
 
