@@ -60,8 +60,10 @@ const scrollMode = () => (window.matchMedia?.('(prefers-reduced-motion: reduce)'
  * Bring something that just appeared into view, moving the page as little as possible: enough to
  * read its first lines, not all of it. Its buttons stick to the bottom of the screen anyway.
  */
-export function revealTop(el, lines = 290) {
-  const { top, height } = el.getBoundingClientRect();
+export function revealTop(el, lines = 250) {
+  // Where it will be, not where it is: it may still be sliding in.
+  const top = el.offsetTop + (el.offsetParent?.getBoundingClientRect().top ?? 0);
+  const height = el.offsetHeight;
   const hidden = top + Math.min(height, lines) - window.innerHeight;
   if (hidden > 0) window.scrollBy({ top: hidden, behavior: scrollMode() });
 }
