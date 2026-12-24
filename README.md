@@ -48,6 +48,7 @@ Each design choice comes from well-replicated research; the app's *Why this work
 ## Placement test and quick mode
 
 - **Placement test** (home screen, Practice and Settings): up to 24 adaptive multiple-choice questions on words, listening and grammar, then a suggested starting unit the learner can change. Earlier units count as known and come back for spread-out checks; overdue words below the new level are cleared, and existing progress is kept. It can be retaken at any time, for example after a long break.
+- **Going back**: choosing an answer is easier than recalling a word, so the test can be too kind. *Go back a few units* (Settings, and the home screen for a month after a test) moves the start back, and a single unit or grammar lesson can be unmarked on its own page. Only items never practised in a session are unmarked; real answers are never lost.
 - **Quick mode** (Settings; on by default in the Italian course): no typing. Answers are said aloud, checked by the microphone or by the learner, or chosen from look-alike options, and right answers move on by themselves.
 
 ## Using it

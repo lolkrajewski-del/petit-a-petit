@@ -5,8 +5,9 @@ import { seeded, loadCourse, COURSE_IDS } from './_env.js';
 import { initContent, UNIT_LIST, LESSONS, VOCAB, getItem, lessonExerciseIds } from '../js/content.js';
 import { load, getState } from '../js/store.js';
 import { State, DAY } from '../js/fsrs.js';
-import { grade, upcomingNew, dueCards, lessonForSession } from '../js/srs.js';
-import { createTest, nextUnit, answer, estimate, isDone, pCorrect, pickQuestion, applyPlacement, suggestPlacement, MAX_QUESTIONS, MIN_QUESTIONS } from '../js/placement.js';
+import { grade, upcomingNew, dueCards, lessonForSession, markKnown, assumedKnown } from '../js/srs.js';
+import { levelStatus, takeNewlyReached } from '../js/levels.js';
+import { createTest, nextUnit, answer, estimate, isDone, pCorrect, pickQuestion, applyPlacement, suggestPlacement, stepBack, unmark, assumedByUnit, suggestStepBack, MAX_QUESTIONS, MIN_QUESTIONS } from '../js/placement.js';
 import { normalize } from '../js/check.js';
 import { gapOptions, distractors, sameMeaning } from '../js/quiz.js';
 
@@ -133,4 +134,98 @@ test('coming back after a break: overdue words below the new level are cleared, 
   assert.deepEqual(cards[c], recent, 'not due: schedule kept');
   assert.deepEqual(cards[later], oldLater, 'above the new level: untouched');
   assert.deepEqual(new Set(dueCards(now).map((x) => x.id)), new Set([b, later]));
+});
+
+test('going back after a test that was too kind: only what was never practised is unmarked', async () => {
+  await open('it');
+  const now = Date.now();
+  const n = UNIT_LIST.length;
+  applyPlacement(n, { now });
+  assert.equal(upcomingNew(1).length, 0);
+  assert.equal(suggestStepBack(now), true);
+  const [right, wrong, untouched] = UNIT_LIST[n - 2].items.map((v) => v.id);
+  grade(right, 3, { now: now + DAY });
+  grade(wrong, 1, { now: now + DAY });
+  const kept = structuredClone([getState().cards[right], getState().cards[wrong]]);
+  const below = structuredClone(getState().cards[UNIT_LIST[0].items[0].id]);
+
+  const k = n - 3;
+  const later = now + 2 * DAY;
+  const expected = assumedByUnit().slice(k).flat().length;
+  assert.equal(stepBack(k, later), expected);
+  const st = getState();
+  assert.deepEqual([st.cards[right], st.cards[wrong]], kept, 'practised words keep their progress');
+  assert.deepEqual(st.cards[UNIT_LIST[0].items[0].id], below, 'earlier units stay known');
+  assert.equal(st.cards[untouched], undefined);
+  assert.equal(upcomingNew(1)[0].id, UNIT_LIST[k].items[0].id, 'learning goes on from the chosen unit');
+  for (const l of LESSONS) {
+    const u = UNIT_LIST.findIndex((x) => x.id === l.after);
+    assert.equal(!!st.lessons[l.id]?.done, u < k, `${l.id}: done only below the new start`);
+  }
+  assert.equal(st.placement.unit, k);
+  assert.equal(suggestStepBack(later), false, 'offered once');
+  assert.equal(assumedByUnit().slice(k).flat().length, 0);
+  assert.equal(stepBack(k, later), 0, 'going back twice changes nothing more');
+});
+
+test('a level that no longer holds is celebrated again when it is really reached', async () => {
+  await open('it');
+  const now = Date.now();
+  applyPlacement(UNIT_LIST.length, { now });
+  assert.equal(levelStatus().finished, true);
+  assert.deepEqual(takeNewlyReached(), [], 'the test already announced them');
+  stepBack(0, now);
+  assert.deepEqual(getState().cards, {});
+  assert.deepEqual(getState().levels, {});
+  assert.equal(levelStatus().reached, null);
+});
+
+test('unmarking one unit leaves the others alone', async () => {
+  await open('it');
+  const now = Date.now();
+  applyPlacement(10, { now });
+  const before = assumedByUnit().map((ids) => ids.length);
+  unmark(assumedByUnit()[4], now);
+  assert.deepEqual(assumedByUnit().map((ids) => ids.length), before.map((x, i) => (i === 4 ? 0 : x)));
+  assert.deepEqual(new Set(upcomingNew(3).map((v) => v.unit)), new Set([UNIT_LIST[4].id]));
+});
+
+test('unmarking brings back the schedule from real answers, without a pile on one day', async () => {
+  await open('it');
+  const now = Date.now();
+  const old = now - 200 * DAY;
+  const ids = VOCAB.slice(0, 40).map((v) => v.id);
+  for (const id of ids) grade(id, 4, { now: old });
+  const before = structuredClone(getState().cards);
+  applyPlacement(8, { now }); // clears the overdue pile
+  assert.equal(dueCards(now).length, 0);
+  assert.equal(assumedKnown(ids).length, 40);
+  stepBack(0, now);
+  const { cards } = getState();
+  assert.deepEqual(Object.keys(cards).toSorted(), ids.toSorted(), 'words met before are not lost');
+  for (const id of ids) assert.deepEqual([cards[id].s, cards[id].reps, cards[id].last], [before[id].s, before[id].reps, before[id].last]);
+  assert.equal(dueCards(now).length, 15);
+  assert.equal(dueCards(now + 3 * DAY).length, 40);
+});
+
+test('a second test with a lower result unmarks what the first one skipped', async () => {
+  await open('it');
+  const now = Date.now();
+  applyPlacement(15, { now });
+  const own = UNIT_LIST[17].items[0].id;
+  markKnown([own], now); // marked by hand, above both results
+  applyPlacement(6, { now: now + DAY });
+  assert.equal(upcomingNew(1)[0].id, UNIT_LIST[6].items[0].id);
+  assert.ok(getState().cards[own]);
+  assert.equal(getState().placement.unit, 6);
+});
+
+test('answers too old for the log never count as unpractised', async () => {
+  await open('it');
+  const now = Date.now();
+  const id = VOCAB[0].id;
+  grade(id, 4, { now: now - 60 * DAY });
+  grade(id, 3, { now: now - 40 * DAY });
+  getState().log = [];
+  assert.deepEqual(assumedKnown([id]), []);
 });

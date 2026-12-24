@@ -1828,6 +1828,20 @@ output {
 .plc-choose select {
   width: 100%;
 }
+.plc-steps {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.plc-steps .btn {
+  flex: 1;
+}
+.plc-words {
+  margin-top: 10px;
+}
+.plc-words p {
+  margin: 0 0 4px;
+}
 .plc-missed {
   width: 100%;
   text-align: left;

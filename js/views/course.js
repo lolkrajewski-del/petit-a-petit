@@ -4,6 +4,7 @@ import { t, tr } from '../i18n.js';
 import { UNIT_LIST, VOCAB } from '../content.js';
 import { statusOf, markKnown, prioritize } from '../srs.js';
 import { normalize, stripAccents } from '../check.js';
+import { assumedByUnit, unmark } from '../placement.js';
 import { posTag, exampleBlock } from './session.js';
 import { courseLevels, levelStatus } from '../levels.js';
 import { levelHeading } from './levels.js';
@@ -35,6 +36,7 @@ export function renderCourse(root) {
   });
 
   const lv = courseLevels().length ? levelStatus() : null;
+  const assumed = assumedByUnit();
   UNIT_LIST.forEach((u, i) => {
     if (lv && u.level && u.level !== UNIT_LIST[i - 1]?.level) units.append(levelHeading(lv.levels.find((l) => l.id === u.level), lv));
     const learned = u.items.filter((v) => statusOf(v.id) !== 'new').length;
@@ -49,7 +51,7 @@ export function renderCourse(root) {
           h('small', {}, t('c.unit', { n: i + 1 })),
           h('b', {}, tr(u.title)),
           progressBar(learned / u.items.length, 'thin'),
-          h('small', { class: 'muted' }, t('c.learned', { a: learned, b: u.items.length })),
+          h('small', { class: 'muted' }, t('c.learned', { a: learned, b: u.items.length }), assumed[i].length ? ` · ${t('c.assumed')}` : ''),
         ),
         learned === u.items.length ? h('span', { class: 'check' }, '✓') : h('span', { class: 'chev' }, '›'),
       ),
@@ -112,6 +114,7 @@ export function renderUnit(root, { id }) {
   if (!unit) return root.append(pageHeader('?', { back: '#/course' }));
   const newIds = () => unit.items.filter((v) => statusOf(v.id) === 'new').map((v) => v.id);
   const learned = unit.items.length - newIds().length;
+  const assumed = assumedByUnit()[idx];
 
   root.append(
     pageHeader(`${unit.emoji} ${tr(unit.title)}`, { back: '#/course' }),
@@ -152,6 +155,27 @@ export function renderUnit(root, { id }) {
           '✓ ',
           t('c.knowAll'),
         ),
+      ),
+    );
+  }
+
+  // Marked as known by the test or by hand, but never practised: that can be taken back.
+  if (assumed.length) {
+    root.append(
+      h('p', { class: 'muted small' }, t('c.assumedHint', { n: assumed.length })),
+      h(
+        'button',
+        {
+          class: 'btn',
+          type: 'button',
+          onclick: () => {
+            if (!confirm(t('c.unmarkConfirm', { n: assumed.length }))) return;
+            unmark(assumed);
+            renderUnit(root, { id });
+          },
+        },
+        '↩️ ',
+        t('c.unmark'),
       ),
     );
   }

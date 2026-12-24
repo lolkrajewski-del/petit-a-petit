@@ -4,7 +4,7 @@ import { settings, updateSettings, streak, getState } from '../store.js';
 import { counts, vocabStats, coverage, upcomingNew, forecast, suggestedLesson, suggestedStory } from '../srs.js';
 import { COURSE } from '../content.js';
 import { SOUNDS } from '../content.js';
-import { suggestPlacement } from '../placement.js';
+import { suggestPlacement, suggestStepBack } from '../placement.js';
 import { navigate } from '../router.js';
 import { courseLevels, levelStatus, takeNewlyReached } from '../levels.js';
 import { levelCard, levelUpCard } from './levels.js';
@@ -73,6 +73,7 @@ export function renderHome(root) {
 
   if (lv) root.append(levelCard(lv));
   if (suggestPlacement()) root.append(link('#/placement', '🎯', t('plc.cardTitle'), t('plc.cardSub')));
+  else if (suggestStepBack()) root.append(link('#/placement/back', '↩️', t('plc.backCard'), t('plc.backTitle')));
 
   // Progress snapshot
   const cov = coverage(vs.known);

@@ -125,6 +125,50 @@ export function markKnown(ids, now = Date.now(), { spread = false, refresh = fal
   save(true);
 }
 
+/**
+ * Which of `ids` only count as known because someone said so (placement test, "I already know
+ * these") and have not been answered in a session since. Every real answer is in the log, so a
+ * card whose last review isn't there was never put to the test.
+ */
+export function assumedKnown(ids) {
+  const st = getState();
+  const answered = new Map();
+  for (const [ts, id] of st.log) answered.set(id, ts);
+  // Answered before, but so long ago that the (capped) log no longer has it: leave those alone.
+  const forgottenHistory = (c) => c.reps > 1 && !answered.has(c.id);
+  return ids.filter((id) => {
+    const c = st.cards[id];
+    return c && c.last !== answered.get(id) && !forgottenHistory(c);
+  });
+}
+
+/**
+ * Take back "already known": items never answered in a session are new again, the others get back
+ * the schedule their real answers gave them, with an overdue pile shared out over several days.
+ * Items practised since they were marked are not touched. Returns the ids that changed.
+ */
+export function unmarkKnown(ids, now = Date.now()) {
+  const st = getState();
+  const changed = assumedKnown(ids);
+  const history = new Map(changed.map((id) => [id, []]));
+  for (const [ts, id, rating] of st.log) history.get(id)?.push([ts, rating]);
+  let overdue = 0;
+  for (const [id, answers] of history) {
+    if (!answers.length) {
+      delete st.cards[id];
+      continue;
+    }
+    const card = answers.reduce((c, [ts, rating]) => review(c, rating, ts, fsrsOpts()), createCard(id));
+    if (card.due <= now) {
+      const days = Math.floor(overdue++ / 15);
+      if (days) card.due = dayStart(now) + days * DAY;
+    }
+    st.cards[id] = card;
+  }
+  save(true);
+  return changed;
+}
+
 export function prioritize(ids) {
   const st = getState();
   st.priority = [...ids.filter((id) => !st.cards[id]), ...st.priority.filter((id) => !ids.includes(id))];

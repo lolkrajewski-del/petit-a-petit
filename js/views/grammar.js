@@ -7,6 +7,8 @@ import { courseTabs } from './course.js';
 import { renderSession } from './session.js';
 import { courseLevels, levelStatus, lessonLevel } from '../levels.js';
 import { levelHeading } from './levels.js';
+import { assumedKnown } from '../srs.js';
+import { unmark } from '../placement.js';
 
 const unitNumber = (unitId) => UNIT_LIST.findIndex((u) => u.id === unitId) + 1;
 
@@ -30,7 +32,7 @@ export function renderGrammarList(root) {
           { class: 'link-card', href: `#/grammar/${l.id}` },
           h('span', { class: 'emoji' }, l.emoji),
           h('span', { class: 'grow' }, h('b', {}, tr(l.title)), h('small', {}, t('c.after', { n: unitNumber(l.after) }))),
-          rec?.done ? h('span', { class: 'chip status-known' }, '✓ ', Math.round((rec.score ?? 1) * 100), '%') : h('span', { class: 'chev' }, '›'),
+          rec?.done ? h('span', { class: 'chip status-known' }, rec.score == null ? '✓' : `✓ ${Math.round(rec.score * 100)}%`) : h('span', { class: 'chev' }, '›'),
         )];
       }),
     ),
@@ -46,6 +48,7 @@ export function renderLesson(root, { id }) {
   wireSayables(body);
   const rec = getState().lessons[id];
   const nextLesson = LESSONS[i + 1];
+  const assumed = assumedKnown(lessonExerciseIds(id));
   root.append(
     pageHeader(`${lesson.emoji} ${tr(lesson.title)}`, { back: '#/grammar' }),
     body,
@@ -54,6 +57,22 @@ export function renderLesson(root, { id }) {
       { class: 'stack sticky-actions' },
       h('a', { class: 'btn primary block big', href: `#/lesson-practice/${id}` }, '✍️ ', t('c.practise'), ` (${lesson.exercises.length})`),
       rec?.done && nextLesson ? h('a', { class: 'btn block', href: `#/grammar/${nextLesson.id}` }, nextLesson.emoji, ' ', tr(nextLesson.title), ' →') : null,
+      assumed.length
+        ? h(
+            'button',
+            {
+              class: 'btn ghost block',
+              type: 'button',
+              onclick: () => {
+                if (!confirm(t('c.unmarkConfirm', { n: assumed.length }))) return;
+                unmark(assumed);
+                renderLesson(root, { id });
+              },
+            },
+            '↩️ ',
+            t('c.unmark'),
+          )
+        : null,
     ),
   );
 }

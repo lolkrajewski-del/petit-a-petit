@@ -1,12 +1,12 @@
 // Placement test: short, adaptive, nothing to type. Ends with a suggested starting unit that the
 // learner can change before anything is saved.
-import { h, clear, shuffle, progressBar, speakBtn, meaningEl, meaning, meaningParts, exampleTranslation } from '../ui.js';
+import { h, clear, shuffle, progressBar, speakBtn, meaningEl, meaning, meaningParts, exampleTranslation, pageHeader, toast } from '../ui.js';
 import { t, tr } from '../i18n.js';
 import { UNIT_LIST, LESSONS, LANG, getItem } from '../content.js';
 import { speak, canSpeak, targetVoices, voicesReady, stopSpeaking } from '../speech.js';
 import { settings, updateSettings, getState } from '../store.js';
 import { nearby, distractors, gapOptions } from '../quiz.js';
-import { createTest, nextUnit, answer, estimate, isDone, pickQuestion, applyPlacement, MAX_QUESTIONS } from '../placement.js';
+import { createTest, nextUnit, answer, estimate, isDone, pickQuestion, applyPlacement, assumedByUnit, stepBack, isCognate, MAX_QUESTIONS } from '../placement.js';
 import { LEVEL_INFO } from '../levels.js';
 import { levelBadge } from './levels.js';
 import { setKeyHandler, navigate } from '../router.js';
@@ -154,6 +154,76 @@ function question(item, type) {
   return { head: [label(t('s.chooseFr')), meaningEl(item, 'large')], options: list.map((v) => ({ main: v.fr, fr: true })), correct: list.indexOf(item) };
 }
 
+const unitName = (i) => `${i + 1}. ${tr(UNIT_LIST[i].title)}`;
+
+/**
+ * Choose a starting unit: one step earlier or later, or any unit from the list. Shows a few of the
+ * unit's words without their meaning, so the learner can check whether they really know them.
+ */
+function unitPicker({ value, max, suggested = null, linkUnit = false, onChange }) {
+  const n = UNIT_LIST.length;
+  const levels = [...new Set(UNIT_LIST.slice(0, max + 1).map((u) => u.level))];
+  const option = (i) => h('option', { value: String(i) }, `${unitName(i)}${i === suggested ? ` ← ${t('plc.suggested')}` : ''}`);
+  const select = h(
+    'select',
+    { 'aria-label': t('plc.choose'), onchange: () => set(Number(select.value)) },
+    levels.map((lvl) => h('optgroup', { label: `${lvl} · ${tr(LEVEL_INFO[lvl].name)}` }, UNIT_LIST.map((u, i) => (u.level === lvl && i <= max ? option(i) : null)))),
+    max >= n ? h('option', { value: String(n) }, t('plc.allOption')) : null,
+  );
+  const step = (by, label) => h('button', { class: 'btn', type: 'button', onclick: () => set(Number(select.value) + by) }, label);
+  const earlier = step(-1, `← ${t('plc.earlier')}`);
+  const later = step(1, `${t('plc.later')} →`);
+  const words = h('div', { class: 'plc-words' });
+  const set = (i) => {
+    select.value = String(i);
+    earlier.disabled = i <= 0;
+    later.disabled = i >= max;
+    clear(words);
+    if (i < n) {
+      const items = UNIT_LIST[i].items;
+      const fair = items.filter((v) => !isCognate(v));
+      const sample = (fair.length >= 5 ? fair : items).slice(0, 5);
+      words.append(h('p', { class: 'muted small' }, t('plc.sample')), h('p', { lang: LANG }, sample.map((v) => v.fr).join(' · ')), linkUnit ? h('a', { class: 'small', href: `#/unit/${UNIT_LIST[i].id}` }, t('plc.seeUnit')) : '');
+    }
+    onChange(i);
+  };
+  set(value);
+  return h('div', { class: 'field plc-choose' }, h('span', { class: 'label' }, t('plc.choose')), select, h('div', { class: 'plc-steps' }, earlier, later), words);
+}
+
+/** After the test, or any time later: "I don't know this much after all". */
+export function renderStepBack(root) {
+  clear(root);
+  setKeyHandler(null);
+  const assumed = assumedByUnit();
+  const last = assumed.map((ids) => ids.length > 0).lastIndexOf(true);
+  root.append(pageHeader(t('plc.backTitle'), { back: '#/settings' }));
+  if (last < 0) return root.append(h('p', {}, t('plc.backNone')), h('a', { class: 'btn primary block', href: '#/' }, t('plc.backHome')));
+
+  let start;
+  const effect = h('p', {});
+  const apply = h('button', {
+    class: 'btn primary block big',
+    type: 'button',
+    onclick: () => {
+      stepBack(start);
+      toast(t('plc.backDone', { n: start + 1 }));
+      navigate('#/');
+    },
+  });
+  const picker = unitPicker({
+    value: Math.max(0, last - 2), // three units back
+    max: last,
+    linkUnit: true,
+    onChange: (i) => {
+      start = i;
+      effect.textContent = t('plc.backEffect', { n: assumed.slice(i).flat().length });
+      apply.textContent = `↩️ ${t('plc.apply', { unit: unitName(i) })}`;
+    },
+  });
+  root.append(h('div', { class: 'stack' }, h('p', {}, t('plc.backIntro')), h('div', { class: 'card' }, picker, effect), apply, h('p', { class: 'muted small' }, t('plc.backNote'))));
+}
+
 function renderResult(root, { k, answers }) {
   clear(root);
   window.scrollTo(0, 0);
@@ -162,7 +232,6 @@ function renderResult(root, { k, answers }) {
   const missed = answers.filter((a) => !a.ok);
   const levelAt = (i) => UNIT_LIST[Math.min(i, n - 1)].level;
   const level = levelAt(k);
-  const unitName = (i) => `${i + 1}. ${tr(UNIT_LIST[i].title)}`;
   const returning = Object.keys(getState().cards).length > 0;
 
   let start = k;
@@ -180,27 +249,17 @@ function renderResult(root, { k, answers }) {
     advice.textContent = start >= n ? t('plc.all') : start === 0 ? t('plc.zero') : t('plc.advice', { n: start });
     apply.textContent = start >= n ? `▶ ${t('plc.applyAll')}` : `▶ ${t('plc.apply', { unit: unitName(start) })}`;
   };
-  // The learner decides: any unit can be the starting point.
   const levels = [...new Set(UNIT_LIST.map((u) => u.level))];
-  const select = h(
-    'select',
-    {
-      'aria-label': t('plc.choose'),
-      onchange: (e) => {
-        start = Number(e.target.value);
-        draw();
-      },
+  // The learner decides: any unit can be the starting point.
+  const picker = unitPicker({
+    value: k,
+    max: n,
+    suggested: k,
+    onChange: (i) => {
+      start = i;
+      draw();
     },
-    levels.map((lvl) =>
-      h(
-        'optgroup',
-        { label: `${lvl} · ${tr(LEVEL_INFO[lvl].name)}` },
-        UNIT_LIST.map((u, i) => (u.level === lvl ? h('option', { value: String(i), selected: i === k }, `${unitName(i)}${i === k ? ` ← ${t('plc.suggested')}` : ''}`) : null)),
-      ),
-    ),
-    h('option', { value: String(n), selected: k === n }, t('plc.allOption')),
-  );
-  draw();
+  });
 
   const rows = levels.map((lvl) => {
     const of = answers.filter((a) => levelAt(a.u) === lvl);
@@ -218,7 +277,8 @@ function renderResult(root, { k, answers }) {
       h('p', { class: 'muted plc-score' }, t('plc.score', { ok: correct, n: answers.length })),
       h('div', { class: 'card plc-levels' }, rows),
       advice,
-      h('label', { class: 'field plc-choose' }, h('span', { class: 'label' }, t('plc.choose')), select),
+      k > 0 ? h('p', { class: 'muted' }, t('plc.kind')) : null,
+      picker,
       apply,
       h('p', { class: 'muted small' }, t(returning ? 'plc.keepNote' : 'plc.checkNote')),
       missed.length ? h('details', { class: 'plc-missed' }, h('summary', {}, t('plc.missed', { n: missed.length })), missed.map((a) => missedRow(getItem(a.id)))) : null,

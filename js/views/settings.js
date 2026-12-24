@@ -9,6 +9,7 @@ import { COURSES, switchCourse } from '../course.js';
 import { tr } from '../i18n.js';
 import { applyTheme } from '../theme.js';
 import { navigate } from '../router.js';
+import { assumedByUnit } from '../placement.js';
 
 export function renderSettings(root) {
   clear(root);
@@ -86,6 +87,9 @@ export function renderSettings(root) {
         t('set.courseHint'),
       ),
       field(t('set.level'), h('a', { class: 'btn block', href: '#/placement' }, '🎯 ', t('plc.title')), t('set.levelHint')),
+      assumedByUnit().some((ids) => ids.length)
+        ? field(t('plc.backCard'), h('a', { class: 'btn block', href: '#/placement/back' }, '↩️ ', t('plc.backTitle')), t('set.backHint'))
+        : null,
     ),
     h(
       'section',

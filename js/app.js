@@ -12,7 +12,7 @@ import { renderCourse, renderUnit } from './views/course.js';
 import { renderGrammarList, renderLesson, renderLessonPractice } from './views/grammar.js';
 import { renderVerbs, renderVerb, renderVerbPractice } from './views/verbs.js';
 import { renderPractice } from './views/practice.js';
-import { renderPlacement } from './views/placement.js';
+import { renderPlacement, renderStepBack } from './views/placement.js';
 import { renderSounds, renderSound } from './views/sounds.js';
 import { renderNumbers, renderNumberDrill } from './views/numbers.js';
 import { renderStories, renderStory } from './views/read.js';
@@ -34,6 +34,7 @@ const ROUTES = [
   [/^\/verbs\/([\w-]+)$/, (r, [id]) => renderVerb(r, { id }), 'course'],
   [/^\/verb-practice\/([\w-]+)\/(\w+)$/, (r, [id, tense]) => renderVerbPractice(r, { id, tense }), 'course', true],
   [/^\/placement$/, (r) => renderPlacement(r), 'today', true],
+  [/^\/placement\/back$/, (r) => renderStepBack(r), 'today'],
   [/^\/practice$/, (r) => renderPractice(r), 'practice'],
   [/^\/sounds$/, (r) => renderSounds(r), 'practice'],
   [/^\/sounds\/([\w-]+)$/, (r, [id]) => renderSound(r, { id }), 'practice'],
