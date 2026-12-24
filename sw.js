@@ -31,6 +31,7 @@ const CORE = [
   'js/exercises.js',
   'js/fsrs.js',
   'js/i18n.js',
+  'js/icons.js',
   'js/levels.js',
   'js/numbers.js',
   'js/parse.js',

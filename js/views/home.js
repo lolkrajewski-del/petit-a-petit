@@ -1,6 +1,7 @@
-import { h, clear, card, progressBar } from '../ui.js';
-import { t, tr, TIPS } from '../i18n.js';
-import { settings, updateSettings, streak, getState } from '../store.js';
+import { h, clear, card } from '../ui.js';
+import { t, tr, lang, TIPS } from '../i18n.js';
+import { settings, updateSettings, streak, getState, day, dayKey } from '../store.js';
+import { DAY, dayStart } from '../fsrs.js';
 import { counts, vocabStats, coverage, upcomingNew, forecast, suggestedLesson, suggestedStory } from '../srs.js';
 import { COURSE } from '../content.js';
 import { SOUNDS } from '../content.js';
@@ -27,12 +28,7 @@ export function renderHome(root) {
       'header',
       { class: 'home-header' },
       h('h1', {}, hello),
-      h(
-        'span',
-        { class: 'row gap-s' },
-        n ? h('span', { class: 'chip streak' }, '🔥 ', t('home.streak', { n })) : null,
-        lv ? h('a', { class: 'chip level-chip', href: '#/progress' }, t('lvl.level', { lvl: lv.current.id })) : null,
-      ),
+      n ? h('span', { class: 'chip streak' }, '🔥 ', t('home.streak', { n })) : null,
     ),
   );
   if (lv) {
@@ -46,15 +42,15 @@ export function renderHome(root) {
       h(
         'section',
         { class: 'card hero' },
-        h('h2', {}, t('home.session')),
+        h('div', { class: 'hero-head' }, h('h2', {}, t('home.session')), h('span', { class: 'hero-time' }, t('home.minutes', { n: minutes }))),
         h(
           'div',
           { class: 'hero-counts' },
           h('div', {}, h('b', {}, String(c.due)), h('span', {}, t('home.reviews'))),
           h('div', {}, h('b', {}, String(c.newLeft)), h('span', {}, t('home.newWords'))),
-          h('div', {}, h('b', {}, t('home.minutes', { n: minutes })), h('span', {}, '⏱️')),
         ),
-        h('a', { class: 'btn primary block big', href: '#/session' }, '▶ ', t('home.start')),
+        h('a', { class: 'btn primary block big', href: '#/session' }, t('home.start')),
+        day().rev ? h('p', { class: 'hero-done' }, '✓ ', t('home.today', { n: day().rev })) : null,
       ),
     );
   } else {
@@ -79,11 +75,15 @@ export function renderHome(root) {
   const cov = coverage(vs.known);
   root.append(
     h(
-      'section',
-      { class: 'card stats-row', onclick: () => navigate('#/progress') },
-      h('div', {}, h('b', {}, String(vs.known)), h('span', {}, t('home.known'))),
-      h('div', {}, h('b', {}, `${Math.round(cov * 100)}%`), h('span', {}, t('home.coverage'))),
-      h('div', { class: 'grow' }, progressBar(vs.known / vs.total)),
+      'a',
+      { class: 'card snapshot', href: '#/progress' },
+      weekStrip(),
+      h(
+        'div',
+        { class: 'stats-row' },
+        h('div', {}, h('b', {}, String(vs.known)), h('span', {}, t('home.known'))),
+        h('div', {}, h('b', {}, `${Math.round(cov * 100)}%`), h('span', {}, t('home.coverage'))),
+      ),
     ),
   );
 
@@ -96,7 +96,7 @@ export function renderHome(root) {
   const story = suggestedStory();
   if (story) nextItems.push(link(`#/read/${story.id}`, story.emoji, t('home.read'), story.title));
   nextItems.push(link('#/numbers', '🔢', t('home.numbers'), COURSE.numbersTeaser));
-  root.append(h('h3', { class: 'section-title' }, t('home.nextUp')), h('div', { class: 'link-list' }, nextItems));
+  root.append(h('h3', { class: 'section-title' }, t('home.nextUp')), h('div', { class: 'link-list two' }, nextItems));
 
   // Tip of the day
   const dayIndex = Math.floor(Date.now() / 86_400_000);
@@ -105,6 +105,28 @@ export function renderHome(root) {
   const standalone = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone;
   if (!standalone) root.append(h('p', { class: 'muted small center' }, t('home.install')));
   root.append(h('p', { class: 'center' }, h('a', { href: '#/science' }, t('home.why'))));
+}
+
+/** The last seven days, today last: which ones had some study in them. */
+function weekStrip() {
+  const { days } = getState();
+  const noon = dayStart(Date.now()) + DAY / 2; // the middle of the day, so a clock change can't skip one
+  const name = (ts, weekday) => new Intl.DateTimeFormat(lang() === 'pl' ? 'pl-PL' : 'en-GB', { weekday }).format(ts);
+  return h(
+    'ol',
+    { class: 'week', 'aria-label': t('home.week') },
+    [6, 5, 4, 3, 2, 1, 0].map((ago) => {
+      const ts = noon - ago * DAY;
+      const n = days[dayKey(ts)]?.rev ?? 0;
+      return h(
+        'li',
+        { class: `${n ? 'on' : ''} ${ago ? '' : 'today'}` },
+        h('span', { class: 'sr-only' }, `${name(ts, 'long')}: ${n}`),
+        h('small', { 'aria-hidden': 'true' }, name(ts, 'short')),
+        h('span', { class: 'dot', 'aria-hidden': 'true' }, n ? '✓' : ''),
+      );
+    }),
+  );
 }
 
 function link(href, emoji, label, title) {

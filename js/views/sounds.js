@@ -1,6 +1,7 @@
 // Pronunciation lessons with minimal-pair listening drills (High Variability Phonetic
 // Training: many words, several voices, immediate feedback) and a speaking check.
-import { h, clear, shuffle, sample, pageHeader, wireSayables, sayIt, progressBar, multipleChoice } from '../ui.js';
+import { h, clear, shuffle, sample, pageHeader, wireSayables, sayIt, progressBar, multipleChoice, speakBtn } from '../ui.js';
+import { icon } from '../icons.js';
 import { t, tr, PRAISE } from '../i18n.js';
 import { SOUNDS, LANG, COURSE } from '../content.js';
 import { getState, save, settings } from '../store.js';
@@ -129,7 +130,7 @@ function runDrill(root, lesson) {
       h(
         'div',
         { class: 'big-listen' },
-        h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => play() }, '🔊'),
+        h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => play() }, icon('sound')),
         h('button', { class: 'btn ghost small', type: 'button', onclick: () => play(true) }, '🐢 ', t('s.slow')),
       ),
       mc.el,
@@ -186,7 +187,7 @@ function runSpeaking(root, lesson) {
         h(
           'div',
           { class: 'card speak-row' },
-          h('div', { class: 'row gap' }, h('b', { class: 'fr big', lang: LANG }, w), h('span', { class: 'spacer' }), h('button', { class: 'icon-btn', type: 'button', onclick: () => speak(w) }, '🔊')),
+          h('div', { class: 'row gap' }, h('b', { class: 'fr big', lang: LANG }, w), h('span', { class: 'spacer' }), speakBtn(w)),
           sayIt(w),
         ),
       ),

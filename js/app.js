@@ -2,7 +2,9 @@
 import { settings } from './store.js';
 import { COURSES, chosenCourseId, activateCourse, switchCourse } from './course.js';
 import { t, lang } from './i18n.js';
+import { COURSE } from './content.js';
 import { h, clear, toast } from './ui.js';
+import { icon } from './icons.js';
 import { setKeyHandler } from './router.js';
 import { stopSpeaking } from './speech.js';
 import { applyTheme } from './theme.js';
@@ -49,11 +51,11 @@ const ROUTES = [
 ];
 
 const NAV = [
-  ['today', '#/', '🏠', 'nav.today'],
-  ['course', '#/course', '📚', 'nav.course'],
-  ['practice', '#/practice', '🎧', 'nav.practice'],
-  ['progress', '#/progress', '📈', 'nav.progress'],
-  ['settings', '#/settings', '⚙️', 'nav.settings'],
+  ['today', '#/', 'home', 'nav.today'],
+  ['course', '#/course', 'book', 'nav.course'],
+  ['practice', '#/practice', 'practice', 'nav.practice'],
+  ['progress', '#/progress', 'chart', 'nav.progress'],
+  ['settings', '#/settings', 'settings', 'nav.settings'],
 ];
 
 let updateWaiting = false; // set when a new version of the app has been installed
@@ -61,11 +63,30 @@ const main = document.getElementById('app');
 const nav = document.getElementById('nav');
 
 function drawNav(active) {
+  const course = COURSES.find((c) => c.id === chosenCourseId());
   clear(nav).append(
-    ...NAV.map(([id, href, icon, key]) =>
-      h('a', { href, class: id === active ? 'on' : '', 'aria-current': id === active ? 'page' : null }, h('span', { class: 'nav-icon', 'aria-hidden': 'true' }, icon), h('span', {}, t(key))),
+    h('div', { class: 'nav-brand' }, h('span', { 'aria-hidden': 'true' }, course.flag), ' ', COURSE.app), // wide screens only
+    ...NAV.map(([id, href, glyph, key]) =>
+      h('a', { href, class: id === active ? 'on' : '', 'aria-current': id === active ? 'page' : null }, icon(glyph), h('span', {}, t(key))),
     ),
   );
+}
+
+// Going back to a list returns to the place it was left at; any other screen opens at the top.
+const scrolls = new Map(); // path -> how far down it was when left
+const openedFrom = new Map(); // path -> the screen that led to it
+let current = null; // { path, focus }
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+function placeFor(path, focus) {
+  const from = current;
+  current = { path, focus: !!focus };
+  if (!from || from.path === path) return 0;
+  scrolls.set(from.path, window.scrollY);
+  const back = !from.focus && openedFrom.get(from.path) === path;
+  if (back) openedFrom.delete(from.path);
+  else if (!from.focus) openedFrom.set(path, from.path);
+  return back ? scrolls.get(path) ?? 0 : 0;
 }
 
 function route() {
@@ -76,6 +97,7 @@ function route() {
   const { m, render, tab, focus } = match ?? { m: [], render: renderHome, tab: 'today' };
   const onboarding = !settings().onboarded;
   if (updateWaiting && !focus) return location.reload(); // a new version is ready: load it between screens
+  const top = placeFor(path, focus); // before the old screen goes away
   document.body.classList.toggle('focus-mode', !!focus || onboarding);
   main.className = 'view';
   drawNav(tab);
@@ -85,7 +107,7 @@ function route() {
     console.error(e);
     clear(main).append(h('div', { class: 'card' }, h('h2', {}, 'Oups !'), h('p', {}, String(e.message)), h('a', { class: 'btn', href: '#/' }, 'OK')));
   }
-  if (!focus) window.scrollTo(0, 0);
+  window.scrollTo(0, top);
   main.focus({ preventScroll: true });
 }
 

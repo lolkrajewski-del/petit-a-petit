@@ -1,6 +1,7 @@
 // Placement test: short, adaptive, nothing to type. Ends with a suggested starting unit that the
 // learner can change before anything is saved.
 import { h, clear, shuffle, progressBar, speakBtn, meaningEl, meaning, meaningParts, exampleTranslation, pageHeader, toast } from '../ui.js';
+import { icon } from '../icons.js';
 import { t, tr } from '../i18n.js';
 import { UNIT_LIST, LESSONS, LANG, getItem } from '../content.js';
 import { speak, canSpeak, targetVoices, voicesReady, stopSpeaking } from '../speech.js';
@@ -119,7 +120,7 @@ function question(item, type) {
     h(
       'div',
       { class: 'big-listen' },
-      h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => speak(text) }, '🔊'),
+      h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => speak(text) }, icon('sound')),
       h('button', { class: 'btn ghost small', type: 'button', onclick: () => speak(text, { slow: true }) }, '🐢 ', t('s.slow')),
     );
   const strings = (list, right) => ({ options: list.map((o) => ({ main: o, fr: true })), correct: list.indexOf(right) });

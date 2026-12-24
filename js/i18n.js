@@ -296,6 +296,17 @@ const EN = {
   'set.quick': 'Quick mode: speak and tap, no typing',
   'set.quickHint': 'You say answers aloud or choose them, and right answers move on by themselves.',
   'num.choose': 'Which number do you hear?',
+
+  'home.today': 'Done today: {n}',
+  'home.week': 'Last 7 days',
+  'c.current': 'Now',
+  'c.finished': 'Finished units: {n}',
+  's.tricky': 'Worth another look',
+  'ui.cancel': 'Cancel',
+  'ui.close': 'Close',
+  'ui.play': 'Play: {text}',
+  'ui.playSlow': 'Play slowly: {text}',
+  'ui.accents': 'Accented letters',
 };
 
 const PL = {
@@ -593,6 +604,17 @@ const PL = {
   'set.quick': 'Szybki tryb: mówienie i wybieranie, bez pisania',
   'set.quickHint': 'Mówisz odpowiedzi na głos albo je wybierasz, a po dobrej odpowiedzi od razu pojawia się następne pytanie.',
   'num.choose': 'Którą liczbę słyszysz?',
+
+  'home.today': 'Zrobione dzisiaj: {n}',
+  'home.week': 'Ostatnie 7 dni',
+  'c.current': 'Teraz',
+  'c.finished': 'Ukończone rozdziały: {n}',
+  's.tricky': 'Warto powtórzyć',
+  'ui.cancel': 'Anuluj',
+  'ui.close': 'Zamknij',
+  'ui.play': 'Odtwórz: {text}',
+  'ui.playSlow': 'Odtwórz wolniej: {text}',
+  'ui.accents': 'Litery ze znakami',
 };
 
 export const DICT = { en: EN, pl: PL };

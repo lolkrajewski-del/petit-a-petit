@@ -43,7 +43,7 @@ export function renderVerb(root, { id }) {
   const tenses = tensesOf(verb);
   if (!tenses.some((x) => x.id === lastTense)) lastTense = tenses[0].id;
   const table = h('div', { class: 'conj-table' });
-  const action = h('div', { class: 'stack' });
+  const action = h('div', { class: 'stack sticky-actions' });
 
   const draw = () => {
     clear(table);

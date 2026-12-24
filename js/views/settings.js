@@ -1,12 +1,12 @@
 // Settings, voice test and backup.
-import { h, clear, pageHeader, toast } from '../ui.js';
+import { h, clear, pageHeader, toast, confirmDialog } from '../ui.js';
+import { icon } from '../icons.js';
 import { t } from '../i18n.js';
 import { settings, updateSettings, exportData, importData, resetAll } from '../store.js';
 import { speak, targetVoices, canListen, canSpeak, voicesReady } from '../speech.js';
 import { segmented, LANG_NAMES, langName } from './home.js';
 import { COURSE } from '../content.js';
 import { COURSES, switchCourse } from '../course.js';
-import { tr } from '../i18n.js';
 import { applyTheme } from '../theme.js';
 import { navigate } from '../router.js';
 import { assumedByUnit } from '../placement.js';
@@ -19,7 +19,7 @@ export function renderSettings(root) {
     updateSettings(patch);
     if (redraw) rerender();
   };
-  const field = (label, control, hint) => h('div', { class: 'field' }, h('div', { class: 'label' }, label), control, hint ? h('p', { class: 'muted small' }, hint) : null);
+  const field = (label, control, hint) => h('div', { class: 'field' }, h('div', { class: 'label' }, label), control, hint ? h('div', { class: 'muted small hint' }, hint) : null);
   const toggle = (label, key) =>
     h(
       'label',
@@ -68,19 +68,19 @@ export function renderSettings(root) {
         t('set.course'),
         h(
           'div',
-          { class: 'stack course-list' },
+          { class: 'course-list' },
           COURSES.map((c) =>
             h(
               'button',
               {
-                class: `btn block course-btn ${c.id === COURSE.id ? 'on' : ''}`,
+                class: `btn course-btn ${c.id === COURSE.id ? 'on' : ''}`,
                 type: 'button',
                 'aria-pressed': String(c.id === COURSE.id),
                 onclick: () => c.id !== COURSE.id && switchCourse(c.id),
               },
               h('span', { class: 'emoji' }, c.flag),
-              h('span', { class: 'grow' }, c.native, h('small', {}, tr(c.for))),
-              c.id === COURSE.id ? '✓' : '',
+              h('span', { class: 'grow' }, c.native),
+              c.id === COURSE.id ? h('span', { 'aria-hidden': 'true' }, '✓') : '',
             ),
           ),
         ),
@@ -116,7 +116,7 @@ export function renderSettings(root) {
         ),
       ),
       toggle(t('set.quick'), 'quick'),
-      h('p', { class: 'muted small' }, t('set.quickHint')),
+      h('p', { class: 'muted small toggle-hint' }, t('set.quickHint')),
       field(
         t('set.newPerDay'),
         segmented(
@@ -151,8 +151,8 @@ export function renderSettings(root) {
       { class: 'card' },
       field(
         t('set.voice'),
-        h('div', { class: 'row gap' }, voiceSelect, h('button', { class: 'btn', type: 'button', onclick: () => speak(COURSE.voiceTest) }, '🔊 ', t('set.test'))),
-        voices.length ? `${t('set.voices', { n: voices.length })}. ${t('set.voiceTip')}` : t('snd.noVoice'),
+        h('div', { class: 'row gap' }, voiceSelect, h('button', { class: 'btn', type: 'button', onclick: () => speak(COURSE.voiceTest) }, icon('sound'), t('set.test'))),
+        voices.length ? h('details', {}, h('summary', {}, t('set.voices', { n: voices.length })), t('set.voiceTip')) : t('snd.noVoice'),
       ),
       field(
         t('set.rate'),
@@ -226,8 +226,8 @@ export function renderSettings(root) {
         {
           class: 'btn danger ghost',
           type: 'button',
-          onclick: () => {
-            if (!confirm(t('set.resetConfirm'))) return;
+          onclick: async () => {
+            if (!(await confirmDialog(t('set.resetConfirm'), { ok: t('set.reset'), danger: true }))) return;
             resetAll();
             applyTheme();
             navigate('#/');

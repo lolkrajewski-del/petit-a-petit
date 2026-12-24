@@ -18,7 +18,12 @@ function ladder(status) {
     'ol',
     { class: 'level-ladder', 'aria-label': `${t('lvl.levels')}: ${label}` },
     status.levels.map((l) =>
-      h('li', { class: l.reached ? 'reached' : l === status.current ? 'current' : 'next' }, l.reached ? `${l.id} ✓` : l.id),
+      h(
+        'li',
+        { class: l.reached ? 'reached' : l === status.current ? 'current' : 'next', 'aria-hidden': 'true' },
+        progressBar(l.reached ? 1 : l.fraction, 'thin'),
+        l.reached ? `${l.id} ✓` : l.id,
+      ),
     ),
   );
 }
@@ -41,7 +46,7 @@ export function levelCard(status) {
         { class: 'grow' },
         h('small', { class: 'stat-label' }, t('lvl.title')),
         h('b', { class: 'level-name' }, `${current.id} · ${tr(current.info.name)}`),
-        progressBar(finished ? 1 : current.fraction),
+        status.levels.length > 1 ? '' : progressBar(finished ? 1 : current.fraction),
         h('small', { class: 'muted' }, sub),
       ),
       h('span', { class: 'chev' }, '›'),

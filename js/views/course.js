@@ -1,8 +1,8 @@
 // Course overview: vocabulary units, unit detail, and search across all words.
-import { h, clear, speakBtn, frWord, meaningEl, progressBar, pageHeader, toast } from '../ui.js';
+import { h, clear, speakBtn, frWord, meaningEl, progressBar, pageHeader, toast, confirmDialog } from '../ui.js';
 import { t, tr } from '../i18n.js';
-import { UNIT_LIST, VOCAB } from '../content.js';
-import { statusOf, markKnown, prioritize } from '../srs.js';
+import { UNIT_LIST, VOCAB, isNoun } from '../content.js';
+import { statusOf, markKnown, prioritize, currentUnitIndex } from '../srs.js';
 import { normalize, stripAccents } from '../check.js';
 import { assumedByUnit, unmark } from '../placement.js';
 import { posTag, exampleBlock } from './session.js';
@@ -15,14 +15,26 @@ export function courseTabs(active) {
   return h('nav', { class: 'tabs' }, tab('words', '#/course', t('c.words')), tab('grammar', '#/grammar', t('c.grammar')), tab('verbs', '#/verbs', t('c.verbs')));
 }
 
+/** A folding part of a list. It stays as the learner left it while the app is open. */
+const folds = new Map();
+export function fold(id, open, summary, ...content) {
+  return h(
+    'details',
+    { class: 'fold', open: folds.get(id) ?? open, ontoggle: (e) => folds.set(id, e.target.open) },
+    h('summary', {}, summary),
+    ...content,
+  );
+}
+
 export function renderCourse(root) {
   clear(root);
   const results = h('div', { class: 'word-list' });
-  const units = h('div', { class: 'unit-list' });
+  const units = h('div');
   const search = h('input', {
     class: 'search',
     type: 'search',
     placeholder: t('c.search'),
+    'aria-label': t('c.search'),
     autocomplete: 'off',
     oninput: () => {
       const q = search.value.trim();
@@ -37,26 +49,40 @@ export function renderCourse(root) {
 
   const lv = courseLevels().length ? levelStatus() : null;
   const assumed = assumedByUnit();
-  UNIT_LIST.forEach((u, i) => {
-    if (lv && u.level && u.level !== UNIT_LIST[i - 1]?.level) units.append(levelHeading(lv.levels.find((l) => l.id === u.level), lv));
-    const learned = u.items.filter((v) => statusOf(v.id) !== 'new').length;
-    units.append(
+  const now = currentUnitIndex(); // where the next new words come from
+  const card = (u, i, learned) =>
+    h(
+      'a',
+      { class: `unit-card ${i === now ? 'now' : ''}`, href: `#/unit/${u.id}`, 'aria-current': i === now ? 'step' : null },
+      h('span', { class: 'emoji' }, u.emoji),
       h(
-        'a',
-        { class: 'unit-card', href: `#/unit/${u.id}` },
-        h('span', { class: 'emoji' }, u.emoji),
-        h(
-          'span',
-          { class: 'grow' },
-          h('small', {}, t('c.unit', { n: i + 1 })),
-          h('b', {}, tr(u.title)),
-          progressBar(learned / u.items.length, 'thin'),
-          h('small', { class: 'muted' }, t('c.learned', { a: learned, b: u.items.length }), assumed[i].length ? ` · ${t('c.assumed')}` : ''),
-        ),
-        learned === u.items.length ? h('span', { class: 'check' }, '✓') : h('span', { class: 'chev' }, '›'),
+        'span',
+        { class: 'grow' },
+        h('small', { class: 'muted' }, t('c.unit', { n: i + 1 }), i === now ? h('span', { class: 'chip here' }, t('c.current')) : ''),
+        h('b', {}, tr(u.title)),
+        learned && learned < u.items.length ? progressBar(learned / u.items.length, 'thin') : '',
+        h('small', { class: 'muted' }, t('c.learned', { a: learned, b: u.items.length }), assumed[i].length ? ` · ${t('c.assumed')}` : ''),
       ),
+      learned === u.items.length ? h('span', { class: 'check' }, '✓') : h('span', { class: 'chev' }, '›'),
     );
-  });
+  // One folding group per level, open where the learner is; the units already finished fold up inside it.
+  const openLevel = UNIT_LIST[Math.min(now, UNIT_LIST.length - 1)].level;
+  for (const level of new Set(UNIT_LIST.map((u) => u.level))) {
+    const finished = [];
+    const rest = [];
+    UNIT_LIST.forEach((u, i) => {
+      if (u.level !== level) return;
+      const learned = u.items.filter((v) => statusOf(v.id) !== 'new').length;
+      (learned === u.items.length ? finished : rest).push(card(u, i, learned));
+    });
+    const foldFinished = finished.length > 1 && rest.length > 0;
+    const list = [
+      foldFinished ? fold(`done:${level}`, false, h('span', { class: 'fold-done' }, h('span', { class: 'check' }, '✓ '), t('c.finished', { n: finished.length })), h('div', { class: 'unit-list' }, finished)) : finished,
+      rest,
+    ];
+    if (lv && level) units.append(fold(`level:${level}`, level === openLevel, levelHeading(lv.levels.find((l) => l.id === level), lv), h('div', { class: 'unit-list' }, list)));
+    else units.append(h('div', { class: 'unit-list' }, list));
+  }
 
   root.append(pageHeader(t('c.title')), courseTabs('words'), search, results, units);
 }
@@ -83,7 +109,11 @@ function statusChip(id) {
 
 /** A word row that expands to show its example and note. */
 function wordRow(item) {
-  const details = h('div', { class: 'word-details', hidden: true }, exampleBlock(item), item.note ? h('p', { class: 'note' }, '💡 ', item.note) : null);
+  const toggle = (e) => {
+    details.hidden = !details.hidden;
+    e.currentTarget.setAttribute('aria-expanded', String(!details.hidden));
+  };
+  const details = h('div', { class: 'word-details', hidden: true }, isNoun(item) ? null : posTag(item), exampleBlock(item), item.note ? h('p', { class: 'note' }, '💡 ', item.note) : null);
   return h(
     'div',
     { class: 'word-row' },
@@ -93,13 +123,16 @@ function wordRow(item) {
         class: 'word-main',
         role: 'button',
         tabindex: '0',
-        onclick: () => (details.hidden = !details.hidden),
+        'aria-expanded': 'false',
+        onclick: toggle,
         onkeydown: (e) => {
-          if (e.key === 'Enter') details.hidden = !details.hidden;
+          if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return;
+          e.preventDefault();
+          toggle(e);
         },
       },
       h('span', { class: 'emoji' }, item.emoji),
-      h('span', { class: 'grow' }, h('span', { class: 'row gap-s' }, frWord(item), posTag(item)), meaningEl(item, 'small')),
+      h('span', { class: 'grow' }, h('span', { class: 'row gap-s' }, frWord(item), isNoun(item) ? posTag(item) : null), meaningEl(item, 'small')),
       statusChip(item.id),
       speakBtn(item.fr.split(' / ')[0]),
     ),
@@ -145,9 +178,9 @@ export function renderUnit(root, { id }) {
           {
             class: 'btn ghost',
             type: 'button',
-            onclick: () => {
+            onclick: async () => {
               const ids = newIds();
-              if (!confirm(t('c.knowAllConfirm', { n: ids.length }))) return;
+              if (!(await confirmDialog(t('c.knowAllConfirm', { n: ids.length }), { ok: t('c.knowAll') }))) return;
               markKnown(ids);
               renderUnit(root, { id });
             },
@@ -168,8 +201,8 @@ export function renderUnit(root, { id }) {
         {
           class: 'btn',
           type: 'button',
-          onclick: () => {
-            if (!confirm(t('c.unmarkConfirm', { n: assumed.length }))) return;
+          onclick: async () => {
+            if (!(await confirmDialog(t('c.unmarkConfirm', { n: assumed.length }), { ok: t('c.unmark') }))) return;
             unmark(assumed);
             renderUnit(root, { id });
           },

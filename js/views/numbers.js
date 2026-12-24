@@ -1,6 +1,7 @@
 // Number listening drills: hear a number, type the digits (or choose them, in quick mode).
 import { LANG } from '../content.js';
 import { h, clear, sample, pageHeader, progressBar, multipleChoice } from '../ui.js';
+import { icon } from '../icons.js';
 import { t, tr, PRAISE } from '../i18n.js';
 import { generateNumber, numberAnswerMatches, numberOptions } from '../numbers.js';
 import { NUMBER_LEVELS } from '../content.js';
@@ -106,7 +107,7 @@ export function renderNumberDrill(root, { level }) {
       h(
         'div',
         { class: 'big-listen' },
-        h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => play() }, '🔊'),
+        h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => play() }, icon('sound')),
         h('button', { class: 'btn ghost small', type: 'button', onclick: () => play(true) }, '🐢 ', t('s.slow')),
       ),
       quick ? mc.el : h('div', { class: 'row gap' }, input, checkBtn),

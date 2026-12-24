@@ -1,13 +1,13 @@
 // Grammar micro-lessons. Practising a lesson sends its exercises into spaced repetition.
-import { h, clear, shuffle, pageHeader, wireSayables } from '../ui.js';
+import { h, clear, shuffle, pageHeader, wireSayables, confirmDialog } from '../ui.js';
 import { t, tr } from '../i18n.js';
 import { LESSONS, UNIT_LIST, lessonExerciseIds } from '../content.js';
 import { getState, save } from '../store.js';
-import { courseTabs } from './course.js';
+import { courseTabs, fold } from './course.js';
 import { renderSession } from './session.js';
 import { courseLevels, levelStatus, lessonLevel } from '../levels.js';
 import { levelHeading } from './levels.js';
-import { assumedKnown } from '../srs.js';
+import { assumedKnown, suggestedLesson } from '../srs.js';
 import { unmark } from '../placement.js';
 
 const unitNumber = (unitId) => UNIT_LIST.findIndex((u) => u.id === unitId) + 1;
@@ -16,26 +16,26 @@ export function renderGrammarList(root) {
   clear(root);
   const done = getState().lessons;
   const lv = courseLevels().length ? levelStatus() : null;
+  const next = suggestedLesson();
+  const openLevel = lessonLevel(next ?? LESSONS.findLast((l) => done[l.id]?.done) ?? LESSONS[0]);
+  const row = (l) => {
+    const rec = done[l.id];
+    return h(
+      'a',
+      { class: `link-card ${l === next ? 'now' : ''}`, href: `#/grammar/${l.id}`, 'aria-current': l === next ? 'step' : null },
+      h('span', { class: 'emoji' }, l.emoji),
+      h('span', { class: 'grow' }, h('b', {}, tr(l.title)), h('small', {}, t('c.after', { n: unitNumber(l.after) }))),
+      rec?.done ? h('span', { class: 'chip status-known' }, rec.score == null ? '✓' : `✓ ${Math.round(rec.score * 100)}%`) : h('span', { class: 'chev' }, '›'),
+    );
+  };
   root.append(
     pageHeader(t('c.title')),
     courseTabs('grammar'),
     h('p', { class: 'muted' }, t('c.grammarIntro')),
-    h(
-      'div',
-      { class: 'link-list' },
-      LESSONS.map((l, i) => {
-        const rec = done[l.id];
-        const level = lessonLevel(l);
-        const heading = lv && level && level !== lessonLevel(LESSONS[i - 1] ?? {}) ? levelHeading(lv.levels.find((x) => x.id === level), lv) : '';
-        return [heading, h(
-          'a',
-          { class: 'link-card', href: `#/grammar/${l.id}` },
-          h('span', { class: 'emoji' }, l.emoji),
-          h('span', { class: 'grow' }, h('b', {}, tr(l.title)), h('small', {}, t('c.after', { n: unitNumber(l.after) }))),
-          rec?.done ? h('span', { class: 'chip status-known' }, rec.score == null ? '✓' : `✓ ${Math.round(rec.score * 100)}%`) : h('span', { class: 'chev' }, '›'),
-        )];
-      }),
-    ),
+    ...[...new Set(LESSONS.map(lessonLevel))].map((level) => {
+      const list = h('div', { class: 'link-list' }, LESSONS.filter((l) => lessonLevel(l) === level).map(row));
+      return lv && level ? fold(`grammar:${level}`, level === openLevel, levelHeading(lv.levels.find((x) => x.id === level), lv), list) : list;
+    }),
   );
 }
 
@@ -63,8 +63,8 @@ export function renderLesson(root, { id }) {
             {
               class: 'btn ghost block',
               type: 'button',
-              onclick: () => {
-                if (!confirm(t('c.unmarkConfirm', { n: assumed.length }))) return;
+              onclick: async () => {
+                if (!(await confirmDialog(t('c.unmarkConfirm', { n: assumed.length }), { ok: t('c.unmark') }))) return;
                 unmark(assumed);
                 renderLesson(root, { id });
               },

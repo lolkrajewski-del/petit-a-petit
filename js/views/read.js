@@ -1,5 +1,6 @@
 // Graded stories: listen sentence by sentence, tap words to look them up, then a short quiz.
 import { h, clear, sample, speakBtn, pageHeader, multipleChoice, meaning } from '../ui.js';
+import { icon } from '../icons.js';
 import { t, PRAISE } from '../i18n.js';
 import { STORIES, LANG } from '../content.js';
 import { UNIT_LIST, lookupWord, prepareLookup } from '../content.js';
@@ -31,6 +32,9 @@ export function renderStories(root) {
   );
 }
 
+/** Interface text with 💬 drawn as the icon on the button it stands for. */
+const withIcon = (text) => text.split('💬').flatMap((part, i) => (i ? [icon('translate'), part] : [part]));
+
 const translationOf = ([, en, pl]) => meaning({ en, pl });
 
 /** Split a sentence into word and non-word tokens, keeping elisions like "j’" attached. */
@@ -54,13 +58,17 @@ export function renderStory(root, { id }) {
     clear(popover);
     const clean = word.replace(/^[’'-]+|[’'-]+$/g, '');
     popover.append(
-      h('div', { class: 'row gap' }, h('b', { lang: LANG }, hit?.fr ?? clean), speakBtn(clean), h('span', { class: 'spacer' }), h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close', onclick: closePopover }, '✕')),
-      hit ? h('div', {}, hit.gloss ?? translationOf([null, hit.en, hit.pl])) : h('div', { class: 'muted small' }, t('r.notFound')),
+      h('div', { class: 'row gap' }, h('b', { lang: LANG }, hit?.fr ?? clean), speakBtn(clean), h('span', { class: 'spacer' }), h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('ui.close'), onclick: closePopover }, icon('close'))),
+      hit ? h('div', {}, hit.gloss ?? translationOf([null, hit.en, hit.pl])) : h('div', { class: 'muted small inline-icon' }, withIcon(t('r.notFound'))),
     );
     popover.hidden = false;
     const r = anchor.getBoundingClientRect();
     const host = root.getBoundingClientRect();
-    popover.style.top = `${r.bottom - host.top + 6}px`;
+    // Below the word, or above it when the bottom of the screen (and the navigation) would cover it.
+    const height = popover.offsetHeight;
+    const navTop = document.getElementById('nav').getBoundingClientRect().top || window.innerHeight; // 0: at the side
+    const below = r.bottom + 6 + height < navTop;
+    popover.style.top = `${(below ? r.bottom + 6 : r.top - height - 6) - host.top}px`;
     popover.style.left = `${Math.max(0, Math.min(r.left - host.left - 20, host.width - 260))}px`;
   }
 
@@ -88,8 +96,8 @@ export function renderStory(root, { id }) {
       h(
         'div',
         { class: 'line-tools' },
-        h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => playFrom(i, true) }, '🔊'),
-        h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('r.translations'), onclick: () => (trans.hidden = !trans.hidden) }, '💬'),
+        h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => playFrom(i, true) }, icon('sound')),
+        h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('r.translations'), onclick: () => (trans.hidden = !trans.hidden) }, icon('translate')),
       ),
       trans,
     );
@@ -137,7 +145,7 @@ export function renderStory(root, { id }) {
         transBtn.classList.toggle('on', showAll);
       },
     },
-    '💬 ',
+    icon('translate'),
     t('r.translations'),
   );
 
@@ -185,7 +193,7 @@ export function renderStory(root, { id }) {
   root.append(
     pageHeader(`${story.emoji} ${story.title}`, { back: '#/read' }),
     noVoiceWarning(),
-    h('p', { class: 'muted small' }, t('r.tapHint')),
+    h('p', { class: 'muted small inline-icon' }, withIcon(t('r.tapHint'))),
     h('div', { class: 'row gap wrap toolbar' }, playBtn, transBtn),
     h('div', { class: 'story', onclick: closePopover }, rows.map((r) => r.row)),
     popover,

@@ -4,6 +4,7 @@ import { settings } from './store.js';
 import { t } from './i18n.js';
 import { genderOf, LANG, COURSE } from './content.js';
 import { speechMatches } from './check.js';
+import { icon } from './icons.js';
 
 export function h(tag, props, ...children) {
   const el = document.createElement(tag);
@@ -52,6 +53,49 @@ export function toast(msg, ms = 2600) {
   toastTimer = setTimeout(() => el.classList.remove('show'), ms);
 }
 
+/** Smooth, unless the device asks for less motion. */
+const scrollMode = () => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
+/**
+ * Bring something that just appeared into view, moving the page as little as possible: enough to
+ * read its first lines, not all of it. Its buttons stick to the bottom of the screen anyway.
+ */
+export function revealTop(el, lines = 290) {
+  const { top, height } = el.getBoundingClientRect();
+  const hidden = top + Math.min(height, lines) - window.innerHeight;
+  if (hidden > 0) window.scrollBy({ top: hidden, behavior: scrollMode() });
+}
+
+/** A yes/no question in the app's own style. Resolves to true or false. */
+export function confirmDialog(message, { ok, danger = false }) {
+  if (typeof HTMLDialogElement === 'undefined') return Promise.resolve(window.confirm(message));
+  return new Promise((resolve) => {
+    const close = (value) => () => dialog.close(value);
+    const dialog = h(
+      'dialog',
+      { class: 'dialog', 'aria-labelledby': 'dialog-text' },
+      h('p', { id: 'dialog-text' }, message),
+      h(
+        'div',
+        { class: 'dialog-actions' },
+        h('button', { class: 'btn', type: 'button', onclick: close('') }, t('ui.cancel')),
+        h('button', { class: `btn primary ${danger ? 'destructive' : ''}`, type: 'button', onclick: close('ok') }, ok),
+      ),
+    );
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close('')); // outside the box
+    // Leaving the screen (the browser's Back) answers "no".
+    const leave = () => dialog.close('');
+    window.addEventListener('hashchange', leave);
+    dialog.addEventListener('close', () => {
+      window.removeEventListener('hashchange', leave);
+      dialog.remove();
+      resolve(dialog.returnValue === 'ok');
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
+
 /** 🔊 button that speaks French text. */
 export function speakBtn(text, { slow = false, label, cls = '' } = {}) {
   return h(
@@ -59,13 +103,13 @@ export function speakBtn(text, { slow = false, label, cls = '' } = {}) {
     {
       class: `icon-btn speak ${cls}`,
       type: 'button',
-      'aria-label': label ?? `Play: ${text}`,
+      'aria-label': label ?? t(slow ? 'ui.playSlow' : 'ui.play', { text }),
       onclick: (e) => {
         e.stopPropagation();
         speak(text, { slow });
       },
     },
-    slow ? '🐢' : '🔊',
+    slow ? '🐢' : icon('sound'),
   );
 }
 
@@ -116,13 +160,11 @@ export function meaningParts(item) {
 
 export const exampleTranslation = (ex) => meaning(ex);
 
-
-
 /** A row of buttons that insert accented letters into an input (mobile keyboards hide them). */
 export function accentBar(input) {
   return h(
     'div',
-    { class: 'accents', 'aria-label': 'Accented letters' },
+    { class: 'accents', role: 'group', 'aria-label': t('ui.accents') },
     COURSE.accents.map((ch) =>
       h(
         'button',
@@ -260,7 +302,7 @@ export function sayIt(expected) {
     '🎤 ',
     t('fb.sayIt'),
   );
-  return h('div', { class: 'say-it' }, btn, out);
+  return h('div', { class: 'say-it', role: 'status' }, btn, out);
 }
 
 /** Make every <b class="say"> inside an element tappable to hear it. */
@@ -270,6 +312,11 @@ export function wireSayables(root) {
     el.setAttribute('tabindex', '0');
     el.setAttribute('lang', LANG);
     el.addEventListener('click', () => speak(el.textContent));
+    el.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      speak(el.textContent);
+    });
   });
 }
 
