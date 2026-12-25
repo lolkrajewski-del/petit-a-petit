@@ -1,10 +1,11 @@
-// The 55 most useful Spanish verbs, with the forms needed to build eight tenses (A1–B1).
+// The 55 most useful Spanish verbs, with the forms needed to build eleven tenses (A1–C1).
 // pres: yo, tú, él, nosotros, vosotros, ellos (regular verbs get it built from the ending).
 // pp: participle (only when irregular) · fut: irregular future/conditional stem.
 // Derived: the imperfecto, futuro and condicional from the infinitive; the indefinido
 // from the infinitive (with c → qu, g → gu, z → c before é); the subjuntivo from the
 // "yo" form (tengo → tenga), with nosotros/vosotros from the "nosotros" stem for
-// stem-changing verbs (`boot`: quiera but queramos). Irregular tenses are given in full.
+// stem-changing verbs (`boot`: quiera but queramos); the imperfecto de subjuntivo from the
+// "ellos" form of the indefinido (tuvieron → tuviera). Irregular tenses are given in full.
 
 export const PERSONS = ['yo', 'tú', 'él / ella / usted', 'nosotros / nosotras', 'vosotros / vosotras', 'ellos / ellas / ustedes'];
 
@@ -17,6 +18,9 @@ export const TENSES = [
   { id: 'cond', level: 'B1', en: 'Conditional (condicional)', pl: 'Tryb przypuszczający (condicional)' },
   { id: 'subj', level: 'B1', en: 'Subjunctive (presente de subjuntivo)', pl: 'Tryb łączący (subjuntivo)' },
   { id: 'pqp', level: 'B1', en: 'Past perfect (pluscuamperfecto)', pl: 'Zaprzeszły (pluscuamperfecto)' },
+  { id: 'isubj', level: 'B2', en: 'Past subjunctive (imperfecto de subjuntivo)', pl: 'Łączący przeszły (imperfecto de subjuntivo)' },
+  { id: 'condp', level: 'B2', en: 'Past conditional (condicional compuesto)', pl: 'Przypuszczający przeszły (condicional compuesto)' },
+  { id: 'pqsubj', level: 'C1', en: 'Past perfect subjunctive (hubiera hablado)', pl: 'Łączący zaprzeszły (hubiera hablado)' },
 ];
 
 const END = {
@@ -39,6 +43,10 @@ const FUT = ['é', 'ás', 'á', 'emos', 'éis', 'án'];
 const COND = ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'];
 const HE = ['he', 'has', 'ha', 'hemos', 'habéis', 'han'];
 const HABIA = ['había', 'habías', 'había', 'habíamos', 'habíais', 'habían'];
+const HABRIA = ['habría', 'habrías', 'habría', 'habríamos', 'habríais', 'habrían'];
+const HUBIERA = ['hubiera', 'hubieras', 'hubiera', 'hubiéramos', 'hubierais', 'hubieran'];
+const RA = ['ra', 'ras', 'ra', 'ramos', 'rais', 'ran'];
+const ACUTE = { a: 'á', e: 'é' };
 
 const group = (inf) => inf.slice(-2).replace('í', 'i');
 const stemOf = (inf) => inf.slice(0, -2);
@@ -263,6 +271,14 @@ export function conjugate(verb, tense, p) {
       return `${HE[p]} ${verb.pp}`;
     case 'pqp':
       return `${HABIA[p]} ${verb.pp}`;
+    case 'condp':
+      return `${HABRIA[p]} ${verb.pp}`;
+    case 'pqsubj':
+      return `${HUBIERA[p]} ${verb.pp}`;
+    case 'isubj': {
+      const base = conjugate(verb, 'indef', 5).replace(/ron$/, '');
+      return (p === 3 ? base.replace(/[ae]$/, (x) => ACUTE[x]) : base) + RA[p];
+    }
     case 'indef':
       if (verb.indef) return verb.indef[p];
       return (p === 0 && g === 'ar' ? soften(stem) : stem) + END[g].indef[p];
@@ -285,18 +301,24 @@ export function conjugate(verb, tense, p) {
 
 const SUBJECTS = [['yo'], ['tú'], ['él', 'ella', 'usted'], ['nosotros', 'nosotras'], ['vosotros', 'vosotras'], ['ellos', 'ellas', 'ustedes']];
 
+// What a subjunctive form is practised after: "que yo sea", "si yo fuera".
+const LINK = { subj: 'que', isubj: 'si', pqsubj: 'si' };
+/** The past subjunctive has twin forms, -ra and -se: hablara = hablase, hubiera = hubiese. */
+const twin = (form) => form.replace(/^(\S+)r(a|as|amos|ais|an)(?=\s|$)/, (_, a, b) => `${a}s${b.replace('a', 'e').replace('ais', 'eis')}`);
+
 /**
  * One conjugation exercise: what to show, which answers count (with or without a
- * pronoun, since Spanish usually drops it) and what to say aloud. The subjunctive is
- * drilled after "que": the cue is "que yo" and "que" may be typed or left out.
+ * pronoun, since Spanish usually drops it) and what to say aloud. The subjunctives are
+ * drilled after a cue ("que yo", "si yo"), which may be typed or left out.
  */
 export function conj(verb, tense, p) {
   const form = conjugate(verb, tense, p);
-  const subj = tense === 'subj';
+  const link = LINK[tense];
   const pro = SUBJECTS[p];
-  const que = subj ? 'que ' : '';
-  const full = `${que}${pro[0]} ${form}`;
-  const accept = [form, ...pro.map((x) => `${x} ${form}`)];
-  if (subj) accept.push(`que ${form}`, ...pro.map((x) => `que ${x} ${form}`));
-  return { form, full, accept: [...new Set(accept)], say: full, cue: subj ? `que ${pro[0]}` : undefined };
+  const forms = link === 'si' ? [form, twin(form)] : [form];
+  const accept = forms.flatMap((f) => [f, ...pro.map((x) => `${x} ${f}`)]);
+  if (link) accept.push(...accept.map((a) => `${link} ${a}`));
+  const cue = link ? `${link} ${pro[0]}` : undefined;
+  const full = `${cue ?? pro[0]} ${form}`;
+  return { form, full, accept: [...new Set(accept)], say: full, cue };
 }

@@ -167,6 +167,54 @@ test('Polish exercises accept either gender, with or without a matching pronoun'
   assert.deepEqual(z.accept.slice(0, 3), ['będę robić', 'będę robił', 'będę robiła']);
 });
 
+test('B2 and C1 tenses', () => {
+  const six = (c, id, tense, key = 'form') => [0, 1, 2, 3, 4, 5].map((p) => c.conj(V(c, id), tense, p)[key]).join(', ');
+
+  // French: the compound moods, then the passé simple with its -a, -i, -u and -in families.
+  assert.equal(six(fr, 'faire', 'condp', 'full'), "j'aurais fait, tu aurais fait, il aurait fait, nous aurions fait, vous auriez fait, ils auraient fait");
+  assert.equal(six(fr, 'venir', 'subjp', 'full'), "que je sois venu(e), que tu sois venu(e), qu'il soit venu, que nous soyons venu(e)s, que vous soyez venu(e)(s), qu'ils soient venus");
+  assert.equal(fr.conj(V(fr, 'avoir'), 'subjp', 0).cue, 'que je');
+  assert.equal(six(fr, 'parler', 'ps'), 'parlai, parlas, parla, parlâmes, parlâtes, parlèrent');
+  assert.equal(six(fr, 'manger', 'ps'), 'mangeai, mangeas, mangea, mangeâmes, mangeâtes, mangèrent');
+  assert.equal(six(fr, 'commencer', 'ps'), 'commençai, commenças, commença, commençâmes, commençâtes, commencèrent');
+  assert.equal(six(fr, 'finir', 'ps'), 'finis, finis, finit, finîmes, finîtes, finirent');
+  assert.equal(six(fr, 'attendre', 'ps'), 'attendis, attendis, attendit, attendîmes, attendîtes, attendirent');
+  assert.equal(six(fr, 'etre', 'ps'), 'fus, fus, fut, fûmes, fûtes, furent');
+  assert.equal(six(fr, 'venir', 'ps'), 'vins, vins, vint, vînmes, vîntes, vinrent');
+
+  // Spanish: the past subjunctive comes from "ellos" in the indefinido; -ra and -se both count.
+  assert.equal(six(es, 'hablar', 'isubj'), 'hablara, hablaras, hablara, habláramos, hablarais, hablaran');
+  assert.equal(six(es, 'tener', 'isubj'), 'tuviera, tuvieras, tuviera, tuviéramos, tuvierais, tuvieran');
+  assert.equal(six(es, 'decir', 'isubj'), 'dijera, dijeras, dijera, dijéramos, dijerais, dijeran');
+  assert.equal(six(es, 'volver', 'condp'), 'habría vuelto, habrías vuelto, habría vuelto, habríamos vuelto, habríais vuelto, habrían vuelto');
+  assert.equal(six(es, 'ser', 'pqsubj'), 'hubiera sido, hubieras sido, hubiera sido, hubiéramos sido, hubierais sido, hubieran sido');
+  const si = es.conj(V(es, 'tener'), 'isubj', 3);
+  assert.equal(si.cue, 'si nosotros');
+  for (const a of ['tuviéramos', 'tuviésemos', 'si tuviéramos', 'si nosotras tuviésemos']) assert.ok(si.accept.includes(a), a);
+  assert.ok(es.conj(V(es, 'ser'), 'pqsubj', 4).accept.includes('hubieseis sido'));
+
+  // Italian
+  assert.equal(table(V(it, 'fare'), 'condp'), 'avrei fatto, avresti fatto, avrebbe fatto, avremmo fatto, avreste fatto, avrebbero fatto');
+  assert.equal(table(V(it, 'andare'), 'congp'), 'sia andato/a, sia andato/a, sia andato/a, siamo andati/e, siate andati/e, siano andati/e');
+  assert.equal(table(V(it, 'avere'), 'ctrap'), 'avessi avuto, avessi avuto, avesse avuto, avessimo avuto, aveste avuto, avessero avuto');
+  assert.equal(table(V(it, 'essere'), 'rem'), 'fui, fosti, fu, fummo, foste, furono');
+  assert.equal(table(V(it, 'parlare'), 'rem'), 'parlai, parlasti, parlò, parlammo, parlaste, parlarono');
+  assert.equal(table(V(it, 'fare'), 'rem'), 'feci, facesti, fece, facemmo, faceste, fecero');
+  assert.equal(table(V(it, 'stare'), 'rem'), 'stetti, stesti, stette, stemmo, steste, stettero');
+  assert.equal(table(V(it, 'capire'), 'rem'), 'capii, capisti, capì, capimmo, capiste, capirono');
+  assert.deepEqual(it.conj(V(it, 'credere'), 'rem', 0).accept, ['credetti', 'credei', 'io credetti', 'io credei']);
+  const se = it.conj(V(it, 'andare'), 'ctrap', 0);
+  assert.equal(se.say, 'se io fossi andato');
+  assert.ok(se.accept.includes('fossi andata') && se.accept.includes('se io fossi andata') && !se.accept.some((a) => a.includes('/')));
+
+  // Greek, and Polish with either gender
+  assert.equal(six(el, 'grafo', 'fperf'), 'θα έχω γράψει, θα έχεις γράψει, θα έχει γράψει, θα έχουμε γράψει, θα έχετε γράψει, θα έχουν γράψει');
+  assert.equal(six(el, 'erchomai', 'pqcond'), 'θα είχα έρθει, θα είχες έρθει, θα είχε έρθει, θα είχαμε έρθει, θα είχατε έρθει, θα είχαν έρθει');
+  assert.equal(six(pl, 'robic', 'pcond'), 'zrobiłbym / zrobiłabym, zrobiłbyś / zrobiłabyś, zrobiłby / zrobiłaby / zrobiłoby, zrobilibyśmy / zrobiłybyśmy, zrobilibyście / zrobiłybyście, zrobiliby / zrobiłyby');
+  const ona = pl.conj(V(pl, 'robic'), 'pcond', 2);
+  assert.ok(ona.accept.includes('ona zrobiłaby') && !ona.accept.includes('ona zrobiłby'));
+});
+
 for (const id of COURSE_IDS) {
   test(`${id}: every verb has every form`, async () => {
     const c = await loadCourse(id);

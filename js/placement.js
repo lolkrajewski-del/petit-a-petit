@@ -19,7 +19,7 @@ const SLIP = 0.07;
 
 /** Chance of a right answer about unit `u` for someone who knows the first `k` of `n` units. */
 export function pCorrect(u, k, n) {
-  const spread = Math.max(0.8, n / 25); // knowledge fades out over a few units, not at a sharp edge
+  const spread = Math.min(2, Math.max(0.8, n / 25)); // knowledge fades out over a few units, however long the course is
   return GUESS + (1 - SLIP - GUESS) / (1 + Math.exp(-(k - u - 0.5) / spread));
 }
 
@@ -67,7 +67,7 @@ export function isDone(test) {
   if (test.count >= MAX_QUESTIONS) return true;
   if (test.count < MIN_QUESTIONS) return false;
   const k = estimate(test);
-  const margin = Math.max(1, Math.round(test.n / 20));
+  const margin = Math.min(2, Math.max(1, Math.round(test.n / 20)));
   const near = test.belief.reduce((s, p, i) => (Math.abs(i - k) <= margin ? s + p : s), 0);
   return near >= 0.85;
 }

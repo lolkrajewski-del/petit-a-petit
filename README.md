@@ -4,26 +4,26 @@ Five small, science-based language courses in one offline web app: four for Poli
 
 | Course | Levels | For | Interface |
 |---|---|---|---|
-| 🇫🇷 **Petit à petit** — French | A1 → B1 | someone who speaks Polish and English | English or Polish, translations in Polish, English or both |
-| 🇮🇹 **Piano piano** — Italian | A1 → B1 | someone who speaks only Polish | everything in Polish |
-| 🇪🇸 **Poco a poco** — Spanish (Spain, with notes on Latin America) | A1 → B1 | someone who speaks Polish and English | English or Polish, translations in Polish, English or both |
-| 🇬🇷 **Σιγά σιγά** — Modern Greek, starting from the alphabet | A1 → B1 | someone who speaks Polish and English | English or Polish, translations in Polish, English or both |
-| 🇵🇱 **Krok po kroku** — Polish | A1 → B1 | someone who speaks Greek and English | English, translations in Greek, English or both |
+| 🇫🇷 **Petit à petit** — French | A1 → C1 | someone who speaks Polish and English | English or Polish, translations in Polish, English or both |
+| 🇮🇹 **Piano piano** — Italian | A1 → C1 | someone who speaks only Polish | everything in Polish |
+| 🇪🇸 **Poco a poco** — Spanish (Spain, with notes on Latin America) | A1 → C1 | someone who speaks Polish and English | English or Polish, translations in Polish, English or both |
+| 🇬🇷 **Σιγά σιγά** — Modern Greek, starting from the alphabet | A1 → C1 | someone who speaks Polish and English | English or Polish, translations in Polish, English or both |
+| 🇵🇱 **Krok po kroku** — Polish | A1 → C1 | someone who speaks Greek and English | English, translations in Greek, English or both |
 
 It runs in the browser, installs to the home screen like an app, works offline, and keeps every course's progress separately on the device. There is no account, no server and no tracking.
 
 ## What is inside
 
 - **Daily session** of about 10–20 minutes: new words plus the reviews due today, interleaved with grammar and verb forms.
-- **CEFR levels**: units, lessons, stories and tenses are grouped into A1, A2 and B1. The home screen shows the level you are on, how far into it you are, and the way ahead (A1 ✓ → A2 → B1); the Course lists mark "You are here". A level counts as reached when 90% of its words and grammar exercises have passed a spaced review, and reaching one is celebrated once.
-- **Vocabulary**: 1,028 French words in 47 units (A1 343, A2 374, B1 311), 1,023 Spanish words in 47 units (A1 329, A2 388, B1 306), 1,050 Greek words in 47 units (A1 353, A2 397, B1 300), each with a transliteration, 1,066 Polish words in 47 units (A1 357, A2 400, B1 309), verbs as aspect pairs (robić / zrobić), and 938 Italian words in 43 units (A1 257, A2 350, B1 331), ordered by frequency and topic. Each word has an emoji, an example sentence with audio, and a note pointing out what the learner's languages already give them: cognates, false friends, grammar that works the same way (Polish notes compare with Greek).
+- **CEFR levels**: units, lessons, stories and tenses are grouped into A1, A2, B1, B2 and C1. The home screen shows the level you are on, how far into it you are, and the way ahead (A1 ✓ → A2 → … → C1); the Course lists mark "You are here". A level counts as reached when 90% of its words and grammar exercises have passed a spaced review, and reaching one is celebrated once.
+- **Vocabulary**: 1,532 French words in 71 units (A1 343, A2 374, B1 311, B2 252, C1 252), 1,527 Spanish words in 71 units (A1 329, A2 388, B1 306, B2 252, C1 252), 1,554 Greek words in 71 units (A1 353, A2 397, B1 300, B2 252, C1 252), each with a transliteration, 1,570 Polish words in 71 units (A1 357, A2 400, B1 309, B2 252, C1 252), verbs as aspect pairs (robić / zrobić), and 1,442 Italian words in 67 units (A1 257, A2 350, B1 331, B2 252, C1 252), ordered by frequency and topic. B2 and C1 add the language of argument, politics, science and literature, connectors, registers and everyday idioms. Each word has an emoji, an example sentence with audio, and a note pointing out what the learner's languages already give them: cognates, false friends, grammar that works the same way (Polish notes compare with Greek).
 - **Exercises that get harder as a word gets stronger, and vary along the way**: match pairs, choose, listen, put a sentence together, pick the article, understand a spoken sentence, type, fill the gap, dictation, say it out loud. The same kind of question never comes twice in a row.
 - **Answer checking that explains the mistake**: missing accent, a small typo, a missing article and a wrong gender are all told apart, and graded differently. In Greek, an answer typed in Latin letters (*kalimera*, *efharisto*) is accepted as almost right, with a nudge to use the Greek keyboard.
-- **Grammar**: 41 French and 43 Spanish micro-lessons (up to the subjunctive, si-clauses and reported speech; ser/estar and indefinido/imperfecto for Spanish), 41 Greek ones (cases, aspect, the two pasts, the passive), 44 Polish ones (the seven cases, aspect, verbs of motion, numbers with nouns) and 36 Italian ones (up to the congiuntivo, combined pronouns, if-clauses and reported speech), all comparing the language with the learner's own (Polish, or Greek for the Polish course). Once a unit is finished, the daily session brings in its lesson (once a day, skippable) and mixes the exercises in with the words; they then join the spaced reviews.
-- **Verbs**: 50 French verbs in seven tenses (présent to subjonctif and plus-que-parfait), 55 Spanish verbs in eight (presente to subjuntivo and pluscuamperfecto), 60 Greek verbs in eight (present, both futures, aorist, imperfect, perfect, pluperfect, conditional), 52 Polish verbs in six (present, both pasts and both futures by aspect, conditional; past forms accepted in either gender) and 50 Italian verbs in eight (presente to condizionale, both congiuntivi and trapassato prossimo), each tense labelled with its level, with a conjugation drill.
+- **Grammar**: 57 French and 59 Spanish micro-lessons (from the first sentence to the subjunctive, past conditionals, the passé simple and registers; ser/estar and indefinido/imperfecto for Spanish), 57 Greek ones (cases, aspect, the two pasts, the passive, learned forms), 60 Polish ones (the seven cases, aspect, verbs of motion, collective numerals, verbal prefixes, participles) and 52 Italian ones (up to the congiuntivo in all its tenses, the passato remoto, combined pronouns and reported speech), all comparing the language with the learner's own (Polish, or Greek for the Polish course). Once a unit is finished, the daily session brings in its lesson (once a day, skippable) and mixes the exercises in with the words; they then join the spaced reviews.
+- **Verbs**: 50 French verbs in ten tenses (présent to both subjonctifs and the passé simple), 55 Spanish verbs in eleven (presente to *si hubiera hablado*; the *-ra* and *-se* forms both count), 60 Greek verbs in ten (present, both futures, aorist, imperfect, the perfects and both conditionals), 52 Polish verbs in seven (present, both pasts, both futures and both conditionals by aspect; past forms accepted in either gender) and 50 Italian verbs in twelve (presente to all four congiuntivi and the passato remoto), each tense labelled with its level, with a conjugation drill.
 - **Pronunciation**: lessons that explain new sounds through Polish ones, with minimal-pair listening drills (*nono* / *nonno*, *u* / *ou*, *pero* / *perro*, *θέμα* / *δέμα*, *πότε* / *ποτέ*, *kasa* / *kasza* / *Kasia*) and a speaking check; Greek starts with the alphabet, and Polish sounds are explained through Greek.
 - **Numbers**: a listening drill (prices, years, phone numbers, French *quatre-vingt-dix-neuf*, Spanish *setecientos*, Greek *εβδομήντα επτά*, Polish *dwa tysiące*, prices in złoty).
-- **Reading and listening**: graded stories (15 French, 15 Spanish, 15 Greek, 15 Polish, 15 Italian) with audio, tap-a-word glossary, sentence translations and comprehension questions.
+- **Reading and listening**: graded stories (21 per course, three or more at each level) with audio, tap-a-word glossary, sentence translations and comprehension questions.
 - **Shadowing**: listen to a sentence, repeat it, see which words were recognised.
 - **Progress**: streak, reviews per day, forecast, a study calendar, and how much everyday speech the known words cover.
 
@@ -81,7 +81,7 @@ npm test       # node --test: scheduler, answer checking, numbers, verbs, conten
 index.html, sw.js, manifest*.webmanifest   app shell, offline cache, one manifest per course
 js/                                        engine: fsrs.js, srs.js, check.js, speech.js, store.js, i18n.js, course.js…
 js/views/                                  screens
-data/<course>/                             course content: vocab, grammar, sounds, stories, verbs, numbers, index.js
+data/<course>/                             course content: vocab, grammar and stories for A1–B1, b2.js and c1.js for the upper levels, sounds, verbs, numbers, index.js
 data/science.js                            the "Why this works" page
 tests/                                     node:test suites
 ```

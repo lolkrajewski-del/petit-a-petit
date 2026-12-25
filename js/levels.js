@@ -40,6 +40,13 @@ export const LEVEL_INFO = {
       pl: 'Rozumiesz główne myśli złożonych tekstów, rozmawiasz z rodzimymi użytkownikami płynnie i spontanicznie oraz bronisz swojego zdania na wiele tematów.',
     },
   },
+  C1: {
+    name: { en: 'Advanced', pl: 'Zaawansowany' },
+    can: {
+      en: 'Understand long, demanding texts and what is only implied. Express yourself fluently without searching for words, adapt your language to social, academic and professional situations, and write clear, well-structured texts on complex subjects.',
+      pl: 'Rozumiesz długie, wymagające teksty i to, co jest w nich tylko zasugerowane. Wypowiadasz się płynnie, nie szukając słów, dopasowujesz język do sytuacji towarzyskiej, naukowej i zawodowej oraz piszesz jasne, dobrze zbudowane teksty na złożone tematy.',
+    },
+  },
 };
 
 const unitLevel = (unitId) => UNIT_LIST.find((u) => u.id === unitId)?.level ?? null;

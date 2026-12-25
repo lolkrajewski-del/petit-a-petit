@@ -9,7 +9,7 @@ export function levelBadge(id, cls = '') {
   return h('span', { class: `level-badge ${cls}`, 'aria-hidden': 'true' }, id);
 }
 
-/** Home screen: the course's levels as giant letters, each filled as far as the learner has come. */
+/** Home screen: the course's levels as a staircase of giant letters, each filled as far as the learner has come. */
 export function levelSummary(status) {
   const { current, finished } = status;
   const label = status.levels.map((l) => `${l.id}${l.reached ? ' ✓' : ` ${pct(l.fraction)}`}`).join(', ');
@@ -18,8 +18,14 @@ export function levelSummary(status) {
     { class: 'level-summary' },
     h(
       'div',
-      { class: 'glyphs', role: 'img', 'aria-label': `${t('lvl.levels')}: ${label}` },
-      status.levels.map((l) => h('span', { class: `glyph ${l === current ? 'current' : ''}`, style: `--fill:${l.reached ? 100 : Math.floor(l.fraction * 100)}%` }, l.id)),
+      { class: 'glyphs', role: 'img', style: `--n:${status.levels.length}`, 'aria-label': `${t('lvl.levels')}: ${label}` },
+      status.levels.map((l, i) =>
+        h(
+          'span',
+          { class: `glyph-step ${l.reached ? 'reached' : l === current ? 'current' : ''}`, style: `--i:${i}` },
+          h('span', { class: 'glyph', style: `--fill:${l.reached ? 100 : Math.floor(l.fraction * 100)}%` }, l.id),
+        ),
+      ),
     ),
     h('p', {}, h('b', {}, tr(current.info.name)), ' ', finished ? t('lvl.finished', { lvl: current.id }) : t('lvl.of', { p: Math.floor(current.fraction * 100), lvl: current.id })),
   );

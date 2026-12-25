@@ -4,11 +4,13 @@ import { UNITS, FIELDS } from './vocab.js';
 import { LESSONS } from './grammar.js';
 import { SOUNDS } from './sounds.js';
 import { STORIES } from './stories.js';
+import * as B2 from './b2.js';
+import * as C1 from './c1.js';
 import { VERBS, TENSES, PERSONS, conj } from './verbs.js';
 import { NUMBER_LEVELS } from './numbers.js';
 
 // Feminine nouns that start with a stressed a- (they take "el" in the singular).
-const FEM_EL = /^(agua|aula|alma|área|hambre|águila|arma|hacha|hada)\b/;
+const FEM_EL = /^(agua|aula|alma|área|hambre|águila|arma|hacha|hada|acta)\b/;
 
 // Endings of regular verb forms → the infinitive (for tapping words in stories).
 const VERB_ENDINGS = [
@@ -189,10 +191,10 @@ export default {
     return out.filter(Boolean);
   },
 
-  vocab: { UNITS, FIELDS },
-  LESSONS,
+  vocab: { UNITS: [...UNITS, ...B2.UNITS, ...C1.UNITS], FIELDS },
+  LESSONS: [...LESSONS, ...B2.LESSONS, ...C1.LESSONS],
   SOUNDS,
-  STORIES,
+  STORIES: [...STORIES, ...B2.STORIES, ...C1.STORIES],
   VERBS,
   TENSES,
   PERSONS,

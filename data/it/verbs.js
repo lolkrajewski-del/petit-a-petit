@@ -1,4 +1,4 @@
-// The 50 most useful Italian verbs, with the forms needed to build eight tenses (A1–B1).
+// The 50 most useful Italian verbs, with the forms needed to build twelve tenses (A1–C1).
 // pres: io, tu, lui/lei, noi, voi, loro · pp: participle · aux: auxiliary · fut: future stem.
 // The imperfetto is regular for almost every verb: drop -re and add -vo, -vi, -va…
 // (parlare → parlavo). Exceptions give impStem (fare → face-vo) or the full imp list.
@@ -6,6 +6,9 @@
 // imperfetto of the auxiliary; congiuntivo imperfetto from the imperfetto stem (parla-ssi) or
 // cimpStem (essere → fo-ssi); congiuntivo presente from the present: the "tu" form for -are verbs
 // (parli), the "io" form with -a for the others (prendo → prenda), or cong when irregular (sia).
+// Derived for B2 and C1: the compound tenses from the same moods of the auxiliary; the passato
+// remoto is irregular only for io, lui and loro (REMOTO: presi, prese, presero), while tu, noi
+// and voi come from the imperfetto stem (prende-sti, prende-mmo, prende-ste).
 
 export const PERSONS = ['io', 'tu', 'lui / lei', 'noi', 'voi', 'loro'];
 const SUBJ = ['io', 'tu', 'lui', 'noi', 'voi', 'loro'];
@@ -19,6 +22,10 @@ export const TENSES = [
   { id: 'cong', level: 'B1', pl: 'Łączący (congiuntivo)', en: 'Subjunctive (congiuntivo presente)' },
   { id: 'trap', level: 'B1', pl: 'Zaprzeszły (trapassato prossimo)', en: 'Past perfect (trapassato prossimo)' },
   { id: 'cimp', level: 'B1', pl: 'Łączący przeszły (congiuntivo imperfetto)', en: 'Past subjunctive (congiuntivo imperfetto)' },
+  { id: 'condp', level: 'B2', pl: 'Przypuszczający przeszły (condizionale passato)', en: 'Past conditional (condizionale passato)' },
+  { id: 'congp', level: 'B2', pl: 'Łączący dokonany (congiuntivo passato)', en: 'Perfect subjunctive (congiuntivo passato)' },
+  { id: 'ctrap', level: 'C1', pl: 'Łączący zaprzeszły (congiuntivo trapassato)', en: 'Past perfect subjunctive (congiuntivo trapassato)' },
+  { id: 'rem', level: 'C1', pl: 'Przeszły opowieści (passato remoto)', en: 'Narrative past (passato remoto)' },
 ];
 
 export const VERBS = [
@@ -82,6 +89,42 @@ const AVERE_IMP = ['avevo', 'avevi', 'aveva', 'avevamo', 'avevate', 'avevano'];
 const ESSERE_IMP = ['ero', 'eri', 'era', 'eravamo', 'eravate', 'erano'];
 const COND_END = ['ei', 'esti', 'ebbe', 'emmo', 'este', 'ebbero'];
 const CIMP_END = ['ssi', 'ssi', 'sse', 'ssimo', 'ste', 'ssero'];
+const AVERE_COND = ['avrei', 'avresti', 'avrebbe', 'avremmo', 'avreste', 'avrebbero'];
+const ESSERE_COND = ['sarei', 'saresti', 'sarebbe', 'saremmo', 'sareste', 'sarebbero'];
+const AVERE_CONG = ['abbia', 'abbia', 'abbia', 'abbiamo', 'abbiate', 'abbiano'];
+const ESSERE_CONG = ['sia', 'sia', 'sia', 'siamo', 'siate', 'siano'];
+const AVERE_CIMP = ['avessi', 'avessi', 'avesse', 'avessimo', 'aveste', 'avessero'];
+const ESSERE_CIMP = ['fossi', 'fossi', 'fosse', 'fossimo', 'foste', 'fossero'];
+
+// Passato remoto stems for io, lui and loro (presi, prese, presero).
+const REMOTO = {
+  avere: 'ebb', fare: 'fec', venire: 'venn', volere: 'voll', sapere: 'sepp', dire: 'diss', stare: 'stett', dare: 'died', prendere: 'pres',
+  vedere: 'vid', bere: 'bevv', leggere: 'less', scrivere: 'scriss', conoscere: 'conobb', rimanere: 'rimas', tenere: 'tenn', scegliere: 'scels',
+  spegnere: 'spens', chiedere: 'chies', mettere: 'mis', perdere: 'pers', chiudere: 'chius', vivere: 'viss',
+  credere: 'credett', dovere: 'dovett',
+};
+const REM_ESSERE = ['fui', 'fosti', 'fu', 'fummo', 'foste', 'furono'];
+const REM_STRONG = { 0: 'i', 2: 'e', 5: 'ero' };
+const REM_WEAK = { 1: 'sti', 3: 'mmo', 4: 'ste' };
+const REM_REGULAR = {
+  are: { 0: 'ai', 2: 'ò', 5: 'arono' },
+  ere: { 0: 'ei', 2: 'é', 5: 'erono' },
+  ire: { 0: 'ii', 2: 'ì', 5: 'irono' },
+};
+
+function remoto(verb, p) {
+  if (verb.id === 'essere') return REM_ESSERE[p];
+  if (REM_WEAK[p]) return (verb.cimpStem ?? impStem(verb)) + REM_WEAK[p];
+  const strong = REMOTO[verb.inf];
+  return strong ? strong + REM_STRONG[p] : verb.inf.slice(0, -3) + REM_REGULAR[verb.inf.slice(-3)][p];
+}
+
+/** credetti and credei are both right, and so are dovetti / dovei and potei / potetti. */
+function remotoTwin(verb, p) {
+  if (!['credere', 'dovere', 'potere'].includes(verb.inf) || REM_WEAK[p]) return [];
+  const stem = verb.inf.slice(0, -3);
+  return [stem + REM_REGULAR.ere[p], `${stem}ett${REM_STRONG[p]}`];
+}
 
 const impStem = (verb) => verb.impStem ?? verb.inf.slice(0, -2);
 
@@ -115,6 +158,14 @@ export function conjugate(verb, tense, p) {
       return compound(verb, p, ESSERE, AVERE);
     case 'trap':
       return compound(verb, p, ESSERE_IMP, AVERE_IMP);
+    case 'condp':
+      return compound(verb, p, ESSERE_COND, AVERE_COND);
+    case 'congp':
+      return compound(verb, p, ESSERE_CONG, AVERE_CONG);
+    case 'ctrap':
+      return compound(verb, p, ESSERE_CIMP, AVERE_CIMP);
+    case 'rem':
+      return remoto(verb, p);
     case 'cong':
       return congiuntivo(verb, p);
     case 'cimp':
@@ -125,22 +176,23 @@ export function conjugate(verb, tense, p) {
 }
 
 // What a form is practised after.
-const CUE = { cong: 'che', cimp: 'se' };
+const CUE = { cong: 'che', congp: 'che', cimp: 'se', ctrap: 'se' };
 
 /**
  * One conjugation exercise: what to show, which answers count (with or without the
  * pronoun, both genders for essere verbs) and what to say aloud. The congiuntivo is drilled
- * after "che" (congiuntivo imperfetto after "se"), which may be typed or left out.
+ * after "che" (imperfetto and trapassato after "se"), which may be typed or left out.
  */
 export function conj(verb, tense, p) {
   const form = conjugate(verb, tense, p);
   const subj = SUBJ[p];
   const forms = form.includes('/') ? [form.replace(/(\w)\/(\w)$/, '$1'), form.replace(/\w\/(\w)$/, '$1')] : [form];
+  if (tense === 'rem') forms.push(...remotoTwin(verb, p).filter((f) => f !== form));
   const accept = [...forms, ...forms.map((f) => `${subj} ${f}`)];
   const link = CUE[tense];
   if (link) {
     const cue = `${link} ${subj}`;
-    return { form, cue, full: `${cue} ${form}`, accept: [...accept, `${link} ${form}`, `${cue} ${form}`], say: `${cue} ${form}` };
+    return { form, cue, full: `${cue} ${form}`, accept: [...accept, ...accept.map((a) => `${link} ${a}`)], say: `${cue} ${forms[0]}` };
   }
   return { form, full: `${subj} ${form}`, accept, say: `${subj} ${forms[0]}` };
 }

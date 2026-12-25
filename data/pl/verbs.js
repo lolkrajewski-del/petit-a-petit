@@ -1,5 +1,5 @@
 // The most useful Polish verbs, as aspect pairs (robić / zrobić), with the forms needed to
-// build six tenses (A1–B1).
+// build seven tenses (A1–B2).
 //
 // Polish present tenses are regular once you know three forms: ja, ty and oni
 // (robię, robisz, robią). The rest follows: on = ty without -sz (robi), my = on + -my,
@@ -21,6 +21,7 @@ export const TENSES = [
   { id: 'ppast', level: 'A2', en: 'Past, completed (zrobiłem / zrobiłam)', pl: 'Αόριστος (zrobiłem = έκανα)', el: 'Αόριστος (zrobiłem = έκανα)' },
   { id: 'fut', level: 'A2', en: 'Future, ongoing (będę robić)', pl: 'Εξακολουθητικός μέλλοντας (będę robić = θα κάνω)', el: 'Εξακολουθητικός μέλλοντας (będę robić = θα κάνω)' },
   { id: 'cond', level: 'B1', en: 'Conditional (robiłbym / robiłabym)', pl: 'Υποθετική (robiłbym = θα έκανα)', el: 'Υποθετική (robiłbym = θα έκανα)' },
+  { id: 'pcond', level: 'B2', en: 'Conditional, one-off (zrobiłbym / zrobiłabym)', pl: 'Στιγμιαία υποθετική (zrobiłbym = θα έκανα, μία φορά)', el: 'Στιγμιαία υποθετική (zrobiłbym = θα έκανα, μία φορά)' },
 ];
 
 const IMPF_ONLY = ['pres', 'past', 'fut', 'cond'];
@@ -193,6 +194,8 @@ function alternatives(verb, tense, p) {
       return pastSet(verb.pfPast)[p];
     case 'cond':
       return condSet(verb.pastSpec)[p];
+    case 'pcond':
+      return condSet(verb.pfPast)[p];
     case 'fut': {
       // będę robić, or będę robił / robiła: both are standard.
       const [m, f, vir] = verb.pastSpec;
@@ -213,7 +216,7 @@ export function conjugate(verb, tense, p) {
 const SUBJECTS = [['ja'], ['ty'], ['on', 'ona', 'ono'], ['my'], ['wy'], ['oni', 'one']];
 
 function subjectsFor(tense, p, i) {
-  const gendered = ['past', 'ppast', 'cond'].includes(tense) || (tense === 'fut' && i > 0);
+  const gendered = ['past', 'ppast', 'cond', 'pcond'].includes(tense) || (tense === 'fut' && i > 0);
   if (!gendered || (p !== 2 && p !== 5)) return SUBJECTS[p];
   const k = tense === 'fut' ? i - 1 : i;
   return [SUBJECTS[p][k]];

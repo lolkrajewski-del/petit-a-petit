@@ -3,6 +3,8 @@ import { UNITS, FIELDS } from './vocab.js';
 import { LESSONS } from './grammar.js';
 import { SOUNDS } from './sounds.js';
 import { STORIES } from './stories.js';
+import * as B2 from './b2.js';
+import * as C1 from './c1.js';
 import { VERBS, TENSES, PERSONS, conjugate, pronounFor } from './verbs.js';
 import { NUMBER_LEVELS } from './numbers.js';
 
@@ -86,21 +88,21 @@ export default {
   elision: /^(l|d|j|qu|n|s|m|t|c|jusqu|lorsqu|puisqu)'/,
   baseForms: (w) => [w.endsWith('s') && w.slice(0, -1), w.endsWith('es') && w.slice(0, -2), w.endsWith('e') && w.slice(0, -1)].filter(Boolean),
 
-  vocab: { UNITS, FIELDS },
-  LESSONS,
+  vocab: { UNITS: [...UNITS, ...B2.UNITS, ...C1.UNITS], FIELDS },
+  LESSONS: [...LESSONS, ...B2.LESSONS, ...C1.LESSONS],
   SOUNDS,
-  STORIES,
+  STORIES: [...STORIES, ...B2.STORIES, ...C1.STORIES],
   VERBS,
   TENSES,
   PERSONS,
   /**
    * One conjugation exercise: display form, accepted answers, what to say aloud, and the
-   * cue shown before the gap ("que je" in the subjonctif).
+   * cue shown before the gap ("que je" in both subjonctifs).
    */
   conj(verb, tense, p) {
     const form = conjugate(verb, tense, p);
     const withPronoun = pronounFor(p, form) + form;
-    const subj = tense === 'subj';
+    const subj = tense === 'subj' || tense === 'subjp';
     const full = subj ? (p === 2 || p === 5 ? "qu'" : 'que ') + withPronoun : withPronoun;
     const cue = subj ? SUBJ_CUES[p] : undefined;
     return { form, full, accept: [...new Set([form, withPronoun, full])], say: full.replace(/\(e\)|\(s\)/g, ''), cue };

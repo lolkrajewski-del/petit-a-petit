@@ -5,11 +5,13 @@ import { UNITS, FIELDS } from './vocab.js';
 import { LESSONS as RAW_LESSONS } from './grammar.js';
 import { SOUNDS as RAW_SOUNDS } from './sounds.js';
 import { STORIES } from './stories.js';
+import * as B2 from './b2.js';
+import * as C1 from './c1.js';
 import { VERBS, TENSES, PERSONS, conj } from './verbs.js';
 import { NUMBER_LEVELS } from './numbers.js';
 
 // The data files say "el" for Greek; the app reads the learner's language from "pl".
-const LESSONS = RAW_LESSONS.map((l) => ({ ...l, exercises: l.exercises.map((e) => (e.el ? { ...e, pl: e.el } : e)) }));
+const LESSONS = [...RAW_LESSONS, ...B2.LESSONS, ...C1.LESSONS].map((l) => ({ ...l, exercises: l.exercises.map((e) => (e.el ? { ...e, pl: e.el } : e)) }));
 const SOUNDS = RAW_SOUNDS.map((s) => ({ ...s, pl: s.el }));
 
 // ---- Word lookup while reading: inflected forms → dictionary forms ----
@@ -295,10 +297,10 @@ export default {
   },
 
   glossary: GLOSSARY,
-  vocab: { UNITS, FIELDS },
+  vocab: { UNITS: [...UNITS, ...B2.UNITS, ...C1.UNITS], FIELDS },
   LESSONS,
   SOUNDS,
-  STORIES,
+  STORIES: [...STORIES, ...B2.STORIES, ...C1.STORIES],
   VERBS,
   TENSES,
   PERSONS,

@@ -1,4 +1,4 @@
-// The most useful Greek verbs, with the forms needed to build eight tenses (A1–B1).
+// The most useful Greek verbs, with the forms needed to build ten tenses (A1–B2).
 //
 // Greek verbs have two stems, like Polish aspect: the imperfective (γράφω = piszę) and
 // the perfective (γράψω = napiszę). The perfective stem is used after θα and να, and in
@@ -31,6 +31,8 @@ export const TENSES = [
   { id: 'perf', level: 'B1', en: 'Present perfect (έχω γράψει)', pl: 'Czas „mam napisane” (έχω γράψει)' },
   { id: 'pqp', level: 'B1', en: 'Past perfect (είχα γράψει)', pl: 'Zaprzeszły (είχα γράψει)' },
   { id: 'cond', level: 'B1', en: 'Conditional (θα έγραφα)', pl: 'Tryb przypuszczający (θα έγραφα = pisałabym)' },
+  { id: 'pqcond', level: 'B2', en: 'Past conditional (θα είχα γράψει)', pl: 'Przypuszczający przeszły (θα είχα γράψει = byłabym napisała)' },
+  { id: 'fperf', level: 'B2', en: 'Future perfect (θα έχω γράψει)', pl: 'Przyszły uprzedni (θα έχω γράψει = będę miała napisane)' },
 ];
 
 // ---- Stress ----
@@ -219,6 +221,10 @@ export function conjugate(verb, tense, p) {
       return `${ECHO[p]} ${participle(verb)}`;
     case 'pqp':
       return `${EICHA[p]} ${participle(verb)}`;
+    case 'fperf':
+      return `θα ${ECHO[p]} ${participle(verb)}`;
+    case 'pqcond':
+      return `θα ${EICHA[p]} ${participle(verb)}`;
     case 'cond':
       return `θα ${imperfect(verb, p)}`;
     default:

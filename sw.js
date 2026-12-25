@@ -65,7 +65,7 @@ const CORE = [
   'js/views/stats.js',
   'js/views/verbs.js',
   'data/science.js',
-  ...['index', 'vocab', 'grammar', 'sounds', 'stories', 'verbs', 'numbers'].flatMap((f) => [`data/fr/${f}.js`, `data/it/${f}.js`, `data/es/${f}.js`, `data/el/${f}.js`, `data/pl/${f}.js`]),
+  ...['index', 'vocab', 'grammar', 'sounds', 'stories', 'b2', 'c1', 'verbs', 'numbers'].flatMap((f) => [`data/fr/${f}.js`, `data/it/${f}.js`, `data/es/${f}.js`, `data/el/${f}.js`, `data/pl/${f}.js`]),
 ];
 
 self.addEventListener('install', (event) => {

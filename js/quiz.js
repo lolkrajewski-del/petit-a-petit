@@ -19,16 +19,26 @@ export function nearby(item, keep, n = 30) {
 }
 
 const category = (type) => (isNoun({ type }) ? 'n' : type === 'v' ? 'v' : type === 'adj' ? 'a' : 'o');
-const bare = (s) => stripAccents(stripArticle(expandAnswers(s)[0] ?? ''));
+
+// Every option is compared with the whole course, so what is worked out from a word is kept.
+const remember = (fn) => {
+  const known = new WeakMap();
+  return (item) => {
+    if (!known.has(item)) known.set(item, fn(item));
+    return known.get(item);
+  };
+};
+const bare = remember((v) => stripAccents(stripArticle(expandAnswers(v.fr)[0] ?? '')));
+const meanings = remember((v) => ({ pl: new Set(v.pl ? expandAnswers(v.pl) : []), en: new Set(v.en ? expandAnswers(v.en) : []) }));
 
 /** Two words share a meaning ("potrzebuję" / "potrzebuję (czegoś)"): neither may be a wrong option for the other. */
 export function sameMeaning(a, b) {
-  const shared = (x, y) => {
-    if (!x || !y) return false;
-    const set = new Set(expandAnswers(x));
-    return expandAnswers(y).some((m) => set.has(m));
+  const [x, y] = [meanings(a), meanings(b)];
+  const shared = (p, q) => {
+    for (const m of p) if (q.has(m)) return true;
+    return false;
   };
-  return shared(a.pl, b.pl) || shared(a.en, b.en);
+  return shared(x.pl, y.pl) || shared(x.en, y.en);
 }
 
 /** 0 (nothing alike) … 1 (the same), by spelling. */
@@ -45,9 +55,9 @@ export function distractors(item, n = 3, { hard = false, rand = Math.random } = 
   const cat = category(item.type);
   const keep = (v) => v.fr !== item.fr && category(v.type) === cat && !sameMeaning(v, item);
   if (!hard) return shuffled(nearby(item, keep), rand).slice(0, n);
-  const word = bare(item.fr);
+  const word = bare(item);
   const alike = VOCAB.filter((v) => v.id !== item.id && keep(v))
-    .map((v) => [similarity(word, bare(v.fr)), v])
+    .map((v) => [similarity(word, bare(v)), v])
     .sort((a, b) => b[0] - a[0])
     .slice(0, n * 2)
     .map(([, v]) => v);

@@ -1,9 +1,11 @@
-// The 50 most useful French verbs, with the forms needed to build seven tenses (A1–B1).
+// The 50 most useful French verbs, with the forms needed to build ten tenses (A1–C1).
 // pres: je, tu, il, nous, vous, ils · pp: past participle · aux: auxiliary · fut: future stem.
 // Derived: imparfait from the "nous" form (nous parlons → je parlais); conditionnel from
 // the future stem with imparfait endings (je parlerais); subjonctif from the "ils" form
 // (ils parlent → que je parle) and the imparfait for nous/vous; plus-que-parfait from the
-// imparfait of the auxiliary. Seven verbs have an irregular subjonctif, given as `subj`.
+// imparfait of the auxiliary; conditionnel passé and subjonctif passé from the same two
+// moods of the auxiliary. Seven verbs have an irregular subjonctif, given as `subj`.
+// The passé simple is regular for -er, -ir and most -re verbs; PASSE_SIMPLE lists the rest.
 
 export const PERSONS = ['je', 'tu', 'il / elle', 'nous', 'vous', 'ils / elles'];
 
@@ -15,6 +17,9 @@ export const TENSES = [
   { id: 'cond', level: 'B1', en: 'Conditional (conditionnel)', pl: 'Tryb przypuszczający (conditionnel)', fr: 'conditionnel présent' },
   { id: 'subj', level: 'B1', en: 'Subjunctive (subjonctif)', pl: 'Tryb łączący (subjonctif)', fr: 'subjonctif présent' },
   { id: 'pqp', level: 'B1', en: 'Past perfect (plus-que-parfait)', pl: 'Zaprzeszły (plus-que-parfait)', fr: 'plus-que-parfait' },
+  { id: 'condp', level: 'B2', en: 'Past conditional (conditionnel passé)', pl: 'Przypuszczający przeszły (conditionnel passé)', fr: 'conditionnel passé' },
+  { id: 'subjp', level: 'B2', en: 'Past subjunctive (subjonctif passé)', pl: 'Łączący przeszły (subjonctif passé)', fr: 'subjonctif passé' },
+  { id: 'ps', level: 'C1', en: 'Literary past (passé simple)', pl: 'Przeszły literacki (passé simple)', fr: 'passé simple' },
 ];
 
 export const VERBS = [
@@ -78,6 +83,35 @@ const AGREE = ['(e)', '(e)', '', '(e)s', '(e)(s)', 's'];
 const SUBJ_END = ['e', 'es', 'e', 'ions', 'iez', 'ent'];
 const ETRE_IMP = ['étais', 'étais', 'était', 'étions', 'étiez', 'étaient'];
 const AVOIR_IMP = ['avais', 'avais', 'avait', 'avions', 'aviez', 'avaient'];
+const ETRE_COND = ['serais', 'serais', 'serait', 'serions', 'seriez', 'seraient'];
+const AVOIR_COND = ['aurais', 'aurais', 'aurait', 'aurions', 'auriez', 'auraient'];
+const ETRE_SUBJ = ['sois', 'sois', 'soit', 'soyons', 'soyez', 'soient'];
+const AVOIR_SUBJ = ['aie', 'aies', 'ait', 'ayons', 'ayez', 'aient'];
+
+// Passé simple: the "il" form without -t for verbs that do not follow their infinitive
+// (être → fu-t). Every one ends in -i, -u or -in and takes the same endings.
+const PASSE_SIMPLE = {
+  être: 'fu', avoir: 'eu', faire: 'fi', dire: 'di', pouvoir: 'pu', vouloir: 'voulu', savoir: 'su', devoir: 'du',
+  venir: 'vin', devenir: 'devin', tenir: 'tin', prendre: 'pri', comprendre: 'compri', apprendre: 'appri', voir: 'vi', mettre: 'mi',
+  boire: 'bu', lire: 'lu', écrire: 'écrivi', connaître: 'connu', croire: 'cru', vivre: 'vécu', recevoir: 'reçu', suivre: 'suivi',
+  conduire: 'conduisi', naître: 'naqui', mourir: 'mouru',
+};
+const PS_ER = ['ai', 'as', 'a', 'âmes', 'âtes', 'èrent'];
+const PS_END = ['s', 's', 't', 'mes', 'tes', 'rent'];
+const HAT = { i: 'î', u: 'û' };
+
+function passeSimple(verb, p) {
+  if (verb.inf.endsWith('er')) {
+    // Keep the soft sound before a: je mangeai, je commençai (but ils mangèrent).
+    let stem = verb.inf.slice(0, -2);
+    if (p < 5) stem = stem.replace(/g$/, 'ge').replace(/c$/, 'ç');
+    return stem + PS_ER[p];
+  }
+  const base = PASSE_SIMPLE[verb.inf] ?? (verb.inf.endsWith('ir') ? verb.inf.slice(0, -1) : `${verb.inf.slice(0, -2)}i`);
+  // nous and vous take a circumflex: nous finîmes, vous fûtes, nous vînmes.
+  const hat = p === 3 || p === 4 ? base.replace(/[iu](?=n?$)/, (x) => HAT[x]) : base;
+  return hat + PS_END[p];
+}
 
 function imparfait(verb, p) {
   let stem = verb.impStem ?? verb.pres[3].replace(/ons$/, '');
@@ -111,6 +145,12 @@ export function conjugate(verb, tense, p) {
       return compound(verb, p, ETRE, AVOIR);
     case 'pqp':
       return compound(verb, p, ETRE_IMP, AVOIR_IMP);
+    case 'condp':
+      return compound(verb, p, ETRE_COND, AVOIR_COND);
+    case 'subjp':
+      return compound(verb, p, ETRE_SUBJ, AVOIR_SUBJ);
+    case 'ps':
+      return passeSimple(verb, p);
     default:
       throw new Error(`Unknown tense ${tense}`);
   }

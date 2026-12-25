@@ -60,7 +60,7 @@
         const id = [new URLSearchParams(location.search).get('course'), localStorage.getItem('petit-a-petit.course')].find((x) => known.includes(x));
         if (!id) return;
         document.documentElement.dataset.course = id; // its colours, from the first paint
-        for (const f of ['index', 'vocab', 'grammar', 'sounds', 'stories', 'verbs', 'numbers']) {
+        for (const f of ['index', 'vocab', 'grammar', 'sounds', 'stories', 'b2', 'c1', 'verbs', 'numbers']) {
           document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: `data/${id}/${f}.js` }));
         }
       })();

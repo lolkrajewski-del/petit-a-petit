@@ -32,11 +32,11 @@ for (const id of COURSE_IDS) {
   });
 }
 
-for (const id of COURSE_IDS) test(`${id}: covers A1 to B1 with words, grammar and stories at each level`, async () => {
+for (const id of COURSE_IDS) test(`${id}: covers A1 to C1 with words, grammar and stories at each level`, async () => {
   const c = await loadCourse(id);
   initContent(c);
-  assert.deepEqual(courseLevels(), ['A1', 'A2', 'B1']);
-  for (const lvl of ['A1', 'A2', 'B1']) {
+  assert.deepEqual(courseLevels(), ['A1', 'A2', 'B1', 'B2', 'C1']);
+  for (const lvl of ORDER) {
     const words = UNIT_LIST.filter((u) => u.level === lvl).reduce((n, u) => n + u.items.length, 0);
     const lessons = LESSONS.filter((l) => lessonLevel(l) === lvl).length;
     const stories = c.STORIES.filter((s) => s.level === lvl).length;

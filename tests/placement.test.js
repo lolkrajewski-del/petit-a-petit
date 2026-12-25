@@ -28,7 +28,7 @@ const run = (n, right) => {
 };
 
 test('all wrong starts at the beginning, all right skips everything (or all but the last unit: it leans low)', () => {
-  for (const n of [20, 47]) {
+  for (const n of [20, 47, 71]) {
     assert.equal(estimate(run(n, () => false)), 0);
     assert.ok(estimate(run(n, () => true)) >= n - 1);
   }
@@ -45,6 +45,16 @@ test('finds the level of simulated learners, guesses and slips included', () => 
       if (Math.abs(estimate(s) - k) <= 2) close++;
     }
     assert.ok(close / 200 > 0.9, `k=${k}: ${close / 2}% within two units`);
+  }
+});
+
+test('stays precise in a course with 71 units, from A1 to C1', () => {
+  const rand = seeded(4);
+  const n = 71;
+  for (const k of [5, 24, 47, 60, 71]) {
+    let close = 0;
+    for (let i = 0; i < 100; i++) if (Math.abs(estimate(run(n, (u) => rand() < pCorrect(u, k, n))) - k) <= 4) close++;
+    assert.ok(close > 90, `k=${k}: ${close}% within four units`);
   }
 });
 
