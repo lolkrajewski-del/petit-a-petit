@@ -1099,7 +1099,7 @@ select optgroup {
   font-size: 0.95rem;
 }
 
-/* ---------- Practice: four posters ---------- */
+/* ---------- Practice: a wall of posters ---------- */
 .page-header + .skills {
   margin-top: -46px;
 }
@@ -1156,6 +1156,23 @@ select optgroup {
 :root[data-theme='dark'] .skill.read {
   background: #f6f6fb;
   color: var(--night);
+}
+.skill.extra {
+  background: var(--pop);
+  color: var(--deep);
+}
+/* The staircase goes on, past the top of its own poster */
+.skill.beyond {
+  isolation: isolate;
+  background: var(--deep);
+}
+.skill.beyond::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--field);
+  clip-path: var(--stairs);
 }
 @media (hover: hover) {
   .skill:hover .emoji {
@@ -1386,6 +1403,22 @@ select optgroup {
 }
 .wtile:disabled {
   cursor: default;
+}
+
+/* Finding the wrong word */
+.spot-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.spot-line .miss {
+  text-decoration: none;
+  opacity: 0.5;
+}
+.spot-line .found {
+  background: var(--bad);
+  color: #fff;
+  text-decoration: line-through 4px;
 }
 
 /* Typing */
@@ -1787,6 +1820,104 @@ select optgroup {
 .story-line .translation {
   grid-column: 1 / -1;
 }
+/* Running text: paragraphs, with the tools of each sentence in the word box */
+.prose .sentence {
+  margin: 0 0 1.1em;
+  font-size: 1.32rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.prose .translation {
+  margin: -0.7em 0 1.5em;
+  padding-left: 14px;
+  border-left: 6px solid var(--mark);
+}
+.sent.active {
+  background: var(--pop);
+  color: var(--deep);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.sentence-tools {
+  display: flex;
+  margin: 10px 0 -10px -12px;
+}
+.popover .translation {
+  margin: 6px 0 0;
+}
+.verse .story-line {
+  padding-block: 2px;
+}
+.verse .stanza {
+  margin-top: 26px;
+}
+.work-intro h2 {
+  margin-top: 4px;
+}
+.reading-break h2 {
+  margin: 8px 0;
+  font-size: 3.2rem;
+}
+.session .toolbar {
+  top: calc(66px + env(safe-area-inset-top)); /* under the session's own bar */
+}
+.reading-break > .btn {
+  width: auto;
+  margin: var(--gap) var(--bleed) 0;
+}
+.reading-break > .btn.block {
+  display: flex;
+  width: calc(100% - 2 * var(--bleed));
+}
+
+/* ---------- Beyond: each work is a poster of its opening words ---------- */
+.works {
+  display: flex;
+  flex-direction: column;
+  margin: 18px var(--bleed) 0;
+}
+.work {
+  display: block;
+  padding: 20px var(--side) 30px;
+  color: #fff;
+  background: var(--deep);
+  text-decoration: none;
+}
+.work + .work {
+  margin-top: -12px;
+  padding-top: 32px;
+  clip-path: polygon(0 24px, 25% 24px, 25% 16px, 50% 16px, 50% 8px, 75% 8px, 75% 0, 100% 0, 100% 100%, 0 100%);
+}
+.work:nth-child(3n + 2) {
+  background: var(--field);
+}
+.work:nth-child(3n) {
+  background: var(--pop);
+  color: var(--deep);
+}
+.work .by {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+.work b {
+  display: block;
+  margin: 26px 0 12px;
+  font: 900 min(5.4rem, calc(100cqw / (var(--n) * 0.43))) / 0.92 var(--display);
+  text-wrap: balance;
+}
+.work small {
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .work:hover b {
+    text-decoration: underline 5px;
+    text-underline-offset: 0.12em;
+  }
+}
+
 .inline-icon .icon {
   vertical-align: -0.25em;
 }

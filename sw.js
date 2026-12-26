@@ -50,6 +50,7 @@ const CORE = [
   'js/theme.js',
   'js/ui.js',
   'js/views/course.js',
+  'js/views/extra.js',
   'js/views/grammar.js',
   'js/views/home.js',
   'js/views/levels.js',
@@ -64,8 +65,11 @@ const CORE = [
   'js/views/sounds.js',
   'js/views/stats.js',
   'js/views/verbs.js',
+  'data/kit.js',
   'data/science.js',
   ...['index', 'vocab', 'grammar', 'sounds', 'stories', 'b2', 'c1', 'verbs', 'numbers'].flatMap((f) => [`data/fr/${f}.js`, `data/it/${f}.js`, `data/es/${f}.js`, `data/el/${f}.js`, `data/pl/${f}.js`]),
+  ...['readings', 'extra', 'beyond'].map((f) => `data/fr/${f}.js`),
+  ...['extra', 'beyond'].map((f) => `data/it/${f}.js`),
 ];
 
 self.addEventListener('install', (event) => {

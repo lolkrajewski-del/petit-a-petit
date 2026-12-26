@@ -1,7 +1,7 @@
 // Study logic on top of FSRS: what is due, what is new, how answers are graded.
 import { review, createCard, State, Rating, cardRetrievability, DAY, dayStart } from './fsrs.js';
 import { getState, settings, save, bumpDay, day } from './store.js';
-import { VOCAB, getItem, UNIT_LIST, LESSONS, STORIES, lessonExerciseIds } from './content.js';
+import { VOCAB, getItem, UNIT_LIST, LESSONS, STORIES, EXTRA, lessonExerciseIds } from './content.js';
 
 const fsrsOpts = () => ({ retention: settings().retention });
 
@@ -73,6 +73,15 @@ export function suggestedStory() {
   const { stories: read, placement } = getState();
   const open = STORIES.filter((s) => !read[s.id]?.read && unitIndex(s.after) <= cur);
   // After the placement test, start with stories near the learner's level, not the very first ones.
+  const from = (placement?.unit ?? 0) - 2;
+  return open.find((s) => unitIndex(s.after) >= from) ?? open[open.length - 1] ?? null;
+}
+
+/** Additional exercises to do next: the first set not done yet whose unit has been reached. */
+export function suggestedSet() {
+  const cur = currentUnitIndex();
+  const { extra, placement } = getState();
+  const open = EXTRA.filter((s) => !extra[s.id] && unitIndex(s.after) < cur);
   const from = (placement?.unit ?? 0) - 2;
   return open.find((s) => unitIndex(s.after) >= from) ?? open[open.length - 1] ?? null;
 }

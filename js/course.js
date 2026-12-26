@@ -53,12 +53,19 @@ export const COURSES = [
 
 const known = (id) => COURSES.some((c) => c.id === id);
 
-/** The course to open: ?course=… (used by the installed app), then the last one used. */
+// Every home-screen icon starts at its own ?course=…, whatever was chosen since. So a course chosen in
+// Settings is also remembered for the icon (or link) the app was opened from, and that one opens it from then on.
+const fromUrl = () => new URLSearchParams(location.search).get('course');
+const iconKey = (icon) => `${COURSE_KEY}.${icon}`;
+
+/** The course to open: the one chosen for this ?course=… icon, or its own, or else the last one used. */
 export function chosenCourseId() {
-  const fromUrl = new URLSearchParams(location.search).get('course');
-  if (known(fromUrl)) {
-    localStorage.setItem(COURSE_KEY, fromUrl);
-    return fromUrl;
+  const icon = fromUrl();
+  if (known(icon)) {
+    const chosen = localStorage.getItem(iconKey(icon));
+    const id = known(chosen) ? chosen : icon;
+    localStorage.setItem(COURSE_KEY, id);
+    return id;
   }
   const saved = localStorage.getItem(COURSE_KEY);
   if (known(saved)) return saved;
@@ -68,7 +75,10 @@ export function chosenCourseId() {
 export function switchCourse(id) {
   if (!known(id)) return;
   localStorage.setItem(COURSE_KEY, id);
-  history.replaceState(null, '', `${location.pathname}#/`);
+  const icon = known(fromUrl()) ? fromUrl() : null;
+  if (icon) localStorage.setItem(iconKey(icon), id);
+  // ?course=… stays: it says which icon this is, should the learner switch again.
+  history.replaceState(null, '', `${location.pathname}${icon ? `?course=${icon}` : ''}#/`);
   location.reload();
 }
 

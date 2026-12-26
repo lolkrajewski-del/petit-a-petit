@@ -32,6 +32,7 @@ function defaults() {
     sounds: {}, // sound lesson id -> { n, ok }
     numbers: {}, // level -> { n, ok }
     stories: {}, // story id -> { read, at, score }
+    extra: {}, // set of additional exercises -> { at, score }
     priority: [], // vocab ids to introduce first
     placement: null, // last placement test: { at, unit, asked, correct }
     levels: {}, // CEFR level id -> when it was reached (and celebrated)

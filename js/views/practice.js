@@ -3,7 +3,7 @@ import { h, clear, pageHeader, fit } from '../ui.js';
 import { t } from '../i18n.js';
 import { getState } from '../store.js';
 import { SOUNDS } from '../content.js';
-import { STORIES, VERBS, LESSONS } from '../content.js';
+import { STORIES, VERBS, LESSONS, EXTRA, BEYOND } from '../content.js';
 
 export function renderPractice(root) {
   clear(root);
@@ -11,6 +11,7 @@ export function renderPractice(root) {
   const soundsDone = SOUNDS.filter((s) => st.sounds[s.id]?.n).length;
   const storiesRead = STORIES.filter((s) => st.stories[s.id]?.read).length;
   const lessonsDone = LESSONS.filter((l) => st.lessons[l.id]?.done).length;
+  const beyond = [...BEYOND.works.map((w) => st.stories[w.id]?.read), ...BEYOND.guides.map((g) => st.extra[g.id])];
   // done: [finished, all of them]
   const tile = (href, kind, emoji, title, sub, done) =>
     h(
@@ -39,6 +40,8 @@ export function renderPractice(root) {
       tile('#/read', 'read', '📖', t('p.read'), t('p.readSub'), [storiesRead, STORIES.length]),
       tile('#/numbers', 'numbers', '🔢', t('p.numbers'), t('p.numbersSub')),
       tile('#/shadow', 'shadow', '🗣️', t('p.shadow'), t('p.shadowSub')),
+      EXTRA.length ? tile('#/extra', 'extra', '🏋️', t('p.extra'), t('p.extraSub'), [EXTRA.filter((s) => st.extra[s.id]).length, EXTRA.length]) : null,
+      beyond.length ? tile('#/beyond', 'beyond', '🔭', t('p.beyond'), t('p.beyondSub'), [beyond.filter(Boolean).length, beyond.length]) : null,
     ),
     h(
       'div',

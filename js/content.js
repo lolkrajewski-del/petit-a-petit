@@ -17,6 +17,10 @@ export let PERSONS = [];
 export let SOUNDS = [];
 export let STORIES = [];
 export let NUMBER_LEVELS = [];
+/** Sets of additional exercises, in course order: outside the spaced reviews, to do as often as one likes. */
+export let EXTRA = [];
+/** What lies outside the course: original works to read, and guides to the language as it is spoken. */
+export let BEYOND = { works: [], guides: [] };
 
 let ITEMS = new Map();
 let lookupIndex = null; // built the first time a word is looked up
@@ -28,15 +32,19 @@ export function initContent(course) {
   UNIT_LIST = course.vocab.UNITS.map((u) => ({ id: u.id, emoji: u.emoji, title: u.title, level: u.level ?? null, items: VOCAB.filter((v) => v.unit === u.id) }));
   // Lessons in course order: by the unit they follow (stable for lessons after the same unit).
   const unitIndex = new Map(UNIT_LIST.map((u, i) => [u.id, i]));
-  LESSONS = course.LESSONS.map((l, i) => [unitIndex.get(l.after) ?? 1e9, i, l])
-    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
-    .map(([, , l]) => l);
+  const inCourseOrder = (list) =>
+    list
+      .map((l, i) => [unitIndex.get(l.after) ?? 1e9, i, l])
+      .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+      .map(([, , l]) => l);
+  LESSONS = inCourseOrder(course.LESSONS);
   VERBS = course.VERBS;
   TENSES = course.TENSES;
   PERSONS = course.PERSONS;
   SOUNDS = course.SOUNDS;
-  // Stories may come without English: [text, en, pl] or [text, pl].
-  STORIES = course.STORIES.map((s) => ({ ...s, sentences: s.sentences.map((x) => (x.length === 2 ? [x[0], null, x[1]] : x)) }));
+  STORIES = inCourseOrder(course.STORIES).map(readable);
+  EXTRA = inCourseOrder(course.EXTRA ?? []);
+  BEYOND = { works: (course.BEYOND?.works ?? []).map(readable), guides: course.BEYOND?.guides ?? [] };
   NUMBER_LEVELS = course.NUMBER_LEVELS;
 
   ITEMS = new Map(VOCAB.map((v) => [v.id, v]));
@@ -47,7 +55,28 @@ export function initContent(course) {
       ITEMS.set(id, { ...ex, fr: ex.fr ?? ex[course.lang], id, kind: 'grammar', lesson: lesson.id, exType: ex.type });
     });
   }
+  for (const set of [...EXTRA, ...BEYOND.guides]) {
+    set.exercises.forEach((ex, i) => {
+      const id = `x:${set.id}:${i}`;
+      ITEMS.set(id, { ...ex, fr: ex.text, id, kind: 'grammar', set: set.id, exType: ex.type });
+    });
+  }
   lookupIndex = null;
+}
+
+/**
+ * A text ready for the reader. Sentences may come without English: [text, en, pl] or [text, pl].
+ * A sentence that opens with "¶ " starts a paragraph: such a text is set as running prose
+ * (`starts`: where the paragraphs begin), any other one sentence per line.
+ */
+function readable(story) {
+  const starts = new Set();
+  const sentences = story.sentences.map((x, i) => {
+    if (x[0].startsWith('¶ ')) starts.add(i);
+    const text = x[0].replace(/^¶ /, '');
+    return x.length === 2 ? [text, null, x[1]] : [text, ...x.slice(1)];
+  });
+  return { ...story, sentences, starts, words: sentences.reduce((n, [text]) => n + (text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}]+)*/gu)?.length ?? 0), 0) };
 }
 
 /** Look up any studyable item by id (vocab "v:…", grammar "g:…", conjugation "c:verb:tense:person"). */
@@ -68,6 +97,9 @@ export function lessonExerciseIds(lessonId) {
   const lesson = LESSONS.find((l) => l.id === lessonId);
   return lesson ? lesson.exercises.map((_, i) => `g:${lesson.id}:${i}`) : [];
 }
+
+export const findSet = (id) => EXTRA.find((s) => s.id === id) ?? BEYOND.guides.find((s) => s.id === id) ?? null;
+export const setExerciseIds = (set) => set.exercises.map((_, i) => `x:${set.id}:${i}`);
 
 export const isNoun = (item) => ['m', 'f', 'n', 'mpl', 'fpl', 'npl'].includes(item.type);
 export const genderOf = (item) => (isNoun(item) ? item.type[0] : null);

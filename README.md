@@ -58,7 +58,7 @@ Open the site, choose a course, and add it to the home screen:
 - **iPhone / iPad**: Safari → Share → *Add to Home Screen*.
 - **Android**: Chrome → ⋮ → *Install app* / *Add to Home screen*.
 
-Each course installs as its own app with its own icon (`?course=fr`, `?course=it`, `?course=es`, `?course=el` and `?course=pl`), and the course can be changed in Settings.
+Each course installs as its own app with its own icon (`?course=fr`, `?course=it`, `?course=es`, `?course=el` and `?course=pl`), and the course can be changed in Settings: the icon then opens the course chosen last.
 
 Audio uses the voices built into the device. If there is no voice for the course language, the app says how to add one (iOS: Settings → Accessibility → Spoken Content → Voices).
 

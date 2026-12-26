@@ -1,7 +1,7 @@
 // Grammar micro-lessons. Practising a lesson sends its exercises into spaced repetition.
 import { h, clear, shuffle, pageHeader, wireSayables, confirmDialog } from '../ui.js';
 import { t, tr } from '../i18n.js';
-import { LESSONS, UNIT_LIST, lessonExerciseIds } from '../content.js';
+import { LESSONS, UNIT_LIST, EXTRA, lessonExerciseIds } from '../content.js';
 import { getState, save } from '../store.js';
 import { courseTabs, fold } from './course.js';
 import { renderSession } from './session.js';
@@ -56,6 +56,7 @@ export function renderLesson(root, { id }) {
       'div',
       { class: 'stack sticky-actions' },
       h('a', { class: 'btn primary block big', href: `#/lesson-practice/${id}` }, t('c.practise'), ` (${lesson.exercises.length})`),
+      rec?.done ? EXTRA.filter((s) => s.lessons?.includes(id)).map((s) => h('a', { class: 'btn block', href: `#/extra/${s.id}` }, `${t('x.more')}: ${tr(s.title)}`)) : null,
       rec?.done && nextLesson ? h('a', { class: 'btn block', href: `#/grammar/${nextLesson.id}` }, tr(nextLesson.title), ' →') : null,
       assumed.length
         ? h(

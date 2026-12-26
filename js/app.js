@@ -18,6 +18,7 @@ import { renderPlacement, renderStepBack } from './views/placement.js';
 import { renderSounds, renderSound } from './views/sounds.js';
 import { renderNumbers, renderNumberDrill } from './views/numbers.js';
 import { renderStories, renderStory } from './views/read.js';
+import { renderExtra, renderBeyond, renderGuide, renderSetPractice } from './views/extra.js';
 import { renderShadow } from './views/shadow.js';
 import { renderStats } from './views/stats.js';
 import { renderSettings } from './views/settings.js';
@@ -44,6 +45,10 @@ const ROUTES = [
   [/^\/numbers\/(\w+)$/, (r, [level]) => renderNumberDrill(r, { level }), 'practice', true],
   [/^\/read$/, (r) => renderStories(r), 'practice'],
   [/^\/read\/([\w-]+)$/, (r, [id]) => renderStory(r, { id }), 'practice'],
+  [/^\/extra$/, (r) => renderExtra(r), 'practice'],
+  [/^\/extra\/([\w-]+)$/, (r, [id]) => renderSetPractice(r, { id }), 'practice', true],
+  [/^\/beyond$/, (r) => renderBeyond(r), 'practice'],
+  [/^\/beyond\/([\w-]+)$/, (r, [id]) => renderGuide(r, { id }), 'practice'],
   [/^\/shadow$/, (r) => renderShadow(r), 'practice'],
   [/^\/progress$/, (r) => renderStats(r), 'progress'],
   [/^\/settings$/, (r) => renderSettings(r), 'settings'],
@@ -114,6 +119,8 @@ function route() {
 /** First visit: choose the language to learn (shown in Polish and English). */
 function renderCoursePicker() {
   applyTheme();
+  // index.html names the French app: added to the home screen from here, the icon would always open French.
+  document.querySelector('link[rel="manifest"]')?.remove();
   document.body.classList.add('focus-mode');
   clear(main).append(
     h(

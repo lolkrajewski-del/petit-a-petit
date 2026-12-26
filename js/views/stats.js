@@ -6,7 +6,7 @@ import { t, tr, lang } from '../i18n.js';
 import { getState, streak, dayKey } from '../store.js';
 import { vocabStats, coverage, forecast, trueRetention, statusOf } from '../srs.js';
 import { UNIT_LIST, LESSONS } from '../content.js';
-import { STORIES } from '../content.js';
+import { STORIES, EXTRA } from '../content.js';
 import { DAY } from '../fsrs.js';
 
 const fmtDay = (ts) => new Intl.DateTimeFormat(lang() === 'pl' ? 'pl-PL' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).format(ts);
@@ -127,6 +127,7 @@ export function renderStats(root) {
       tile(fmtNum(totalAnswers), t('st.total')),
       tile(`${lessonsDone} / ${LESSONS.length}`, t('st.lessons')),
       tile(`${storiesRead} / ${STORIES.length}`, t('st.stories')),
+      EXTRA.length ? tile(`${EXTRA.filter((s) => st.extra[s.id]).length} / ${EXTRA.length}`, t('x.sets')) : null,
       snd.n ? tile(`${Math.round((snd.ok / snd.n) * 100)}%`, t('st.sounds')) : null,
     ),
   );

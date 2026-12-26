@@ -3,7 +3,7 @@ import { icon } from '../icons.js';
 import { t, tr, lang, TIPS } from '../i18n.js';
 import { settings, updateSettings, streak, getState, day, dayKey } from '../store.js';
 import { DAY, dayStart } from '../fsrs.js';
-import { counts, vocabStats, coverage, upcomingNew, forecast, suggestedLesson, suggestedStory } from '../srs.js';
+import { counts, vocabStats, coverage, upcomingNew, forecast, suggestedLesson, suggestedStory, suggestedSet } from '../srs.js';
 import { COURSE } from '../content.js';
 import { SOUNDS } from '../content.js';
 import { suggestPlacement, suggestStepBack } from '../placement.js';
@@ -51,7 +51,10 @@ export function renderHome(root) {
   const sound = SOUNDS.find((s) => !getState().sounds[s.id]?.n) ?? null;
   if (sound) nextItems.push(link(`#/sounds/${sound.id}`, sound.emoji, t('home.sounds'), tr(sound.title)));
   const story = suggestedStory();
-  if (story) nextItems.push(link(`#/read/${story.id}`, story.emoji, t('home.read'), story.title));
+  // Courses with a daily reading put it first.
+  if (story) nextItems[COURSE.dailyReading ? 'unshift' : 'push'](link(`#/read/${story.id}`, story.emoji, t('home.read'), story.title));
+  const set = suggestedSet();
+  if (set) nextItems.push(link(`#/extra/${set.id}`, set.emoji, t('p.extra'), tr(set.title)));
   nextItems.push(link('#/numbers', '🔢', t('home.numbers'), COURSE.numbersTeaser));
   if (suggestPlacement()) nextItems.unshift(link('#/placement', '🎯', t('plc.cardTitle'), t('plc.cardSub')));
   else if (suggestStepBack()) nextItems.unshift(link('#/placement/back', '↩️', t('plc.backCard'), t('plc.backTitle')));

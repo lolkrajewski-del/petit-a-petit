@@ -7,14 +7,15 @@ import { h, clear, shuffle, sample, toast, speakBtn, frWord, genderTag, meaning,
 import { icon } from '../icons.js';
 import { t, tr, PRAISE } from '../i18n.js';
 import { speak, canSpeak, targetVoices, stopSpeaking, canListen, listen } from '../speech.js';
-import { VOCAB, LESSONS, getItem, isNoun, genderOf, LANG, COURSE, lessonExerciseIds } from '../content.js';
+import { VOCAB, LESSONS, getItem, isNoun, genderOf, LANG, COURSE, lessonExerciseIds, findSet, STORIES } from '../content.js';
 import { dueCards, upcomingNew, newQuotaLeft, grade, getCard, markKnown, lessonForSession, suggestedStory } from '../srs.js';
 import { checkAnswer, verdictRating, normalize, speechMatches, wordMatch } from '../check.js';
 import { nearby, distractors, gapOptions } from '../quiz.js';
-import { settings, streak, getState, save, dayKey } from '../store.js';
+import { settings, streak, getState, save, dayKey, bumpDay } from '../store.js';
 import { pickExercise, buildQueue, breakIndex, answersIn, sentenceTiles, genderQuiz, stageOf } from '../exercises.js';
 import { TENSES, PERSONS } from '../content.js';
 import { setKeyHandler, navigate } from '../router.js';
+import { storyReader } from './read.js';
 
 const audioOK = () => canSpeak() && targetVoices().length > 0;
 const POS = {
@@ -37,6 +38,7 @@ export function posTag(item) {
 
 export function renderSession(root, params = {}) {
   // params.ids: practise a fixed list (grammar lesson, verb tense) instead of the daily queue
+  // params.free: additional exercises, which leave the spaced reviews alone; params.more: { href, label } to offer next
   const custom = Array.isArray(params.ids);
   const extra = Number(params.extra) || 0;
   const queue = custom
@@ -48,6 +50,9 @@ export function renderSession(root, params = {}) {
   // Once a day, a grammar lesson whose unit is finished comes in partway through.
   const lessonOffer = custom ? null : lessonForSession();
   if (lessonOffer && getState().lessonOffered !== dayKey()) queue.splice(breakIndex(queue), 0, { kind: 'lesson', id: lessonOffer.id });
+  // And, in courses with a daily reading, a text partway through what is left.
+  const reading = custom || extra || !COURSE.dailyReading || getState().readOffered === dayKey() ? null : suggestedStory();
+  if (reading && queue.length) queue.splice(breakIndex(queue, Math.max(8, Math.round(queue.length * 0.6))), 0, { kind: 'read', id: reading.id });
   let lessonRun = null; // the lesson being practised in this session: { id, answered, correct, seen }
   const quick = settings().quick;
   let micOff = !settings().speaking || !canListen(); // also set when the microphone turns out not to work
@@ -55,7 +60,7 @@ export function renderSession(root, params = {}) {
   const say = (text) => (spoken = speak(text));
   let lastType = null; // previous exercise type, so the next one differs
   const exitHref = params.backHref ?? '#/';
-  const stats = { answered: 0, correct: 0, newLearned: 0, started: Date.now() };
+  const stats = { answered: 0, correct: 0, newLearned: 0, started: Date.now(), seen: new Set(), firstTry: 0 };
   const failsInSession = new Map();
   const missedIds = new Set(); // answered wrong at least once: shown again at the end
   const total = () => stats.answered + queue.reduce((n, e) => n + answersIn(e), 0);
@@ -89,6 +94,7 @@ export function renderSession(root, params = {}) {
     announce.textContent = '';
     window.scrollTo(0, 0);
     if (entry.kind === 'lesson') return showLesson(entry.id);
+    if (entry.kind === 'read') return showReading(entry.id);
     if (entry.kind === 'match') return showMatch(entry.ids);
     const item = getItem(entry.id);
     if (!item) return next();
@@ -122,9 +128,15 @@ export function renderSession(root, params = {}) {
           { class: 'summary' },
           h('header', { class: 'page-header flood cheer' }, h('span', { class: 'picture' }, pct >= 80 ? '🎉' : '💪'), h('h1', { style: fit(t('s.done')) }, t('s.done'))),
           h('div', { class: 'tiles' }, tile(`${stats.correct} / ${stats.answered}`, t('s.accuracy'))),
-          h('p', { class: 'center' }, t('c.lessonAdded')),
+          params.free ? null : h('p', { class: 'center' }, t('c.lessonAdded')),
           trickyWords(missedIds),
-          h('a', { class: 'btn primary block', href: exitHref }, t('s.continue')),
+          h(
+            'div',
+            { class: 'stack' },
+            h('a', { class: 'btn primary block', href: exitHref }, t('s.continue')),
+            params.more ? h('a', { class: 'btn block', href: params.more.href }, params.more.label) : null,
+            params.free ? h('button', { class: 'btn ghost block', type: 'button', onclick: () => renderSession(root, { ...params, ids: shuffle(params.ids) }) }, t('x.again')) : null,
+          ),
         ),
       );
       return;
@@ -195,6 +207,19 @@ export function renderSession(root, params = {}) {
   // ---------- Exercises ----------
   /** Save an answer; an item still in short-term learning comes back later in this session. */
   function record(item, rating, ms) {
+    if (!stats.seen.has(item.id)) {
+      stats.seen.add(item.id);
+      if (rating > 1) stats.firstTry++;
+    }
+    if (params.free) {
+      // Counts as today's study, but schedules nothing. A mistake comes back once more at the end.
+      stats.answered++;
+      if (rating > 1) stats.correct++;
+      else if (!missedIds.has(item.id)) queue.push({ kind: 'test', id: item.id });
+      if (rating === 1) missedIds.add(item.id);
+      bumpDay({ rev: 1, ok: rating > 1 ? 1 : 0, ms: Math.min(ms, 60_000) });
+      return save();
+    }
     const isNewCard = !getCard(item.id);
     const updated = grade(item.id, rating, { ms });
     stats.answered++;
@@ -228,6 +253,8 @@ export function renderSession(root, params = {}) {
     if (item.kind === 'grammar' || item.kind === 'conj') {
       // Counted as the word exercise they look like, so a word doesn't get the same kind of question next.
       lastType = item.kind === 'conj' || item.exType === 'type' ? 'produce' : item.exType === 'cloze' ? 'cloze' : 'choose';
+      const own = { order: orderExercise, spot: spotExercise, listen: whichSentence, means: whatMeans }[item.exType];
+      if (own) return own(item, done);
       return item.kind === 'grammar' ? grammarExercise(item, done) : conjExercise(item, done);
     }
     hard = quick && stageOf(card) === 'mature';
@@ -372,7 +399,17 @@ export function renderSession(root, params = {}) {
         .flatMap((v) => sentenceTiles(v.ex.plain, { min: 1, max: 99 }) ?? [])
         .filter((w) => !inSentence.has(w.toLowerCase())),
     );
-    const tiles = shuffle([...words, ...shuffle([...spare]).slice(0, 2)]);
+    buildSentence({
+      ex,
+      words,
+      spare: shuffle([...spare]).slice(0, 2),
+      onAnswer: (ok, given) => feedback(item, { ok, rating: ok ? 3 : 1, typed: true, given, verdict: ok ? 'correct' : 'wrong' }, done),
+    });
+  }
+
+  /** The tiles themselves. `also`: other word orders that are right too. */
+  function buildSentence({ ex, words, spare, also = [], tag = null, onAnswer }) {
+    const tiles = shuffle([...words, ...spare]);
     const line = h('div', { class: 'build-line', lang: LANG });
     const chosen = []; // { word, src }
     let answered = false;
@@ -410,14 +447,14 @@ export function renderSession(root, params = {}) {
       if (answered || (!skip && !chosen.length)) return;
       answered = true;
       const given = skip ? '' : chosen.map((c) => c.word).join(' ');
-      const ok = !skip && normalize(given) === normalize(words.join(' '));
+      const ok = !skip && [words.join(' '), ...also].some((x) => normalize((sentenceTiles(x, { min: 1, max: 99 }) ?? [x]).join(' ')) === normalize(given));
       line.classList.add(ok ? 'ok' : 'bad');
       [check, giveUp, ...bank.children, ...line.children].forEach((b) => (b.disabled = true));
       speak(ex.plain);
-      feedback(item, { ok, rating: ok ? 3 : 1, typed: true, given, verdict: ok ? 'correct' : 'wrong' }, done);
+      onAnswer(ok, given);
     }
     stage.append(
-      prompt(t('s.build'), bigSentence(ex)),
+      prompt(t('s.build'), tag, bigSentence(ex)),
       line,
       bank,
       h('div', { class: 'row gap answer-row' }, giveUp, check),
@@ -726,13 +763,100 @@ export function renderSession(root, params = {}) {
     setKeyHandler(null);
   }
 
+  // ---------- Reading inside the session ----------
+  function showReading(id) {
+    const story = STORIES.find((s) => s.id === id);
+    if (!story) return next();
+    getState().readOffered = dayKey();
+    save();
+    stage.append(
+      h(
+        'div',
+        { class: 'reading-break' },
+        h('div', { class: 'badge' }, t('r.break')),
+        h('h2', { lang: LANG }, story.emoji, ' ', story.title),
+        h('p', { class: 'muted' }, t('r.breakSub')),
+        storyReader(story, { onFinish: next }),
+        h('button', { class: 'btn ghost block', type: 'button', onclick: () => next() }, t('s.later')),
+      ),
+    );
+    setKeyHandler(null);
+  }
+
+  // ---------- Additional exercises ----------
+  /** Where an exercise comes from: its grammar lesson (a link), or its set. */
+  function sourceTag(item) {
+    const from = item.set ? findSet(item.set) : LESSONS.find((l) => l.id === item.lesson);
+    const label = [from.emoji, ' ', tr(from.title)];
+    return item.set ? h('span', { class: 'tag' }, label) : h('a', { class: 'tag link', href: `#/grammar/${from.id}` }, label);
+  }
+
+  function orderExercise(item, done) {
+    buildSentence({
+      ex: { plain: item.fr, en: item.en, pl: item.pl },
+      words: sentenceTiles(item.fr, { min: 1, max: 99 }),
+      spare: item.spare,
+      also: item.also,
+      tag: sourceTag(item),
+      onAnswer: (ok, given) => grammarFeedback(item, { ok, rating: ok ? 3 : 1, given, answer: item.fr, verdict: ok ? 'correct' : 'wrong' }, done),
+    });
+  }
+
+  // a sentence with one wrong word: find it
+  function spotExercise(item, done) {
+    const right = item.fr.replace(/\{[^}]+\}/, item.fix).replace(/\s+/g, ' ').trim();
+    let answered = false;
+    const tiles = item.fr.split(/\s+/).map((raw) =>
+      h('button', { class: 'wtile', type: 'button', onclick: (e) => answer(raw.includes('{'), e.currentTarget) }, raw.replace(/[{}]/g, '')),
+    );
+    const wrongTile = tiles[item.fr.split(/\s+/).findIndex((w) => w.includes('{'))];
+    const giveUp = dontKnow(() => answer(false));
+    function answer(ok, tile) {
+      if (answered) return;
+      answered = true;
+      tiles.forEach((b) => (b.disabled = true));
+      if (!ok) tile?.classList.add('miss');
+      wrongTile.classList.add('found');
+      say(right);
+      grammarFeedback(item, { ok, rating: ok ? 3 : 1, mc: true, answer: right, note: h('p', {}, t('x.right'), ': ', h('b', { lang: LANG }, item.fix || '—')) }, done);
+    }
+    stage.append(prompt(t('x.spot'), sourceTag(item), h('p', { class: 'translation' }, exampleTranslation(item))), h('div', { class: 'spot-line', lang: LANG }, tiles), giveUp);
+    setKeyHandler((e) => Number(e.key) >= 1 && tiles[Number(e.key) - 1]?.click());
+  }
+
+  // hear a sentence, choose it among others that sound like it
+  function whichSentence(item, done) {
+    const opts = shuffle(item.options);
+    const mc = multipleChoice({
+      options: opts.map((o) => ({ main: o, fr: true })),
+      correct: opts.indexOf(item.answer),
+      onAnswer: (ok) => grammarFeedback(item, { ok, rating: ok ? 3 : 1, mc: true, answer: item.answer }, done),
+    });
+    stage.append(prompt(t('x.listen'), sourceTag(item), bigListen(item.answer)), mc.el);
+    say(item.answer);
+    mcKeys(mc, replayOn(item.answer));
+  }
+
+  // an expression → its meaning
+  function whatMeans(item, done) {
+    const opts = shuffle(item.meanings);
+    const mc = multipleChoice({
+      options: opts.map((o) => meaningParts(o)),
+      correct: opts.indexOf(item.meanings[0]),
+      onAnswer: (ok) => grammarFeedback(item, { ok, rating: ok ? 3 : 1, mc: true, answer: item.fr, meaning: meaning(item.meanings[0]) }, done),
+    });
+    stage.append(prompt(t('s.whatMeans'), sourceTag(item), h('div', { class: 'word-line' }, h('p', { class: 'sentence', lang: LANG }, item.fr), speakBtn(item.fr))), mc.el);
+    if (settings().autoplay) say(item.fr);
+    mcKeys(mc, replayOn(item.fr));
+  }
+
   // ---------- Grammar & conjugation ----------
   function grammarExercise(item, done) {
-    const lesson = LESSONS.find((l) => l.id === item.lesson);
-    const lessonTag = h('a', { class: 'tag link', href: `#/grammar/${lesson.id}` }, lesson.emoji, ' ', tr(lesson.title));
+    const lessonTag = sourceTag(item);
     if (item.exType === 'mc') {
       const opts = shuffle(item.options);
-      const filled = item.q.includes('___') ? item.q.replace('___', item.answer) : null;
+      const local = typeof item.q !== 'string'; // a question in the learner's language
+      const filled = !local && item.q.includes('___') ? item.q.replace('___', item.answer) : null;
       const mc = multipleChoice({
         options: opts.map((o) => ({ main: o, fr: true })),
         correct: opts.indexOf(item.answer),
@@ -741,7 +865,7 @@ export function renderSession(root, params = {}) {
           grammarFeedback(item, { ok, rating: ok ? 3 : 1, mc: true, answer: filled ?? item.answer }, done);
         },
       });
-      stage.append(prompt(t('s.choose'), lessonTag, h('p', { class: 'sentence', lang: LANG }, item.q)), mc.el);
+      stage.append(prompt(t('s.choose'), lessonTag, h('p', { class: 'sentence', lang: local ? null : LANG }, tr(item.q))), mc.el);
       mcKeys(mc);
     } else if (item.exType === 'cloze' && quick && item.options) {
       const target = item.fr.match(/\{([^}]+)\}/)[1];
@@ -760,7 +884,7 @@ export function renderSession(root, params = {}) {
           t('s.cloze'),
           lessonTag,
           h('p', { class: 'sentence', lang: LANG }, gapped(item.fr)),
-          item.hint ? h('p', { class: 'sublabel' }, '(', item.hint, ')') : null,
+          item.hint ? h('p', { class: 'sublabel' }, '(', tr(item.hint), ')') : null,
           h('p', { class: 'translation' }, exampleTranslation(item)),
         ),
         mc.el,
@@ -773,7 +897,7 @@ export function renderSession(root, params = {}) {
       const accepted = cloze ? [plain] : item.answer.split(' / ');
       sayAloud({
         label: t('s.saySentence'),
-        content: [lessonTag, bigSentence(item), cloze && item.hint ? h('p', { class: 'sublabel' }, '(', item.hint, ')') : null],
+        content: [lessonTag, bigSentence(item), cloze && item.hint ? h('p', { class: 'sublabel' }, '(', tr(item.hint), ')') : null],
         answer: plain,
         // Grammar is about the small words, so every word has to be there.
         matches: (heard) => accepted.some((a) => wordMatch(a, heard).ratio === 1),
@@ -796,7 +920,7 @@ export function renderSession(root, params = {}) {
           t('s.cloze'),
           lessonTag,
           h('p', { class: 'sentence', lang: LANG }, gapped(item.fr)),
-          item.hint ? h('p', { class: 'sublabel' }, '(', item.hint, ')') : null,
+          item.hint ? h('p', { class: 'sublabel' }, '(', tr(item.hint), ')') : null,
           h('p', { class: 'translation' }, exampleTranslation(item)),
         ),
         ans.el,
@@ -913,7 +1037,7 @@ export function renderSession(root, params = {}) {
       overrides.append(h('button', { class: 'btn ghost small', type: 'button', onclick: () => go(3) }, t('fb.iWasRight')));
     }
     // Right answers can be re-graded: Hard (it took effort: see it again sooner) or Easy (see it much later).
-    if (rating === 3) {
+    if (rating === 3 && !params.free) {
       overrides.append(
         h('button', { class: 'btn ghost small', type: 'button', onclick: () => go(2) }, t('fb.hard')),
         h('button', { class: 'btn ghost small', type: 'button', onclick: () => go(4) }, t('fb.tooEasy')),
@@ -962,9 +1086,13 @@ export function renderSession(root, params = {}) {
       'div',
       { class: 'answer-card' },
       h('div', { class: 'word-line' }, h('span', { class: 'fr big', lang: LANG }, info.answer), speakBtn(info.say ?? String(info.answer).replace(/\(.*?\)/g, ''))),
-      item.kind === 'grammar' ? h('a', { class: 'small-link', href: `#/grammar/${item.lesson}` }, tr(LESSONS.find((l) => l.id === item.lesson).title)) : null,
+      info.meaning ? h('p', {}, info.meaning) : null,
+      info.note ?? null,
+      item.set && item.exType !== 'means' && item.pl ? h('p', { class: 'translation' }, meaning(item)) : null,
+      item.why ? h('p', { class: 'note' }, tr(item.why)) : null,
+      item.lesson ? h('a', { class: 'small-link', href: `#/grammar/${item.lesson}` }, tr(LESSONS.find((l) => l.id === item.lesson).title)) : null,
     );
-    if (quick && info.ok) return flash(info, String(info.answer), null, body, done);
+    if (quick && info.ok) return flash(info, String(info.answer), info.meaning ?? null, body, done);
     feedbackShell({ ...info, typed: info.given !== undefined }, body, done);
   }
 
