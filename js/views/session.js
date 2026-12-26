@@ -119,7 +119,7 @@ export function renderSession(root, params = {}) {
     header.remove();
     window.scrollTo(0, 0);
     const minutes = Math.max(1, Math.round((Date.now() - stats.started) / 60000));
-    const pct = Math.round((stats.correct / stats.answered) * 100);
+    const pct = Math.round((params.free ? stats.firstTry / stats.seen.size : stats.correct / stats.answered) * 100);
     if (custom) {
       params.onComplete?.(stats);
       stage.append(
@@ -127,7 +127,7 @@ export function renderSession(root, params = {}) {
           'div',
           { class: 'summary' },
           h('header', { class: 'page-header flood cheer' }, h('span', { class: 'picture' }, pct >= 80 ? '🎉' : '💪'), h('h1', { style: fit(t('s.done')) }, t('s.done'))),
-          h('div', { class: 'tiles' }, tile(`${stats.correct} / ${stats.answered}`, t('s.accuracy'))),
+          h('div', { class: 'tiles' }, tile(params.free ? `${stats.firstTry} / ${stats.seen.size}` : `${stats.correct} / ${stats.answered}`, t('s.accuracy'))),
           params.free ? null : h('p', { class: 'center' }, t('c.lessonAdded')),
           trickyWords(missedIds),
           h(

@@ -64,7 +64,7 @@ export function renderStory(root, { id }) {
     pageHeader(`${story.emoji} ${story.title}`, { back }),
     noVoiceWarning() ?? '',
     work ? h('div', { class: 'work-intro' }, h('h2', {}, story.by, ', ', String(story.year)), h('p', {}, tr(story.about))) : h('p', { class: 'muted' }, about(story)),
-    storyReader(story, { onFinish: () => (location.hash = back) }),
+    ...storyReader(story, { onFinish: () => (location.hash = back) }),
   );
 }
 
@@ -89,8 +89,8 @@ export function storyReader(story, { onFinish }) {
       h('div', { class: 'row gap' }, h('b', { lang: LANG }, hit?.fr ?? clean), speakBtn(clean), h('span', { class: 'spacer' }), h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('ui.close'), onclick: closePopover }, icon('close'))),
       hit ? h('div', {}, hit.gloss ?? translationOf([null, hit.en, hit.pl])) : h('div', { class: 'muted small inline-icon' }, withIcon(t('r.notFound'))),
     );
-    // In running text there are no buttons beside the sentences: they are here instead.
-    if (prose) {
+    // Running text and verse have no buttons beside the lines: they are here instead.
+    if (prose || story.verse) {
       const whole = h('p', { class: 'translation', hidden: true }, translationOf(story.sentences[i]));
       popover.append(
         h(
@@ -150,12 +150,14 @@ export function storyReader(story, { onFinish }) {
       'div',
       { class: `story-line ${story.stanzas?.includes(i) ? 'stanza' : ''}` },
       h('p', { class: 'sentence', lang: LANG }, wordsOf(sent[0], i)),
-      h(
-        'div',
-        { class: 'line-tools' },
-        h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => playFrom(i, true) }, icon('sound')),
-        h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('r.translations'), onclick: () => (trans.hidden = !trans.hidden) }, icon('translate')),
-      ),
+      story.verse
+        ? null
+        : h(
+            'div',
+            { class: 'line-tools' },
+            h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => playFrom(i, true) }, icon('sound')),
+            h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('r.translations'), onclick: () => (trans.hidden = !trans.hidden) }, icon('translate')),
+          ),
       trans,
     );
     text.append(el);

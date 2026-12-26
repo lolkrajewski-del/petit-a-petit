@@ -95,7 +95,7 @@ function pickVoice(mode) {
 export function speakable(text) {
   return String(text)
     .replace(/\s*\/\s*/g, ', ')
-    .replace(/[{}()…]/g, ' ')
+    .replace(/[{}()[\]…]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

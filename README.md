@@ -23,7 +23,9 @@ It runs in the browser, installs to the home screen like an app, works offline, 
 - **Verbs**: 50 French verbs in ten tenses (présent to both subjonctifs and the passé simple), 55 Spanish verbs in eleven (presente to *si hubiera hablado*; the *-ra* and *-se* forms both count), 60 Greek verbs in ten (present, both futures, aorist, imperfect, the perfects and both conditionals), 52 Polish verbs in seven (present, both pasts, both futures and both conditionals by aspect; past forms accepted in either gender) and 50 Italian verbs in twelve (presente to all four congiuntivi and the passato remoto), each tense labelled with its level, with a conjugation drill.
 - **Pronunciation**: lessons that explain new sounds through Polish ones, with minimal-pair listening drills (*nono* / *nonno*, *u* / *ou*, *pero* / *perro*, *θέμα* / *δέμα*, *πότε* / *ποτέ*, *kasa* / *kasza* / *Kasia*) and a speaking check; Greek starts with the alphabet, and Polish sounds are explained through Greek.
 - **Numbers**: a listening drill (prices, years, phone numbers, French *quatre-vingt-dix-neuf*, Spanish *setecientos*, Greek *εβδομήντα επτά*, Polish *dwa tysiące*, prices in złoty).
-- **Reading and listening**: graded stories (21 per course, three or more at each level) with audio, tap-a-word glossary, sentence translations and comprehension questions.
+- **Reading and listening**: graded stories with audio, tap-a-word glossary, sentence translations and comprehension questions: 21 per course, three or more at each level. French has 52: the other 31 are longer and more varied (messages, notices, recipes, news, letters, interviews, a serial in six episodes), set as running text, and once a day a text comes up inside the daily session.
+- **Additional exercises** (French and Italian): 27 French and 25 Italian sets, A1 to C1, linked to the grammar lessons, with word order, spot-the-mistake and listening questions and short explanations. They never add to the spaced reviews.
+- **Beyond** (French and Italian): eight guides per course to what textbooks leave out (how people really speak, manners, gestures, slang, false friends with Polish, proverbs, what everyone quotes), and eight original works or excerpts in the public domain, from La Fontaine to Proust and from Dante to Pirandello, unsimplified, with every sentence translated and every word explained.
 - **Shadowing**: listen to a sentence, repeat it, see which words were recognised.
 - **Progress**: streak, reviews per day, forecast, a study calendar, and how much everyday speech the known words cover.
 
@@ -81,8 +83,9 @@ npm test       # node --test: scheduler, answer checking, numbers, verbs, conten
 index.html, sw.js, manifest*.webmanifest   app shell, offline cache, one manifest per course
 js/                                        engine: fsrs.js, srs.js, check.js, speech.js, store.js, i18n.js, course.js…
 js/views/                                  screens
-data/<course>/                             course content: vocab, grammar and stories for A1–B1, b2.js and c1.js for the upper levels, sounds, verbs, numbers, index.js
+data/<course>/                             course content: vocab, grammar and stories for A1–B1, b2.js and c1.js for the upper levels, extra.js and beyond.js (French, Italian), readings.js (French), sounds, verbs, numbers, index.js
 data/science.js                            the "Why this works" page
+data/kit.js                                short ways to write the additional exercises
 tests/                                     node:test suites
 ```
 

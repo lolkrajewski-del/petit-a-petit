@@ -68,22 +68,29 @@ export function lessonForSession() {
   return LESSONS.find((l) => !st.lessons[l.id]?.done && unitIndex(l.after) < cur && lessonExerciseIds(l.id).some((id) => !st.cards[id])) ?? null;
 }
 
-export function suggestedStory() {
-  const cur = currentUnitIndex();
-  const { stories: read, placement } = getState();
-  const open = STORIES.filter((s) => !read[s.id]?.read && unitIndex(s.after) <= cur);
-  // After the placement test, start with stories near the learner's level, not the very first ones.
-  const from = (placement?.unit ?? 0) - 2;
-  return open.find((s) => unitIndex(s.after) >= from) ?? open[open.length - 1] ?? null;
+/**
+ * From what the learner is ready for and hasn't done, the first near their level: not the very first
+ * ones after a placement test, or when texts for beginners were added after they had moved on.
+ */
+function nearLevel(open) {
+  const from = Math.max((getState().placement?.unit ?? 0) - 2, currentUnitIndex() - 10);
+  return open.find((x) => unitIndex(x.after) >= from) ?? open[open.length - 1] ?? null;
 }
 
-/** Additional exercises to do next: the first set not done yet whose unit has been reached. */
+export function suggestedStory() {
+  const cur = currentUnitIndex();
+  const read = getState().stories;
+  const open = STORIES.filter((s) => !read[s.id]?.read && unitIndex(s.after) <= cur);
+  const story = nearLevel(open);
+  // A serial is read from its first episode.
+  return story?.episode ? open.find((s) => s.episode) : story;
+}
+
+/** Additional exercises to do next: a set not done yet whose unit is finished. */
 export function suggestedSet() {
   const cur = currentUnitIndex();
-  const { extra, placement } = getState();
-  const open = EXTRA.filter((s) => !extra[s.id] && unitIndex(s.after) < cur);
-  const from = (placement?.unit ?? 0) - 2;
-  return open.find((s) => unitIndex(s.after) >= from) ?? open[open.length - 1] ?? null;
+  const { extra } = getState();
+  return nearLevel(EXTRA.filter((s) => !extra[s.id] && unitIndex(s.after) < cur));
 }
 
 export function newQuotaLeft() {

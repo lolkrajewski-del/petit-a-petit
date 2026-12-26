@@ -1,0 +1,941 @@
+// Poza kursem: przewodniki po włoskim, którego nie ma w podręcznikach, i oryginalne teksty.
+//
+// GUIDES – { id, emoji, level, title, sub, body: { pl } (HTML), exercises }, ćwiczenia jak w extra.js.
+// WORKS  – teksty z domeny publicznej, przepisane z wydań na włoskich Wikiźródłach. Nic nie jest
+//          uproszczone, tylko akcenty zapisano po dzisiejszemu (perchè → perché). […] oznacza skrót.
+import { mc, gap, say, order, means } from '../kit.js';
+
+const GUIDES = [
+  {
+    id: 'ig01',
+    emoji: '☕',
+    level: 'A2',
+    title: { pl: 'Kawa, czyli święte zasady' },
+    sub: { pl: 'al banco, scontrino, cappuccino do południa' },
+    body: {
+      pl: `
+<p>We Włoszech <b class="say">un caffè</b> to zawsze espresso. Słowa <i>espresso</i> nikt nie zamawia. Pije się je na stojąco, w minutę, przy ladzie: <b class="say">al banco</b>. Przy stoliku, <b class="say">al tavolo</b>, bywa drożej.</p>
+<table>
+<tr><th>Mówisz</th><th>Dostajesz</th></tr>
+<tr><td><b class="say">un caffè</b></td><td>espresso</td></tr>
+<tr><td><b class="say">un caffè macchiato</b></td><td>espresso „poplamione” mlekiem</td></tr>
+<tr><td><b class="say">un caffè lungo</b></td><td>trochę więcej wody</td></tr>
+<tr><td><b class="say">un caffè americano</b></td><td>duża, słaba, dla turystów</td></tr>
+<tr><td><b class="say">un latte</b></td><td>szklanka mleka, bez kawy!</td></tr>
+<tr><td><b class="say">un cappuccino</b></td><td>do śniadania, z rogalikiem</td></tr>
+</table>
+<h3>Trzy zasady</h3>
+<ul>
+<li><b>Cappuccino tylko rano.</b> Po obiedzie nikt cię nie wyrzuci, ale barman uniesie brew: tyle mleka na pełny żołądek!</li>
+<li><b>Najpierw kasa.</b> W wielu barach, zwłaszcza na dworcach, płaci się z góry i z paragonem, <b class="say">lo scontrino</b>, idzie do lady.</li>
+<li><b>Il caffè sospeso.</b> W Neapolu możesz zapłacić za dwie kawy, a wypić jedną. Druga, „zawieszona”, czeka na kogoś, kogo nie stać.</li>
+</ul>
+<div class="callout tip">💡 Kto wchodzi do baru, mówi <b class="say">Buongiorno!</b>, a kto płaci, słyszy <b class="say">Offro io!</b> od znajomego i udaje, że protestuje.</div>`,
+    },
+    exercises: [
+      mc('Chcesz espresso. Mówisz:', ['Un caffè, per favore.', 'Un espresso doppio lungo.', 'Un latte, per favore.']),
+      mc('Zamawiasz „un latte”. Co dostajesz?', ['szklankę mleka', 'kawę z mlekiem', 'deser'], 'Kawa z mlekiem to caffellatte albo latte macchiato.'),
+      means('al banco', ['przy ladzie', 'w banku', 'na ławce']),
+      means('lo scontrino', ['paragon', 'zniżka', 'spór']),
+      means('Offro io!', ['Ja stawiam!', 'Ja cierpię!', 'Moja oferta!']),
+      mc('Która godzina pasuje do cappuccino?', ['le otto di mattina', 'le due del pomeriggio', 'le dieci di sera']),
+      say('Poproszę cappuccino i rogalik.', 'Un cappuccino e un cornetto, per favore / Vorrei un cappuccino e un cornetto'),
+      order('Prendiamo un caffè al banco', ['la', 'banca'], 'Wypijmy kawę przy ladzie.'),
+    ],
+  },
+  {
+    id: 'ig02',
+    emoji: '🤌',
+    level: 'A2',
+    title: { pl: 'Mówić rękami' },
+    sub: { pl: 'sześć gestów, bez których nie ma rozmowy' },
+    body: {
+      pl: `
+<p>Włosi żartują, że gdyby związać im ręce, zaniemówiliby. Gest często zastępuje całe zdanie. Oto sześć, które zobaczysz pierwszego dnia:</p>
+<ul>
+<li>🤌 palce złączone, dłoń kołysze się w górę i w dół: <b class="say">Ma che vuoi?</b> albo <b class="say">Ma che dici?</b> — „czego chcesz?”, „co ty opowiadasz?”</li>
+<li>☝️ palec wiercony w policzku: <b class="say">Buono!</b> — pyszne!</li>
+<li>👋 dłoń machająca przy uchu, w powietrzu: <b class="say">Buonissimo!</b> — jeszcze lepsze</li>
+<li>🫴 wierzch dłoni przesunięty spod brody do przodu: <b class="say">Non me ne importa niente.</b> — nic mnie to nie obchodzi (niezbyt grzeczne!)</li>
+<li>🤏 kciuk i palec wskazujący rozłożone, ręka się obraca: <b class="say">Non c’è niente.</b> — nie ma, skończyło się</li>
+<li>🤘 rogi w dół: <b class="say">Facciamo le corna!</b> — żeby nie zapeszyć. Uwaga: rogi skierowane w górę, w stronę kogoś, to obelga (zdradzany mąż).</li>
+</ul>
+<div class="callout pl">🇵🇱 Nasze „odpukać w niemalowane” to po włosku <b class="say">toccare ferro</b>: Włosi dotykają żelaza.</div>`,
+    },
+    exercises: [
+      mc('Palce złączone 🤌. Włoch pyta:', ['Ma che vuoi?', 'Che bello!', 'Ho freddo.']),
+      mc('Palec wiercony w policzku znaczy:', ['Buono!', 'Sono stanco.', 'Sei matto?']),
+      means('toccare ferro', ['odpukać w niemalowane', 'pracować ciężko', 'prasować'], 'Dosłownie: dotknąć żelaza.'),
+      means('Non me ne importa niente.', ['Nic mnie to nie obchodzi.', 'Nic nie importuję.', 'Nic nie pamiętam.']),
+      means('Ma che dici?', ['Co ty opowiadasz?', 'Ale ładnie mówisz!', 'Dokąd idziesz?']),
+      say('Pyszne!', 'Buono / Buonissimo / Che buono'),
+      order('Non me ne importa niente', ['qualcosa', 'mi'], 'Nic mnie to nie obchodzi.'),
+    ],
+  },
+  {
+    id: 'ig03',
+    emoji: '🤷‍♀️',
+    level: 'B1',
+    title: { pl: 'Boh, mah, dai: małe słówka' },
+    sub: { pl: 'allora, ecco, insomma, magari' },
+    body: {
+      pl: `
+<p>Tych słówek nikt nie tłumaczy, a padają w każdym zdaniu. Bez nich włoski brzmi jak z tablicy.</p>
+<table>
+<tr><th>Słówko</th><th>Po polsku mniej więcej</th></tr>
+<tr><td><b class="say">Boh!</b></td><td>a bo ja wiem? Najlepiej ze wzruszeniem ramion.</td></tr>
+<tr><td><b class="say">Mah…</b></td><td>no nie wiem, mam wątpliwości</td></tr>
+<tr><td><b class="say">Dai!</b></td><td>no chodź! dawaj! albo: nie żartuj!</td></tr>
+<tr><td><b class="say">Allora…</b></td><td>no więc, a zatem: pozwala chwilę pomyśleć</td></tr>
+<tr><td><b class="say">Ecco!</b></td><td>o, właśnie! proszę bardzo! oto</td></tr>
+<tr><td><b class="say">Insomma…</b></td><td>krótko mówiąc; a jako odpowiedź: tak sobie</td></tr>
+<tr><td><b class="say">Figurati!</b></td><td>daj spokój, nie ma za co!</td></tr>
+<tr><td><b class="say">Mica male!</b></td><td>całkiem nieźle!</td></tr>
+</table>
+<div class="callout tip">💡 <b>Come stai? — Insomma…</b> znaczy, że bywało lepiej. Rozmówca zapyta dlaczego, więc miej coś przygotowane.</div>`,
+    },
+    exercises: [
+      mc('Nie masz pojęcia. Mówisz:', ['Boh!', 'Dai!', 'Ecco!']),
+      mc('Koleżanka nie chce iść na spacer. Namawiasz:', ['Dai, vieni!', 'Boh, vieni!', 'Mah, vieni!']),
+      mc('Ktoś dziękuje ci za drobiazg. Odpowiadasz:', ['Figurati!', 'Insomma!', 'Mah!'], 'Do osoby na „Lei”: Si figuri!'),
+      means('Come stai? — Insomma…', ['Tak sobie.', 'Świetnie!', 'W sumie dwa.']),
+      means('Mica male questo vino!', ['Całkiem niezłe to wino!', 'Okropne to wino!', 'Nie moje to wino!']),
+      means('Ma dai!', ['Nie żartuj!', 'Daj mi to!', 'Ale dni!']),
+      mc('Podajesz komuś klucze. Mówisz:', ['Ecco le chiavi.', 'Boh le chiavi.', 'Dai le chiavi.']),
+      say('No więc, co robimy?', 'Allora, che facciamo / Allora, cosa facciamo / Allora, che cosa facciamo'),
+    ],
+  },
+  {
+    id: 'ig04',
+    emoji: '🍅',
+    level: 'B1',
+    title: { pl: 'Włoskie słowa w polskiej kuchni' },
+    sub: { pl: 'co zostało po królowej Bonie, i pułapki' },
+    body: {
+      pl: `
+<p>Kiedy w 1518 roku Bona Sforza przyjechała do Krakowa, w ślad za jej dworem przyszły warzywa i słowa. Do dziś mówimy na nie razem: <b>włoszczyzna</b>.</p>
+<ul>
+<li><i>pomidor</i> = <b class="say">pomo d’oro</b>, „złote jabłko” (dziś: <b class="say">pomodoro</b>)</li>
+<li><i>kalafior</i> = <b class="say">cavolfiore</b>, „kapusta-kwiat”</li>
+<li><i>fasola</i>, <i>szpinak</i>, <i>selery</i>: <b class="say">fagioli</b>, <b class="say">spinaci</b>, <b class="say">sedano</b> (w północnych dialektach <i>seler</i>)</li>
+<li><i>bank, konto, saldo, kasa</i>: <b class="say">banco</b>, <b class="say">conto</b>, <b class="say">saldo</b>, <b class="say">cassa</b>. Rachunkowości uczyli Europę włoscy kupcy.</li>
+<li><i>parasol</i> = <b class="say">parasole</b>, ale to ten na słońce! Od deszczu jest <b class="say">ombrello</b>.</li>
+</ul>
+<h3>Zdrajcy</h3>
+<table>
+<tr><th>Po włosku</th><th>Znaczy</th><th>Nie znaczy</th></tr>
+<tr><td><b class="say">la camera</b></td><td>pokój</td><td>kamera (la telecamera)</td></tr>
+<tr><td><b class="say">la cena</b></td><td>kolacja</td><td>cena (il prezzo)</td></tr>
+<tr><td><b class="say">la colazione</b></td><td>śniadanie</td><td>kolacja (la cena)</td></tr>
+<tr><td><b class="say">i parenti</b></td><td>krewni</td><td>rodzice (i genitori)</td></tr>
+<tr><td><b class="say">il divano</b></td><td>kanapa</td><td>dywan (il tappeto)</td></tr>
+<tr><td><b class="say">la statua</b></td><td>posąg</td><td>status</td></tr>
+</table>`,
+    },
+    exercises: [
+      means('la colazione', ['śniadanie', 'kolacja', 'kolekcja']),
+      means('Ho molti parenti in Polonia.', ['Mam w Polsce wielu krewnych.', 'Mam w Polsce rodziców.', 'Mam w Polsce patenty.']),
+      mc('Pada. Potrzebujesz:', ['l’ombrello', 'il parasole', 'la cassa']),
+      mc('Polski „dywan” po włosku:', ['il tappeto', 'il divano', 'la camera']),
+      mc('Pytasz o cenę:', ['Qual è il prezzo?', 'Qual è la cena?', 'Dov’è la cassa?']),
+      gap('La {cena} è alle otto di sera.', ['colazione', 'camera', 'prezzo'], 'Kolacja jest o ósmej wieczorem.'),
+      means('pomo d’oro', ['złote jabłko', 'czerwona kula', 'dobra zupa'], 'Pierwsze pomidory w Europie były żółte.'),
+      say('Sypialnia jest na drugim piętrze.', 'La camera è al secondo piano / La camera da letto è al secondo piano'),
+    ],
+  },
+  {
+    id: 'ig05',
+    emoji: '🎩',
+    level: 'B1',
+    title: { pl: 'Lei, tu i pani doktor' },
+    sub: { pl: 'jak nie popełnić gafy' },
+    body: {
+      pl: `
+<p>Polka ma tu łatwiej niż ktokolwiek: <b>Lei</b> działa prawie jak „pani / pan”, z czasownikiem w trzeciej osobie. <b class="say">Lei parla polacco?</b> = Czy pani mówi po polsku?</p>
+<div class="callout pl">🇵🇱 Jedna różnica: <b>Lei</b> jest takie samo dla kobiety i mężczyzny. Do pana też mówisz <b>Lei</b>, dosłownie „ona”.</div>
+<h3>Kiedy przejść na ty</h3>
+<p>Szybciej niż w Polsce. Pada pytanie <b class="say">Possiamo darci del tu?</b> i sprawa załatwiona. Proponuje osoba starsza.</p>
+<h3>Ciao to nie zawsze cześć</h3>
+<p><b class="say">Ciao</b> pochodzi z weneckiego <i>s-ciavo</i>, „(jestem pani) sługą”. Dziś jest tylko dla osób na ty. Do reszty: <b class="say">Buongiorno</b>, <b class="say">Buonasera</b>, a neutralnie <b class="say">Salve</b>. Na pożegnanie: <b class="say">Arrivederci</b>, a najuprzejmiej <b class="say">ArrivederLa</b>.</p>
+<h3>Tytuły</h3>
+<p><b class="say">Dottore</b> to nie tylko lekarz: tak zwraca się do każdego, kto skończył studia. Parkingowy zrobi doktorem i ciebie: <b class="say">Prego, dottoressa!</b></p>`,
+    },
+    exercises: [
+      mc('Mówisz do starszego pana. Które zdanie?', ['Lei è di Roma?', 'Tu sei di Roma?', 'Lui è di Roma?']),
+      mc('Wychodzisz z apteki. Mówisz:', ['Arrivederci!', 'Ciao ciao!', 'Buon appetito!']),
+      means('Diamoci del tu!', ['Mówmy sobie na ty!', 'Dajmy sobie spokój!', 'Daj mi to!']),
+      mc('Neutralne powitanie, gdy nie wiesz, czy na ty:', ['Salve!', 'Ciao!', 'Addio!']),
+      mc('„Dottore” można powiedzieć do…', ['każdego po studiach', 'tylko lekarza', 'tylko kobiety']),
+      gap('Signora, {Lei} come si chiama?', ['tu', 'lui', 'voi'], 'Jak się pani nazywa?'),
+      say('Czy pan mówi po polsku?', 'Lei parla polacco / Parla polacco'),
+      order('Signora posso darLe del tu ?', ['ti', 'dare'], 'Czy mogę mówić pani na ty?'),
+    ],
+  },
+  {
+    id: 'ig06',
+    emoji: '🗺️',
+    level: 'B2',
+    title: { pl: 'Jeden kraj, dwadzieścia języków' },
+    sub: { pl: 'anguria czy cocomero? babbo czy papà?' },
+    body: {
+      pl: `
+<p>Włochy zjednoczyły się dopiero w 1861 roku i tylko mała część mieszkańców mówiła wtedy po włosku. Prawdziwym nauczycielem języka została… telewizja w latach pięćdziesiątych. Dialekty żyją do dziś, a nawet w „zwykłym” włoskim słychać, skąd ktoś jest.</p>
+<table>
+<tr><th></th><th>Północ</th><th>Środek</th><th>Południe</th></tr>
+<tr><td>arbuz</td><td><b class="say">anguria</b></td><td><b class="say">cocomero</b></td><td><b class="say">melone (rosso)</b></td></tr>
+<tr><td>tata</td><td>papà</td><td><b class="say">babbo</b> (Toskania)</td><td>papà</td></tr>
+<tr><td>teraz</td><td>adesso</td><td><b class="say">ora</b> (Toskania), <b class="say">mo’</b> (Rzym)</td><td>mo’</td></tr>
+<tr><td>rogalik</td><td><b class="say">brioche</b></td><td><b class="say">cornetto</b></td><td>cornetto</td></tr>
+</table>
+<h3>Wymowa zdradza</h3>
+<ul>
+<li>Florencja: <i>la hasa</i> zamiast <b>la casa</b>, bo c między samogłoskami zamienia się w ch</li>
+<li>Rzym: ucięte bezokoliczniki, <i>annà</i> zamiast <b>andare</b></li>
+<li>Neapol: połknięte końcówki, jak w piosence <i>’O sole mio</i> („moje słońce”): <i>’o</i> to neapolitańskie <b>il</b></li>
+</ul>
+<div class="callout tip">💡 Zapytaj Włocha, jak u niego mówi się na arbuza. Rozmowa na pół godziny gwarantowana.</div>`,
+    },
+    exercises: [
+      mc('W Mediolanie prosisz o arbuza:', ['un’anguria', 'un cocomero', 'un babbo']),
+      means('il babbo', ['tata', 'babcia', 'bobas'], 'W Toskanii; stąd też Babbo Natale, Święty Mikołaj, w całych Włoszech.'),
+      means('Mo’ vengo! (Rzym)', ['Zaraz przyjdę!', 'Mój przyjaciel idzie!', 'Nie przyjdę!']),
+      mc('Kto nauczył Włochów wspólnego języka?', ['telewizja', 'Napoleon', 'papież']),
+      mc('„’O sole mio” to po włosku:', ['il sole mio', 'solo mio', 'o solo mio'], '’O to neapolitański rodzajnik, nie okrzyk „o!”.'),
+      means('Babbo Natale', ['Święty Mikołaj', 'dziadek', 'Boże Narodzenie']),
+      say('Skąd pan jest?', 'Di dov’è / Lei di dov’è / Da dove viene'),
+    ],
+  },
+  {
+    id: 'ig07',
+    emoji: '🐢',
+    level: 'B2',
+    title: { pl: 'Przysłowia: chi va piano…' },
+    sub: { pl: 'mądrość w ośmiu słowach' },
+    body: {
+      pl: `
+<p>Od pierwszego z nich wzięła nazwę ta aplikacja: <b class="say">Chi va piano va sano e va lontano.</b> Kto idzie powoli, idzie zdrowo i zajdzie daleko.</p>
+<ul>
+<li><b class="say">Tra il dire e il fare c’è di mezzo il mare.</b> Między mówieniem a robieniem leży morze. <i>Łatwo powiedzieć, trudniej zrobić.</i></li>
+<li><b class="say">Chi dorme non piglia pesci.</b> Kto śpi, nie łowi ryb. <i>Kto rano wstaje, temu Pan Bóg daje.</i></li>
+<li><b class="say">Non tutte le ciambelle riescono col buco.</b> Nie wszystkie obwarzanki wychodzą z dziurką. <i>Nie zawsze wszystko się udaje.</i></li>
+<li><b class="say">Il lupo perde il pelo ma non il vizio.</b> Wilk traci sierść, ale nie nałóg. <i>Natura ciągnie wilka do lasu.</i></li>
+<li><b class="say">A caval donato non si guarda in bocca.</b> Darowanemu koniowi w zęby się nie zagląda: identycznie jak u nas!</li>
+<li><b class="say">Meglio tardi che mai.</b> Lepiej późno niż wcale.</li>
+<li><b class="say">Finché c’è vita c’è speranza.</b> Póki życia, póty nadziei.</li>
+</ul>
+<div class="callout tip">💡 Włosi mówią tylko pierwszą połowę: <b class="say">Eh, chi va piano…</b> Resztę każdy dopowiada w myślach.</div>`,
+    },
+    exercises: [
+      mc('Chi va piano va sano e va ___.', ['lontano', 'domani', 'a mano']),
+      mc('Chi dorme non piglia ___.', ['pesci', 'sonno', 'treni']),
+      mc('Ciasto ci opadło. Koleżanka pociesza:', ['Non tutte le ciambelle riescono col buco.', 'Chi dorme non piglia pesci.', 'A caval donato non si guarda in bocca.']),
+      means('Tra il dire e il fare c’è di mezzo il mare.', ['Łatwo powiedzieć, trudniej zrobić.', 'Nad morzem dobrze się rozmawia.', 'Mowa jest srebrem, milczenie złotem.']),
+      means('Il lupo perde il pelo ma non il vizio.', ['Natura ciągnie wilka do lasu.', 'Nie taki diabeł straszny.', 'Nie wywołuj wilka z lasu.']),
+      order('Meglio tardi che mai', ['di', 'sempre'], 'Lepiej późno niż wcale.'),
+      say('Póki życia, póty nadziei.', 'Finché c’è vita c’è speranza'),
+    ],
+  },
+  {
+    id: 'ig08',
+    emoji: '🎼',
+    level: 'C1',
+    title: { pl: 'Włoski, który znasz z opery' },
+    sub: { pl: 'od allegro do „La donna è mobile”' },
+    body: {
+      pl: `
+<p>Polacy śpiewają po włosku od XVII wieku, kiedy Władysław IV sprowadził operę do Warszawy. Sporo tych słów już znasz, tylko w nutach.</p>
+<table>
+<tr><th>W nutach</th><th>W zwykłym życiu</th></tr>
+<tr><td><b class="say">piano</b></td><td>cicho, powoli; także piętro i plan</td></tr>
+<tr><td><b class="say">allegro</b></td><td>wesoły (niekoniecznie szybki!)</td></tr>
+<tr><td><b class="say">andante</b></td><td>„idący”, od andare</td></tr>
+<tr><td><b class="say">crescendo</b></td><td>„rosnąc”, gerundio od crescere</td></tr>
+<tr><td><b class="say">a cappella</b></td><td>„jak w kaplicy”, bez instrumentów</td></tr>
+<tr><td><b class="say">da capo</b></td><td>„od głowy”, od początku</td></tr>
+</table>
+<h3>Trzy zdania, które zna cały świat</h3>
+<ul>
+<li><b class="say">La donna è mobile, qual piuma al vento.</b> Kobieta zmienną jest jak piórko na wietrze (<i>Rigoletto</i>, 1851). Zwróć uwagę: <i>qual</i> = come, język poetycki.</li>
+<li><b class="say">Vincerò!</b> Zwyciężę! (<i>Turandot</i>, „Nessun dorma” = niech nikt nie śpi: congiuntivo!)</li>
+<li><b class="say">Che gelida manina!</b> Jaka zimna rączka! (<i>Cyganeria</i>, 1896): zdrobnienie -ina, takie samo jak w kursie.</li>
+</ul>
+<div class="callout tip">💡 Libretta pisano językiem starszym niż ich epoka: <i>core</i> zamiast cuore, <i>alma</i> zamiast anima, <i>speme</i> zamiast speranza. Kto je rozumie, jest gotów na Leopardiego.</div>`,
+    },
+    exercises: [
+      means('ricominciare da capo', ['zacząć od początku', 'pytać szefa', 'kiwać głową']),
+      means('Nessun dorma!', ['Niech nikt nie śpi!', 'Nikt nie śpi.', 'Wszyscy śpią!'], 'Dorma to congiuntivo: życzenie, rozkaz.'),
+      mc('„Crescendo” to forma czasownika…', ['crescere', 'credere', 'creare']),
+      mc('W librettach „alma” to…', ['anima', 'arma', 'mamma']),
+      mc('„Mobile” w arii „La donna è mobile” znaczy…', ['zmienna', 'telefon', 'meblowa'], 'Il mobile = mebel, coś ruchomego. Il cellulare = komórka.'),
+      means('Parla piano!', ['Mów ciszej!', 'Zagraj na pianinie!', 'Powiedz, jaki jest plan!']),
+      say('Zwyciężę!', 'Vincerò'),
+      order('Che gelida manina', ['mano', 'freddo'], 'Jaka zimna rączka!'),
+    ],
+  },
+];
+
+// Słowa z oryginalnych tekstów, których nie uczy kurs. Każdy tekst dostaje te, które w nim są.
+const WORDS = {
+  "fui": "byłem (essere)",
+  "vidi": "ujrzałem (vedere)",
+  "tornai": "wróciłem (tornare)",
+  "faccia": "twarz",
+  "signori": "panowie",
+  "carte": "papiery",
+  "capitò": "trafił, zdarzył się (capitare)",
+  "uscita": "wyjście",
+  "sentii": "poczułem (sentire)",
+  "trovai": "znalazłem (trovare)",
+  "dura": "trudna, twarda",
+  "viva": "żywa",
+  "cose": "rzeczy",
+  "vestite": "odziane (vestire)",
+  "guardo": "spojrzenie (sguardo)",
+  "banco": "warsztat stolarski; lada",
+  "solita": "ta sama, zwykła",
+  "corsi": "pobiegłem (correre)",
+  "diritta": "prosta",
+  "c'entra": "ma coś wspólnego (entrarci)",
+  "rischiara": "rozjaśnia (rischiarare)",
+  "capre": "kozy",
+  "mala": "zła (di mala voglia = niechętnie)",
+  "mala voglia": "niechęć (di mala voglia = niechętnie)",
+  "punta": "czubek",
+  "colpo": "cios, uderzenie",
+  "mena": "prowadzi (menare)",
+  "giunto": "dotarłszy (giungere)",
+  "l'altre": "inne (le altre)",
+  "altra": "inna",
+  "altre": "inne",
+  "amara": "gorzka",
+  "essa": "ona (dawne)",
+  "gira": "obraca się (girare)",
+  "grossa": "gruba",
+  "re": "król",
+  "pezzo": "kawałek",
+  "legno": "drewno",
+  "lusso": "luksus",
+  "catasta": "stos drewna",
+  "stufe": "piece",
+  "nei": "w (in + i)",
+  "caminetti": "kominki",
+  "riscaldare": "ogrzać",
+  "stanze": "pokoje",
+  "stanza": "pokój",
+  "bel": "piękny",
+  "bottega": "warsztat, sklepik",
+  "falegname": "stolarz",
+  "quale": "który",
+  "quali": "które",
+  "qual": "jaki",
+  "nome": "imię, nazwa",
+  "mastr'antonio": "majster Antonio",
+  "chiamavano": "nazywali (chiamare)",
+  "maestro": "majster; nauczyciel",
+  "maestra": "nauczycielka",
+  "ciliegia": "wiśnia, czereśnia",
+  "lustra": "błyszcząca",
+  "paonazza": "fioletowa",
+  "matura": "dojrzała",
+  "ascia": "topór",
+  "arrotata": "naostrzona",
+  "levargli": "zdjąć z niego",
+  "scorza": "kora",
+  "digrossarlo": "z grubsza go ociosać",
+  "lì": "tam",
+  "lasciare": "zostawić, puścić",
+  "asciata": "uderzenie toporem",
+  "col": "z (con + il)",
+  "coi": "z (con + i)",
+  "sospeso": "zawieszony",
+  "aria": "powietrze; mina",
+  "vocina": "głosik",
+  "sottile": "cienki",
+  "raccomandandosi": "prosząc błagalnie",
+  "picchiar": "bić",
+  "tanto": "tak bardzo; tyle",
+  "tanta": "tak wielka",
+  "tanti": "tyle, wiele",
+  "forte": "mocno; gęsty",
+  "figuratevi": "wyobraźcie sobie",
+  "figurata": "wyobrażona",
+  "quel": "ten, tamten",
+  "quei": "te, tamte",
+  "que'": "ci (quei)",
+  "smarriti": "błędne, zagubione",
+  "smarrita": "zgubiona",
+  "intorno": "dookoła",
+  "nessuno": "nikt",
+  "sotto": "pod",
+  "dentro": "w środku",
+  "armadio": "szafa",
+  "dunque": "a więc",
+  "ridendo": "śmiejąc się",
+  "grattandosi": "drapiąc się",
+  "parrucca": "peruka",
+  "son": "są, jestem (sono)",
+  "rimettiamoci": "wróćmy do",
+  "ripresa": "wziąwszy znowu",
+  "tirò": "wymierzył (tirare)",
+  "giù": "w dół",
+  "solennissimo": "potężny",
+  "ohi": "oj",
+  "gridò": "krzyknął (gridare)",
+  "rammaricandosi": "skarżąc się",
+  "passarono": "minęły (passare)",
+  "condusse": "zaprowadziła (condurre)",
+  "sezione": "oddział szkoły",
+  "baretti": "nazwa szkoły",
+  "farmi": "mnie (dać), zrobić mi",
+  "inscrivere": "zapisać",
+  "terza": "trzecia",
+  "elementare": "klasa szkoły podstawowej",
+  "toccare": "dotknąć",
+  "spalla": "ramię",
+  "spalle": "plecy, grzbiet",
+  "capelli": "włosy",
+  "arruffati": "rozczochrane",
+  "enrico": "imię: Henryk",
+  "separati": "rozdzieleni",
+  "superiore": "wyższa",
+  "salutò": "pozdrowiła (salutare)",
+  "classe": "klasa",
+  "sopra": "na górze",
+  "nemmen": "nawet nie",
+  "passare": "przechodzić",
+  "tristezza": "smutek",
+  "barba": "broda",
+  "grigi": "siwe",
+  "ruga": "zmarszczka",
+  "fronte": "czoło",
+  "voce": "głos",
+  "fisso": "uważnie, nieruchomo",
+  "leggerci": "czytać w nas",
+  "ecco": "oto",
+  "mensili": "comiesięczne",
+  "fatiche": "trudy",
+  "proprio": "naprawdę",
+  "trovar": "znaleźć",
+  "baciarle": "pocałować ją",
+  "studieremo": "będziemy się uczyć",
+  "sorriso": "uśmiech",
+  "par": "wydaje się (parere)",
+  "prete": "duchowny",
+  "musulmano": "muzułmański",
+  "yemen": "Jemen",
+  "avendo": "mając",
+  "osservato": "zauważywszy",
+  "bacche": "jagody",
+  "contrade": "okolice",
+  "festevoli": "wesołe",
+  "vivaci": "żwawe",
+  "abbrustolì": "uprażył",
+  "semi": "nasiona",
+  "li": "je, ich",
+  "macinò": "zmielił",
+  "fattane": "zrobiwszy z tego",
+  "infusione": "napar",
+  "scoprì": "odkrył (scoprire)",
+  "tal": "taki",
+  "preziosa": "cenna",
+  "bibita": "napój",
+  "corpo": "ciało",
+  "giocondo": "radosny",
+  "eccitamento": "pobudzenie",
+  "chiamata": "nazwana",
+  "bevanda": "napój",
+  "intellettuale": "intelektualny",
+  "letterati": "literaci",
+  "degli": "dopełniacz (di + gli)",
+  "poeti": "poeci",
+  "scuotendo": "potrząsając, pobudzając",
+  "immaginazione": "wyobraźnia",
+  "rapido": "szybki",
+  "pensiero": "myśl",
+  "pensier": "myśl (pensiero)",
+  "pensieri": "myśli",
+  "grammi": "gramy",
+  "polvere": "proszek",
+  "tazza": "filiżanka",
+  "abbondante": "obfita",
+  "parecchi": "kilku, sporo",
+  "bastare": "wystarczyć",
+  "usuale": "zwykła",
+  "tostatene": "palcie jej",
+  "conservatelo": "przechowujcie ją",
+  "metallo": "metal",
+  "ben": "dobrze; dobro",
+  "macinando": "mieląc",
+  "abbisogna": "potrzeba",
+  "facilmente": "łatwo",
+  "profumo": "aromat",
+  "coloro": "ci, którzy",
+  "cui": "który (po przyimku)",
+  "uso": "używanie",
+  "cagiona": "wywołuje",
+  "ed": "i (przed samogłoską)",
+  "insonnia": "bezsenność",
+  "astenersene": "powstrzymać się od tego",
+  "od": "albo (przed samogłoską)",
+  "usarne": "używać tego",
+  "moderazione": "umiar",
+  "vietarsi": "być zabronionym",
+  "assolutamente": "bezwzględnie",
+  "nebbia": "mgła",
+  "gl'irti": "najeżone, nagie (gli irti)",
+  "irti": "najeżone, nagie",
+  "colli": "wzgórza",
+  "colle": "wzgórze",
+  "piovigginando": "mżąc",
+  "maestrale": "mistral, północny wiatr",
+  "urla": "wyje (urlare)",
+  "biancheggia": "bieli się",
+  "mar": "morze (mare)",
+  "borgo": "miasteczko",
+  "ribollir": "bulgotanie",
+  "de'": "dopełniacz (dei)",
+  "de": "dopełniacz (di)",
+  "tini": "kadzie",
+  "aspro": "cierpki",
+  "aspra": "cierpka",
+  "odor": "zapach (odore)",
+  "anime": "dusze",
+  "rallegrar": "rozweselić",
+  "su'": "na (sui)",
+  "su": "na",
+  "ceppi": "polana",
+  "accesi": "płonące",
+  "spiedo": "rożen",
+  "scoppiettando": "skwiercząc",
+  "cacciator": "myśliwy",
+  "fischiando": "pogwizdując",
+  "uscio": "drzwi, próg",
+  "rimirar": "przyglądać się",
+  "rossastre": "czerwonawe",
+  "nubi": "chmury",
+  "stormi": "stada (ptaków)",
+  "com'esuli": "jak wygnańcy",
+  "vespero": "wieczór",
+  "migrar": "odlatywać",
+  "capo-ufficio": "kierownik biura",
+  "entrando": "wchodząc",
+  "esaminati": "przejrzawszy",
+  "registri": "księgi",
+  "combinato": "zrobiłeś, zdziałałeś",
+  "tutt'oggi": "cały dzień dzisiaj",
+  "belluca": "nazwisko",
+  "guardato": "spojrzał (guardare)",
+  "sorridente": "uśmiechnięty",
+  "quasi": "prawie",
+  "impudenza": "bezczelność",
+  "d'impudenza": "bezczelności",
+  "aprendo": "otwierając",
+  "signor": "pan",
+  "cavaliere": "kawaler orderu (tytuł)",
+  "fischiato": "zagwizdał",
+  "fischiare": "gwizdać",
+  "stanotte": "dziś w nocy",
+  "sissignore": "tak jest",
+  "siberia": "Syberia",
+  "oppure": "albo",
+  "foreste": "lasy",
+  "congo": "Kongo",
+  "attimo": "chwila",
+  "esisteva": "istniał",
+  "d'improvviso": "nagle",
+  "silenzio": "cisza",
+  "silenzi": "cisze",
+  "profondo": "głęboki",
+  "ah": "ach",
+  "fuori": "na zewnątrz",
+  "orrenda": "okropna",
+  "tormenti": "udręki",
+  "avviava": "zmierzał",
+  "firenze": "Florencja",
+  "bologna": "Bolonia",
+  "torino": "Turyn",
+  "venezia": "Wenecja",
+  "stradicciole": "dróżki",
+  "novembre": "listopad",
+  "don": "ksiądz (przed imieniem)",
+  "abbondio": "imię proboszcza",
+  "curato": "proboszcz",
+  "piantandogli": "wbijając mu",
+  "comanda": "rozkazuje",
+  "rispose": "odpowiedział (rispondere)",
+  "alzando": "podnosząc",
+  "intenzione": "zamiar",
+  "proseguì": "ciągnął dalej",
+  "maritar": "dać ślub",
+  "renzo": "imię męskie",
+  "tramaglino": "nazwisko",
+  "lucia": "imię żeńskie",
+  "mondella": "nazwisko",
+  "tremolante": "drżący",
+  "lor": "oni, panowie",
+  "uomini": "ludzie, mężczyźni",
+  "benissimo": "doskonale",
+  "faccende": "sprawy",
+  "povero": "biedny",
+  "pasticci": "kłopoty, bałagan",
+  "vengon": "przychodzą (venire)",
+  "or": "teraz, otóż",
+  "tono": "ton",
+  "solenne": "uroczysty",
+  "comando": "rozkaz",
+  "replicò": "odparł",
+  "mansueta": "łagodna",
+  "vuol": "chce (volere)",
+  "persuadere": "przekonać",
+  "impaziente": "niecierpliwy",
+  "degnino": "niech raczą",
+  "mettersi": "postawić się",
+  "ne'": "w (nei)",
+  "panni": "ubranie, skóra (czyjeś położenie)",
+  "n'è": "z tego jest",
+  "avveduto": "zauważył",
+  "cuor": "serce",
+  "cor": "serce (dawne)",
+  "leone": "lew",
+  "quest'ermo": "to samotne",
+  "siepe": "żywopłot",
+  "ultimo": "ostatni",
+  "orizzonte": "horyzont",
+  "esclude": "zasłania, wyklucza",
+  "sedendo": "siedząc",
+  "mirando": "patrząc",
+  "interminato": "bezkresny",
+  "spazio": "przestrzeń",
+  "sovrumani": "nadludzkie",
+  "profondissima": "najgłębsza",
+  "quiete": "spokój",
+  "fingo": "wyobrażam sobie",
+  "ove": "gdzie",
+  "spaura": "przeraża się",
+  "odo": "słyszę (udire)",
+  "stormir": "szumieć",
+  "infinito": "nieskończony",
+  "vo": "idę (vado)",
+  "comparando": "porównując",
+  "sovvien": "przychodzi na myśl",
+  "eterno": "wieczność",
+  "morte": "martwe; śmierć",
+  "'l": "il (skrót)",
+  "suon": "dźwięk",
+  "così": "tak",
+  "immensità": "bezmiar",
+  "annega": "tonie",
+  "s'annega": "tonie",
+  "naufragar": "rozbić się (o statku)",
+  "cammin": "droga",
+  "ritrovai": "znalazłem się",
+  "selva": "las",
+  "oscura": "ciemna",
+  "ahi": "ach",
+  "dir": "mówić",
+  "esta": "ta (questa)",
+  "selvaggia": "dzika",
+  "rinova": "odnawia",
+  "tant'è": "tak bardzo jest",
+  "trattar": "opowiedzieć",
+  "ch'i'": "że ja; które ja",
+  "v'": "tam (vi)",
+  "scorte": "ujrzane",
+  "ridir": "opowiedzieć",
+  "com'i'": "jak ja",
+  "v'intrai": "tam wszedłem",
+  "tant'era": "tak bardzo był",
+  "pien": "pełen",
+  "sonno": "sen, senność",
+  "verace": "prawdziwa",
+  "abbandonai": "porzuciłem",
+  "piè": "stopa, podnóże",
+  "terminava": "kończyła się",
+  "valle": "dolina",
+  "m'avea": "mi miała",
+  "compunto": "przeszyte",
+  "guardai": "spojrzałem",
+  "raggi": "promienie",
+  "altrui": "innych",
+  "ogne": "każda (ogni)",
+  "calle": "droga, ścieżka",
+  "ché": "bo",
+  "gli": "mu; rodzajnik",
+};
+const withWords = (work) => {
+  const text = work.sentences.map(([it]) => it.toLowerCase().replace(/’/g, "'")).join(' ');
+  return { ...work, glossary: Object.fromEntries(Object.entries(WORDS).filter(([word]) => text.includes(word))) };
+};
+
+const WORKS = [
+  {
+    id: 'iw01',
+    kind: 'novel',
+    emoji: '🪵',
+    level: 'B1',
+    by: 'Carlo Collodi',
+    year: 1883,
+    title: 'Le avventure di Pinocchio',
+    opening: 'C’era una volta… un pezzo di legno',
+    about: {
+      pl: 'Tak naprawdę zaczyna się Pinokio. Bajka od pierwszego zdania kłóci się z czytelnikiem: ma być król, a jest kawałek drewna. Collodi pisał po toskańsku, żywo, jakby opowiadał na głos, więc przeczytaj to na głos.',
+    },
+    sentences: [
+      ['¶ — C’era una volta…', '— Był sobie raz…'],
+      ['¶ — Un re! — diranno subito i miei piccoli lettori.', '— Król! — powiedzą od razu moi mali czytelnicy.'],
+      ['¶ — No, ragazzi, avete sbagliato. C’era una volta un pezzo di legno.', '— Nie, dzieci, pomyliliście się. Był sobie raz kawałek drewna.'],
+      ['¶ Non era un legno di lusso, ma un semplice pezzo da catasta, di quelli che d’inverno si mettono nelle stufe e nei caminetti per accendere il fuoco e per riscaldare le stanze.', 'Nie było to drewno luksusowe, lecz zwykłe polano ze stosu, jedno z tych, które zimą wkłada się do pieców i kominków, żeby rozpalić ogień i ogrzać pokoje.'],
+      ['¶ Non so come andasse, ma il fatto gli è che un bel giorno questo pezzo di legno capitò nella bottega di un vecchio falegname, il quale aveva nome mastr’Antonio, se non che tutti lo chiamavano maestro Ciliegia, per via della punta del suo naso, che era sempre lustra e paonazza, come una ciliegia matura.', 'Nie wiem, jak to się stało, ale faktem jest, że pewnego pięknego dnia ten kawałek drewna trafił do warsztatu starego stolarza, który miał na imię majster Antonio, tyle że wszyscy nazywali go majstrem Wisienką, z powodu czubka nosa, zawsze błyszczącego i fioletowego jak dojrzała wiśnia.'],
+      ['¶ […] Prese subito l’ascia arrotata per cominciare a levargli la scorza e a digrossarlo; ma quando fu lì per lasciare andare la prima asciata, rimase col braccio sospeso in aria, perché sentì una vocina sottile sottile, che disse raccomandandosi:', '[…] Od razu chwycił naostrzony topór, żeby zdjąć z niego korę i z grubsza go ociosać; ale gdy już miał uderzyć pierwszy raz, zastygł z ręką w powietrzu, bo usłyszał cieniutki, cieniuteńki głosik, który powiedział błagalnie:'],
+      ['¶ — Non mi picchiar tanto forte!', '— Nie bij mnie tak mocno!'],
+      ['¶ Figuratevi come rimase quel buon vecchio di maestro Ciliegia!', 'Wyobraźcie sobie, jak osłupiał poczciwy staruszek, majster Wisienka!'],
+      ['¶ Girò gli occhi smarriti intorno alla stanza per vedere di dove mai poteva essere uscita quella vocina, e non vide nessuno!', 'Powiódł błędnym wzrokiem po izbie, żeby zobaczyć, skąd mógł się wydobyć ten głosik, i nikogo nie zobaczył!'],
+      ['Guardò sotto il banco, e nessuno; guardò dentro un armadio che stava sempre chiuso, e nessuno […].', 'Zajrzał pod warsztat: nikogo; zajrzał do szafy, która zawsze była zamknięta: nikogo […].'],
+      ['O dunque?…', 'No więc?…'],
+      ['¶ — Ho capito; — disse allora ridendo e grattandosi la parrucca — si vede che quella vocina me la son figurata io. Rimettiamoci a lavorare.', '— Już wiem — powiedział wtedy, śmiejąc się i drapiąc po peruce — widać ten głosik sobie ubzdurałem. Wracajmy do pracy.'],
+      ['¶ E ripresa l’ascia in mano, tirò giù un solennissimo colpo sul pezzo di legno.', 'I chwyciwszy znów topór, z całej siły grzmotnął w kawałek drewna.'],
+      ['¶ — Ohi! tu m’hai fatto male! — gridò rammaricandosi la solita vocina.', '— Oj! To bolało! — krzyknął z wyrzutem ten sam głosik.'],
+    ],
+    questions: [
+      { q: 'Che cosa si aspettano i lettori?', options: ['un re', 'un drago', 'un falegname'], answer: 0 },
+      { q: 'Perché il falegname si chiama maestro Ciliegia?', options: ['Vende ciliegie.', 'Ha la punta del naso rossa.', 'Ha un giardino.'], answer: 1 },
+      { q: 'Chi parla con la vocina?', options: ['un bambino nell’armadio', 'il pezzo di legno', 'un vicino'], answer: 1 },
+    ],
+  },
+  {
+    id: 'iw02',
+    kind: 'novel',
+    emoji: '🎒',
+    level: 'B1',
+    by: 'Edmondo De Amicis',
+    year: 1886,
+    title: 'Cuore: il primo giorno di scuola',
+    opening: 'Oggi primo giorno di scuola.',
+    about: {
+      pl: 'W Polsce ta książka nosi tytuł „Serce” i czytały ją całe pokolenia. To dziennik trzecioklasisty Enrica z Turynu. Zwróć uwagę na passato remoto: mi disse, entrammo, trovai. Tak we włoskim opowiada się na piśmie.',
+    },
+    sentences: [
+      ['¶ Oggi primo giorno di scuola.', 'Dziś pierwszy dzień szkoły.'],
+      ['Passarono come un sogno quei tre mesi di vacanza in campagna!', 'Jak sen minęły te trzy miesiące wakacji na wsi!'],
+      ['Mia madre mi condusse questa mattina alla Sezione Baretti a farmi inscrivere per la terza elementare: io pensavo alla campagna e andavo di mala voglia.', 'Mama zaprowadziła mnie dziś rano do szkoły Baretti, żeby mnie zapisać do trzeciej klasy: ja myślałem o wsi i szedłem niechętnie.'],
+      ['¶ […] Vicino alla porta, mi sentii toccare una spalla: era il mio maestro della seconda, sempre allegro, coi suoi capelli rossi arruffati, che mi disse: — Dunque, Enrico, siamo separati per sempre?', '[…] Przy drzwiach poczułem, że ktoś dotyka mojego ramienia: był to mój nauczyciel z drugiej klasy, zawsze wesoły, z rudą, rozczochraną czupryną, który powiedział: — A więc, Enrico, rozstajemy się na zawsze?'],
+      ['Io lo sapevo bene; eppure mi fecero pena quelle parole.', 'Dobrze o tym wiedziałem, a jednak te słowa sprawiły mi przykrość.'],
+      ['¶ […] La mia maestra della prima superiore mi salutò di sulla porta della classe e mi disse: — Enrico, tu vai al piano di sopra, quest’anno; non ti vedrò nemmen più passare! — e mi guardò con tristezza.', '[…] Moja pani z pierwszej klasy pozdrowiła mnie z progu i powiedziała: — Enrico, w tym roku idziesz na górę; nie będę nawet widziała, jak przechodzisz! — i popatrzyła na mnie ze smutkiem.'],
+      ['¶ […] Il nostro maestro è alto, senza barba, coi capelli grigi e lunghi, e ha una ruga diritta sulla fronte; ha la voce grossa, e ci guarda tutti fisso, l’un dopo l’altro, come per leggerci dentro; e non ride mai.', '[…] Nasz nauczyciel jest wysoki, bez brody, z siwymi, długimi włosami, i ma prostą zmarszczkę na czole; ma gruby głos i patrzy na nas wszystkich uważnie, po kolei, jakby chciał czytać w naszym wnętrzu; i nigdy się nie śmieje.'],
+      ['Io dicevo tra me: — Ecco il primo giorno. Ancora nove mesi. Quanti lavori, quanti esami mensili, quante fatiche!', 'Mówiłem sobie: — Oto pierwszy dzień. Jeszcze dziewięć miesięcy. Ile prac, ile comiesięcznych egzaminów, ile trudu!'],
+      ['¶ Avevo proprio bisogno di trovar mia madre all’uscita, e corsi a baciarle la mano.', 'Naprawdę potrzebowałem zobaczyć mamę przy wyjściu i pobiegłem ucałować jej rękę.'],
+      ['Essa mi disse: — Coraggio Enrico! Studieremo insieme.', 'Powiedziała: — Odwagi, Enrico! Będziemy się uczyć razem.'],
+      ['E tornai a casa contento.', 'I wróciłem do domu zadowolony.'],
+      ['Ma non ho più il mio maestro, con quel sorriso buono e allegro, e non mi par più bella come prima la scuola.', 'Ale nie mam już mojego nauczyciela z tym dobrym, wesołym uśmiechem, i szkoła nie wydaje mi się już taka piękna jak dawniej.'],
+    ],
+    questions: [
+      { q: 'Com’era il maestro della seconda?', options: ['severo e alto', 'allegro, con i capelli rossi', 'triste e vecchio'], answer: 1 },
+      { q: 'Perché Enrico va a scuola di mala voglia?', options: ['Pensa alla campagna.', 'È malato.', 'Non ha amici.'], answer: 0 },
+      { q: 'Chi gli dà coraggio alla fine?', options: ['il nuovo maestro', 'un compagno', 'la madre'], answer: 2 },
+    ],
+  },
+  {
+    id: 'iw03',
+    kind: 'recipe',
+    emoji: '👩‍🍳',
+    level: 'B1',
+    by: 'Pellegrino Artusi',
+    year: 1895,
+    title: 'La scienza in cucina: il caffè',
+    opening: '«L’amica dei letterati e dei poeti»',
+    about: {
+      pl: 'Książka kucharska, która stoi w prawie każdym włoskim domu. Artusi, handlowiec i smakosz, pisał przepisy jak listy do znajomych, z anegdotami i plotkami. Mówi się na nią po prostu „l’Artusi”.',
+    },
+    sentences: [
+      ['¶ Si dice che un prete musulmano, a Yemen, avendo osservato che quelle capre le quali mangiavano le bacche di una pianta di quelle contrade, erano più festevoli e più vivaci delle altre, ne abbrustolì i semi, li macinò e fattane un’infusione scoprì il caffè tal quale noi lo beviamo.', 'Podobno pewien muzułmański duchowny w Jemenie, zauważywszy, że kozy, które jadły jagody rosnącej tam rośliny, były weselsze i żwawsze od innych, uprażył jej nasiona, zmielił je, zaparzył i tak odkrył kawę, dokładnie taką, jaką pijemy.'],
+      ['¶ Questa preziosa bibita che diffonde per tutto il corpo un giocondo eccitamento, fu chiamata la bevanda intellettuale, l’amica dei letterati, degli scienziati e dei poeti perché, scuotendo i nervi, rischiara le idee, fa l’immaginazione più viva e più rapido il pensiero.', 'Ten cenny napój, który rozlewa po całym ciele radosne ożywienie, nazwano napojem intelektualnym, przyjacielem literatów, uczonych i poetów, bo pobudzając nerwy, rozjaśnia myśli, ożywia wyobraźnię i przyspiesza myślenie.'],
+      ['¶ […] Con 15 grammi di questa polvere si può fare una tazza di caffè abbondante; ma quando si è in parecchi, possono bastare 10 grammi a testa per una piccola tazza usuale.', '[…] Z 15 gramów tego proszku można zrobić dużą filiżankę kawy; ale kiedy jest się w kilka osób, wystarczy 10 gramów na głowę na zwykłą małą filiżankę.'],
+      ['Tostatene poco per volta e conservatelo in vaso di metallo ben chiuso, macinando via via quel tanto che solo abbisogna, perché perde facilmente il profumo.', 'Palcie jej po trochu i przechowujcie w dobrze zamkniętym metalowym naczyniu, mieląc za każdym razem tylko tyle, ile trzeba, bo łatwo traci aromat.'],
+      ['¶ Coloro a cui l’uso del caffè cagiona troppo eccitamento ed insonnia, faranno bene ad astenersene od usarne con moderazione […].', 'Ci, u których kawa wywołuje nadmierne pobudzenie i bezsenność, dobrze zrobią, jeśli z niej zrezygnują albo będą jej używać z umiarem […].'],
+      ['Ai ragazzi poi l’uso del caffè sarebbe da vietarsi assolutamente.', 'Dzieciom zaś picia kawy należałoby bezwzględnie zabronić.'],
+    ],
+    questions: [
+      { q: 'Secondo la leggenda, chi ha scoperto l’effetto del caffè?', options: ['i poeti', 'le capre', 'i medici'], answer: 1 },
+      { q: 'Perché bisogna macinarne poco per volta?', options: ['Costa troppo.', 'Perde il profumo.', 'È pericoloso.'], answer: 1 },
+      { q: 'A chi Artusi vieta il caffè?', options: ['ai ragazzi', 'ai poeti', 'alle donne'], answer: 0 },
+    ],
+  },
+  {
+    id: 'iw04',
+    kind: 'poem',
+    emoji: '🍂',
+    level: 'B2',
+    by: 'Giosuè Carducci',
+    year: 1887,
+    verse: true,
+    title: 'San Martino',
+    opening: 'La nebbia agl’irti colli',
+    about: {
+      pl: 'Wiersz, który Włosi znają z podstawówki. 11 listopada, dzień świętego Marcina: na dworze mgła i ryk morza, a w miasteczku pachnie młode wino. Tego dnia otwiera się nowe beczki. Carducci dostał Nobla w 1906 roku.',
+    },
+    stanzas: [4, 8, 12],
+    sentences: [
+      ['La nebbia a gl’irti colli', 'Mgła ku nagim wzgórzom'],
+      ['Piovigginando sale,', 'wznosi się, mżąc deszczem,'],
+      ['E sotto il maestrale', 'a pod północnym wiatrem'],
+      ['Urla e biancheggia il mar;', 'wyje i bieli się morze;'],
+      ['Ma per le vie del borgo', 'lecz uliczkami miasteczka'],
+      ['Dal ribollir de’ tini', 'z bulgoczących kadzi'],
+      ['Va l’aspro odor de i vini', 'idzie cierpka woń wina'],
+      ['L’anime a rallegrar.', 'rozweselać dusze.'],
+      ['Gira su’ ceppi accesi', 'Obraca się na płonących polanach'],
+      ['Lo spiedo scoppiettando:', 'skwierczący rożen:'],
+      ['Sta il cacciator fischiando', 'stoi myśliwy, pogwizdując,'],
+      ['Su l’uscio a rimirar', 'na progu i spogląda,'],
+      ['Tra le rossastre nubi', 'jak wśród czerwonawych chmur'],
+      ['Stormi d’uccelli neri,', 'stada czarnych ptaków,'],
+      ['Com’esuli pensieri,', 'niby myśli wygnane,'],
+      ['Nel vespero migrar.', 'odlatują w wieczór.'],
+    ],
+    questions: [
+      { q: 'Che cosa rallegra le anime nel borgo?', options: ['il mare', 'l’odore del vino', 'la nebbia'], answer: 1 },
+      { q: 'Che cosa fa il cacciatore?', options: ['Spara agli uccelli.', 'Guarda il cielo fischiando.', 'Dorme.'], answer: 1 },
+      { q: 'A che cosa sono paragonati gli uccelli?', options: ['a pensieri in esilio', 'a nuvole', 'a navi'], answer: 0 },
+    ],
+  },
+  {
+    id: 'iw05',
+    kind: 'story',
+    emoji: '🚂',
+    level: 'B2',
+    by: 'Luigi Pirandello',
+    year: 1914,
+    title: 'Il treno ha fischiato',
+    opening: '«Niente, signor Cavaliere. Il treno.»',
+    about: {
+      pl: 'Belluca, najpokorniejszy księgowy świata, utrzymuje dwanaście osób i nigdy nie podnosi głosu. Pewnego dnia przychodzi do biura spóźniony i uśmiechnięty. Koledzy uznają, że zwariował. A on tylko usłyszał w nocy pociąg i przypomniał sobie, że istnieje świat.',
+    },
+    sentences: [
+      ['¶ La sera, il capo-ufficio, entrando nella stanza di lui, esaminati i registri, le carte:', 'Wieczorem kierownik biura wszedł do jego pokoju, przejrzał księgi, papiery:'],
+      ['¶ — E come mai? Che hai combinato tutt’oggi?', '— Jak to? Coś ty robił cały dzień?'],
+      ['¶ Belluca lo aveva guardato sorridente, quasi con un’aria d’impudenza, aprendo le mani.', 'Belluca spojrzał na niego z uśmiechem, niemal bezczelnie, rozkładając ręce.'],
+      ['¶ […] — Niente, — aveva risposto Belluca […]. — Il treno, signor Cavaliere.', '[…] — Nic — odpowiedział Belluca […]. — Pociąg, panie Cavaliere.'],
+      ['¶ — Il treno? Che treno?', '— Pociąg? Jaki pociąg?'],
+      ['¶ — Ha fischiato.', '— Zagwizdał.'],
+      ['¶ — Ma che diavolo dici?', '— Co ty, u diabła, opowiadasz?'],
+      ['¶ — Stanotte, signor Cavaliere. Ha fischiato. L’ho sentito fischiare…', '— Dziś w nocy, panie Cavaliere. Zagwizdał. Słyszałem, jak gwizdał…'],
+      ['¶ — Il treno?', '— Pociąg?'],
+      ['¶ — Sissignore. E se sapesse dove sono arrivato! In Siberia… oppure oppure… nelle foreste del Congo… Si fa in un attimo, signor Cavaliere!', '— Tak jest. I gdyby pan wiedział, dokąd dotarłem! Na Syberię… albo, albo… do lasów Konga… To kwestia chwili, panie Cavaliere!'],
+      ['¶ […] Signori, Belluca, s’era dimenticato da tanti e tanti anni — ma proprio dimenticato — che il mondo esisteva.', '[…] Panowie, Belluca od wielu, wielu lat nie pamiętał — ale to zupełnie nie pamiętał — że istnieje świat.'],
+      ['¶ […] E, d’improvviso, nel silenzio profondo della notte, aveva sentito, da lontano, fischiare un treno.', '[…] I nagle, w głębokiej ciszy nocy, usłyszał z daleka gwizd pociągu.'],
+      ['¶ […] C’era, ah! c’era, fuori di quella casa orrenda, fuori di tutti i suoi tormenti, c’era il mondo, tanto, tanto mondo lontano, a cui quel treno s’avviava… Firenze, Bologna, Torino, Venezia…', '[…] Był, ach! był poza tym okropnym domem, poza wszystkimi jego udrękami, był świat, tyle, tyle dalekiego świata, ku któremu zmierzał ten pociąg… Florencja, Bolonia, Turyn, Wenecja…'],
+    ],
+    questions: [
+      { q: 'Perché il capo-ufficio è arrabbiato?', options: ['Belluca non ha lavorato.', 'Belluca ha rubato.', 'Belluca ha preso il treno.'], answer: 0 },
+      { q: 'Che cosa ha sentito Belluca di notte?', options: ['una voce', 'il fischio di un treno', 'la pioggia'], answer: 1 },
+      { q: 'Che cosa significa per lui quel fischio?', options: ['la morte', 'un pericolo', 'il mondo fuori dalla sua vita'], answer: 2 },
+    ],
+  },
+  {
+    id: 'iw06',
+    kind: 'novel',
+    emoji: '⛰️',
+    level: 'C1',
+    by: 'Alessandro Manzoni',
+    year: 1840,
+    title: 'I promessi sposi',
+    opening: '«Questo matrimonio non s’ha da fare»',
+    about: {
+      pl: '„Narzeczeni”, powieść, na której Włosi uczą się włoskiego: Manzoni przepisał ją całą, żeby mówiła językiem Florencji. Tchórzliwy proboszcz don Abbondio wraca ze spaceru, a na drodze czekają dwaj zbiry, bravi. Zdanie „questo matrimonio non s’ha da fare” cytuje się do dziś, także w żartach.',
+    },
+    sentences: [
+      ['¶ Per una di queste stradicciole, tornava bel bello dalla passeggiata verso casa, sulla sera del giorno 7 novembre dell’anno 1628, don Abbondio […].', 'Jedną z tych dróżek wracał sobie spokojnie ze spaceru do domu, pod wieczór 7 listopada 1628 roku, don Abbondio […].'],
+      ['¶ […] «Signor curato,» disse un di que’ due, piantandogli gli occhi in faccia.', '[…] „Księże proboszczu” — powiedział jeden z tych dwóch, wbijając w niego wzrok.'],
+      ['¶ «Cosa comanda?» rispose subito don Abbondio, alzando i suoi dal libro […].', '„Czym mogę służyć?” — odpowiedział natychmiast don Abbondio, podnosząc oczy znad książki […].'],
+      ['¶ «Lei ha intenzione,» proseguì l’altro […], «lei ha intenzione di maritar domani Renzo Tramaglino e Lucia Mondella!»', '„Ma ksiądz zamiar — ciągnął tamten […] — ma ksiądz zamiar dać jutro ślub Renzowi Tramaglino i Lucii Mondella!”'],
+      ['¶ «Cioè…» rispose, con voce tremolante, don Abbondio: «cioè. Lor signori son uomini di mondo, e sanno benissimo come vanno queste faccende. Il povero curato non c’entra: fanno i loro pasticci tra loro, e poi… e poi, vengon da noi […].»', '„To znaczy… — odpowiedział drżącym głosem don Abbondio — to znaczy. Panowie są ludźmi światowymi i doskonale wiedzą, jak to bywa z takimi sprawami. Biedny proboszcz nie ma z tym nic wspólnego: nawarzą sobie piwa między sobą, a potem… a potem przychodzą do nas […]”.'],
+      ['¶ «Or bene,» gli disse il bravo, all’orecchio, ma in tono solenne di comando, «questo matrimonio non s’ha da fare, né domani, né mai.»', '„A więc — powiedział mu zbir do ucha, lecz uroczystym, rozkazującym tonem — to małżeństwo ma się nie odbyć, ani jutro, ani nigdy”.'],
+      ['¶ «Ma, signori miei,» replicò don Abbondio, con la voce mansueta e gentile di chi vuol persuadere un impaziente, «ma, signori miei, si degnino di mettersi ne’ miei panni.»', '„Ależ, moi panowie — odparł don Abbondio łagodnym, uprzejmym głosem kogoś, kto chce przekonać niecierpliwego — ależ, moi panowie, raczcie się postawić w moim położeniu”.'],
+      ['¶ […] Don Abbondio (il lettore se n’è già avveduto) non era nato con un cuor di leone.', '[…] Don Abbondio (czytelnik już to zauważył) nie urodził się z lwim sercem.'],
+    ],
+    questions: [
+      { q: 'Che cosa vogliono i due uomini?', options: ['soldi', 'impedire un matrimonio', 'un libro'], answer: 1 },
+      { q: 'Com’è don Abbondio?', options: ['coraggioso', 'violento', 'pauroso'], answer: 2 },
+      { q: 'Che cosa significa «mettersi nei miei panni»?', options: ['immaginare di essere al mio posto', 'prendere i miei vestiti', 'lavarsi le mani'], answer: 0 },
+    ],
+  },
+  {
+    id: 'iw07',
+    kind: 'poem',
+    emoji: '♾️',
+    level: 'C1',
+    by: 'Giacomo Leopardi',
+    year: 1819,
+    verse: true,
+    title: 'L’infinito',
+    opening: 'Sempre caro mi fu quest’ermo colle',
+    about: {
+      pl: 'Piętnaście wersów, najsłynniejszych po Dantem. Dwudziestojednoletni Leopardi siedzi na wzgórzu za domem w Recanati. Żywopłot zasłania mu widok i właśnie dlatego zaczyna on sobie wyobrażać nieskończoność. Ostatni wers zna na pamięć każdy Włoch.',
+    },
+    stanzas: [3, 8],
+    sentences: [
+      ['Sempre caro mi fu quest’ermo colle,', 'Zawsze drogie mi było to samotne wzgórze'],
+      ['E questa siepe, che da tanta parte', 'i ten żywopłot, który z tak wielkiej części'],
+      ['De l’ultimo orizzonte il guardo esclude.', 'dalekiego horyzontu odcina spojrzenie.'],
+      ['Ma sedendo e mirando, interminato', 'Lecz gdy siedzę i patrzę, bezkresne'],
+      ['Spazio di là da quella, e sovrumani', 'przestrzenie za nim i nadludzkie'],
+      ['Silenzi, e profondissima quiete', 'milczenia, i najgłębszy spokój'],
+      ['Io nel pensier mi fingo; ove per poco', 'w myśli sobie tworzę; aż o mało'],
+      ['Il cor non si spaura. E come il vento', 'serce się nie zlęknie. A gdy słyszę, jak wiatr'],
+      ['Odo stormir tra queste piante, io quello', 'szumi wśród tych drzew, to ową'],
+      ['Infinito silenzio a questa voce', 'nieskończoną ciszę z tym głosem'],
+      ['Vo comparando: e mi sovvien l’eterno,', 'porównuję: i przychodzi mi na myśl wieczność,'],
+      ['E le morte stagioni, e la presente', 'i minione epoki, i ta obecna,'],
+      ['E viva, e ’l suon di lei. Così tra questa', 'żywa, i jej dźwięk. Tak w tym'],
+      ['Immensità s’annega il pensier mio:', 'bezmiarze tonie moja myśl:'],
+      ['E ’l naufragar m’è dolce in questo mare.', 'i słodko mi jest rozbić się w tym morzu.'],
+    ],
+    questions: [
+      { q: 'Perché la siepe è importante?', options: ['Nasconde la vista e fa immaginare.', 'È molto alta e bella.', 'Protegge dal vento.'], answer: 0 },
+      { q: 'Che cosa gli ricorda il tempo che passa?', options: ['il mare', 'la voce del vento', 'il colle'], answer: 1 },
+      { q: 'Com’è «naufragare» in questo mare?', options: ['terribile', 'noioso', 'dolce'], answer: 2 },
+    ],
+  },
+  {
+    id: 'iw08',
+    kind: 'poem',
+    emoji: '🌲',
+    level: 'C1',
+    by: 'Dante Alighieri',
+    year: 1321,
+    verse: true,
+    title: 'Inferno, canto primo',
+    opening: 'Nel mezzo del cammin di nostra vita',
+    about: {
+      pl: 'Początek „Boskiej komedii”. Tekst ma siedemset lat, a Włoch rozumie go prawie bez słownika, bo to z języka Dantego wyrósł dzisiejszy włoski. „Środek drogi życia” to 35 lat: połowa z biblijnych siedemdziesięciu.',
+    },
+    stanzas: [3, 6, 9, 12, 15],
+    sentences: [
+      ['Nel mezzo del cammin di nostra vita', 'W połowie drogi naszego życia'],
+      ['mi ritrovai per una selva oscura,', 'znalazłem się w ciemnym lesie,'],
+      ['ché la diritta via era smarrita.', 'bo zgubiłem prostą drogę.'],
+      ['Ahi quanto a dir qual era è cosa dura', 'Ach, jak trudno powiedzieć, jaki był'],
+      ['esta selva selvaggia e aspra e forte', 'ten las dziki, cierpki i gęsty,'],
+      ['che nel pensier rinova la paura!', 'na myśl o którym wraca strach!'],
+      ['Tant’è amara che poco è più morte;', 'Tak jest gorzki, że śmierć niewiele bardziej;'],
+      ['ma per trattar del ben ch’i’ vi trovai,', 'lecz by opowiedzieć o dobru, które tam znalazłem,'],
+      ['dirò de l’altre cose ch’i’ v’ ho scorte.', 'powiem i o innych rzeczach, które tam ujrzałem.'],
+      ['Io non so ben ridir com’i’ v’intrai,', 'Nie umiem dobrze powiedzieć, jak tam wszedłem,'],
+      ['tant’era pien di sonno a quel punto', 'tak bardzo byłem senny w tej chwili,'],
+      ['che la verace via abbandonai.', 'gdy porzuciłem drogę prawdziwą.'],
+      ['Ma poi ch’i’ fui al piè d’un colle giunto,', 'Lecz gdy doszedłem do stóp wzgórza,'],
+      ['là dove terminava quella valle', 'tam gdzie kończyła się dolina,'],
+      ['che m’avea di paura il cor compunto,', 'która przeszyła mi serce strachem,'],
+      ['guardai in alto e vidi le sue spalle', 'spojrzałem w górę i ujrzałem jego grzbiet'],
+      ['vestite già de’ raggi del pianeta', 'odziany już w promienie planety,'],
+      ['che mena dritto altrui per ogne calle.', 'która prosto prowadzi każdego po każdej drodze.'],
+    ],
+    questions: [
+      { q: 'Dove si trova Dante all’inizio?', options: ['in un bosco buio', 'su una montagna', 'a Firenze'], answer: 0 },
+      { q: 'Perché non sa come ci è entrato?', options: ['Era pieno di sonno.', 'Era buio.', 'Lo hanno portato.'], answer: 0 },
+      { q: 'Che cos’è «il pianeta» dell’ultima strofa?', options: ['la luna', 'il sole', 'Marte'], answer: 1 },
+    ],
+  },
+];
+
+export const BEYOND = { guides: GUIDES, works: WORKS.map(withWords) };

@@ -5,6 +5,9 @@ import { existsSync } from 'node:fs';
 import { parseVocab } from '../js/parse.js';
 import { expandAnswers } from '../js/check.js';
 import { COURSE_IDS, loadCourse } from './_env.js';
+import { DICT } from '../js/i18n.js';
+import { sentenceTiles } from '../js/exercises.js';
+import { initContent, lookupWord, STORIES, BEYOND } from '../js/content.js';
 
 const root = new URL('../', import.meta.url);
 const exists = (p) => existsSync(new URL(p, root));
@@ -103,11 +106,25 @@ for (const [id, c] of Object.entries(courses)) {
     }
   });
 
-  test(`${id}: stories`, () => {
-    unique(c.STORIES.map((s) => s.id), 'story id');
-    for (const s of c.STORIES) {
-      assert.ok(unitIds.has(s.after), `${s.id}: unknown unit ${s.after}`);
-      assert.ok(s.sentences.length >= 6, `${s.id}: sentences`);
+  test(`${id}: stories and original works`, () => {
+    const works = c.BEYOND?.works ?? [];
+    unique([...c.STORIES, ...works].map((s) => s.id), 'story id');
+    for (const w of works) {
+      assert.ok(w.by && w.year && w.opening && w.kind && w.level, `${w.id}: author, year, opening words, kind and level`);
+      // Only works long out of copyright: the author died more than 70 years ago, and the text is older still.
+      assert.ok(w.year < 1930, `${w.id}: ${w.year}`);
+      assert.ok(c.uiLangs.every((l) => w.about[l]), `${w.id}: introduction`);
+    }
+    for (const s of [...c.STORIES, ...works]) {
+      if (s.kind) assert.ok(DICT.en[`kind.${s.kind}`], `${s.id}: unknown kind ${s.kind}`);
+      if (!works.includes(s)) {
+        assert.ok(unitIds.has(s.after), `${s.id}: unknown unit ${s.after}`);
+        assert.equal(s.level, c.vocab.UNITS.find((u) => u.id === s.after).level, `${s.id}: level of its unit`);
+      }
+      // Running prose starts with a paragraph; a paragraph mark is always at the start of a sentence.
+      if (s.sentences.some((x) => x[0].includes('¶'))) assert.ok(s.sentences[0][0].startsWith('¶ '), `${s.id}: first paragraph`);
+      assert.ok(s.sentences.every((x) => !x[0].slice(1).includes('¶') && !x.slice(1).join('').includes('¶')), `${s.id}: stray ¶`);
+      assert.ok(s.sentences.length >= (works.includes(s) ? 5 : 6), `${s.id}: sentences`);
       for (const x of s.sentences) {
         assert.equal(x.length, polishOnly ? 2 : 3, `${s.id}: ${x[0]}`);
         assert.ok(x.every(Boolean), `${s.id}: empty translation for ${x[0]}`);
@@ -116,7 +133,68 @@ for (const [id, c] of Object.entries(courses)) {
       for (const word of Object.keys(s.glossary)) assert.ok(text.includes(word.toLowerCase().replace(/’/g, "'")), `${s.id}: glossary word "${word}" is not in the story`);
       for (const q of s.questions) {
         assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, `${s.id}: ${q.q}`);
+        unique(q.options, `${s.id} option`);
       }
     }
+  });
+
+  const sets = [...(c.EXTRA ?? []), ...(c.BEYOND?.guides ?? [])];
+  if (sets.length) test(`${id}: additional exercises and guides`, () => {
+    unique(sets.map((s) => s.id), 'set id');
+    const hasAll = (x) => x && c.uiLangs.every((l) => x[l]) && (polishOnly || x.en);
+    const tiles = (text) => sentenceTiles(text, { min: 1, max: 99 }) ?? [];
+    for (const s of sets) {
+      assert.ok(hasAll(s.title), `${s.id}: title`);
+      if (c.EXTRA.includes(s)) {
+        assert.ok(unitIds.has(s.after), `${s.id}: unknown unit ${s.after}`);
+        for (const l of s.lessons ?? []) assert.ok(c.LESSONS.some((x) => x.id === l), `${s.id}: unknown lesson ${l}`);
+      } else {
+        assert.ok(hasAll(s.body) && hasAll(s.sub) && s.level, `${s.id}: body, subtitle and level`);
+        for (const l of c.uiLangs) for (const tag of ['div', 'b', 'li', 'p', 'table', 'tr', 'td', 'ul', 'i', 'h3']) {
+          const n = (re) => (s.body[l].match(re) ?? []).length;
+          assert.equal(n(new RegExp(`<${tag}[ >]`, 'g')), n(new RegExp(`</${tag}>`, 'g')), `${s.id} ${l}: unbalanced <${tag}>`);
+        }
+      }
+      assert.ok(s.exercises.length >= 6, `${s.id}: at least 6 exercises`);
+      s.exercises.forEach((ex, i) => {
+        const where = `${id} ${s.id} #${i} (${ex.type})`;
+        if (ex.why) assert.ok(hasAll(ex.why), `${where}: explanation in every language`);
+        if (!['mc', 'means'].includes(ex.type)) assert.ok(ex.pl && (polishOnly || ex.en), `${where}: translation`);
+        if (ex.type === 'mc') {
+          assert.ok(typeof ex.q === 'string' ? ex.q : hasAll(ex.q), `${where}: question`);
+          assert.ok(ex.options.length >= 2 && (String(ex.q).match(/___/g) ?? []).length <= 1, where);
+          unique(ex.options, `${where} option`);
+        } else if (ex.type === 'cloze') {
+          assert.ok(oneGap(ex.text) && ex.options.length >= 3, `${where}: one {gap} and 3+ options`);
+          unique(ex.options, `${where} option`);
+        } else if (ex.type === 'type') assert.ok(expandAnswers(ex.answer).length, where);
+        else if (ex.type === 'order') {
+          const words = tiles(ex.text).map((w) => w.toLowerCase());
+          assert.ok(words.length >= 3 && words.length <= 12, `${where}: ${words.length} words`);
+          for (const w of ex.spare) assert.ok(!words.includes(w.toLowerCase()), `${where}: "${w}" is already in the sentence`);
+          for (const a of ex.also) assert.deepEqual(tiles(a).map((w) => w.toLowerCase()).toSorted(), words.toSorted(), `${where}: "${a}" uses other words`);
+        } else if (ex.type === 'spot') {
+          assert.ok(oneGap(ex.text) && !/\{[^}]*\s[^}]*\}/.test(ex.text), `${where}: exactly one {word}`);
+          assert.ok(ex.fix !== ex.text.match(/\{(.+)\}/)[1], where);
+        } else if (ex.type === 'listen') {
+          assert.ok(ex.options.length >= 3, where);
+          unique(ex.options, `${where} option`);
+        } else if (ex.type === 'means') {
+          assert.ok(ex.meanings.length >= 3 && ex.meanings.every(hasAll), where);
+          unique(ex.meanings.map((m) => m.pl), `${where} meaning`);
+        } else assert.fail(`${where}: unknown type`);
+      });
+    }
+  });
+
+  // Every word of the added French texts can be looked up: a tap never ends in "not in the dictionary".
+  if (c.dailyReading || c.BEYOND) test(`${id}: every word of the added texts is explained`, () => {
+    initContent(c);
+    const missing = [];
+    for (const s of [...STORIES.filter((x) => x.kind), ...BEYOND.works]) {
+      const words = new Set(s.sentences.flatMap(([text]) => text.match(/[\p{L}’'-]+/gu) ?? []));
+      for (const w of words) if (/\p{L}/u.test(w) && !lookupWord(w, s.glossary)) missing.push(`${s.id}: ${w}`);
+    }
+    assert.deepEqual(missing, []);
   });
 }

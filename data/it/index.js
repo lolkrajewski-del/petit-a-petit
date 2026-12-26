@@ -6,6 +6,8 @@ import { SOUNDS } from './sounds.js';
 import { STORIES } from './stories.js';
 import * as B2 from './b2.js';
 import * as C1 from './c1.js';
+import { EXTRA } from './extra.js';
+import { BEYOND } from './beyond.js';
 import { VERBS, TENSES, PERSONS, conj } from './verbs.js';
 import { NUMBER_LEVELS, numberToItalian } from './numbers.js';
 
@@ -92,6 +94,18 @@ const GLOSSARY = {
   legge: 'czytać: czyta (leggere); la legge = prawo',
   chiamo: 'nazywać się (chiamarsi: mi chiamo); dzwonić, wołać (chiamare)',
   Marco: 'imię: Marek',
+  // Te słowa słownik kursu wziąłby za coś innego (torta za „avere torto”).
+  torta: 'tort, ciasto',
+  porte: 'drzwi (liczba mnoga)',
+  tavola: 'stół (nakryty)',
+  dita: 'palce',
+  seconda: 'druga',
+  alta: 'wysoka',
+  altro: 'inny',
+  altra: 'inna, druga',
+  cose: 'rzeczy',
+  solita: 'zwykła, ta sama',
+  vestiti: 'ubrania',
 };
 
 // Interface text that names the language. Everything else comes from the shared Polish dictionary.
@@ -189,6 +203,8 @@ export default {
   LESSONS: [...LESSONS, ...B2.LESSONS, ...C1.LESSONS],
   SOUNDS,
   STORIES: [...STORIES, ...B2.STORIES, ...C1.STORIES],
+  EXTRA,
+  BEYOND,
   VERBS,
   TENSES,
   PERSONS,

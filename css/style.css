@@ -2543,6 +2543,10 @@ output {
   .skills {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  /* The second row, where a course has one: two wide posters */
+  .skill:is(.extra, .beyond) {
+    grid-column: span 2;
+  }
   .skill {
     min-height: 340px;
   }
