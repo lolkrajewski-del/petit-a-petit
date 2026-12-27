@@ -3,7 +3,7 @@
 // (match and choose → listen → put the sentence together → type → fill the gap → dictation).
 // In quick mode nothing is typed: answers are said aloud or chosen, and the session moves on by itself.
 // Once a unit is finished, its grammar lesson joins the session and its exercises are mixed in.
-import { h, clear, shuffle, sample, toast, speakBtn, frWord, genderTag, meaning, meaningEl, meaningParts, exampleTranslation, bigSentence, multipleChoice, typedAnswer, sayIt, progressBar, wireSayables, revealTop, fit } from '../ui.js';
+import { h, clear, shuffle, sample, toast, speakBtn, frWord, genderTag, meaning, meaningEl, meaningParts, exampleTranslation, bigSentence, multipleChoice, typedAnswer, sayIt, progressBar, wireSayables, revealTop, fit, isCovered } from '../ui.js';
 import { icon } from '../icons.js';
 import { t, tr, PRAISE } from '../i18n.js';
 import { speak, canSpeak, targetVoices, stopSpeaking, canListen, listen } from '../speech.js';
@@ -16,7 +16,7 @@ import { pickExercise, buildQueue, breakIndex, answersIn, sentenceTiles, genderQ
 import { TENSES, PERSONS } from '../content.js';
 import { setKeyHandler, navigate } from '../router.js';
 import { storyReader } from './read.js';
-import { explainMore, explainMistake, reason, explainBlocks, lessonBlocks } from './explain.js';
+import { explainMore, reason, explainBlocks, lessonBlocks, lessonLink } from './explain.js';
 
 const audioOK = () => canSpeak() && targetVoices().length > 0;
 const POS = {
@@ -793,11 +793,11 @@ export function renderSession(root, params = {}) {
   }
 
   // ---------- Additional exercises ----------
-  /** Where an exercise comes from: its grammar lesson (a link), or its set. */
+  /** Where an exercise comes from: its grammar lesson (to read over the exercise), or its set. */
   function sourceTag(item) {
     const from = item.set ? findSet(item.set) : LESSONS.find((l) => l.id === item.lesson);
     const label = [from.emoji, ' ', tr(from.title)];
-    return item.set ? h('span', { class: 'tag' }, label) : h('a', { class: 'tag link', href: `#/grammar/${from.id}` }, label);
+    return item.set ? h('span', { class: 'tag' }, label) : lessonLink(from, label, { cls: 'tag' });
   }
 
   function orderExercise(item, done) {
@@ -1014,6 +1014,7 @@ export function renderSession(root, params = {}) {
     let settled = false;
     const go = () => {
       if (settled || !stage.isConnected || !strip.isConnected) return;
+      if (isCovered()) return strip.click(); // reading the lesson: stay on this exercise, with its full card
       settled = true;
       done(info.rating);
     };
@@ -1061,7 +1062,8 @@ export function renderSession(root, params = {}) {
       gone = true;
       done(r ?? rating);
     };
-    const slip = hl.cls === 'ok' ? null : explainMistake(item, info);
+    const more = explainMore(item, info, { next: () => go() });
+    const slip = hl.cls !== 'ok';
     stage.querySelectorAll('.dont-know, .typed input, .typed button').forEach((el) => (el.disabled = true));
     const panel = h(
       'div',
@@ -1070,9 +1072,9 @@ export function renderSession(root, params = {}) {
       info.typed && info.given && info.verdict !== 'correct' ? h('div', { class: 'given' }, t('s.yourAnswer'), ': ', h('s', { lang: LANG }, info.given)) : null,
       hl.cls === 'bad' && !comforted ? h('div', { class: 'sublabel' }, t('fb.wrongSub')) : null,
       body,
-      slip ? slip.slot : hl.cls === 'ok' ? explainMore(item, info) : null,
-      // Always on screen, whatever the length of the explanation.
-      h('div', { class: 'action-bar' }, slip?.button, overrides.firstChild ? overrides : null, h('button', { class: 'btn primary main', type: 'button', onclick: () => go() }, t('s.continue'))),
+      slip ? null : more,
+      // Always on screen, and after a mistake so is the explanation.
+      h('div', { class: 'action-bar' }, slip ? more : null, overrides.firstChild ? overrides : null, h('button', { class: 'btn primary main', type: 'button', onclick: () => go() }, t('s.continue'))),
     );
     if (hl.cls === 'bad') comforted = true;
     stage.append(panel);
@@ -1096,6 +1098,7 @@ export function renderSession(root, params = {}) {
   }
 
   function grammarFeedback(item, info, done) {
+    const lesson = LESSONS.find((l) => l.id === item.lesson);
     const body = h(
       'div',
       { class: 'answer-card' },
@@ -1104,7 +1107,7 @@ export function renderSession(root, params = {}) {
       info.note ?? null,
       item.set && item.exType !== 'means' && item.pl ? h('p', { class: 'translation' }, meaning(item)) : null,
       item.why ? reason(item.why) : null,
-      item.lesson ? h('a', { class: 'small-link', href: `#/grammar/${item.lesson}` }, tr(LESSONS.find((l) => l.id === item.lesson).title)) : null,
+      lesson ? lessonLink(lesson, tr(lesson.title)) : null,
     );
     if (quick && info.ok) return flash(info, String(info.answer), info.meaning ?? null, body, done, item);
     feedbackShell({ ...info, typed: info.given !== undefined }, body, done, item);

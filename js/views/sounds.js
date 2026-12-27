@@ -7,7 +7,7 @@ import { SOUNDS, LANG, COURSE } from '../content.js';
 import { getState, save, settings } from '../store.js';
 import { speak, canSpeak, targetVoices, canListen, stopSpeaking } from '../speech.js';
 import { setKeyHandler } from '../router.js';
-import { explainBlocks } from './explain.js';
+import { explainDrill } from './explain.js';
 
 const TRIALS = 12;
 
@@ -115,7 +115,7 @@ function runDrill(root, lesson) {
         verdict.className = `feedback-line ${right ? 'ok' : 'bad'}`;
         // Let the learner hear the contrast between the words of the group.
         compare.append(...options.map((o) => h('button', { class: 'chip-btn', type: 'button', lang: LANG, onclick: () => speak(o.word) }, o.word)));
-        if (!right) cont.before(explainBlocks(COURSE.explainSound?.(lesson, target, options[i].word)) ?? '');
+        if (!right) cont.before(explainDrill(COURSE.explainSound?.(lesson, target, options[i].word), { title: target, next: nextTrial }) ?? '');
         cont.hidden = false;
         setKeyHandler((e) => {
           if (e.key === 'Enter' || e.key === ' ') {

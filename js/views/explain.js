@@ -1,5 +1,5 @@
-// Longer explanations. After an answer they stay closed behind "Explain more"; under a grammar lesson
-// and on a verb's page they are part of the page. A course says what goes in them (data/<id>/explain.js),
+// Longer explanations. After an answer they stay closed behind "Explain more", and open over the exercise,
+// so that it is still there afterwards; under a grammar lesson and on a verb's page they are part of the page. A course says what goes in them (data/<id>/explain.js),
 // as a list of blocks; this file draws the blocks.
 //
 //   { type: 'text', title, text }
@@ -10,7 +10,7 @@
 //   { type: 'options', items: [{ text, note, mark }] }     words or answers side by side
 //   { type: 'html', html }                                 part of a lesson, as it is there
 // Every block may have a title. Texts are strings or { en, pl }, with *French to hear*, _italics_ and <b>bold</b>.
-import { h, speakBtn, wireSayables } from '../ui.js';
+import { h, speakBtn, wireSayables, readOver } from '../ui.js';
 import { t, tr } from '../i18n.js';
 import { COURSE, LANG, LESSONS, findSet } from '../content.js';
 import { compare } from '../explain.js';
@@ -130,37 +130,40 @@ function answerContent(item, info) {
   };
 }
 
-/** "Explain more" as a band of its own, or null. */
-export function explainMore(item, info, label = t('e.more')) {
-  const content = answerContent(item, info);
-  return content && more(label, content);
-}
-
-/**
- * "Explain more" after a mistake: the button goes into the bar that is always on screen, and what
- * it opens takes its place above. { button, slot }, or null.
- */
-export function explainMistake(item, info) {
-  const content = answerContent(item, info);
-  if (!content) return null;
-  const slot = h('div', { class: 'explain-slot', tabindex: '-1', hidden: true });
-  const button = h(
+/** A button that opens an explanation over the exercise. In the bar at the bottom, or a band of its own. */
+const opener = (title, content, next) =>
+  h(
     'button',
-    {
-      class: 'btn explain-btn',
-      type: 'button',
-      onclick: () => {
-        slot.append(content());
-        slot.hidden = false;
-        button.remove();
-        slot.focus({ preventScroll: true });
-        toTop(slot);
-      },
-    },
+    { class: 'explain-btn', type: 'button', onclick: () => readOver([title ? h('h2', { lang: LANG }, title) : null, content()], { next }) },
     h('span', {}, t('e.more')),
   );
-  return { button, slot };
+
+/** "Explain more" after an answer, or null. next: goes on to the next exercise, when nothing is left to do here. */
+export function explainMore(item, info, { next = null } = {}) {
+  const content = answerContent(item, info);
+  return content && opener(info.answer ?? item.fr, content, next);
 }
 
-/** "Explain more" about anything else: a number, a sound, a line of a story. */
+/** The same in a drill, about a number or a sound; null when there is nothing to explain. */
+export const explainDrill = (blocks, { title, next }) => (blocks?.length ? opener(title, () => explanation(blocks), next) : null);
+
+/** A link to a grammar lesson that opens over the exercise, instead of leaving it. */
+export const lessonLink = (lesson, label, { cls = '', back } = {}) =>
+  h(
+    'button',
+    {
+      class: `lesson-link ${cls}`,
+      type: 'button',
+      onclick: () => {
+        const body = h('article', { class: 'lesson-body', html: lesson.body });
+        wireSayables(body);
+        const blocks = lessonBlocks(lesson);
+        const title = tr(lesson.title).replace(/(^|\s)-(?=\p{L})/gu, '$1-\u2060'); // "-ar" stays in one piece
+        readOver([h('h2', {}, lesson.emoji, ' ', title), body, blocks.length ? explanation(blocks) : null], { back });
+      },
+    },
+    label,
+  );
+
+/** The same as a part of the page: below a lesson in the session, and a question about a text. */
 export const explainBlocks = (blocks, label = t('e.more')) => (blocks?.length ? more(label, () => explanation(blocks)) : null);

@@ -1,5 +1,5 @@
 // Tiny DOM toolkit and shared UI pieces.
-import { speak, canListen, listen } from './speech.js';
+import { speak, stopSpeaking, canListen, listen } from './speech.js';
 import { settings } from './store.js';
 import { t } from './i18n.js';
 import { genderOf, LANG, COURSE } from './content.js';
@@ -96,6 +96,65 @@ export function confirmDialog(message, { ok, danger = false }) {
     document.body.append(dialog);
     dialog.showModal();
   });
+}
+
+/** Something is open on top of the screen: what is underneath has to wait. */
+export const isCovered = () => document.querySelector('dialog[open]') !== null;
+
+/**
+ * Something to read over an exercise. It covers the screen while the exercise waits underneath exactly as
+ * it was left; the bar at the bottom, the phone's own Back and Escape all lead back to it.
+ * next: () => … also offers to go straight on from here.
+ */
+export function readOver(content, { back = t('e.back'), next = null } = {}) {
+  let open = true;
+  const shut = () => {
+    if (!open) return false;
+    open = false;
+    window.removeEventListener('popstate', shut);
+    window.removeEventListener('hashchange', shut);
+    stopSpeaking();
+    dialog.close?.(); // also returns the focus to the button that opened it
+    dialog.remove();
+    return true;
+  };
+  // Closed here, not with Back: take the step added below out of the history again.
+  const leave = () => shut() && history.state?.over && history.back();
+  const body = h('div', { class: 'over-body', tabindex: '-1', autofocus: true }, content);
+  const dialog = h(
+    'dialog',
+    { class: 'over', 'aria-label': t('e.more') },
+    body,
+    h(
+      'div',
+      { class: 'action-bar' },
+      h('button', { class: `btn ${next ? '' : 'primary big'} over-back`, type: 'button', onclick: leave }, back),
+      next
+        ? h('button', {
+            class: 'btn primary main',
+            type: 'button',
+            onclick: () => {
+              leave();
+              next();
+            },
+          }, t('s.continue'))
+        : null,
+    ),
+  );
+  dialog.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    leave();
+  });
+  dialog.addEventListener('close', leave); // closed by the browser itself
+  stopSpeaking();
+  document.body.append(dialog);
+  // A step of its own in the history, at the same address: Back closes this instead of ending the exercise.
+  history.pushState({ over: true }, '');
+  window.addEventListener('popstate', shut);
+  window.addEventListener('hashchange', shut);
+  if (dialog.showModal) dialog.showModal();
+  else dialog.setAttribute('open', ''); // older browsers: the stylesheet covers the screen
+  body.focus({ preventScroll: true });
 }
 
 /** 🔊 button that speaks French text. */

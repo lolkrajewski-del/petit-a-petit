@@ -13,6 +13,7 @@ export function navigate(hash) {
 
 document.addEventListener('keydown', (e) => {
   if (!keyHandler || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (document.querySelector('dialog[open]')) return; // the keys belong to what is on top
   const tag = document.activeElement?.tagName;
   const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
   if (typing && e.key !== 'Enter') return;

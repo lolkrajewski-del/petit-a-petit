@@ -9,7 +9,7 @@ import { getState, save, settings } from '../store.js';
 import { speak, stopSpeaking } from '../speech.js';
 import { setKeyHandler } from '../router.js';
 import { noVoiceWarning } from './sounds.js';
-import { explainBlocks } from './explain.js';
+import { explainDrill } from './explain.js';
 
 const ROUNDS = 10;
 
@@ -87,7 +87,7 @@ export function renderNumberDrill(root, { level }) {
         setTimeout(() => fb.isConnected && nextRound(), 1300);
         return;
       }
-      cont.before(explainBlocks(COURSE.explainNumber?.(q, { ok: right, chosen })) ?? '');
+      cont.before(explainDrill(COURSE.explainNumber?.(q, { ok: right, chosen }), { title: q.show, next: nextRound }) ?? '');
       cont.hidden = false;
       setTimeout(() => setKeyHandler((e) => e.key === 'Enter' && nextRound()), 50);
     }

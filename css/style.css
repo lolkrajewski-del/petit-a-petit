@@ -553,9 +553,6 @@ small {
 .tag.g-n {
   color: var(--neut-t);
 }
-.tag.link {
-  text-decoration: underline;
-}
 .status-known,
 .status-mastered,
 .check {
@@ -1771,23 +1768,90 @@ select optgroup {
   content: '–';
 }
 .explain,
-.explain-slot,
+.explain-btn,
 .view > .sheet,
 .view > div > .sheet {
   align-self: stretch;
   margin-inline: var(--bleed);
 }
-.explain-slot {
-  margin-bottom: -12px; /* down to the bar */
+/* Clear of the bar with the staircase */
+.session .explain {
+  scroll-margin-top: calc(66px + env(safe-area-inset-top));
+}
+.explain-btn {
+  width: calc(100% - 2 * var(--bleed)); /* a button, unlike a block, doesn't stretch by itself */
+  min-height: 56px;
+  border: 0;
+}
+.lesson-link {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  white-space: normal;
+  cursor: pointer;
+}
+/* Something to read over the exercise, which stays as it is underneath */
+.over {
+  --side: max(var(--gut), calc((100vw - 760px) / 2));
+  --bleed: calc(-1 * var(--side));
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.over[open] {
+  display: flex;
+  animation: rise 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.over::backdrop {
+  background: none;
+}
+.over-body {
+  flex: 1;
+  min-height: 0;
+  padding: calc(24px + env(safe-area-inset-top)) var(--side) 30px;
+  container-type: inline-size;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   outline: none;
 }
-/* Clear of the bar with the staircase */
-.session :is(.explain, .explain-slot),
-.session-header ~ .explain {
-  scroll-margin-top: calc(66px + env(safe-area-inset-top));
+.over-body > h2 {
+  margin: 0;
+  font-size: 2.3rem;
+}
+.over-body > .sheet {
+  margin-inline: var(--bleed);
+}
+.over .action-bar {
+  flex: none;
+  margin: 0;
+}
+.over-back {
+  flex: 1 1 auto;
+}
+:root:has(.over[open]) {
+  overflow: hidden;
 }
 .action-bar .explain-btn {
   flex: 1 0 100%;
+  width: auto;
+  margin: 0;
   min-height: 56px;
   padding: 10px var(--side);
   background: var(--pop);

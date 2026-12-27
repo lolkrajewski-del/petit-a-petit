@@ -11,6 +11,7 @@ import { createTest, nextUnit, answer, estimate, isDone, pickQuestion, applyPlac
 import { LEVEL_INFO } from '../levels.js';
 import { levelBadge } from './levels.js';
 import { setKeyHandler, navigate } from '../router.js';
+import { lessonLink } from './explain.js';
 
 export function renderPlacement(root) {
   clear(root);
@@ -294,5 +295,5 @@ function missedRow(item) {
   if (item.kind === 'vocab') return h('div', { class: 'plc-miss' }, speakBtn(item.fr), h('b', { lang: LANG }, item.fr), h('span', {}, meaning(item)));
   const text = item.exType === 'mc' ? (item.q.includes('___') ? item.q.replace('___', item.answer) : `${item.q} → ${item.answer}`) : item.fr.replace(/[{}]/g, '');
   const lesson = LESSONS.find((l) => l.id === item.lesson);
-  return h('div', { class: 'plc-miss' }, speakBtn(text.replace(/\(.*?\)/g, '')), h('b', { lang: LANG }, text), h('a', { href: `#/grammar/${lesson.id}` }, `${tr(lesson.title)}`));
+  return h('div', { class: 'plc-miss' }, speakBtn(text.replace(/\(.*?\)/g, '')), h('b', { lang: LANG }, text), lessonLink(lesson, tr(lesson.title), { back: t('c.back') }));
 }
