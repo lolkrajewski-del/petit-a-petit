@@ -190,13 +190,17 @@ export function wordMatch(expected, transcripts) {
   return best;
 }
 
-/** Loose match used for speech recognition (ignores accents, articles, punctuation). */
+/**
+ * Loose match used for speech recognition (ignores accents, articles, punctuation). The answer may
+ * come inside a longer sentence, but only as whole words: "sì" isn't heard in "musica".
+ */
 export function speechMatches(transcripts, expectedDisplay) {
+  const spaced = (s) => ` ${s.replace(/'/g, ' ')} `;
   const accepted = expandAnswers(expectedDisplay).map((a) => stripAccents(stripArticle(a)));
   for (const t of transcripts) {
     const n = stripAccents(stripArticle(normalize(t)));
     for (const a of accepted) {
-      if (n === a || n.includes(a) || levenshtein(n, a) <= typoBudget(a.length)) return true;
+      if (n === a || spaced(n).includes(spaced(a)) || levenshtein(n, a) <= typoBudget(a.length)) return true;
     }
   }
   return false;

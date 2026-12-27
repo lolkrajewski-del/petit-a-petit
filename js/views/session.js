@@ -6,7 +6,7 @@
 import { h, clear, shuffle, sample, toast, speakBtn, frWord, genderTag, meaning, meaningEl, meaningParts, exampleTranslation, bigSentence, multipleChoice, typedAnswer, sayIt, progressBar, wireSayables, revealTop, fit, isCovered } from '../ui.js';
 import { icon } from '../icons.js';
 import { t, tr, PRAISE } from '../i18n.js';
-import { speak, canSpeak, targetVoices, stopSpeaking, canListen, listen } from '../speech.js';
+import { speak, canSpeak, targetVoices, stopSpeaking, canListen, listen, stopListening } from '../speech.js';
 import { VOCAB, LESSONS, getItem, isNoun, genderOf, LANG, COURSE, lessonExerciseIds, findSet, STORIES } from '../content.js';
 import { dueCards, upcomingNew, newQuotaLeft, grade, getCard, markKnown, lessonForSession, suggestedStory } from '../srs.js';
 import { checkAnswer, verdictRating, normalize, speechMatches, wordMatch } from '../check.js';
@@ -88,6 +88,7 @@ export function renderSession(root, params = {}) {
 
   function next() {
     stopSpeaking();
+    stopListening();
     updateProgress();
     const entry = queue.shift();
     if (!entry) return finish();
@@ -105,6 +106,7 @@ export function renderSession(root, params = {}) {
 
   function finish() {
     stopSpeaking();
+    stopListening();
     setKeyHandler(null);
     if (lessonRun) {
       // The lesson counts as done once every exercise has been practised at least once.
@@ -157,7 +159,7 @@ export function renderSession(root, params = {}) {
         ),
         trickyWords(missedIds),
         storyLink(),
-        h('div', { class: 'stack' }, h('a', { class: 'btn primary block', href: '#/' }, t('s.backHome')), h('a', { class: 'btn block', href: '#/session/5' }, t('s.more'))),
+        h('div', { class: 'stack' }, h('a', { class: 'btn primary block', href: '#/' }, t('s.backHome')), h('button', { class: 'btn block', type: 'button', onclick: () => navigate('#/session/5') }, t('s.more'))),
       ),
     );
   }
@@ -550,11 +552,14 @@ export function renderSession(root, params = {}) {
       out.className = 'say-result center';
       out.textContent = t('fb.listening');
       let heard = null;
+      let blocked = false;
       try {
         // Recognisers write numbers as digits ("2 caffè"): spell them out before comparing.
         heard = (await listen()).map((x) => (COURSE.numberWords ? x.replace(/\d+/g, (n) => COURSE.numberWords(Number(n))) : x));
-      } catch {
-        micOff = true; // blocked or unsupported (e.g. in some installed apps): don't offer it again
+      } catch (e) {
+        // Blocked or unsupported (e.g. in some installed apps): don't offer it again. Anything else may pass.
+        blocked = ['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.message);
+        if (blocked) micOff = true;
       }
       if (over || !stage.isConnected || !mic.isConnected) return;
       mic.disabled = false;
@@ -572,6 +577,7 @@ export function renderSession(root, params = {}) {
         return;
       }
       out.textContent = `${t('fb.micError')} ${t('s.sayAnyway')}`;
+      if (!blocked) return;
       mic.remove();
       micLabel.remove();
       reveal.classList.add('primary', 'big');
@@ -579,6 +585,7 @@ export function renderSession(root, params = {}) {
     function showAnswer() {
       if (over) return;
       over = true;
+      stopListening();
       say(answer);
       mic?.remove();
       micLabel?.remove();
@@ -690,6 +697,7 @@ export function renderSession(root, params = {}) {
     setKeyHandler(null);
 
     function matchDone() {
+      if (!grid.isConnected) return; // left in the meantime
       const ms = Math.round((Date.now() - started) / items.length);
       const again = items.filter((i) => missed.has(i.id));
       let gone = false;
@@ -699,7 +707,7 @@ export function renderSession(root, params = {}) {
         items.forEach((i) => record(i, missed.has(i.id) ? 1 : 3, ms));
         next();
       };
-      if (quick && !again.length) return stage.isConnected && go();
+      if (quick && !again.length) return go();
       const panel = h(
         'div',
         { class: `feedback ${again.length ? 'almost' : 'ok'}` },

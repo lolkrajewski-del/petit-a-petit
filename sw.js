@@ -112,7 +112,9 @@ self.addEventListener('fetch', (event) => {
       // Not cached (the install missed it, or it isn't in CORE): fetch it and keep it.
       // 'no-cache' because the HTTP cache could still hold the previous version's file.
       const res = await fetch(req.mode === 'navigate' ? req.url : req, { cache: 'no-cache' });
-      if (res.ok) event.waitUntil(cache.put(req.mode === 'navigate' ? './' : req, res.clone()));
+      // The app's page is kept without its ?course=…; any other file opened in a tab, as itself.
+      const page = new URL(req.url).pathname === new URL('./', location).pathname;
+      if (res.ok) event.waitUntil(cache.put(page ? './' : req.url, res.clone()));
       return res;
     }),
   );

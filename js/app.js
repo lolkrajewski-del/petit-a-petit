@@ -1,12 +1,12 @@
 // App shell: hash router, bottom navigation, theme, offline support.
-import { settings } from './store.js';
+import { settings, flush, syncFrom } from './store.js';
 import { COURSES, chosenCourseId, activateCourse, switchCourse } from './course.js';
 import { t, lang } from './i18n.js';
 import { COURSE } from './content.js';
 import { h, clear, toast } from './ui.js';
 import { icon } from './icons.js';
 import { setKeyHandler } from './router.js';
-import { stopSpeaking } from './speech.js';
+import { stopSpeaking, stopListening } from './speech.js';
 import { applyTheme, tintBrowser } from './theme.js';
 import { renderHome } from './views/home.js';
 import { renderSession } from './views/session.js';
@@ -95,6 +95,7 @@ function placeFor(path, focus) {
 
 function route() {
   stopSpeaking();
+  stopListening();
   setKeyHandler(null);
   const path = decodeURIComponent(location.hash.replace(/^#/, '')) || '/';
   const match = ROUTES.map(([re, render, tab, focus]) => ({ m: path.match(re), render, tab, focus })).find((x) => x.m);
@@ -151,6 +152,14 @@ async function start() {
   document.documentElement.lang = lang();
   applyTheme();
   window.addEventListener('hashchange', route);
+  // The same course open in two windows (the installed app and a browser tab): keep them in step.
+  let behind = false; // the screen shows figures from before that
+  window.addEventListener('storage', (e) => (behind = syncFrom(e.key) || behind));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !behind) return;
+    behind = false;
+    if (NAV.some(([, href]) => href === `#${current.path}`)) route(); // not a text or a drill: that would start over
+  });
   window.addEventListener('app:relabel', () => drawNav('settings'));
   window.addEventListener('app:novoice', () => toast(`🔇 ${t('snd.noVoice')}`, 9000));
   route();
@@ -160,6 +169,10 @@ const started = start().catch((e) => {
   console.error(e);
   main.textContent = `Error: ${e.message}`;
 });
+
+// The last answer may still be waiting to be written when the app is closed, reloaded or swiped away.
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && flush());
 
 // Ask the browser not to evict our data (helps on Safari / iOS).
 navigator.storage?.persist?.().catch(() => {});

@@ -87,6 +87,9 @@ export function renderLessonPractice(root, { id }) {
     backHref: `#/grammar/${id}`,
     onComplete: (stats) => {
       const st = getState();
+      // Left halfway: done only if the rest was practised before, and a full run's score stays.
+      const all = ids.every((x) => stats.seen.has(x));
+      if (!all && (st.lessons[id]?.done || !ids.every((x) => st.cards[x]))) return;
       st.lessons[id] = { done: true, at: Date.now(), score: stats.answered ? stats.correct / stats.answered : 0 };
       save(true);
     },

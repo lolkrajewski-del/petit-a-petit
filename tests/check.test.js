@@ -64,6 +64,9 @@ test('speech matching is forgiving about articles and accents', () => {
   assert.ok(speechMatches(['La città'], 'la città'));
   assert.ok(speechMatches(['citta'], 'la città'));
   assert.ok(!speechMatches(['il gatto'], 'la città'));
+  assert.ok(speechMatches(['vado in città'], 'la città'));
+  assert.ok(speechMatches(["bevo l'acqua"], "l'acqua"));
+  assert.ok(!speechMatches(['la musica'], 'sì')); // only whole words count
 });
 
 test('Greek: articles, gender, final sigma and answers typed in Latin letters', async () => {

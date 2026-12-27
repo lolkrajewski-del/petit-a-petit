@@ -75,6 +75,7 @@ export function renderStory(root, { id }) {
  */
 export function storyReader(story, { onFinish }) {
   let playing = false;
+  let run = 0; // which call of playFrom is reading: an earlier one stops when another begins
   let showAll = false;
   const popover = h('div', { class: 'popover', hidden: true, role: 'dialog' });
   const rows = []; // one per sentence: { el, text, show(on) }
@@ -167,15 +168,17 @@ export function storyReader(story, { onFinish }) {
 
   async function playFrom(start, single = false) {
     stopSpeaking();
+    const me = ++run;
     playing = true;
     playBtn.textContent = `⏹ ${t('r.stop')}`;
-    for (let i = start; i < rows.length && playing && text.isConnected; i++) {
+    for (let i = start; i < rows.length && playing && me === run && text.isConnected; i++) {
       rows.forEach((r, j) => r.el.classList.toggle('active', j === i));
       rows[i].el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       await speak(rows[i].text);
       if (single) break;
       await new Promise((r) => setTimeout(r, story.verse ? 150 : 350));
     }
+    if (me !== run) return;
     rows.forEach((r) => r.el.classList.remove('active'));
     playing = false;
     playBtn.textContent = t('r.playAll');
