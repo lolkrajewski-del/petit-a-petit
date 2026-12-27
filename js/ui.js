@@ -378,8 +378,13 @@ export function sayIt(expected) {
   return h('div', { class: 'say-it', role: 'status' }, btn, out);
 }
 
-/** Make every <b class="say"> inside an element tappable to hear it. */
+/** Text from the lessons: every <b class="say"> can be tapped to hear it, and a wide table scrolls by itself, not with the page. */
 export function wireSayables(root) {
+  root.querySelectorAll('table').forEach((table) => {
+    const box = h('div', { class: 'table-scroll' });
+    table.replaceWith(box);
+    box.append(table);
+  });
   root.querySelectorAll('.say').forEach((el) => {
     el.setAttribute('role', 'button');
     el.setAttribute('tabindex', '0');

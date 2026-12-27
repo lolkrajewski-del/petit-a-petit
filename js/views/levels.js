@@ -9,6 +9,9 @@ export function levelBadge(id, cls = '') {
   return h('span', { class: `level-badge ${cls}`, 'aria-hidden': 'true' }, id);
 }
 
+/** The level's name, with a note (reached, you are here) after it, or under it where the line is too short. */
+const levelName = (level, note) => h('span', { class: 'level-name' }, h('b', {}, tr(level.info.name)), note);
+
 /** Home screen: the course's levels as a staircase of giant letters, each filled as far as the learner has come. */
 export function levelSummary(status) {
   const { current, finished } = status;
@@ -59,7 +62,7 @@ export function levelList(status) {
         h(
           'div',
           { class: 'grow' },
-          h('div', { class: 'row gap-s wrap' }, h('b', { class: 'grow' }, tr(l.info.name)), state, h('small', { class: 'muted' }, pct(l.fraction))),
+          h('div', { class: 'row gap' }, levelName(l, state), h('small', { class: 'muted' }, pct(l.fraction))),
           progressBar(l.fraction, 'thin'),
           h('small', { class: 'muted' }, `${t('lvl.words')} ${l.words.done}/${l.words.total} · ${t('lvl.grammar')} ${l.grammar.done}/${l.grammar.total}`),
           isCurrent ? h('div', {}, h('small', { class: 'stat-label' }, t('lvl.canDo')), can) : h('details', {}, h('summary', {}, t('lvl.canDo')), can),
@@ -77,8 +80,7 @@ export function levelHeading(level, status) {
     'div',
     { class: `level-heading ${isCurrent ? 'current' : ''}` },
     levelBadge(level.id, level.reached ? 'done small' : isCurrent ? 'small' : 'small muted'),
-    h('b', { class: 'grow' }, tr(level.info.name)),
-    level.reached ? h('span', { class: 'chip status-known' }, '✓') : isCurrent ? h('span', { class: 'chip here' }, t('lvl.here')) : '',
+    levelName(level, level.reached ? h('span', { class: 'chip status-known' }, '✓') : isCurrent ? h('span', { class: 'chip here' }, t('lvl.here')) : null),
     h('small', { class: 'muted' }, pct(level.fraction)),
   );
 }

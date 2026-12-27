@@ -88,7 +88,7 @@ export function explanation(blocks) {
     { class: 'sheet' },
     blocks.map((b) => {
       const title = b.title ? tr(b.title) : ['text', 'html'].includes(b.type) ? null : t(`e.${b.type}`);
-      return h('section', { class: 'block' }, title ? h('h3', {}, title) : null, DRAW[b.type](b));
+      return h('section', { class: 'passage' }, title ? h('h3', {}, title) : null, DRAW[b.type](b));
     }),
   );
   wireSayables(el);

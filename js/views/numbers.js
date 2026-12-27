@@ -112,7 +112,7 @@ export function renderNumberDrill(root, { level }) {
         h('button', { class: 'listen-btn', type: 'button', 'aria-label': t('s.replay'), onclick: () => play() }, icon('sound')),
         h('button', { class: 'slow-btn', type: 'button', onclick: () => play(true) }, h('span', { 'aria-hidden': 'true' }, '🐢'), t('s.slow')),
       ),
-      quick ? mc.el : h('div', { class: 'row gap' }, input, checkBtn),
+      quick ? mc.el : h('div', { class: 'row gap even' }, input, checkBtn),
       fb,
       cont,
     );

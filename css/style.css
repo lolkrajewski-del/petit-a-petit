@@ -318,6 +318,9 @@ button {
 .row.gap {
   gap: 12px;
 }
+.row.even {
+  align-items: stretch; /* controls side by side are equally tall */
+}
 .gap-s {
   gap: 6px;
 }
@@ -444,6 +447,7 @@ small {
   color: var(--ink);
   font-weight: 700;
   line-height: 1.2;
+  text-align: center;
   text-decoration: none;
 }
 .btn:active,
@@ -685,6 +689,7 @@ small {
 .start svg {
   width: 48px;
   height: 48px;
+  margin-right: -5px; /* the drawing is narrower than its box: its tip ends at the margin */
   transition: transform 0.18s;
 }
 @media (hover: hover) {
@@ -881,8 +886,10 @@ select optgroup {
 }
 .fold > summary > :last-child::after {
   content: '+';
+  min-width: 0.52em; /* + and – take the same room, so what stands before them lines up */
   margin-left: auto;
   font: 900 2.2rem/0.8 var(--display);
+  text-align: right;
 }
 .fold[open] > summary > :last-child::after {
   content: '–';
@@ -906,8 +913,20 @@ select optgroup {
   margin: 26px 0 12px;
 }
 .level-heading b {
-  flex: 1 0 auto;
   font: 900 2.3rem/1 var(--display);
+}
+/* A long name goes over two lines: a line that can't break makes the whole page wider than the phone */
+.level-name {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.level-name b {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 .level-badge {
   flex: none;
@@ -915,6 +934,7 @@ select optgroup {
   color: var(--mark);
 }
 .level-badge.small {
+  min-width: 0.89em; /* A1 to C1 differ a little: the names after them start in one line */
   font-size: 2.3rem;
 }
 .level-badge.muted {
@@ -976,10 +996,15 @@ select optgroup {
 .lesson-body {
   line-height: 1.55;
 }
+/* A table too wide for the phone runs on to the edge of the screen and scrolls there */
+.table-scroll {
+  margin: 16px var(--bleed);
+  padding: 0 var(--side);
+  overflow-x: auto;
+}
 .lesson-body table {
   width: 100%;
   border-collapse: collapse;
-  margin: 16px 0;
 }
 .lesson-body th,
 .lesson-body td {
@@ -991,6 +1016,7 @@ select optgroup {
 .lesson-body th {
   border-bottom: 4px solid var(--ink);
   font: 900 1.3rem/1 var(--display);
+  vertical-align: bottom;
 }
 .lesson-body ul {
   padding-left: 20px;
@@ -1000,16 +1026,13 @@ select optgroup {
   color: var(--mark);
   cursor: pointer;
 }
+/* Inline, after a word joiner: the loudspeaker never goes to the next line without its word */
 .say::after {
-  content: '';
-  display: inline-block;
-  width: 0.85em;
-  height: 0.85em;
-  margin-left: 0.2em;
-  vertical-align: -0.08em;
+  content: '\2060';
+  padding-left: 1.05em;
   background: currentColor;
-  -webkit-mask: var(--sound-icon) center / contain no-repeat;
-  mask: var(--sound-icon) center / contain no-repeat;
+  -webkit-mask: var(--sound-icon) right center / 0.85em 0.85em no-repeat;
+  mask: var(--sound-icon) right center / 0.85em 0.85em no-repeat;
 }
 .callout {
   margin: 18px var(--bleed);
@@ -1028,6 +1051,7 @@ select optgroup {
   bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
   z-index: 2;
   margin: 24px var(--bleed) 0;
+  background: var(--paper); /* nothing shows through between the buttons */
 }
 .sticky-actions .btn {
   min-height: 60px;
@@ -1103,13 +1127,13 @@ select optgroup {
   margin-top: -46px;
 }
 .skills {
+  --poster: calc(50cqw - var(--gut)); /* the room for a title */
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0 var(--bleed) 28px;
 }
 .skill {
   position: relative;
-  container-type: inline-size;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -1125,12 +1149,27 @@ select optgroup {
   transition: transform 0.2s;
 }
 .skill b {
-  font: 900 min(3.1rem, calc(100cqw / (var(--n) * 0.43))) / 0.92 var(--display);
+  font: 900 min(3.1rem, calc(var(--poster) / (var(--n) * 0.43))) / 0.92 var(--display);
   margin: 12px 0 6px;
 }
 .skill small {
   line-height: 1.3;
   font-weight: 600;
+}
+/* Side by side, posters share their lines: titles end on one, and what is under them starts on one */
+@supports (grid-template-rows: subgrid) {
+  .skills {
+    grid-auto-rows: minmax(110px, auto) auto auto;
+  }
+  .skill {
+    display: grid;
+    grid-row: span 3;
+    grid-template: subgrid / minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .skill b {
+    align-self: end;
+  }
 }
 .skill .count {
   position: absolute;
@@ -1643,6 +1682,10 @@ select optgroup {
   gap: 10px;
   font-size: 3rem;
 }
+.headline .icon {
+  align-self: flex-start; /* level with the first line, however many there are */
+  margin-top: 2px;
+}
 .headline .icon svg {
   width: 40px;
   height: 40px;
@@ -1730,6 +1773,12 @@ select optgroup {
 .focus-mode .view > .prompt ~ .options {
   margin-top: 16px;
 }
+/* The drills' way forward, edge to edge like the bands it follows */
+.focus-mode .view > .btn.block {
+  width: calc(100% - 2 * var(--bleed));
+  min-height: 62px;
+  margin: var(--gap) var(--bleed) 0;
+}
 .lesson-break h2 {
   margin: 8px 0;
   font-size: 3.2rem;
@@ -1738,6 +1787,7 @@ select optgroup {
   position: sticky;
   bottom: 0;
   margin: 24px var(--bleed) 0;
+  background: var(--paper);
 }
 
 /* Longer explanations: a band that opens onto a sheet of plain paper, whatever the colour around it */
@@ -1866,16 +1916,16 @@ select optgroup {
 .sheet .explain {
   margin-top: var(--gap);
 }
-.block {
+.passage {
   margin-top: 26px;
 }
-.block:first-child {
+.passage:first-child {
   margin-top: 18px;
 }
-.block h3 {
+.passage h3 {
   margin-bottom: 10px;
 }
-.block p {
+.passage p {
   margin: 4px 0 0;
 }
 .say.quiet {
@@ -2046,6 +2096,7 @@ ol.steps {
 }
 .story-line .sentence {
   margin: 0;
+  padding-top: calc((38px - 1.45em) / 2); /* the first line level with the buttons */
   font-size: 1.32rem;
   line-height: 1.45;
 }
@@ -2116,8 +2167,11 @@ ol.steps {
   background: var(--deep);
   text-decoration: none;
 }
+.work:not(:last-child) {
+  padding-bottom: 42px; /* the next one's steps cut 24px into it */
+}
 .work + .work {
-  margin-top: -12px;
+  margin-top: -24px;
   padding-top: 32px;
   clip-path: polygon(0 24px, 25% 24px, 25% 16px, 50% 16px, 50% 8px, 75% 8px, 75% 0, 100% 0, 100% 100%, 0 100%);
 }
@@ -2197,6 +2251,10 @@ ol.steps {
   margin: 0 0 14px;
   font-size: 3rem;
 }
+/* Listen and Speak reach the margins, like everything above and below them */
+.shadow-card + .row > .big {
+  flex: 1;
+}
 .hit {
   color: var(--ok-t);
 }
@@ -2217,7 +2275,7 @@ ol.steps {
 }
 .hero-figure p b {
   display: block;
-  margin: 10px 0 0 -0.03em;
+  margin: 10px 0 0 -0.02em; /* the figure itself starts at the margin */
   font-size: min(16rem, 62cqw);
   line-height: 0.78;
   letter-spacing: -0.03em;
@@ -2378,9 +2436,6 @@ ol.steps {
 .level-row > .level-badge {
   width: 1.05em;
 }
-.level-row b.grow {
-  flex: 1 0 auto;
-}
 .level-row .grow b {
   font: 900 1.9rem/1 var(--display);
 }
@@ -2459,6 +2514,7 @@ ol.steps {
   font-size: 3.6rem;
 }
 .course-btn .icon {
+  margin-right: -6px; /* as for the arrow on Start */
   font-size: 1.8rem;
 }
 .toggle {
@@ -2496,6 +2552,9 @@ ol.steps {
 }
 .toggle input:checked::after {
   transform: translateX(26px);
+}
+.toggle + .field {
+  margin-top: 15px; /* the switch has 11px of its own below it: 26px, as between fields */
 }
 .toggle-hint {
   margin: 0 0 22px;
@@ -2606,6 +2665,10 @@ output {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+.plc-row small {
+  min-width: 3.2em; /* bars of one length */
+  text-align: right;
 }
 .plc-choose {
   margin: 0;
@@ -2773,10 +2836,13 @@ output {
     grid-template-columns: repeat(4, 1fr);
   }
   .skills {
+    --poster: calc((100cqw + 2 * var(--side)) / 4 - 2 * var(--gut));
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(214px, auto) auto auto;
   }
   /* The second row, where a course has one: two wide posters */
   .skill:is(.extra, .beyond) {
+    --poster: calc((100cqw + 2 * var(--side)) / 2 - 2 * var(--gut));
     grid-column: span 2;
   }
   .skill {

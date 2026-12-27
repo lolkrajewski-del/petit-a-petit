@@ -87,7 +87,7 @@ export function renderShadow(root) {
       ),
       h(
         'div',
-        { class: 'row gap wrap center-row' },
+        { class: 'row gap wrap even center-row' },
         h('button', { class: 'btn big', type: 'button', onclick: () => speak(s.fr) }, t('sh.listen')),
         h('button', { class: 'btn ghost', type: 'button', onclick: () => speak(s.fr, { slow: true }) }, '🐢'),
         settings().speaking ? speakBtn : null,

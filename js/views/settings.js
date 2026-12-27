@@ -151,7 +151,7 @@ export function renderSettings(root) {
       { class: 'card' },
       field(
         t('set.voice'),
-        h('div', { class: 'row gap' }, voiceSelect, h('button', { class: 'btn', type: 'button', onclick: () => speak(COURSE.voiceTest) }, icon('sound'), t('set.test'))),
+        h('div', { class: 'row gap even' }, voiceSelect, h('button', { class: 'btn', type: 'button', onclick: () => speak(COURSE.voiceTest) }, icon('sound'), t('set.test'))),
         voices.length ? h('details', {}, h('summary', {}, t('set.voices', { n: voices.length })), t('set.voiceTip')) : t('snd.noVoice'),
       ),
       field(
