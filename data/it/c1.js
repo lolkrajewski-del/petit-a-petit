@@ -359,25 +359,36 @@ export const LESSONS = [
     after: 'u56',
     title: { pl: 'Passato remoto na dobre', en: 'The passato remoto for good' },
     body: `
-<p>Na poziomie B2 wystarczyło go rozpoznawać. Teraz całość, bo bez niej nie da się czytać powieści.</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> Naucz się jednej formy, „ja”: <b class="say">presi</b>. Z niej masz „on” (<b class="say">prese</b>) i „oni” (<b class="say">presero</b>). „Ty, my, wy” są zawsze regularne.</div>
+<p>Wcześniej wystarczyło rozpoznawać. Teraz całość, bo bez niej trudno czytać powieści.</p>
+<h3>Regularne</h3>
 <table>
 <tr><th></th><th>parlare</th><th>credere</th><th>finire</th></tr>
-<tr><td>io</td><td>parlai</td><td>credetti</td><td>finii</td></tr>
-<tr><td>tu</td><td>parlasti</td><td>credesti</td><td>finisti</td></tr>
-<tr><td>lui, lei</td><td>parlò</td><td>credette</td><td>finì</td></tr>
-<tr><td>noi</td><td>parlammo</td><td>credemmo</td><td>finimmo</td></tr>
-<tr><td>voi</td><td>parlaste</td><td>credeste</td><td>finiste</td></tr>
-<tr><td>loro</td><td>parlarono</td><td>credettero</td><td>finirono</td></tr>
+<tr><td>io</td><td><b class="say quiet">parlai</b></td><td><b class="say quiet">credetti</b></td><td><b class="say quiet">finii</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">parlasti</b></td><td><b class="say quiet">credesti</b></td><td><b class="say quiet">finisti</b></td></tr>
+<tr><td>lui, lei</td><td><b class="say quiet">parlò</b></td><td><b class="say quiet">credette</b></td><td><b class="say quiet">finì</b></td></tr>
+<tr><td>noi</td><td><b class="say quiet">parlammo</b></td><td><b class="say quiet">credemmo</b></td><td><b class="say quiet">finimmo</b></td></tr>
+<tr><td>voi</td><td><b class="say quiet">parlaste</b></td><td><b class="say quiet">credeste</b></td><td><b class="say quiet">finiste</b></td></tr>
+<tr><td>loro</td><td><b class="say quiet">parlarono</b></td><td><b class="say quiet">credettero</b></td><td><b class="say quiet">finirono</b></td></tr>
 </table>
-<h3>Zasada 1–3–3</h3>
-<p>Czasowniki nieregularne psują się tylko w trzech osobach: <b>io, lui/lei, loro</b>. Reszta jest regularna:</p>
+<h3>Nieregularne: zasada 1–3–3</h3>
+<p>Zmieniony początek mają tylko trzy osoby: pierwsza (io) i obie trzecie (lui, loro). Pozostałe biorą początek z bezokolicznika:</p>
+<table>
+<tr><th></th><th>prendere</th><th>scrivere</th><th>venire</th></tr>
+<tr><td><b>io</b></td><td><b class="say quiet">presi</b></td><td><b class="say quiet">scrissi</b></td><td><b class="say quiet">venni</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">prendesti</b></td><td><b class="say quiet">scrivesti</b></td><td><b class="say quiet">venisti</b></td></tr>
+<tr><td><b>lui, lei</b></td><td><b class="say quiet">prese</b></td><td><b class="say quiet">scrisse</b></td><td><b class="say quiet">venne</b></td></tr>
+<tr><td>noi</td><td><b class="say quiet">prendemmo</b></td><td><b class="say quiet">scrivemmo</b></td><td><b class="say quiet">venimmo</b></td></tr>
+<tr><td>voi</td><td><b class="say quiet">prendeste</b></td><td><b class="say quiet">scriveste</b></td><td><b class="say quiet">veniste</b></td></tr>
+<tr><td><b>loro</b></td><td><b class="say quiet">presero</b></td><td><b class="say quiet">scrissero</b></td><td><b class="say quiet">vennero</b></td></tr>
+</table>
+<p>Osobno zapamiętaj <b class="say">essere</b>: <b class="say">fui, fosti, fu, fummo, foste, furono</b>.</p>
 <ul>
-<li>prendere: <b class="say">presi</b>, prendesti, <b class="say">prese</b>, prendemmo, prendeste, <b class="say">presero</b></li>
-<li>scrivere: <b class="say">scrissi</b>, scrivesti, <b class="say">scrisse</b>… <b class="say">scrissero</b></li>
-<li>venire: <b class="say">venni</b>, venisti, <b class="say">venne</b>… <b class="say">vennero</b></li>
+<li><b class="say">Aprii la porta e vidi mia sorella.</b> — <i>Otworzyłam drzwi i zobaczyłam siostrę.</i></li>
+<li><b class="say">I miei nonni vennero da Bari.</b> — <i>Moi dziadkowie przyjechali z Bari.</i></li>
 </ul>
-<p>Osobno zapamiętaj essere: <b class="say">fui, fosti, fu, fummo, foste, furono</b>.</p>
-<div class="callout pl">🇵🇱 W rozmowie na północy Włoch mówi się <b>ho visto</b>, na Sycylii nawet o wczoraj powiedzą <b>vidi</b>. Ty mów <b>ho visto</b>, a czytaj oba.</div>`,
+<div class="callout tip">👂 Podwójne „m” odróżnia przeszłość od teraźniejszości: <b class="say">parliamo</b> (mówimy), ale <b class="say">parlammo</b> (mówiliśmy).</div>
+<div class="callout pl">🇵🇱 W rozmowie na północy Włoch mówi się <b class="say">ho visto</b>, a na Sycylii nawet o wczoraj powiedzą <b class="say">vidi</b>. Ty mów <b class="say">ho visto</b>, a czytaj oba.</div>`,
     exercises: [
       { type: 'mc', q: 'io / prendere', options: ['presi', 'prendei', 'prese'], answer: 'presi' },
       { type: 'mc', q: 'loro / essere', options: ['furono', 'fummo', 'fossero'], answer: 'furono' },
@@ -395,19 +406,24 @@ export const LESSONS = [
     after: 'u57',
     title: { pl: 'Jak gdyby i oby: come se, magari', en: 'As if & if only: come se, magari' },
     body: `
-<p>Po <b>come se</b> (jak gdyby) zawsze stoi congiuntivo imperfetto albo trapassato, nawet gdy mówisz o teraz:</p>
-<ul>
-<li><b class="say">Mi guarda come se fossi pazza.</b> — <i>Patrzy na mnie, jakbym była szalona.</i></li>
-<li><b class="say">Parla come se avesse visto un fantasma.</b> — <i>Mówi, jakby zobaczył ducha.</i></li>
-</ul>
-<h3>Marzenia i żale</h3>
-<ul>
-<li>o teraz: <b class="say">Magari fosse vero!</b> — <i>Oby to była prawda!</i></li>
-<li>o przeszłości: <b class="say">Magari l'avessi saputo!</b> — <i>Gdybym to ja wiedziała!</i></li>
-<li><b class="say">Se solo avessi vent'anni di meno!</b> — <i>Gdybym tylko była o dwadzieścia lat młodsza!</i></li>
-<li><b class="say">Che fosse malato?</b> — <i>Czyżby był chory?</i></li>
-</ul>
-<div class="callout pl">🇵🇱 Polskie <i>jak<b>by</b></i> i <i>gdy<b>by</b></i> mają w sobie „by”. Po włosku całe „by” siedzi w końcówce <b>-ssi, -sse</b>. Nigdy nie wstawiaj tu <s>sarei</s> ani <s>avrei</s>.</div>`,
+<div class="callout tip">📌 <b>Najkrócej:</b> Po <b class="say">come se</b> (jak gdyby), <b class="say">magari</b> (oby) i <b class="say">se solo</b> (gdyby tylko) stoi zawsze <b>-ssi, -sse</b>, bo mówisz o świecie wyobrażonym, nie o prawdziwym.</div>
+<h3>Teraz czy wcześniej?</h3>
+<table>
+<tr><th>jednocześnie: fosse, avesse</th><th>wcześniej: fosse stato, avesse visto</th></tr>
+<tr><td><b class="say">Mi guarda come se fossi pazza.</b><br>Patrzy na mnie, jakbym była szalona.</td><td><b class="say">Parla come se avesse visto un fantasma.</b><br>Mówi, jakby zobaczył ducha.</td></tr>
+<tr><td><b class="say">Magari fosse vero!</b><br>Oby to była prawda!</td><td><b class="say">Magari l’avessi saputo!</b><br>Gdybym to ja wiedziała!</td></tr>
+<tr><td><b class="say">Se solo avessi vent’anni di meno!</b><br>Gdybym tylko była o dwadzieścia lat młodsza!</td><td><b class="say">Se solo ti avessi ascoltata!</b><br>Gdybym tylko cię posłuchała!</td></tr>
+</table>
+<p>Pierwszy czasownik nic tu nie zmienia. Czy powiesz <b class="say">mi guarda</b> (patrzy), czy <b class="say">mi guardava</b> (patrzył), dalej jest <b class="say">come se fossi</b>.</p>
+<div class="callout pl">🇵🇱 Polskie <i>jak<b>by</b></i> i <i>gdy<b>by</b></i> mają „by” w sobie. Po włosku całe „by” siedzi w końcówce <b>-ssi, -sse</b>, więc nie dodawaj go drugi raz: nigdy <s>come se sarebbe</s>.</div>
+<h3>Magari ma trzy życia</h3>
+<table>
+<tr><td>samo, jako odpowiedź</td><td><b class="say">Vai in vacanza? — Magari!</b><br>Jedziesz na wakacje? — Bardzo bym chciała!</td></tr>
+<tr><td>z congiuntivo: oby</td><td><b class="say">Magari potessi venire!</b><br>Obym mogła przyjść!</td></tr>
+<tr><td>w zwykłym zdaniu: może</td><td><b class="say">Magari ci vediamo domani.</b><br>Może zobaczymy się jutro.</td></tr>
+</table>
+<h3>Pytanie z domysłem</h3>
+<p>Samo <b class="say">che</b> + ta forma to „czyżby”: <b class="say">Che fosse malato?</b> — <i>Czyżby był chory?</i></p>`,
     exercises: [
       { type: 'mc', q: 'Spende come se ___ ricco.', options: ['fosse', 'sia', 'sarebbe'], answer: 'fosse' },
       { type: 'mc', q: '„Magari!” jako odpowiedź na „Vai in vacanza?”', options: ['Bardzo bym chciała!', 'Niestety, muszę.', 'Tak, jutro.'], answer: 'Bardzo bym chciała!' },
@@ -425,20 +441,28 @@ export const LESSONS = [
     after: 'u58',
     title: { pl: 'Ktokolwiek, cokolwiek: chiunque, qualunque', en: 'Whoever, whatever: chiunque, qualunque' },
     body: `
-<p>Słowa z „-kolwiek” lubią <b>congiuntivo</b>:</p>
-<ul>
-<li><b class="say">Chiunque telefoni, non ci sono.</b> — <i>Ktokolwiek zadzwoni, nie ma mnie.</i></li>
-<li><b class="say">Qualunque cosa succeda, ti aiuto.</b> — <i>Cokolwiek się stanie, pomogę ci.</i></li>
-<li><b class="say">Ovunque tu vada, scrivimi.</b> — <i>Dokądkolwiek pojedziesz, pisz.</i></li>
-<li><b class="say">Comunque vada, sarà un successo.</b> — <i>Jakkolwiek pójdzie, będzie sukces.</i></li>
-</ul>
-<p>Podobnie spójniki książkowe: <b>sebbene, affinché, purché, qualora</b>, a także <b>prima che</b> i <b>senza che</b>:</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> „-kolwiek” znaczy, że nie wiadomo, kto, co ani gdzie. A tam, gdzie nie ma pewności, włoski daje <b>congiuntivo</b>.</div>
+<table>
+<tr><td><b class="say quiet">chiunque</b></td><td>ktokolwiek</td><td><b class="say">Chiunque telefoni, non ci sono.</b> — <i>Ktokolwiek zadzwoni, nie ma mnie.</i></td></tr>
+<tr><td><b class="say quiet">qualunque cosa</b></td><td>cokolwiek</td><td><b class="say">Qualunque cosa succeda, ti aiuto.</b> — <i>Cokolwiek się stanie, pomogę ci.</i></td></tr>
+<tr><td><b class="say quiet">ovunque</b></td><td>gdziekolwiek, dokądkolwiek</td><td><b class="say">Ovunque tu vada, scrivimi.</b> — <i>Dokądkolwiek pojedziesz, pisz.</i></td></tr>
+<tr><td><b class="say quiet">comunque</b></td><td>jakkolwiek</td><td><b class="say">Comunque vada, sarà un successo.</b> — <i>Jakkolwiek pójdzie, będzie sukces.</i></td></tr>
+</table>
+<p><b class="say">Qualunque</b> potrzebuje przy sobie rzeczownika, zawsze w liczbie pojedynczej: <b class="say">qualunque libro</b> — <i>jakakolwiek książka</i>, <b class="say">a qualunque ora</b> — <i>o każdej porze</i>.</p>
+<h3>Znam go czy dopiero szukam?</h3>
+<p>Ta sama zasada działa przy zwykłym „który”:</p>
+<table>
+<tr><th>istnieje, znam: zwykły tryb</th><th>szukam, nie wiem, czy jest: congiuntivo</th></tr>
+<tr><td><b class="say">Conosco un medico che parla polacco.</b><br>Znam lekarza, który mówi po polsku.</td><td><b class="say">Cerco un medico che parli polacco.</b><br>Szukam lekarza, który mówiłby po polsku.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Polskie „<b>mówiłby</b>” w drugim zdaniu mówi to samo co włoskie congiuntivo: taki lekarz może się znajdzie, a może nie.</div>
+<h3>Eleganckie spójniki</h3>
+<p><b class="say">Sebbene</b> (choć), <b class="say">affinché</b> (żeby), <b class="say">purché</b> (byleby), <b class="say">qualora</b> (gdyby) i <b class="say">senza che</b> (tak że nie) też mają po sobie congiuntivo:</p>
 <ul>
 <li><b class="say">Sebbene sia ricca, risparmia.</b> — <i>Choć jest bogata, oszczędza.</i></li>
 <li><b class="say">È uscito senza che me ne accorgessi.</b> — <i>Wyszedł tak, że nie zauważyłam.</i></li>
 </ul>
-<p>I po szukanym, niepewnym „który”: <b class="say">Cerco qualcuno che sappia cucire.</b> — <i>Szukam kogoś, kto umie szyć.</i></p>
-<div class="callout pl">🇵🇱 <b>Anche se</b> = <i>choć</i> bierze zwykły tryb (<b>anche se è ricca</b>), a <b>sebbene</b> congiuntivo (<b>sebbene sia ricca</b>). Sens ten sam, elegancja inna.</div>`,
+<div class="callout tip">⚠️ <b class="say">Anche se</b> (choć) znaczy to samo co <b class="say">sebbene</b>, ale ma zwykły tryb: <b class="say">anche se è ricca</b>, ale <b class="say">sebbene sia ricca</b>.</div>`,
     exercises: [
       { type: 'mc', q: '___ tu vada, ti troverò.', options: ['Ovunque', 'Qualunque', 'Chiunque'], answer: 'Ovunque' },
       { type: 'mc', q: 'Anche se ___ tardi, resto.', options: ['è', 'sia', 'fosse stato'], answer: 'è' },
@@ -456,20 +480,27 @@ export const LESSONS = [
     after: 'u60',
     title: { pl: 'Podobno: sarebbe, avrebbe, pare che', en: 'Allegedly: the conditional of the press' },
     body: `
-<p>Gazeta nie jest pewna? Używa <b>trybu warunkowego</b>. To nie „by”, tylko „podobno”:</p>
-<ul>
-<li>teraz: <b class="say">L'attore sarebbe malato.</b> — <i>Aktor jest podobno chory.</i></li>
-<li>wcześniej: <b class="say">Il ladro avrebbe agito da solo.</b> — <i>Złodziej miał działać sam.</i></li>
-</ul>
+<div class="callout tip">📌 <b>Najkrócej:</b> W wiadomościach <b class="say">sarebbe</b> i <b class="say">avrebbe</b> znaczą <b>„podobno”</b>. Dziennikarz daje znać: tak mówią, ale ja za to nie ręczę.</div>
+<table>
+<tr><th>potwierdzone</th><th>niepotwierdzone</th></tr>
+<tr><td><b class="say">L’attore è malato.</b><br>Aktor jest chory.</td><td><b class="say">L’attore sarebbe malato.</b><br>Aktor jest podobno chory.</td></tr>
+<tr><td><b class="say">Il ladro ha agito da solo.</b><br>Złodziej działał sam.</td><td><b class="say">Il ladro avrebbe agito da solo.</b><br>Złodziej podobno działał sam.</td></tr>
+</table>
+<p>O czymś, co trwa teraz, wystarcza jedno słowo (<b class="say">sarebbe</b>). O czymś, co już się stało, dochodzi imiesłów (<b class="say">avrebbe agito</b>).</p>
+<div class="callout pl">🇵🇱 Po polsku robi to słówko „podobno” albo „miał”: <i>złodziej <b>miał</b> działać sam</i>. Nie tłumacz tego przez „by”.</div>
+<h3>Trzy znaczenia tej samej formy</h3>
+<table>
+<tr><td>marzenie, grzeczność</td><td><b class="say">Sarebbe bello!</b><br>Byłoby miło!</td></tr>
+<tr><td>podobno</td><td><b class="say">Sarebbe malato.</b><br>Podobno jest chory.</td></tr>
+<tr><td>przyszłość widziana z przeszłości</td><td><b class="say">Ha detto che sarebbe venuto.</b><br>Powiedział, że przyjdzie.</td></tr>
+</table>
+<p>W trzecim przypadku zawsze stoi forma złożona: <b class="say">sarebbe venuto</b>, nie „verrebbe”. Po polsku jest tam zwykły czas przyszły, więc łatwo się pomylić.</p>
 <h3>Inne sposoby na ostrożność</h3>
 <ul>
-<li><b class="say">Pare che si siano lasciati.</b> — <i>Podobno się rozstali.</i> (+ congiuntivo)</li>
-<li><b class="say">A quanto si dice, vende tutto.</b> — <i>Jak mówią, wszystko sprzedaje.</i></li>
-<li><b class="say">Secondo la polizia, il caso sarebbe chiuso.</b> — <i>Zdaniem policji sprawa jest zamknięta.</i></li>
-</ul>
-<h3>Przyszłość widziana z przeszłości</h3>
-<p>„Powiedział, że przyjdzie” to po włosku condizionale <b>passato</b>: <b class="say">Ha detto che sarebbe venuto.</b></p>
-<div class="callout pl">🇵🇱 Polskie <i>„miał ukraść”</i> (podobno ukradł) = <b>avrebbe rubato</b>. Uwaga: <i>„powiedział, że <b>przyjdzie</b>”</i> po polsku ma czas przyszły, po włosku <b>sarebbe venuto</b>.</div>`,
+<li><b class="say">Pare che si siano lasciati.</b> — <i>Podobno się rozstali.</i> (po <b class="say">pare che</b> stoi congiuntivo)</li>
+<li><b class="say">A quanto si dice, vende tutto.</b> — <i>Jak mówią, wszystko sprzedaje.</i> (zwykły tryb)</li>
+<li><b class="say">Secondo la polizia, il caso sarebbe chiuso.</b> — <i>Zdaniem policji sprawa jest zamknięta.</i> (tryb przypuszczający)</li>
+</ul>`,
     exercises: [
       { type: 'mc', q: '„Il ministro si sarebbe dimesso.”', options: ['Minister podobno podał się do dymisji.', 'Minister podałby się do dymisji.', 'Minister poda się do dymisji.'], answer: 'Minister podobno podał się do dymisji.' },
       { type: 'mc', q: 'Ha promesso che ___ presto.', options: ['sarebbe tornato', 'tornerebbe', 'torni'], answer: 'sarebbe tornato' },
@@ -487,18 +518,28 @@ export const LESSONS = [
     after: 'u61',
     title: { pl: 'Il quale, il cui, ciò che', en: 'Elegant relatives: il quale, il cui, ciò che' },
     body: `
-<p>W mowie wystarczą <b>che</b> i <b>cui</b>. W tekście pisanym spotkasz trzy eleganckie formy:</p>
-<h3>il cui, la cui: „którego, której”</h3>
-<p>Rodzajnik zgadza się z rzeczą, nie z właścicielem:</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> W mowie wystarczą <b class="say">che</b> i <b class="say">cui</b>. W tekście pisanym spotkasz trzy eleganckie formy: <b class="say">il cui</b> (którego), <b class="say">il quale</b> (który), <b class="say">ciò che</b> (to, co).</div>
+<h3>Il cui, la cui: „którego, której” = czyj</h3>
+<p>Rodzajnik jest od <b>rzeczy</b>, która do kogoś należy, a nie od właściciela:</p>
+<table>
+<tr><td><b class="say">Una donna il cui figlio vive a Londra.</b><br>Kobieta, której <b>syn</b> mieszka w Londynie.</td><td><b class="say">il figlio</b> → <b class="say">il cui figlio</b></td></tr>
+<tr><td><b class="say">Una città la cui storia mi affascina.</b><br>Miasto, którego <b>historia</b> mnie fascynuje.</td><td><b class="say">la storia</b> → <b class="say">la cui storia</b></td></tr>
+<tr><td><b class="say">Uno scrittore le cui opere amo.</b><br>Pisarz, którego <b>dzieła</b> kocham.</td><td><b class="say">le opere</b> → <b class="say">le cui opere</b></td></tr>
+</table>
+<div class="callout pl">🇵🇱 Po polsku „którego, której” zgadza się z właścicielem (<i>kobieta, <b>której</b> syn</i>). Po włosku <b class="say">cui</b> się nie zmienia, a rodzajnik patrzy w przód, na syna.</div>
+<h3>Il quale, la quale, i quali, le quali</h3>
+<p>Znaczy „który”, ale się odmienia, więc od razu widać, o kogo chodzi:</p>
 <ul>
-<li><b class="say">Una donna il cui figlio vive a Londra.</b> — <i>Kobieta, której syn mieszka w Londynie.</i></li>
-<li><b class="say">Uno scrittore le cui opere amo.</b> — <i>Pisarz, którego dzieła kocham.</i></li>
+<li><b class="say">La sorella di Marco, la quale abita qui…</b> — <i>Siostra Marca, która tu mieszka…</i> (mieszka siostra)</li>
+<li><b class="say">La sorella di Marco, il quale abita qui…</b> — <i>Siostra Marca, który tu mieszka…</i> (mieszka Marco)</li>
 </ul>
-<h3>il quale, la quale, i quali, le quali</h3>
-<p>Odmieniają się, więc wiadomo, o kogo chodzi: <b class="say">La sorella di Marco, la quale abita qui, è medico.</b> Po przyimku łączą się jak rodzajnik: <b>nel quale, della quale, ai quali</b>.</p>
-<h3>ciò che = quello che</h3>
-<p><b class="say">Ciò che conta è la salute.</b> — <i>Liczy się zdrowie.</i> O całym zdaniu: <b class="say">Ha mentito, il che mi dispiace.</b> — <i>Skłamał, co mnie martwi.</i></p>
-<div class="callout pl">🇵🇱 Polskie <i>„co”</i> w <i>„spóźnił się, <b>co</b> mnie zdziwiło”</i> to <b>il che</b> albo <b>cosa che</b>, nigdy samo „che”.</div>`,
+<p>Po przyimku zastępuje <b class="say">cui</b> i skleja się jak zwykły rodzajnik: <b class="say">nel quale</b> (w którym), <b class="say">della quale</b> (o której), <b class="say">ai quali</b> (którym). Z <b class="say">con</b> i <b class="say">per</b> stoi osobno: <b class="say">gli amici con i quali viaggio</b> — <i>przyjaciele, z którymi podróżuję</i>.</p>
+<h3>Ciò che i il che</h3>
+<ul>
+<li><b class="say">Ciò che conta è la salute.</b> — <i>Liczy się zdrowie.</i> (to samo co <b class="say">quello che</b>)</li>
+<li><b class="say">Ha mentito, il che mi dispiace.</b> — <i>Skłamał, <b>co</b> mnie martwi.</i> (<b class="say">il che</b> odnosi się do całego zdania)</li>
+</ul>
+<div class="callout tip">⚠️ Samo <b class="say">che</b> nie może zastąpić całego zdania. „Spóźnił się, co mnie zdziwiło” to <b class="say">È arrivato tardi, il che mi ha stupita.</b></div>`,
     exercises: [
       { type: 'mc', q: 'Un film ___ finale è triste.', options: ['il cui', 'la cui', 'di cui'], answer: 'il cui' },
       { type: 'mc', q: 'Gli amici con ___ viaggio.', options: ['i quali', 'il quale', 'le quali'], answer: 'i quali' },
@@ -516,26 +557,29 @@ export const LESSONS = [
     after: 'u63',
     title: { pl: 'Krócej i gęściej: finita la cena', en: 'Dense style: finita la cena' },
     body: `
-<p>Włoski pisany lubi skracać całe zdania do jednego słowa.</p>
-<h3>Sam imiesłów</h3>
-<ul>
-<li><b class="say">Finita la cena, siamo usciti.</b> — <i>Po skończonej kolacji wyszliśmy.</i></li>
-<li><b class="say">Arrivata a casa, ho acceso la luce.</b> — <i>Po powrocie do domu zapaliłam światło.</i></li>
-<li><b class="say">Una volta letto il libro, me lo ridai.</b> — <i>Jak przeczytasz książkę, to mi ją oddasz.</i></li>
-</ul>
-<p>Końcówka zgadza się z tym, o czym mowa: finit<b>a</b> la cen<b>a</b>, chius<b>e</b> le port<b>e</b>.</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> Włoski pisany skraca całe zdania do jednego słowa: „kiedy kolacja się skończyła” to po prostu <b class="say">finita la cena</b>.</div>
+<h3>Sam imiesłów zamiast „po tym, jak”</h3>
+<table>
+<tr><td><b class="say">Dopo che la cena era finita…</b></td><td><b class="say">Finita la cena, siamo usciti.</b><br>Po skończonej kolacji wyszliśmy.</td></tr>
+<tr><td><b class="say">Quando sono arrivata a casa…</b></td><td><b class="say">Arrivata a casa, ho acceso la luce.</b><br>Po powrocie do domu zapaliłam światło.</td></tr>
+<tr><td><b class="say">Quando avrai letto il libro…</b></td><td><b class="say">Una volta letto il libro, me lo ridai.</b><br>Jak przeczytasz książkę, to mi ją oddasz.</td></tr>
+</table>
+<p>Końcówka zgadza się z rzeczą (<b class="say">finit<u>a</u> la cen<u>a</u></b>, <b class="say">chius<u>e</u> le port<u>e</u></b>). Gdy mowa o ruchu, zgadza się z osobą: <b class="say">arrivata</b> powie kobieta.</p>
 <h3>Czasownik zamieniony w rzeczownik</h3>
-<ul>
-<li><b class="say">Il mangiare lentamente fa bene.</b> — <i>Powolne jedzenie służy zdrowiu.</i></li>
-<li>arrivare → <b class="say">l'arrivo</b>, partire → <b class="say">la partenza</b>, aprire → <b class="say">l'apertura</b></li>
-<li>crescere → <b class="say">la crescita</b>, scoprire → <b class="say">la scoperta</b></li>
-</ul>
-<h3>Strona bierna z „venire” i „andare”</h3>
-<ul>
-<li><b class="say">Il pane viene fatto ogni notte.</b> — <i>Chleb robi się co noc.</i></li>
-<li><b class="say">Il vino bianco va servito freddo.</b> — <i>Białe wino należy podawać zimne.</i></li>
-</ul>
-<div class="callout pl">🇵🇱 <b>va + imiesłów</b> to nasze <i>„należy, trzeba”</i>: <b>va fatto subito</b> = trzeba to zrobić od razu. Zobaczysz to na etykietach i w przepisach.</div>`,
+<table>
+<tr><td><b class="say">arrivare</b> → <b class="say">l’arrivo</b> — przyjazd</td><td><b class="say">partire</b> → <b class="say">la partenza</b> — wyjazd</td></tr>
+<tr><td><b class="say">aprire</b> → <b class="say">l’apertura</b> — otwarcie</td><td><b class="say">crescere</b> → <b class="say">la crescita</b> — wzrost</td></tr>
+<tr><td><b class="say">scoprire</b> → <b class="say">la scoperta</b> — odkrycie</td><td><b class="say">mangiare</b> → <b class="say">il mangiare</b> — jedzenie</td></tr>
+</table>
+<p>Przed bezokolicznik wystarczy wstawić <b class="say">il</b>: <b class="say">Il mangiare lentamente fa bene.</b> — <i>Powolne jedzenie służy zdrowiu.</i></p>
+<h3>Trzy strony bierne</h3>
+<p>Zmienia się tylko pierwszy czasownik, ale razem z nim sens:</p>
+<table>
+<tr><td><b>è</b> fatto</td><td>stan albo czynność</td><td><b class="say">Il pane è fatto in casa.</b><br>Chleb jest domowej roboty.</td></tr>
+<tr><td><b>viene</b> fatto</td><td>tak się robi</td><td><b class="say">Il pane viene fatto ogni notte.</b><br>Chleb robi się co noc.</td></tr>
+<tr><td><b>va</b> fatto</td><td>tak trzeba</td><td><b class="say">Il vino bianco va servito freddo.</b><br>Białe wino należy podawać zimne.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 <b class="say">Va</b> + imiesłów to nasze <i>„należy, trzeba”</i>: <b class="say">Va fatto subito.</b> — <i>Trzeba to zrobić od razu.</i> Szukaj go na metkach, lekach i w przepisach: <b class="say">Va lavato a mano.</b> — <i>Prać ręcznie.</i></div>`,
     exercises: [
       { type: 'mc', q: '„Va lavato a mano.”', options: ['Trzeba prać ręcznie.', 'Idzie umyć ręce.', 'Zostało wyprane ręcznie.'], answer: 'Trzeba prać ręcznie.' },
       { type: 'mc', q: '___ la porta, si sentì al sicuro.', options: ['Chiusa', 'Chiuso', 'Chiudere'], answer: 'Chiusa' },
@@ -553,22 +597,30 @@ export const LESSONS = [
     after: 'u64',
     title: { pl: 'Trzy style: ulica, codzienność, urząd', en: 'Three registers: street, everyday, office' },
     body: `
-<p>To samo na trzy sposoby. Mów środkową kolumną, rozumiej wszystkie trzy:</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> To samo można powiedzieć na trzy sposoby. Mów tym środkowym, a rozumiej wszystkie trzy.</div>
 <table>
 <tr><th>potocznie</th><th>zwyczajnie</th><th>oficjalnie</th></tr>
-<tr><td><b class="say">Che palle!</b></td><td><b class="say">Che noia!</b></td><td><b class="say">È tedioso.</b></td></tr>
-<tr><td><b class="say">Non ci capisco un tubo.</b></td><td><b class="say">Non capisco niente.</b></td><td><b class="say">Mi risulta poco chiaro.</b></td></tr>
-<tr><td><b class="say">i soldi</b></td><td><b class="say">il denaro</b></td><td><b class="say">l'importo</b></td></tr>
-<tr><td><b class="say">Dammi…</b></td><td><b class="say">Mi dai…?</b></td><td><b class="say">Potrebbe fornirmi…?</b></td></tr>
-<tr><td><b class="say">fare</b></td><td><b class="say">fare</b></td><td><b class="say">effettuare, eseguire</b></td></tr>
+<tr><td><b class="say">Che palle!</b> (dość wulgarne)</td><td><b class="say">Che noia!</b><br>Co za nuda!</td><td><b class="say">È tedioso.</b></td></tr>
+<tr><td><b class="say">Non ci capisco un tubo.</b></td><td><b class="say">Non capisco niente.</b><br>Nic nie rozumiem.</td><td><b class="say">Mi risulta poco chiaro.</b></td></tr>
+<tr><td><b class="say">Dammi…</b></td><td><b class="say">Mi dai…?</b><br>Dasz mi…?</td><td><b class="say">Potrebbe fornirmi…?</b></td></tr>
+<tr><td><b class="say quiet">i soldi</b></td><td><b class="say">il denaro</b><br>pieniądze</td><td><b class="say">l’importo</b> (kwota)</td></tr>
+<tr><td><b class="say quiet">fare</b></td><td><b class="say">fare</b><br>robić</td><td><b class="say">effettuare, eseguire</b></td></tr>
 </table>
-<h3>Co usłyszysz w rozmowie</h3>
+<h3>Jak brzmi styl oficjalny</h3>
+<p>Poznasz go po trzech rzeczach, i tymi samymi trzema rzeczami go zbudujesz:</p>
 <ul>
-<li><b class="say">A me mi piace.</b> — szkoła tego zakazuje, wszyscy tak mówią.</li>
-<li><b class="say">Se lo sapevo, non venivo.</b> — imperfetto zamiast „se l'avessi saputo, non sarei venuta”.</li>
-<li><b class="say">gli</b> zamiast „loro” i nawet „le”: <b class="say">Gli ho detto…</b></li>
+<li><b>Lei</b> wielką literą, także w środku zdania: <b class="say">In attesa di una Sua risposta, La saluto.</b> — <i>Czekając na pani odpowiedź, pozdrawiam.</i></li>
+<li><b>-rei, -rebbe</b> zamiast rozkazu: <b class="say">Potrebbe inviarmi il modulo?</b> — <i>Czy mogłaby mi pani przysłać formularz?</i></li>
+<li><b>dłuższe czasowniki</b> zamiast <b class="say">fare</b>: <b class="say">Vorrei effettuare un bonifico.</b> — <i>Chciałabym zrobić przelew.</i></li>
 </ul>
-<div class="callout pl">🇵🇱 To jak nasze <i>„poszłem”</i> i <i>„wziąść”</i>: usłyszysz często, ale w liście lepiej nie pisz.</div>`,
+<h3>Co usłyszysz w rozmowie, a czego nie napiszesz</h3>
+<table>
+<tr><th>mówi się</th><th>pisze się</th></tr>
+<tr><td><b class="say">A me mi piace.</b></td><td><b class="say">A me piace.</b><br>Mnie się podoba.</td></tr>
+<tr><td><b class="say">Se lo sapevo, non venivo.</b></td><td><b class="say">Se l’avessi saputo, non sarei venuta.</b><br>Gdybym wiedziała, nie przyszłabym.</td></tr>
+<tr><td><b class="say">Gli ho detto…</b> (do niej)</td><td><b class="say">Le ho detto…</b><br>Powiedziałam jej…</td></tr>
+</table>
+<div class="callout pl">🇵🇱 To jak nasze <i>„poszłem”</i> i <i>„wziąść”</i>: usłyszysz często, ale w liście lepiej nie pisz. Różnica jest taka, że <b class="say">Se lo sapevo</b> mówią także ludzie bardzo wykształceni.</div>`,
     exercises: [
       { type: 'mc', q: 'W liście do banku napiszesz…', options: ['Vorrei effettuare un bonifico.', 'Voglio mandare dei soldi.', 'Mandate i soldi, dai!'], answer: 'Vorrei effettuare un bonifico.' },
       { type: 'mc', q: '„Se lo sapevo, non venivo” to starannie…', options: ["Se l'avessi saputo, non sarei venuta.", 'Se lo so, non vengo.', 'Se lo saprò, non verrò.'], answer: "Se l'avessi saputo, non sarei venuta." },
@@ -586,24 +638,31 @@ export const LESSONS = [
     after: 'u67',
     title: { pl: 'Końcówki, które mówią same: -ino, -one, -accio', en: 'Endings that speak: -ino, -one, -accio' },
     body: `
-<p>Włosi, jak Polacy, doklejają uczucia na końcu słowa:</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> Włosi, jak Polacy, doklejają uczucia na końcu słowa: <b class="say">gatto</b> → <b class="say">gattino</b>, kot → kotek. Zdejmij ostatnią samogłoskę i dodaj końcówkę.</div>
 <table>
 <tr><th>końcówka</th><th>odcień</th><th>przykład</th></tr>
-<tr><td>-ino, -ina</td><td>małe, miłe</td><td><b class="say">gattino</b> — kotek</td></tr>
-<tr><td>-etto, -etta</td><td>małe</td><td><b class="say">casetta</b> — domek</td></tr>
-<tr><td>-one, -ona</td><td>duże</td><td><b class="say">librone</b> — księga</td></tr>
-<tr><td>-accio, -accia</td><td>złe, brzydkie</td><td><b class="say">tempaccio</b> — okropna pogoda</td></tr>
-<tr><td>-uccio, -uccia</td><td>czułe albo lichutkie</td><td><b class="say">tesoruccio</b> — skarbeńku</td></tr>
+<tr><td><b>-ino, -ina</b></td><td>małe, miłe</td><td><b class="say">gatto</b> → <b class="say">gattino</b><br>kotek</td></tr>
+<tr><td><b>-etto, -etta</b></td><td>małe</td><td><b class="say">casa</b> → <b class="say">casetta</b><br>domek</td></tr>
+<tr><td><b>-one, -ona</b></td><td>duże</td><td><b class="say">libro</b> → <b class="say">librone</b><br>księga</td></tr>
+<tr><td><b>-accio, -accia</b></td><td>złe, brzydkie</td><td><b class="say">tempo</b> → <b class="say">tempaccio</b><br>okropna pogoda</td></tr>
+<tr><td><b>-uccio, -uccia</b></td><td>czułe albo lichutkie</td><td><b class="say">tesoro</b> → <b class="say">tesoruccio</b><br>skarbeńku</td></tr>
 </table>
-<p>Działa też z innymi słowami: bene → <b class="say">benino</b> (całkiem dobrze), piano → <b class="say">pianino</b>, brutto → <b class="say">bruttino</b>.</p>
-<h3>Uwaga, te znaczą coś innego!</h3>
+<p>Rodzaj zwykle zostaje: <b class="say">la casa</b>, <b class="say">la casetta</b>. Tylko <b>-one</b> często robi ze słowa żeńskiego męskie: <b class="say">la porta</b> (drzwi) → <b class="say">il portone</b> (brama).</p>
+<h3>Nie tylko rzeczowniki</h3>
 <ul>
-<li><b class="say">il mattone</b> to cegła, nie duży poranek.</li>
-<li><b class="say">il tacchino</b> to indyk, nie mały obcas.</li>
-<li><b class="say">il bagnino</b> to ratownik, nie mała łazienka.</li>
-<li><b class="say">la finestra → il finestrino</b>: okno w aucie, w pociągu.</li>
+<li><b class="say">bene</b> → <b class="say">benino</b> — <i>całkiem dobrze</i></li>
+<li><b class="say">piano</b> → <b class="say">pianino</b> — <i>cichutko, powolutku</i></li>
+<li><b class="say">brutto</b> → <b class="say">bruttino</b> — <i>brzydkawy</i></li>
 </ul>
-<div class="callout pl">🇵🇱 Tu masz przewagę nad wszystkimi: <i>kot, kotek, kocur, kocisko</i> to dla Polki codzienność. Baw się końcówkami!</div>`,
+<h3>Uwaga, te znaczą coś innego!</h3>
+<p>Niektóre słowa tylko udają zdrobnienia. Mają własne znaczenie i trzeba je po prostu znać:</p>
+<table>
+<tr><td><b class="say quiet">il mattone</b></td><td>cegła</td><td>a nie duży poranek (<b class="say">il mattino</b>)</td></tr>
+<tr><td><b class="say quiet">il tacchino</b></td><td>indyk</td><td>a nie mały obcas (<b class="say">il tacco</b>)</td></tr>
+<tr><td><b class="say quiet">il bagnino</b></td><td>ratownik</td><td>a nie mała łazienka (<b class="say">il bagno</b>)</td></tr>
+<tr><td><b class="say quiet">il finestrino</b></td><td>okno w aucie, w pociągu</td><td>a nie każde małe okno (<b class="say">la finestra</b>)</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Tu masz przewagę nad wszystkimi: <i>kot, kotek, kocur, kocisko</i> to dla ciebie codzienność. Baw się końcówkami, tylko nowe słowo sprawdź najpierw w słowniku.</div>`,
     exercises: [
       { type: 'mc', q: '„una parolaccia” to…', options: ['brzydkie słowo', 'słówko', 'długie słowo'], answer: 'brzydkie słowo' },
       { type: 'mc', q: '„il bagnino” to…', options: ['ratownik', 'mała łazienka', 'wanna'], answer: 'ratownik' },

@@ -359,17 +359,23 @@ export const LESSONS = [
     after: 'u44',
     title: { pl: 'Będzie z ósma: domysły', en: 'Guessing: saranno le otto' },
     body: `
-<p>Czas przyszły służy Włochom do zgadywania. Zamiast „forse” mówią po prostu:</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> Czas przyszły to po włosku także „pewnie”. Nie wiesz na pewno, tylko zgadujesz: <b class="say">Sarà stanca.</b> — Pewnie jest zmęczona.</div>
+<table>
+<tr><th>wiem</th><th>zgaduję</th></tr>
+<tr><td><b class="say">Sono le otto.</b><br>Jest ósma.</td><td><b class="say">Saranno le otto.</b><br>Będzie z ósma.</td></tr>
+<tr><td><b class="say">È a casa.</b><br>Jest w domu.</td><td><b class="say">Sarà a casa.</b><br>Pewnie jest w domu.</td></tr>
+<tr><td><b class="say">Ha perso il treno.</b><br>Spóźnił się na pociąg.</td><td><b class="say">Avrà perso il treno.</b><br>Pewnie spóźnił się na pociąg.</td></tr>
+<tr><td><b class="say">È uscita.</b><br>Wyszła.</td><td><b class="say">Sarà uscita.</b><br>Pewnie wyszła.</td></tr>
+</table>
+<p>Dwa pierwsze zdania zgadują, co jest <b>teraz</b>, więc wystarcza jedno słowo. Dwa ostatnie zgadują, co się <b>już stało</b>. Wtedy do przyszłego idzie tylko pierwsza część: <b class="say">ha</b> → <b class="say">avrà</b>, <b class="say">è</b> → <b class="say">sarà</b>.</p>
 <ul>
-<li>o tym, co jest teraz: <b class="say">Saranno le otto.</b> — <i>Będzie z ósma.</i></li>
-<li><b class="say">Sarà stanca.</b> — <i>Pewnie jest zmęczona.</i></li>
-<li>o tym, co już się stało: <b class="say">Avrà perso il treno.</b> — <i>Pewnie spóźniła się na pociąg.</i></li>
 <li>w pytaniu: <b class="say">Dove sarà Maria?</b> — <i>Ciekawe, gdzie jest Maria.</i></li>
+<li>gdy jesteś prawie pewna, weź <b class="say">dovere</b>: <b class="say">Dev’essere a casa.</b> — <i>Musi być w domu.</i></li>
 </ul>
-<p>Drugi sposób to <b>dovere</b>: <b class="say">Dev'essere a casa.</b> — <i>Musi być w domu.</i></p>
-<h3>Najpierw jedno, potem drugie</h3>
-<p>Ta sama forma mówi, że coś skończy się <b>przed</b> czymś innym: <b class="say">Quando avrò finito, ti chiamerò.</b> — <i>Kiedy skończę, zadzwonię.</i></p>
-<div class="callout pl">🇵🇱 Polskie <i>„To będzie pewnie listonosz”</i> działa dokładnie tak samo: <b class="say">Sarà il postino.</b></div>`,
+<div class="callout pl">🇵🇱 Znasz to z polskiego: <i>„To <b>będzie</b> pewnie listonosz”</i>. Też czas przyszły, choć listonosz stoi pod drzwiami już teraz: <b class="say">Sarà il postino.</b></div>
+<h3>Ta sama forma w planach: najpierw jedno, potem drugie</h3>
+<p>Gdy obie rzeczy są dopiero przed tobą, ta, która skończy się wcześniej, dostaje <b class="say">avrò</b> albo <b class="say">sarò</b> + imiesłów (<b>futuro anteriore</b>): <b class="say">Quando avrò finito, ti chiamerò.</b> — <i>Kiedy skończę, zadzwonię.</i></p>
+<p>Jak odróżnić plan od domysłu? Plan ma zwykle <b class="say">quando</b> (kiedy) albo <b class="say">appena</b> (jak tylko).</p>`,
     exercises: [
       { type: 'mc', q: '„Sarà stanco” może znaczyć…', options: ['Pewnie jest zmęczony.', 'Był zmęczony.', 'Niech odpocznie.'], answer: 'Pewnie jest zmęczony.' },
       { type: 'mc', q: 'Non risponde. ___ il telefono a casa. (pewnie zostawił)', options: ['Avrà lasciato', 'Lascerà', 'Lasciava'], answer: 'Avrà lasciato' },
@@ -387,20 +393,24 @@ export const LESSONS = [
     after: 'u46',
     title: { pl: 'Myślę, że wyszła: congiuntivo passato', en: 'Past subjunctive: credo che sia uscita' },
     body: `
-<p>Po „credo che, penso che, mi dispiace che” o czymś, co <b>już się stało</b>: <b>abbia</b> albo <b>sia</b> + imiesłów.</p>
-<ul>
-<li><b class="say">Credo che sia uscita.</b> — <i>Myślę, że wyszła.</i></li>
-<li><b class="say">Mi dispiace che tu abbia aspettato.</b> — <i>Przykro mi, że czekałaś.</i></li>
-<li><b class="say">È il film più bello che io abbia visto.</b> — <i>To najpiękniejszy film, jaki widziałam.</i></li>
-</ul>
-<h3>A kiedy myślałam o tym w przeszłości?</h3>
+<div class="callout tip">📌 <b>Najkrócej:</b> Zgadujesz albo oceniasz coś, co <b>już się stało</b>? Weź zwykły czas przeszły i zmień pierwszą część: <b class="say">ha</b> → <b class="say">abbia</b>, <b class="say">è</b> → <b class="say">sia</b>.</div>
 <table>
-<tr><td>teraz → teraz</td><td><b class="say">Credo che sia malata.</b></td></tr>
-<tr><td>teraz → wcześniej</td><td><b class="say">Credo che sia stata malata.</b></td></tr>
-<tr><td>wtedy → wtedy</td><td><b class="say">Credevo che fosse malata.</b></td></tr>
-<tr><td>wtedy → jeszcze wcześniej</td><td><b class="say">Credevo che fosse partita.</b></td></tr>
+<tr><th>fakt</th><th>opinia, uczucie</th></tr>
+<tr><td><b class="say">È uscita.</b><br>Wyszła.</td><td><b class="say">Credo che sia uscita.</b><br>Myślę, że wyszła.</td></tr>
+<tr><td><b class="say">Hai aspettato.</b><br>Czekałaś.</td><td><b class="say">Mi dispiace che tu abbia aspettato.</b><br>Przykro mi, że czekałaś.</td></tr>
+<tr><td><b class="say">Hanno venduto la casa.</b><br>Sprzedali dom.</td><td><b class="say">Penso che abbiano venduto la casa.</b><br>Myślę, że sprzedali dom.</td></tr>
 </table>
-<div class="callout pl">🇵🇱 Po polsku zawsze powiesz <i>„że wyszła”</i>, i teraz, i wtedy. Włoski patrzy na pierwszy czasownik: <b>credo</b> → sia uscita, <b>credevo</b> → fosse uscita.</div>`,
+<p>Ta forma nazywa się <b>congiuntivo passato</b>. Wybór między <b class="say">abbia</b> a <b class="say">sia</b> jest taki sam jak między <b class="say">ho</b> a <b class="say">sono</b>: ruch, zmiana i „się” mają <b class="say">sia</b>.</p>
+<h3>Cztery możliwości</h3>
+<p>Zadaj dwa pytania. Kiedy myślę: <b>teraz</b> czy <b>wtedy</b>? A to, o czym myślę, dzieje się równocześnie czy było wcześniej?</p>
+<table>
+<tr><th></th><th>równocześnie</th><th>wcześniej</th></tr>
+<tr><td><b>teraz</b> myślę</td><td><b class="say">Credo che sia malata.</b><br>Myślę, że jest chora.</td><td><b class="say">Credo che sia stata malata.</b><br>Myślę, że była chora.</td></tr>
+<tr><td><b>wtedy</b> myślałam</td><td><b class="say">Credevo che fosse malata.</b><br>Myślałam, że jest chora.</td><td><b class="say">Credevo che fosse partita.</b><br>Myślałam, że wyjechała.</td></tr>
+</table>
+<p>W dolnym wierszu zamiast <b class="say">abbia, sia</b> stoi <b class="say">avesse, fosse</b>: <b class="say">Non sapevo che avesse tre figli.</b> — <i>Nie wiedziałam, że ma troje dzieci.</i> Formy są te same co po „gdyby”: <b class="say">fossi, fossi, fosse, fossimo, foste, fossero</b>.</p>
+<div class="callout pl">🇵🇱 Po polsku <i>„że jest”</i> i <i>„że wyszła”</i> brzmią tak samo po „myślę” i po „myślałam”. Włoski patrzy na pierwszy czasownik: <b class="say">credo</b> ciągnie za sobą <b class="say">sia</b>, a <b class="say">credevo</b> ciągnie <b class="say">fosse</b>.</div>
+<div class="callout tip">💡 Po „naj-” też stoi congiuntivo: <b class="say">È il film più bello che io abbia visto.</b> — <i>To najpiękniejszy film, jaki widziałam.</i></div>`,
     exercises: [
       { type: 'mc', q: 'Penso che Luca ___ già partito.', options: ['sia', 'abbia', 'è'], answer: 'sia' },
       { type: 'mc', q: 'Mi dispiace che tu ___ dormito male.', options: ['abbia', 'sia', 'hai'], answer: 'abbia' },
@@ -418,22 +428,30 @@ export const LESSONS = [
     after: 'u47',
     title: { pl: 'Chciałam, żebyś przyszła: volevo che venissi', en: 'I wanted you to come: volevo che venissi' },
     body: `
-<p>Życzenie w przeszłości albo grzeczne „chciałabym, żebyś” wymaga <b>congiuntivo imperfetto</b>:</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> Pierwszy czasownik jest w przeszłości (<b class="say">volevo</b>) albo ma w sobie „-bym” (<b class="say">vorrei</b>)? Wtedy drugi dostaje <b>-ssi, -sse</b>: <b class="say">volevo che tu venissi</b>.</div>
+<table>
+<tr><td><b class="say">Voglio che tu venga.</b><br>Chcę, żebyś przyszła.</td><td>teraz → <b class="say">venga</b></td></tr>
+<tr><td><b class="say">Volevo che tu venissi.</b><br>Chciałam, żebyś przyszła.</td><td>przeszłość → <b class="say">venissi</b></td></tr>
+<tr><td><b class="say">Vorrei che tu venissi.</b><br>Chciałabym, żebyś przyszła.</td><td>„-bym” → <b class="say">venissi</b></td></tr>
+</table>
+<h3>Formy: congiuntivo imperfetto</h3>
+<p>Bezokolicznik bez <b>-re</b> + końcówka: <b>veni-</b> → <b class="say">venissi</b>, <b>sape-</b> → <b class="say">sapessi</b>, <b>resta-</b> → <b class="say">restassi</b>.</p>
+<table>
+<tr><th></th><th>venire</th><th>fare</th><th>essere</th></tr>
+<tr><td>io, tu</td><td><b class="say quiet">venissi</b></td><td><b class="say quiet">facessi</b></td><td><b class="say quiet">fossi</b></td></tr>
+<tr><td>lui / lei</td><td><b class="say quiet">venisse</b></td><td><b class="say quiet">facesse</b></td><td><b class="say quiet">fosse</b></td></tr>
+<tr><td>noi</td><td><b class="say quiet">venissimo</b></td><td><b class="say quiet">facessimo</b></td><td><b class="say quiet">fossimo</b></td></tr>
+<tr><td>voi</td><td><b class="say quiet">veniste</b></td><td><b class="say quiet">faceste</b></td><td><b class="say quiet">foste</b></td></tr>
+<tr><td>loro</td><td><b class="say quiet">venissero</b></td><td><b class="say quiet">facessero</b></td><td><b class="say quiet">fossero</b></td></tr>
+</table>
+<p>Własny początek mają: <b class="say">fossi</b> (essere), <b class="say">facessi</b> (fare), <b class="say">dicessi</b> (dire), <b class="say">dessi</b> (dare), <b class="say">stessi</b> (stare).</p>
 <ul>
-<li><b class="say">Volevo che tu venissi.</b> — <i>Chciałam, żebyś przyszła.</i></li>
 <li><b class="say">Vorrei che mi ascoltassi.</b> — <i>Chciałabym, żebyś mnie wysłuchała.</i></li>
 <li><b class="say">Mi piacerebbe che restaste.</b> — <i>Chciałabym, żebyście zostali.</i></li>
+<li><b class="say">Speravo che fosse uno scherzo.</b> — <i>Miałam nadzieję, że to żart.</i></li>
 </ul>
-<table>
-<tr><th></th><th>parlare</th><th>avere</th><th>essere</th></tr>
-<tr><td>io, tu</td><td>parlassi</td><td>avessi</td><td>fossi</td></tr>
-<tr><td>lui, lei</td><td>parlasse</td><td>avesse</td><td>fosse</td></tr>
-<tr><td>noi</td><td>parlassimo</td><td>avessimo</td><td>fossimo</td></tr>
-<tr><td>voi</td><td>parlaste</td><td>aveste</td><td>foste</td></tr>
-<tr><td>loro</td><td>parlassero</td><td>avessero</td><td>fossero</td></tr>
-</table>
-<p>Nieregularne: <b>facessi</b> (fare), <b>dicessi</b> (dire), <b>dessi</b> (dare), <b>stessi</b> (stare).</p>
-<div class="callout pl">🇵🇱 Zwróć uwagę: po polskim <i>„żeby”</i> też stoi forma przeszła: <i>chciałabym, żebyś <b>została</b></i>. To podpowiedź, że po włosku trzeba <b>-ssi, -sse</b>. Po zwykłym „voglio” zostaje czas teraźniejszy: <b class="say">Voglio che tu resti.</b></div>`,
+<div class="callout pl">🇵🇱 Posłuchaj polskiego zdania: <i>chciałabym, żebyś <b>została</b></i>. Po „żeby” też stoi u nas forma przeszła, choć chodzi o przyszłość! Włoskie <b>-ssi</b> robi to samo, ale tylko po <b class="say">volevo</b> i <b class="say">vorrei</b>. Po zwykłym <b class="say">voglio</b> zostaje <b class="say">venga, resti, sia</b>.</div>
+<div class="callout tip">💡 Dotyczy to tylko <b>dwóch osób</b>. Gdy chcesz czegoś dla siebie, wystarczy bezokolicznik: <b class="say">Vorrei restare.</b> — <i>Chciałabym zostać.</i></div>`,
     exercises: [
       { type: 'mc', q: 'Vorrei che tu ___ più tempo.', options: ['avessi', 'abbia', 'avresti'], answer: 'avessi' },
       { type: 'mc', q: 'Voglio che tu ___ felice.', options: ['sia', 'fossi', 'sei'], answer: 'sia' },
@@ -451,16 +469,29 @@ export const LESSONS = [
     after: 'u49',
     title: { pl: 'Zlecać i pozwalać: fare fare, lasciare', en: 'Having things done: fare fare, lasciare' },
     body: `
-<p><b>fare + bezokolicznik</b>: nie robisz tego sama, tylko sprawiasz, że to się dzieje.</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> <b class="say">Fare</b> + bezokolicznik: nie robisz tego sama, tylko <b>sprawiasz</b>, że to się dzieje. <b class="say">Lasciare</b> + bezokolicznik: <b>pozwalasz</b>.</div>
+<table>
+<tr><th>robię sama</th><th>robi to ktoś inny</th></tr>
+<tr><td><b class="say">Riparo la macchina.</b><br>Naprawiam auto.</td><td><b class="say">Faccio riparare la macchina.</b><br>Daję auto do naprawy.</td></tr>
+<tr><td><b class="say">Ho dipinto la cucina.</b><br>Pomalowałam kuchnię.</td><td><b class="say">Ho fatto dipingere la cucina.</b><br>Dałam kuchnię do malowania.</td></tr>
+</table>
+<h3>Jedno „fare”, kilka polskich tłumaczeń</h3>
+<table>
+<tr><td>dać do zrobienia</td><td><b class="say">Ho fatto riparare il telefono.</b> — <i>Oddałam telefon do naprawy.</i></td></tr>
+<tr><td>kazać</td><td><b class="say">Mi ha fatto aspettare.</b> — <i>Kazał mi czekać.</i></td></tr>
+<tr><td>sprawić, że</td><td><b class="say">Questo film mi fa piangere.</b> — <i>Ten film doprowadza mnie do płaczu.</i></td></tr>
+<tr><td>dać komuś</td><td><b class="say">Fammi vedere!</b> — <i>Pokaż mi! (daj mi zobaczyć)</i></td></tr>
+</table>
+<h3>Na sobie: farsi</h3>
+<p>Fryzjer, kosmetyczka, krawcowa robią coś <b>tobie</b>, więc dochodzi <b class="say">mi</b>, a w przeszłości <b class="say">sono</b>: <b class="say">Mi sono fatta tagliare i capelli.</b> — <i>Obcięłam włosy (u fryzjera).</i></p>
+<div class="callout pl">🇵🇱 My mówimy po prostu <i>„obcięłam włosy”</i>, choć zrobiła to fryzjerka. Dla Włocha <b class="say">Ho tagliato i capelli</b> znaczy, że sama wzięłaś nożyczki!</div>
+<h3>Pozwalać: lasciare</h3>
 <ul>
-<li><b class="say">Ho fatto riparare la macchina.</b> — <i>Oddałam auto do naprawy.</i></li>
-<li><b class="say">Questo film mi fa piangere.</b> — <i>Ten film doprowadza mnie do płaczu.</i></li>
-<li><b class="say">Mi sono fatta tagliare i capelli.</b> — <i>Obcięłam włosy (u fryzjera).</i></li>
-<li><b class="say">Fammi vedere!</b> — <i>Pokaż mi! (daj mi zobaczyć)</i></li>
+<li><b class="say">Lasciami dormire!</b> — <i>Daj mi spać!</i></li>
+<li><b class="say">Non lo lascio uscire da solo.</b> — <i>Nie pozwalam mu wychodzić samemu.</i></li>
 </ul>
-<p><b>lasciare + bezokolicznik</b> = pozwalać: <b class="say">Lasciami dormire!</b> — <i>Daj mi spać!</i></p>
-<p>Zaimek stoi przed „fare”: <b class="say">La faccio riparare.</b> — <i>Daję ją do naprawy.</i></p>
-<div class="callout pl">🇵🇱 Po polsku mówimy <i>„obcięłam włosy”</i>, choć zrobiła to fryzjerka. Dla Włocha <b>ho tagliato i capelli</b> znaczy, że sama wzięłaś nożyczki! Dlatego: <b class="say">Mi sono fatta tagliare i capelli.</b></div>`,
+<h3>Szyk</h3>
+<p>Oba czasowniki trzymają się razem, a zaimek stoi przed <b class="say">fare</b>: <b class="say">La macchina? La faccio riparare.</b> — <i>Auto? Daję je do naprawy.</i></p>`,
     exercises: [
       { type: 'mc', q: 'Oddałam telefon do naprawy.', options: ['Ho fatto riparare il telefono.', 'Ho riparato il telefono.', 'Ho lasciato il telefono riparato.'], answer: 'Ho fatto riparare il telefono.' },
       { type: 'mc', q: '„Fammi vedere!”', options: ['Pokaż mi!', 'Zobacz mnie!', 'Rób, co widzisz!'], answer: 'Pokaż mi!' },
@@ -478,23 +509,31 @@ export const LESSONS = [
     after: 'u52',
     title: { pl: 'Farcela, andarsene, cavarsela', en: 'Little words that change the verb: farcela, andarsene' },
     body: `
-<p>Małe „ci, ne, la” zrastają się z czasownikiem i zmieniają jego sens. Odmieniaj je jak całość:</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> Tych czasowników nie tłumacz po kawałku: <b class="say">ce la faccio</b> to po prostu „dam radę”. Odmieniasz czasownik i „się”, a <b class="say">la</b> i <b class="say">ne</b> się nie zmieniają.</div>
 <table>
-<tr><th></th><th>farcela (dać radę)</th><th>andarsene (odejść)</th><th>cavarsela (poradzić sobie)</th></tr>
-<tr><td>io</td><td><b class="say">ce la faccio</b></td><td><b class="say">me ne vado</b></td><td><b class="say">me la cavo</b></td></tr>
-<tr><td>tu</td><td><b class="say">ce la fai</b></td><td><b class="say">te ne vai</b></td><td><b class="say">te la cavi</b></td></tr>
-<tr><td>lui, lei</td><td><b class="say">ce la fa</b></td><td><b class="say">se ne va</b></td><td><b class="say">se la cava</b></td></tr>
-<tr><td>noi</td><td><b class="say">ce la facciamo</b></td><td><b class="say">ce ne andiamo</b></td><td><b class="say">ce la caviamo</b></td></tr>
+<tr><th></th><th>farcela, dać radę</th><th>andarsene, odejść</th><th>cavarsela, poradzić sobie</th></tr>
+<tr><td>io</td><td><b class="say quiet">ce la faccio</b></td><td><b class="say quiet">me ne vado</b></td><td><b class="say quiet">me la cavo</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">ce la fai</b></td><td><b class="say quiet">te ne vai</b></td><td><b class="say quiet">te la cavi</b></td></tr>
+<tr><td>lui / lei</td><td><b class="say quiet">ce la fa</b></td><td><b class="say quiet">se ne va</b></td><td><b class="say quiet">se la cava</b></td></tr>
+<tr><td>noi</td><td><b class="say quiet">ce la facciamo</b></td><td><b class="say quiet">ce ne andiamo</b></td><td><b class="say quiet">ce la caviamo</b></td></tr>
+<tr><td>voi</td><td><b class="say quiet">ce la fate</b></td><td><b class="say quiet">ve ne andate</b></td><td><b class="say quiet">ve la cavate</b></td></tr>
+<tr><td>loro</td><td><b class="say quiet">ce la fanno</b></td><td><b class="say quiet">se ne vanno</b></td><td><b class="say quiet">se la cavano</b></td></tr>
 </table>
-<p>W czasie przeszłym: <b class="say">Ce l'ho fatta!</b> · <b class="say">Se n'è andato.</b> · <b class="say">Me la sono cavata.</b></p>
-<p>Inne, bardzo częste:</p>
+<p>W <b class="say">farcela</b> słówko <b class="say">ce</b> jest zawsze takie samo. W dwóch pozostałych na początku stoi „się”, więc zmienia się z osobą: <b class="say">me, te, se, ce, ve, se</b>.</p>
+<h3>W czasie przeszłym</h3>
 <ul>
-<li><b class="say">Me la prendo.</b> (prendersela) — <i>Biorę to do siebie, obrażam się.</i></li>
-<li><b class="say">Non ce la faccio più.</b> — <i>Już nie mogę.</i></li>
-<li><b class="say">Ci tengo.</b> (tenerci) — <i>Zależy mi na tym.</i></li>
-<li><b class="say">Me ne frego.</b> — <i>Mam to gdzieś.</i> (niegrzeczne!)</li>
+<li><b class="say">Ce l’ho fatta!</b> — <i>Udało mi się!</i> (z <b class="say">ho</b>; końcówka zawsze <b>-a</b>, bo zgadza się z <b class="say">la</b>)</li>
+<li><b class="say">Me la sono cavata.</b> — <i>Poradziłam sobie.</i> (z <b class="say">sono</b>; też zawsze <b>-a</b>)</li>
+<li><b class="say">Se n’è andato.</b> — <i>Poszedł sobie.</i> <b class="say">Me ne sono andata.</b> — <i>Poszłam sobie.</i> (końcówka mówi o osobie)</li>
 </ul>
-<div class="callout pl">🇵🇱 To jak polskie małe „się”: <i>robić</i> i <i>robić się</i> to nie to samo. Nie tłumacz „ce la” osobno, zapamiętaj całe <b>ce la faccio</b>.</div>`,
+<h3>Inne, które usłyszysz co dzień</h3>
+<table>
+<tr><td><b class="say quiet">prendersela</b></td><td>brać do siebie, obrażać się</td><td><b class="say">Non te la prendere!</b> — <i>Nie bierz tego do siebie!</i></td></tr>
+<tr><td><b class="say quiet">tenerci</b></td><td>przywiązywać wagę</td><td><b class="say">Ci tengo molto.</b> — <i>Bardzo mi na tym zależy.</i></td></tr>
+<tr><td><b class="say quiet">non farcela più</b></td><td>mieć dość</td><td><b class="say">Non ce la faccio più!</b> — <i>Już nie mogę!</i></td></tr>
+<tr><td><b class="say quiet">fregarsene</b></td><td>mieć gdzieś (niegrzeczne!)</td><td><b class="say">Me ne frego.</b> — <i>Mam to gdzieś.</i></td></tr>
+</table>
+<div class="callout pl">🇵🇱 To jak nasze małe „się”, które zmienia sens całego słowa: <i>robić</i> i <i>robić się</i>, <i>nosić</i> i <i>nosić się</i>. Ucz się od razu całości, najlepiej w formie „ja”.</div>`,
     exercises: [
       { type: 'mc', q: 'Forza, ___ fai!', options: ['ce la', 'te la', 'ci'], answer: 'ce la' },
       { type: 'mc', q: '— Parli inglese? — ___. (radzę sobie)', options: ['Me la cavo', 'Me ne vado', 'Me la prendo'], answer: 'Me la cavo' },
@@ -512,17 +551,27 @@ export const LESSONS = [
     after: 'u53',
     title: { pl: 'Robiąc, zrobiwszy: gerundio', en: 'Doing, having done: the gerundio' },
     body: `
-<p><b>-ando</b> (-are) albo <b>-endo</b> (-ere, -ire) łączy dwie czynności jednej osoby:</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> <b class="say">Cucinando</b> to po prostu „gotując”: <b>-ando</b> od czasowników na -are, <b>-endo</b> od pozostałych. Warunek jak po polsku: obie rzeczy robi <b>ta sama osoba</b>.</div>
+<h3>Pięć znaczeń jednej formy</h3>
+<table>
+<tr><td>kiedy?</td><td><b class="say">Cucinando, ascolto la radio.</b><br>Gotując, słucham radia.</td></tr>
+<tr><td>w jaki sposób?</td><td><b class="say">Sbagliando s’impara.</b><br>Człowiek uczy się na błędach. (dosłownie: myląc się)</td></tr>
+<tr><td>dlaczego?</td><td><b class="say">Essendo stanca, sono rimasta a casa.</b><br>Będąc zmęczona, zostałam w domu.</td></tr>
+<tr><td>pod jakim warunkiem?</td><td><b class="say">Volendo, possiamo andare a piedi.</b><br>Jeśli chcemy, możemy iść pieszo.</td></tr>
+<tr><td>pomimo czego?</td><td><b class="say">Pur essendo ricco, è infelice.</b><br>Choć jest bogaty, jest nieszczęśliwy. (zawsze z <b class="say">pur</b>)</td></tr>
+</table>
+<p>Formy nie musisz wybierać, bo jest jedna. Znaczenie podpowiada reszta zdania.</p>
+<h3>Sto cucinando a cucinando</h3>
+<p>Ze <b class="say">stare</b> to „właśnie gotuję”: <b class="say">Sto cucinando.</b> Bez <b class="say">stare</b> to „gotując” i musi po nim przyjść druga czynność: <b class="say">Cucinando, canto.</b> — <i>Gotując, śpiewam.</i></p>
+<h3>Coś już skończonego: „-wszy”</h3>
+<p><b class="say">Avendo</b> albo <b class="say">essendo</b> + imiesłów. Wybierasz tak jak między <b class="say">ho</b> a <b class="say">sono</b>:</p>
 <ul>
-<li>jednocześnie: <b class="say">Cucinando, ascolto la radio.</b> — <i>Gotując, słucham radia.</i></li>
-<li>sposób: <b class="say">Sbagliando s'impara.</b> — <i>Człowiek uczy się na błędach.</i></li>
-<li>powód: <b class="say">Essendo stanca, sono rimasta a casa.</b> — <i>Będąc zmęczona, zostałam w domu.</i></li>
-<li>warunek: <b class="say">Volendo, possiamo andare a piedi.</b> — <i>Jeśli chcemy, możemy iść pieszo.</i></li>
-<li>„choć”: <b class="say">Pur essendo ricco, è infelice.</b> — <i>Choć jest bogaty, jest nieszczęśliwy.</i></li>
+<li><b class="say">Avendo finito, sono uscita.</b> — <i>Skończywszy, wyszłam.</i></li>
+<li><b class="say">Essendo arrivata tardi, non ho trovato posto.</b> — <i>Przyszedłszy późno, nie znalazłam miejsca.</i></li>
 </ul>
-<p>Coś zakończonego: <b class="say">Avendo finito, sono uscita.</b> — <i>Skończywszy, wyszłam.</i></p>
-<p>Zaimek przyklejamy na końcu: <b class="say">Vedendola, ho sorriso.</b> — <i>Widząc ją, uśmiechnęłam się.</i></p>
-<div class="callout pl">🇵🇱 To polskie <i>robiąc, będąc, skończywszy</i>, z tą samą zasadą: w obu częściach zdania ta sama osoba. Ale po włosku brzmi to codziennie, a nie książkowo. Używaj śmiało!</div>`,
+<h3>Zaimek</h3>
+<p>Przykleja się na końcu: <b class="say">Vedendola, ho sorriso.</b> — <i>Widząc ją, uśmiechnęłam się.</i></p>
+<div class="callout pl">🇵🇱 Nasze <i>robiąc, będąc, skończywszy</i> brzmi trochę książkowo. Po włosku to codzienna mowa, więc używaj śmiało. A błąd <i>„idąc ulicą, padał deszcz”</i> jest błędem w obu językach.</div>`,
     exercises: [
       { type: 'mc', q: '___ stanca, è andata a letto.', options: ['Essendo', 'Avendo', 'Stando'], answer: 'Essendo' },
       { type: 'mc', q: '„Sbagliando s’impara.”', options: ['Człowiek uczy się na błędach.', 'Nauka to błąd.', 'Nie popełniaj błędów.'], answer: 'Człowiek uczy się na błędach.' },
@@ -540,21 +589,33 @@ export const LESSONS = [
     after: 'u54',
     title: { pl: 'Dawno, dawno temu: passato remoto', en: 'Once upon a time: the passato remoto' },
     body: `
-<p>W bajkach, powieściach i książkach historycznych (a na południu Włoch także w rozmowie) spotkasz <b>passato remoto</b>. Znaczy to samo co passato prossimo. Wystarczy go rozpoznawać.</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> To czas bajek, powieści i książek historycznych. Znaczy to samo co passato prossimo: <b class="say">disse</b> = <b class="say">ha detto</b> = powiedział. Na razie masz go tylko <b>rozpoznawać</b>.</div>
+<h3>Regularne: patrz na koniec</h3>
 <table>
 <tr><th></th><th>-are</th><th>-ere</th><th>-ire</th></tr>
-<tr><td>lui, lei</td><td><b class="say">parlò</b></td><td><b class="say">credette</b></td><td><b class="say">partì</b></td></tr>
-<tr><td>loro</td><td><b class="say">parlarono</b></td><td><b class="say">credettero</b></td><td><b class="say">partirono</b></td></tr>
+<tr><td>lui, lei</td><td><b class="say quiet">parlò</b></td><td><b class="say quiet">credette</b></td><td><b class="say quiet">partì</b></td></tr>
+<tr><td>loro</td><td><b class="say quiet">parlarono</b></td><td><b class="say quiet">credettero</b></td><td><b class="say quiet">partirono</b></td></tr>
 </table>
-<p>Najważniejsze nieregularne:</p>
-<ul>
-<li><b class="say">fu</b> (essere) · <b class="say">ebbe</b> (avere) · <b class="say">fece</b> (fare)</li>
-<li><b class="say">disse</b> (dire) · <b class="say">venne</b> (venire) · <b class="say">vide</b> (vedere)</li>
-<li><b class="say">nacque</b> (nascere) · <b class="say">morì</b> (morire) · <b class="say">visse</b> (vivere)</li>
-<li><b class="say">prese</b> (prendere) · <b class="say">mise</b> (mettere) · <b class="say">scrisse</b> (scrivere)</li>
-</ul>
-<p>Tak kończą się włoskie bajki: <b class="say">E vissero felici e contenti.</b> — <i>I żyli długo i szczęśliwie.</i></p>
-<div class="callout pl">🇵🇱 Tło zostaje w imperfetto, jak zawsze: <b class="say">Dormiva quando entrò il lupo.</b> — <i>Spała (niedokonany), kiedy wszedł (dokonany) wilk.</i></div>`,
+<p>„On, ona” poznasz często po akcencie na końcu, a „oni” po <b>-rono</b> albo <b>-ero</b>.</p>
+<h3>Nieregularne: przetłumacz na czas, który znasz</h3>
+<table>
+<tr><th>w książce</th><th>w rozmowie</th><th>po polsku</th></tr>
+<tr><td><b class="say quiet">fu</b></td><td><b class="say quiet">è stato</b></td><td>był</td></tr>
+<tr><td><b class="say quiet">ebbe</b></td><td><b class="say quiet">ha avuto</b></td><td>miał, dostał</td></tr>
+<tr><td><b class="say quiet">fece</b></td><td><b class="say quiet">ha fatto</b></td><td>zrobił</td></tr>
+<tr><td><b class="say quiet">disse</b></td><td><b class="say quiet">ha detto</b></td><td>powiedział</td></tr>
+<tr><td><b class="say quiet">venne</b></td><td><b class="say quiet">è venuto</b></td><td>przyszedł</td></tr>
+<tr><td><b class="say quiet">vide</b></td><td><b class="say quiet">ha visto</b></td><td>zobaczył</td></tr>
+<tr><td><b class="say quiet">prese</b></td><td><b class="say quiet">ha preso</b></td><td>wziął</td></tr>
+<tr><td><b class="say quiet">mise</b></td><td><b class="say quiet">ha messo</b></td><td>położył</td></tr>
+<tr><td><b class="say quiet">scrisse</b></td><td><b class="say quiet">ha scritto</b></td><td>napisał</td></tr>
+<tr><td><b class="say quiet">nacque</b></td><td><b class="say quiet">è nato</b></td><td>urodził się</td></tr>
+<tr><td><b class="say quiet">visse</b></td><td><b class="say quiet">ha vissuto</b></td><td>żył</td></tr>
+<tr><td><b class="say quiet">morì</b></td><td><b class="say quiet">è morto</b></td><td>umarł</td></tr>
+</table>
+<p>„Oni” to zwykle ta sama forma + <b>-ro</b>: <b class="say">disse</b> → <b class="say">dissero</b>, <b class="say">visse</b> → <b class="say">vissero</b>. Dlatego włoskie bajki kończą się tak: <b class="say">E vissero felici e contenti.</b> — <i>I żyli długo i szczęśliwie.</i></p>
+<div class="callout pl">🇵🇱 Tło zostaje w imperfetto, jak zawsze: <b class="say">Dormiva quando entrò il lupo.</b> — <i>Spała (niedokonany), kiedy wszedł (dokonany) wilk.</i></div>
+<div class="callout tip">💡 Na południu Włoch, na przykład na Sycylii, usłyszysz ten czas także w zwykłej rozmowie.</div>`,
     exercises: [
       { type: 'mc', q: '„fece” pochodzi od…', options: ['fare', 'finire', 'essere'], answer: 'fare' },
       { type: 'mc', q: '„Dante nacque a Firenze.”', options: ['Dante urodził się we Florencji.', 'Dante umarł we Florencji.', 'Dante mieszkał we Florencji.'], answer: 'Dante urodził się we Florencji.' },
@@ -572,17 +633,29 @@ export const LESSONS = [
     after: 'u55',
     title: { pl: 'Chleb kupuję ja: il pane lo compro io', en: 'Word order for emphasis: il pane lo compro io' },
     body: `
-<p>Włosi, tak jak Polacy, lubią zaczynać od tego, o czym mowa. Wtedy trzeba to powtórzyć małym zaimkiem:</p>
+<div class="callout tip">📌 <b>Najkrócej:</b> Zacznij od tego, <b>o czym</b> mówisz, a potem powtórz to małym słówkiem: <b class="say">Il pane lo compro io.</b> — Chleb kupię ja.</div>
+<table>
+<tr><th>zwyczajnie</th><th>z naciskiem na rzecz</th></tr>
+<tr><td><b class="say">Compro il pane.</b><br>Kupuję chleb.</td><td><b class="say">Il pane lo compro io.</b><br>Chleb kupię ja.</td></tr>
+<tr><td><b class="say">Ho preso i fiori al mercato.</b><br>Kupiłam kwiaty na targu.</td><td><b class="say">I fiori li ho presi al mercato.</b><br>Kwiaty kupiłam na targu.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Szyk masz za darmo, bo po polsku robimy to samo. Nowe jest tylko słówko powtórzone po rzeczy. Po polsku „chleb <b>go</b> kupię ja” byłoby błędem, a po włosku bez <b class="say">lo</b> zdanie jest niepełne.</div>
+<h3>Jakie słówko?</h3>
+<table>
+<tr><th>na początku stoi</th><th>słówko</th><th>przykład</th></tr>
+<tr><td>rzecz męska</td><td><b class="say quiet">lo</b></td><td><b class="say">Il vino lo porto io.</b> — <i>Wino przyniosę ja.</i></td></tr>
+<tr><td>rzecz żeńska</td><td><b class="say quiet">la</b></td><td><b class="say">La torta la faccio io.</b> — <i>Ciasto zrobię ja.</i></td></tr>
+<tr><td>kilka rzeczy</td><td><b class="say quiet">li, le</b></td><td><b class="say">Le chiavi le ho qui.</b> — <i>Klucze mam tutaj.</i></td></tr>
+<tr><td>miejsce (<b class="say">a, in</b>)</td><td><b class="say quiet">ci</b></td><td><b class="say">A Roma ci vado domani.</b> — <i>Do Rzymu jadę jutro.</i></td></tr>
+<tr><td>„czegoś” (<b class="say">di</b>)</td><td><b class="say quiet">ne</b></td><td><b class="say">Di soldi non ne ho.</b> — <i>Pieniędzy to ja nie mam.</i></td></tr>
+</table>
+<p>W czasie przeszłym <b class="say">lo</b> i <b class="say">la</b> skracają się do l’, a imiesłów zgadza się z rzeczą: <b class="say">La torta l’ho fatta io.</b> — <i>Ciasto zrobiłam ja.</i></p>
+<p>Rzecz może też stać na końcu: <b class="say">Lo vuoi un caffè?</b> — <i>Chcesz kawę?</i> Brzmi cieplej niż „Vuoi un caffè?”.</p>
+<h3>To ja, a nie kto inny</h3>
 <ul>
-<li><b class="say">Il pane lo compro io.</b> — <i>Chleb kupię ja.</i></li>
-<li><b class="say">I fiori li ho presi al mercato.</b> — <i>Kwiaty kupiłam na targu.</i></li>
-<li><b class="say">A Roma ci vado domani.</b> — <i>Do Rzymu jadę jutro.</i></li>
-<li><b class="say">Di soldi non ne ho.</b> — <i>Pieniędzy to ja nie mam.</i></li>
-</ul>
-<p>Można też na końcu: <b class="say">Lo vuoi un caffè?</b> — <i>Chcesz kawę?</i> Brzmi cieplej niż „Vuoi un caffè?”.</p>
-<h3>To ja…</h3>
-<p>Osoba na końcu dostaje nacisk: <b class="say">Pago io.</b> — <i>Ja płacę.</i> <b class="say">Sono stata io.</b> — <i>To byłam ja.</i> Mocniej: <b class="say">È lui che ha ragione.</b> — <i>To on ma rację.</i></p>
-<div class="callout pl">🇵🇱 Szyk masz za darmo: <i>Chleb kupię ja</i> = <b>Il pane lo compro io</b>. Pamiętaj tylko o małym <b>lo, la, li, le, ci, ne</b>, którego po polsku nie ma.</div>`,
+<li>osoba na końcu dostaje nacisk: <b class="say">Pago io.</b> — <i>Ja płacę.</i> <b class="say">Sono stata io.</b> — <i>To byłam ja.</i></li>
+<li>jeszcze mocniej, z <b class="say">essere… che</b>: <b class="say">È lui che ha ragione.</b> — <i>To on ma rację.</i> <b class="say">Sono io che ho sbagliato.</b> — <i>To ja się pomyliłam.</i></li>
+</ul>`,
     exercises: [
       { type: 'mc', q: 'La torta ___ ho fatta io.', options: ["l'", 'la', 'ne'], answer: "l'" },
       { type: 'mc', q: 'Ja płacę!', options: ['Pago io!', 'Io pago lo!', 'Lo pago mi!'], answer: 'Pago io!' },

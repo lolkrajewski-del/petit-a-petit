@@ -22,7 +22,7 @@ const plain = (s) => String(s).replace(/’/g, "'").trim();
 
 /** Endings (-ato, -isc-) never break after their hyphen at the end of a line: a word joiner holds them. */
 const tied = (x) =>
-  typeof x === 'string' ? x.replace(/(^|[\s„(*])-(?=\p{L})/gu, '$1-\u2060') : Array.isArray(x) ? x.map(tied) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, tied(v)])) : x;
+  typeof x === 'string' ? x.replace(/(^|[\s„(*>])-(?=\p{L})/gu, '$1-\u2060') : Array.isArray(x) ? x.map(tied) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, tied(v)])) : x;
 
 // ---------- Hand-written notes ----------
 
@@ -38,10 +38,11 @@ export function reasonFor(kind, id, i) {
 /** The lesson whose rule an exercise is about (additional exercises practise several at once). */
 export const explainRule = (item) => (item.set ? SET_NOTES[item.set]?.why[indexOf(item)]?.[0] ?? null : item.lesson ?? null);
 
-/** Exercises with their reason, shown with every mistake. Those that already have a short one keep it. */
+/** Exercises with their reason, shown with every mistake (those that already have a short one keep it), and the text with its endings held together. */
 export const withReasons = (kind, list) =>
   list.map((x) => ({
     ...x,
+    ...(x.body ? { body: tied(x.body) } : null),
     exercises: x.exercises.map((ex, i) => {
       const long = reasonFor(kind, x.id, i);
       return long && !ex.why ? { ...ex, why: { pl: tied(long) } } : ex;
