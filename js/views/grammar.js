@@ -9,6 +9,7 @@ import { courseLevels, levelStatus, lessonLevel } from '../levels.js';
 import { levelHeading } from './levels.js';
 import { assumedKnown, suggestedLesson } from '../srs.js';
 import { unmark } from '../placement.js';
+import { explanation, lessonBlocks } from './explain.js';
 
 const unitNumber = (unitId) => UNIT_LIST.findIndex((u) => u.id === unitId) + 1;
 
@@ -52,6 +53,7 @@ export function renderLesson(root, { id }) {
   root.append(
     pageHeader(`${lesson.emoji} ${tr(lesson.title)}`, { back: '#/grammar' }),
     body,
+    lessonBlocks(lesson).length ? explanation(lessonBlocks(lesson)) : '',
     h(
       'div',
       { class: 'stack sticky-actions' },

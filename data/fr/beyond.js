@@ -421,9 +421,9 @@ const WORKS = [
     ],
     glossary: { cigale: 'cicada / cykada', 'ayant chanté': 'having sung / prześpiewawszy', ayant: 'having / mając', 'se trouva': 'found herself / znalazła się', fort: 'very (old); strong / bardzo (dawne); silny', dépourvue: 'without anything / pozbawiona wszystkiego', bise: 'cold north wind (today also: a kiss) / zimny północny wiatr (dziś też: buziak)', morceau: 'piece / kawałek', mouche: 'fly / mucha', vermisseau: 'little worm / robaczek', alla: 'went (aller, passé simple) / poszła (aller)', 'crier famine': 'to complain of hunger / skarżyć się na głód', crier: 'to shout / krzyczeć', famine: 'famine / głód', fourmi: 'ant / mrówka', priant: 'begging (prier) / prosząc (prier)', prêter: 'to lend / pożyczyć (komuś)', grain: 'grain / ziarno', subsister: 'to survive / przeżyć', saison: 'season / pora roku', paierai: 'will pay (payer) / zapłacę (payer)', août: 'August (harvest time) / sierpień (czas żniw)', foi: 'faith (foi de = on my word as) / wiara (foi de = słowo)', animal: 'animal / zwierzę', intérêt: 'interest / odsetki', principal: 'the sum lent / kapitał', prêteuse: 'keen to lend / skora do pożyczania', moindre: 'least / najmniejszy', défaut: 'fault / wada', emprunteuse: 'borrower / pożyczająca', 'à tout venant': 'to all comers / każdemu, kto się nawinął', venant: 'comer / przychodzący', 'ne vous déplaise': 'if you don’t mind / za przeproszeniem', déplaise: 'displease (subjunctive) / nie podoba się', 'fort aise': 'delighted / bardzo rad', aise: 'glad / rad', 'eh bien': 'well then / no to', eh: 'well / no', 'dit-elle': 'she said / powiedziała', 'faisiez-vous': 'were you doing / robiła pani', quelque: 'some / trochę', nuit: 'night / noc' },
     questions: [
-      { q: 'Pourquoi la cigale n’a-t-elle rien à manger ?', options: ['On lui a tout volé.', 'Elle a chanté tout l’été.', 'La fourmi a tout mangé.'], answer: 1 },
-      { q: 'Que propose la cigale ?', options: ['de rembourser avec des intérêts', 'de chanter pour la fourmi', 'de travailler'], answer: 0 },
-      { q: 'Que veut dire « dansez maintenant » ?', options: ['La fourmi l’invite à une fête.', 'La fourmi refuse de l’aider.', 'La fourmi va jouer de la musique.'], answer: 1 },
+      { q: 'Pourquoi la cigale n’a-t-elle rien à manger ?', options: ['On lui a tout volé.', 'Elle a chanté tout l’été.', 'La fourmi a tout mangé.'], answer: 1, at: [0, 1] },
+      { q: 'Que propose la cigale ?', options: ['de rembourser avec des intérêts', 'de chanter pour la fourmi', 'de travailler'], answer: 0, at: [10, 11, 12] },
+      { q: 'Que veut dire « dansez maintenant » ?', options: ['La fourmi l’invite à une fête.', 'La fourmi refuse de l’aider.', 'La fourmi va jouer de la musique.'], answer: 1, at: [16, 17] },
     ],
   },
   {
@@ -461,9 +461,9 @@ const WORKS = [
     ],
     glossary: { loup: 'wolf / wilk', 'mère-grand': 'grandmother (old) / babcia (dawne)', heurte: 'knocks / puka', toc: 'knock / stuk', fut: 'was (être, passé simple) / był (être)', chaperon: 'hood / kapturek', contrefaisant: 'disguising / zmieniając, udając', voix: 'voice / głos', apporte: 'brings / niesie', galette: 'flat cake / placek', pot: 'pot / garnuszek', cause: 'cause / przyczyna', cria: 'shouted (crier) / zawołała (crier)', tire: 'pull / pociągnij', tira: 'pulled (tirer) / pociągnął (tirer)', chevillette: 'little peg / kołeczek', bobinette: 'wooden latch / drewniana zasuwka', cherra: 'will fall (choir, an old verb) / opadnie (choir, dawny czasownik)', ouvrit: 'opened (ouvrir) / otworzyły się (ouvrir)', jeta: 'threw (jeter) / rzucił (jeter)', dévora: 'devoured (dévorer) / pożarł (dévorer)', 'en moins de rien': 'in no time / w mig', oreilles: 'ears / uszy', embrasser: 'to hug, to kiss / uściskać, pocałować', mieux: 'better / lepiej', disant: 'saying (dire) / mówiąc (dire)', mangea: 'ate (manger) / zjadł (manger)', longtemps: 'long / długo', méchant: 'wicked / zły' },
     questions: [
-      { q: 'Comment le Loup entre-t-il chez la grand-mère ?', options: ['par la fenêtre', 'en imitant la petite fille', 'en cassant la porte'], answer: 1 },
-      { q: 'Dans « que vous avez de grands yeux », « que » exprime…', options: ['une question', 'la surprise', 'une négation'], answer: 1 },
-      { q: 'En quoi cette fin est-elle différente de la version connue en Pologne ?', options: ['Personne ne sauve la petite fille.', 'Le loup devient gentil.', 'La grand-mère gagne.'], answer: 0 },
+      { q: 'Comment le Loup entre-t-il chez la grand-mère ?', options: ['par la fenêtre', 'en imitant la petite fille', 'en cassant la porte'], answer: 1, at: [2] },
+      { q: 'Dans « que vous avez de grands yeux », « que » exprime…', options: ['une question', 'la surprise', 'une négation'], answer: 1, at: [13] },
+      { q: 'En quoi cette fin est-elle différente de la version connue en Pologne ?', options: ['Personne ne sauve la petite fille.', 'Le loup devient gentil.', 'La grand-mère gagne.'], answer: 0, at: [17] },
     ],
   },
   {
@@ -501,9 +501,9 @@ const WORKS = [
     ],
     glossary: { pleure: 'cries, weeps / płacze', pleut: 'it is raining / pada', langueur: 'languor / omdlewająca tęsknota', pénètre: 'pierces / przenika', ô: 'O / o', bruit: 'sound, noise / szmer, hałas', doux: 'gentle / łagodny', terre: 'ground / ziemia', toits: 'roofs / dachy', chant: 'song / śpiew', raison: 'reason / powód', écœure: 'is sick at heart / ma siebie dość (dosł. mdli je)', 's’ennuie': 'is bored (s’ennuyer) / nudzi się (s’ennuyer)', nulle: 'no, not one / żadna', trahison: 'betrayal / zdrada', deuil: 'mourning / żałoba', pire: 'worst / najgorszy', peine: 'sorrow / ból, smutek', haine: 'hatred / nienawiść', tant: 'so much / tyle' },
     questions: [
-      { q: 'Quel mot ordinaire se cache derrière « il pleure » ?', options: ['il peut', 'il pleut', 'il plaît'], answer: 1 },
-      { q: 'Pourquoi le poète est-il triste ?', options: ['à cause d’une trahison', 'à cause d’un deuil', 'il ne le sait pas'], answer: 2 },
-      { q: 'Quelle est « la pire peine » ?', options: ['la pluie', 'souffrir sans savoir pourquoi', 'la haine'], answer: 1 },
+      { q: 'Quel mot ordinaire se cache derrière « il pleure » ?', options: ['il peut', 'il pleut', 'il plaît'], answer: 1, at: [0, 1] },
+      { q: 'Pourquoi le poète est-il triste ?', options: ['à cause d’une trahison', 'à cause d’un deuil', 'il ne le sait pas'], answer: 2, at: [8] },
+      { q: 'Quelle est « la pire peine » ?', options: ['la pluie', 'souffrir sans savoir pourquoi', 'la haine'], answer: 1, at: [12, 13] },
     ],
   },
   {
@@ -537,9 +537,9 @@ const WORKS = [
     ],
     glossary: { 'dès l’aube': 'at dawn / o świcie', aube: 'dawn / świt', blanchit: 'turns white (blanchir) / bieleje (blanchir)', 'vois-tu': 'you see / widzisz', attends: 'are waiting for / czekasz na', irai: 'will go (aller) / pójdę (aller)', puis: 'can (literary for peux) / mogę (literackie peux)', demeurer: 'to stay / pozostawać', longtemps: 'long / długo', fixés: 'fixed / utkwione', pensées: 'thoughts / myśli', 'au dehors': 'outside / na zewnątrz', dehors: 'outside / na zewnątrz', bruit: 'sound / dźwięk', inconnu: 'unknown / nieznany', courbé: 'bent / zgarbiony', croisées: 'crossed / skrzyżowane', or: 'gold / złoto', voiles: 'sails / żagle', descendant: 'going down / płynące w dół', Harfleur: 'a port near Le Havre / port koło Hawru', arriverai: 'will arrive / dotrę', tombe: 'falls; grave / zapada; grób', bouquet: 'bouquet / bukiet', houx: 'holly / ostrokrzew', bruyère: 'heather / wrzos', partirai: 'will leave / wyruszę', regarderai: 'will look at / spojrzę', mettrai: 'will put / położę', marcherai: 'will walk / pójdę', dos: 'back / plecy' },
     questions: [
-      { q: 'À qui le poète parle-t-il ?', options: ['à sa femme', 'à sa fille morte', 'à un ami en voyage'], answer: 1 },
-      { q: 'Quel mot révèle la vérité ?', options: ['forêt', 'tombe', 'voiles'], answer: 1 },
-      { q: 'Pourquoi ne regarde-t-il pas le paysage ?', options: ['Il fait nuit.', 'Il est tout à sa douleur.', 'Il connaît déjà le chemin.'], answer: 1 },
+      { q: 'À qui le poète parle-t-il ?', options: ['à sa femme', 'à sa fille morte', 'à un ami en voyage'], answer: 1, at: [10] },
+      { q: 'Quel mot révèle la vérité ?', options: ['forêt', 'tombe', 'voiles'], answer: 1, at: [10] },
+      { q: 'Pourquoi ne regarde-t-il pas le paysage ?', options: ['Il fait nuit.', 'Il est tout à sa douleur.', 'Il connaît déjà le chemin.'], answer: 1, at: [4, 5] },
     ],
   },
   {
@@ -603,9 +603,9 @@ const WORKS = [
     ],
     glossary: { meubles: 'furniture / meble', luisants: 'gleaming / lśniące', polis: 'polished / wypolerowane', décoreraient: 'would adorn / zdobiłyby', rares: 'rare / rzadkie', mêlant: 'mingling (mêler) / mieszając (mêler)', odeurs: 'scents / zapachy', vagues: 'faint, vague / niejasne', senteurs: 'fragrances / wonie', ambre: 'amber(gris) / ambra', riches: 'rich / bogate', plafonds: 'ceilings / sufity', miroirs: 'mirrors / lustra', profonds: 'deep / głębokie', splendeur: 'splendour / przepych', orientale: 'of the East / wschodnia', âme: 'soul / dusza', secret: 'secret / tajemnica', douce: 'sweet / słodka', natale: 'native / ojczysta', songe: 'dream, think (songer) / pomyśl (songer)', douceur: 'sweetness / słodycz', 'là-bas': 'over there / tam', 'à loisir': 'at leisure / do woli', loisir: 'leisure / wolny czas', mourir: 'to die / umrzeć', ressemble: 'resembles / jest podobny', soleils: 'suns / słońca', mouillés: 'wet / wilgotne', ciels: 'skies (in painting) / nieba (w malarstwie)', brouillés: 'hazy / zamglone', esprit: 'spirit, mind / duch, umysł', charmes: 'charms / uroki', mystérieux: 'mysterious / tajemnicze', traîtres: 'treacherous / zdradzieckie', brillant: 'shining / błyszczące', travers: 'through (à travers) / przez (à travers)', larmes: 'tears / łzy', ordre: 'order / ład', beauté: 'beauty / piękno', luxe: 'luxury / przepych', calme: 'calm / spokój', volupté: 'delight, sensual pleasure / rozkosz', canaux: 'canals / kanały', vaisseaux: 'ships / okręty', humeur: 'mood / nastrój', vagabonde: 'wandering / włóczęgowska', assouvir: 'to satisfy / zaspokoić', moindre: 'slightest / najmniejszy', désir: 'desire / pragnienie', bout: 'end / koniec', couchants: 'setting / zachodzące', revêtent: 'clothe (revêtir) / odziewają (revêtir)', hyacinthe: 'hyacinth (a purple-blue) / hiacynt (fioletowy błękit)', or: 'gold / złoto', 's’endort': 'falls asleep (s’endormir) / zasypia (s’endormir)', endort: 'falls asleep / zasypia', lumière: 'light / światło', si: 'so / tak' },
     questions: [
-      { q: 'Que signifie « tout n’est qu’ordre et beauté » ?', options: ['Il n’y a ni ordre ni beauté.', 'Il n’y a rien d’autre que l’ordre et la beauté.', 'L’ordre détruit la beauté.'], answer: 1 },
-      { q: 'À quoi le poète compare-t-il le paysage ?', options: ['à la femme aimée', 'à un tableau', 'à la mort'], answer: 0 },
-      { q: 'Pourquoi les vaisseaux sont-ils venus ?', options: ['pour repartir en guerre', 'pour satisfaire les désirs de la femme', 'à cause de la tempête'], answer: 1 },
+      { q: 'Que signifie « tout n’est qu’ordre et beauté » ?', options: ['Il n’y a ni ordre ni beauté.', 'Il n’y a rien d’autre que l’ordre et la beauté.', 'L’ordre détruit la beauté.'], answer: 1, at: [12] },
+      { q: 'À quoi le poète compare-t-il le paysage ?', options: ['à la femme aimée', 'à un tableau', 'à la mort'], answer: 0, at: [5] },
+      { q: 'Pourquoi les vaisseaux sont-ils venus ?', options: ['pour repartir en guerre', 'pour satisfaire les désirs de la femme', 'à cause de la tempête'], answer: 1, at: [31, 32, 33] },
     ],
   },
   {
@@ -641,9 +641,9 @@ const WORKS = [
     ],
     glossary: { charmantes: 'charming / urocze', nées: 'born / urodzone', erreur: 'mistake / pomyłka', destin: 'fate / los', employés: 'clerks / urzędnicy', dot: 'dowry / posag', espérances: 'expectations (of money) / widoki (na spadek)', moyen: 'means / sposób', connue: 'known / znana', comprise: 'understood / zrozumiana', épousée: 'married / poślubiona', riche: 'rich / bogaty', distingué: 'distinguished / dystyngowany', laissa: 'let (laisser) / pozwoliła (laisser)', commis: 'clerk / urzędnik', ministère: 'ministry / ministerstwo', instruction: 'education / oświata', publique: 'public / publiczna', toilettes: 'fine clothes (old) / stroje (dawne)', bijoux: 'jewels / klejnoty', sentait: 'felt (sentir) / czuła (sentir)', faite: 'made / stworzona', or: 'now (connector) / otóż', rentra: 'came home (rentrer) / wrócił (rentrer)', 'l’air': 'looking / z miną', air: 'look / mina', glorieux: 'triumphant / triumfujący', tenant: 'holding / trzymając', large: 'wide, big / duża', enveloppe: 'envelope / koperta', tiens: 'here, take it / masz', 'dit-il': 'he said / powiedział', voici: 'here is / oto', déchira: 'tore (déchirer) / rozdarła (déchirer)', vivement: 'quickly / żywo', papier: 'paper / papier', tira: 'drew out (tirer) / wyjęła (tirer)', lieu: 'place (au lieu de = instead of) / miejsce (au lieu de = zamiast)', ravie: 'delighted / zachwycona', espérait: 'hoped / miał nadzieję', jeta: 'threw (jeter) / rzuciła (jeter)', dépit: 'vexation / rozdrażnienie', invitation: 'invitation / zaproszenie', murmurant: 'murmuring / szepcząc', 'veux-tu': 'do you want / chcesz', fasse: 'do (faire, subjonctif) / robiła (faire)', chérie: 'darling / kochanie', sors: 'go out / wychodzisz', occasion: 'opportunity / okazja', irrité: 'irritated / zirytowany', déclara: 'declared / oświadczyła', impatience: 'impatience / zniecierpliwienie', mette: 'put (mettre, subjonctif) / włożyła (mettre)', dos: 'back / plecy', songé: 'thought / pomyślał', balbutia: 'stammered / wyjąkał', laquelle: 'which / której', semble: 'seems / wydaje się', tut: 'fell silent (se taire) / zamilkł (se taire)', stupéfait: 'dumbfounded / osłupiały', éperdu: 'distraught / zrozpaczony', voyant: 'seeing / widząc', par: 'by / przez' },
     questions: [
-      { q: 'Pourquoi Mathilde est-elle malheureuse ?', options: ['Son mari est méchant.', 'Elle rêve d’une vie de luxe.', 'Elle est malade.'], answer: 1 },
-      { q: 'Quelle réaction le mari attendait-il ?', options: ['la joie', 'la colère', 'l’indifférence'], answer: 0 },
-      { q: 'Quel est le vrai problème de Mathilde ce soir-là ?', options: ['Elle n’aime pas le ministre.', 'Elle n’a rien d’élégant à porter.', 'Elle est fatiguée.'], answer: 1 },
+      { q: 'Pourquoi Mathilde est-elle malheureuse ?', options: ['Son mari est méchant.', 'Elle rêve d’une vie de luxe.', 'Elle est malade.'], answer: 1, at: [2, 3] },
+      { q: 'Quelle réaction le mari attendait-il ?', options: ['la joie', 'la colère', 'l’indifférence'], answer: 0, at: [7] },
+      { q: 'Quel est le vrai problème de Mathilde ce soir-là ?', options: ['Elle n’aime pas le ministre.', 'Elle n’a rien d’élégant à porter.', 'Elle est fatiguée.'], answer: 1, at: [12] },
     ],
   },
   {
@@ -671,10 +671,10 @@ const WORKS = [
     ],
     glossary: { 'dit-elle': 'she said / powiedziała', restèrent: 'stayed (rester) / zostali (rester)', plantés: 'rooted to the spot / jak wrośnięci', serrés: 'huddled / przytuleni', contre: 'against / przy', achevant: 'finishing off / kończąc, donaszając', deuil: 'mourning / żałoba', 'reprit-elle': 'she went on / podjęła', silence: 'silence / milczenie', 'en voilà un': 'now that’s a… / to dopiero…', encoignure: 'corner (old) / róg (dawne)', nouveautés: 'new fashions / nowości', étalages: 'displays / wystawy', éclataient: 'burst out / wybuchały', notes: 'notes / nuty', vives: 'bright / żywe', douce: 'mild / łagodny', pâle: 'pale / blady', octobre: 'October / październik', sonnaient: 'were striking / biły', trottoirs: 'pavements / chodniki', matinal: 'of the early morning / poranny', employés: 'clerks / urzędnicy', filant: 'hurrying / pędzący', ménagères: 'housewives / gospodynie domowe', courant: 'running (round) / biegając po', boutiques: 'shops / sklepy', 'Saint-Roch': 'a Paris church / kościół w Paryżu', 'Neuve-Saint-Augustin': 'a Paris street / ulica w Paryżu', débarquée: 'set down / wysadził', dure: 'hard / twarda', banquette: 'bench seat / ławka', wagon: 'carriage / wagon', classe: 'class / klasa', tenait: 'was holding / trzymała', suivait: 'was following (suivre) / szedł za (suivre)', brisés: 'broken, worn out / połamani', effarés: 'bewildered / oszołomieni', milieu: 'middle / środek', vaste: 'vast / ogromny', levé: 'raised / zadarty', demandant: 'asking / pytając', carrefour: 'crossroads / skrzyżowanie', laquelle: 'which / której', oncle: 'uncle / wuj', demeurait: 'lived / mieszkał', débouchait: 'came out / wychodziła', enfin: 'at last / wreszcie', arrêta: 'stopped (s’arrêter) / zatrzymała się (s’arrêter)', net: 'dead, abruptly / nagle', surprise: 'surprise / zdumienie', 'Saint-Lazare': 'a station in Paris / dworzec w Paryżu', Cherbourg: 'a port in Normandy / port w Normandii', Denise: 'a woman’s name / imię żeńskie', Pépé: 'the little brother’s nickname / przydomek młodszego brata', Jean: 'a man’s name / imię męskie', Michodière: 'a Paris street / ulica w Paryżu', Baudu: 'a surname / nazwisko', Gaillon: 'a Paris square / plac w Paryżu', passée: 'spent / spędzona', perdus: 'lost / zagubieni' },
     questions: [
-      { q: 'Comment les trois jeunes gens ont-ils voyagé ?', options: ['confortablement', 'de façon pauvre et fatigante', 'en voiture'], answer: 1 },
-      { q: 'Que cherchent-ils dans Paris ?', options: ['la gare', 'un magasin', 'la maison de leur oncle'], answer: 2 },
-      { q: 'Pourquoi sont-ils habillés en noir ?', options: ['C’est la mode.', 'Leur père est mort.', 'Ils travaillent dans un magasin.'], answer: 1 },
-      { q: 'Que signifie « s’arrêta net » ?', options: ['s’arrêta brusquement', 's’arrêta proprement', 'ralentit'], answer: 0 },
+      { q: 'Comment les trois jeunes gens ont-ils voyagé ?', options: ['confortablement', 'de façon pauvre et fatigante', 'en voiture'], answer: 1, at: [0] },
+      { q: 'Que cherchent-ils dans Paris ?', options: ['la gare', 'un magasin', 'la maison de leur oncle'], answer: 2, at: [1] },
+      { q: 'Pourquoi sont-ils habillés en noir ?', options: ['C’est la mode.', 'Leur père est mort.', 'Ils travaillent dans un magasin.'], answer: 1, at: [4] },
+      { q: 'Que signifie « s’arrêta net » ?', options: ['s’arrêta brusquement', 's’arrêta proprement', 'ralentit'], answer: 0, at: [2] },
     ],
   },
   {
@@ -699,9 +699,9 @@ const WORKS = [
     ],
     glossary: { longtemps: 'for a long time / przez długi czas', 'de bonne heure': 'early / wcześnie', parfois: 'sometimes / czasem', 'à peine': 'hardly / ledwie', peine: 'pain (à peine = hardly) / ból (à peine = ledwie)', bougie: 'candle / świeca', éteinte: 'put out / zgaszona', vite: 'quickly / szybko', endors: 'am falling asleep / zasypiam', demi: 'half / pół', 'demi-heure': 'half an hour / pół godziny', pensée: 'thought / myśl', sommeil: 'sleep / sen', éveillait: 'woke / budziła', poser: 'to put down / odłożyć', volume: 'volume, book / tom', croyais: 'believed / sądziłem', souffler: 'to blow out / zdmuchnąć', lumière: 'light / światło', cessé: 'stopped / przestałem', dormant: 'sleeping / śpiąc', réflexions: 'reflections / rozmyślania', tour: 'turn / obrót', particulier: 'peculiar / osobliwy', semblait: 'seemed / zdawało się', 'moi-même': 'myself / ja sam', ouvrage: 'work, book / dzieło', quatuor: 'quartet / kwartet', rivalité: 'rivalry / rywalizacja', François: 'Francis / Franciszek', Ier: 'the First / Pierwszy', 'Charles-Quint': 'Emperor Charles V / cesarz Karol V', pris: 'taken / przybrały', église: 'church / kościół' },
     questions: [
-      { q: 'Pourquoi le narrateur se réveille-t-il ?', options: ['Il entend un bruit.', 'Il pense qu’il est temps de s’endormir.', 'La lumière le dérange.'], answer: 1 },
-      { q: 'À quoi s’identifie-t-il dans son demi-sommeil ?', options: ['au sujet de son livre', 'à un musicien', 'à un roi de France'], answer: 0 },
-      { q: '« De bonne heure » signifie…', options: ['heureux', 'tôt', 'à l’heure'], answer: 1 },
+      { q: 'Pourquoi le narrateur se réveille-t-il ?', options: ['Il entend un bruit.', 'Il pense qu’il est temps de s’endormir.', 'La lumière le dérange.'], answer: 1, at: [2] },
+      { q: 'À quoi s’identifie-t-il dans son demi-sommeil ?', options: ['au sujet de son livre', 'à un musicien', 'à un roi de France'], answer: 0, at: [4] },
+      { q: '« De bonne heure » signifie…', options: ['heureux', 'tôt', 'à l’heure'], answer: 1, at: [0] },
     ],
   },
 ];

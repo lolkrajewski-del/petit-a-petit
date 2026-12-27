@@ -632,9 +632,9 @@ export const STORIES = [
       stendono: 'wieszają, rozwieszają (stendere)',
     },
     questions: [
-      { q: 'Perché le due vicine non si parlavano?', options: ['per un vaso di basilico', 'per dei soldi', 'per un uomo'], answer: 0 },
-      { q: 'Che cosa le ha fatte riavvicinare?', options: ['una festa', 'una sera senza luce', 'il sindaco'], answer: 1 },
-      { q: 'Dov’è il basilico adesso?', options: ['da Teresa', 'al secondo piano', 'sul balcone di Ines'], answer: 2 },
+      { q: 'Perché le due vicine non si parlavano?', options: ['per un vaso di basilico', 'per dei soldi', 'per un uomo'], answer: 0, at: [1] },
+      { q: 'Che cosa le ha fatte riavvicinare?', options: ['una festa', 'una sera senza luce', 'il sindaco'], answer: 1, at: [5, 7] },
+      { q: 'Dov’è il basilico adesso?', options: ['da Teresa', 'al secondo piano', 'sul balcone di Ines'], answer: 2, at: [10] },
     ],
   },
   {
@@ -674,9 +674,9 @@ export const STORIES = [
       indaghiamo: 'badamy, prowadzimy śledztwo (indagare)',
     },
     questions: [
-      { q: 'Chi aveva preso la cassetta?', options: ['il professore', 'la cagnolina del barista', 'un ragazzo'], answer: 1 },
-      { q: 'Quale indizio ha aiutato Adele?', options: ['le impronte sul pavimento', 'una fotografia', 'una lettera'], answer: 0 },
-      { q: 'Perché il professore diventa rosso?', options: ['Ha caldo.', 'È innamorato.', 'I biscotti erano suoi.'], answer: 2 },
+      { q: 'Chi aveva preso la cassetta?', options: ['il professore', 'la cagnolina del barista', 'un ragazzo'], answer: 1, at: [7, 8] },
+      { q: 'Quale indizio ha aiutato Adele?', options: ['le impronte sul pavimento', 'una fotografia', 'una lettera'], answer: 0, at: [6] },
+      { q: 'Perché il professore diventa rosso?', options: ['Ha caldo.', 'È innamorato.', 'I biscotti erano suoi.'], answer: 2, at: [9, 10] },
     ],
   },
   {
@@ -715,9 +715,9 @@ export const STORIES = [
       guai: 'biada',
     },
     questions: [
-      { q: 'Qual era il segreto della torta?', options: ['lo yogurt', 'La comprava in pasticceria.', 'un forno speciale'], answer: 1 },
-      { q: 'Chi aveva cercato di copiare la ricetta?', options: ['Livia', 'i fratelli Greco', 'il marito della zia'], answer: 0 },
-      { q: 'Come reagisce la famiglia?', options: ['Si arrabbia.', 'Non viene più.', 'Ride di cuore.'], answer: 2 },
+      { q: 'Qual era il segreto della torta?', options: ['lo yogurt', 'La comprava in pasticceria.', 'un forno speciale'], answer: 1, at: [7, 8] },
+      { q: 'Chi aveva cercato di copiare la ricetta?', options: ['Livia', 'i fratelli Greco', 'il marito della zia'], answer: 0, at: [4] },
+      { q: 'Come reagisce la famiglia?', options: ['Si arrabbia.', 'Non viene più.', 'Ride di cuore.'], answer: 2, at: [9] },
     ],
   },
 ];

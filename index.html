@@ -23,6 +23,7 @@
     <link rel="modulepreload" href="js/content.js" />
     <link rel="modulepreload" href="js/course.js" />
     <link rel="modulepreload" href="js/exercises.js" />
+    <link rel="modulepreload" href="js/explain.js" />
     <link rel="modulepreload" href="js/fsrs.js" />
     <link rel="modulepreload" href="js/i18n.js" />
     <link rel="modulepreload" href="js/icons.js" />
@@ -38,6 +39,7 @@
     <link rel="modulepreload" href="js/theme.js" />
     <link rel="modulepreload" href="js/ui.js" />
     <link rel="modulepreload" href="js/views/course.js" />
+    <link rel="modulepreload" href="js/views/explain.js" />
     <link rel="modulepreload" href="js/views/extra.js" />
     <link rel="modulepreload" href="js/views/grammar.js" />
     <link rel="modulepreload" href="js/views/home.js" />
@@ -65,7 +67,7 @@
         if (!id) return;
         document.documentElement.dataset.course = id; // its colours, from the first paint
         const files = ['index', 'vocab', 'grammar', 'sounds', 'stories', 'b2', 'c1', 'verbs', 'numbers'];
-        const more = { fr: ['readings', 'extra', 'beyond'], it: ['extra', 'beyond'] };
+        const more = { fr: ['readings', 'extra', 'beyond', 'explain'], it: ['extra', 'beyond', 'explain', 'explain-a', 'explain-b', 'explain-c', 'explain-sets'] };
         for (const f of [...files, ...(more[id] ?? [])]) {
           document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: `data/${id}/${f}.js` }));
         }

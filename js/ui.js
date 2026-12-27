@@ -325,11 +325,12 @@ export function wireSayables(root) {
     el.setAttribute('role', 'button');
     el.setAttribute('tabindex', '0');
     el.setAttribute('lang', LANG);
-    el.addEventListener('click', () => speak(el.textContent));
+    const text = el.dataset.say ?? el.textContent;
+    el.addEventListener('click', () => speak(text));
     el.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
-      speak(el.textContent);
+      speak(text);
     });
   });
 }

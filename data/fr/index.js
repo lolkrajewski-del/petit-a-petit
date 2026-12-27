@@ -10,6 +10,7 @@ import { EXTRA } from './extra.js';
 import { BEYOND } from './beyond.js';
 import { VERBS, TENSES, PERSONS, conjugate, pronounFor } from './verbs.js';
 import { NUMBER_LEVELS } from './numbers.js';
+import { explain, explainLesson, explainTense, explainNumber, explainSound, otherForm } from './explain.js';
 
 const SUBJ_CUES = ['que je', 'que tu', "qu'il / qu'elle", 'que nous', 'que vous', "qu'ils / qu'elles"];
 
@@ -383,6 +384,13 @@ export default {
     return { form, full, accept: [...new Set([form, withPronoun, full])], say: full.replace(/\(e\)|\(s\)/g, ''), cue };
   },
   NUMBER_LEVELS,
+  // The longer explanations: after an answer, under a lesson, on a verb's page and in the numbers drill.
+  explain,
+  explainLesson,
+  explainTense,
+  explainNumber,
+  explainSound,
+  otherForm, // tells a wrong verb form from a slip of the finger
   PRAISE,
   TIPS,
   ui: {

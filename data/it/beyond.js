@@ -697,9 +697,9 @@ const WORKS = [
       ['¶ — Ohi! tu m’hai fatto male! — gridò rammaricandosi la solita vocina.', '— Oj! To bolało! — krzyknął z wyrzutem ten sam głosik.'],
     ],
     questions: [
-      { q: 'Che cosa si aspettano i lettori?', options: ['un re', 'un drago', 'un falegname'], answer: 0 },
-      { q: 'Perché il falegname si chiama maestro Ciliegia?', options: ['Vende ciliegie.', 'Ha la punta del naso rossa.', 'Ha un giardino.'], answer: 1 },
-      { q: 'Chi parla con la vocina?', options: ['un bambino nell’armadio', 'il pezzo di legno', 'un vicino'], answer: 1 },
+      { q: 'Che cosa si aspettano i lettori?', options: ['un re', 'un drago', 'un falegname'], answer: 0, at: [1] },
+      { q: 'Perché il falegname si chiama maestro Ciliegia?', options: ['Vende ciliegie.', 'Ha la punta del naso rossa.', 'Ha un giardino.'], answer: 1, at: [4] },
+      { q: 'Chi parla con la vocina?', options: ['un bambino nell’armadio', 'il pezzo di legno', 'un vicino'], answer: 1, at: [12, 13] },
     ],
   },
   {
@@ -729,9 +729,9 @@ const WORKS = [
       ['Ma non ho più il mio maestro, con quel sorriso buono e allegro, e non mi par più bella come prima la scuola.', 'Ale nie mam już mojego nauczyciela z tym dobrym, wesołym uśmiechem, i szkoła nie wydaje mi się już taka piękna jak dawniej.'],
     ],
     questions: [
-      { q: 'Com’era il maestro della seconda?', options: ['severo e alto', 'allegro, con i capelli rossi', 'triste e vecchio'], answer: 1 },
-      { q: 'Perché Enrico va a scuola di mala voglia?', options: ['Pensa alla campagna.', 'È malato.', 'Non ha amici.'], answer: 0 },
-      { q: 'Chi gli dà coraggio alla fine?', options: ['il nuovo maestro', 'un compagno', 'la madre'], answer: 2 },
+      { q: 'Com’era il maestro della seconda?', options: ['severo e alto', 'allegro, con i capelli rossi', 'triste e vecchio'], answer: 1, at: [3] },
+      { q: 'Perché Enrico va a scuola di mala voglia?', options: ['Pensa alla campagna.', 'È malato.', 'Non ha amici.'], answer: 0, at: [2] },
+      { q: 'Chi gli dà coraggio alla fine?', options: ['il nuovo maestro', 'un compagno', 'la madre'], answer: 2, at: [8, 9] },
     ],
   },
   {
@@ -755,9 +755,9 @@ const WORKS = [
       ['Ai ragazzi poi l’uso del caffè sarebbe da vietarsi assolutamente.', 'Dzieciom zaś picia kawy należałoby bezwzględnie zabronić.'],
     ],
     questions: [
-      { q: 'Secondo la leggenda, chi ha scoperto l’effetto del caffè?', options: ['i poeti', 'le capre', 'i medici'], answer: 1 },
-      { q: 'Perché bisogna macinarne poco per volta?', options: ['Costa troppo.', 'Perde il profumo.', 'È pericoloso.'], answer: 1 },
-      { q: 'A chi Artusi vieta il caffè?', options: ['ai ragazzi', 'ai poeti', 'alle donne'], answer: 0 },
+      { q: 'Secondo la leggenda, chi ha scoperto l’effetto del caffè?', options: ['i poeti', 'le capre', 'i medici'], answer: 1, at: [0] },
+      { q: 'Perché bisogna macinarne poco per volta?', options: ['Costa troppo.', 'Perde il profumo.', 'È pericoloso.'], answer: 1, at: [3] },
+      { q: 'A chi Artusi vieta il caffè?', options: ['ai ragazzi', 'ai poeti', 'alle donne'], answer: 0, at: [5] },
     ],
   },
   {
@@ -793,9 +793,9 @@ const WORKS = [
       ['Nel vespero migrar.', 'odlatują w wieczór.'],
     ],
     questions: [
-      { q: 'Che cosa rallegra le anime nel borgo?', options: ['il mare', 'l’odore del vino', 'la nebbia'], answer: 1 },
-      { q: 'Che cosa fa il cacciatore?', options: ['Spara agli uccelli.', 'Guarda il cielo fischiando.', 'Dorme.'], answer: 1 },
-      { q: 'A che cosa sono paragonati gli uccelli?', options: ['a pensieri in esilio', 'a nuvole', 'a navi'], answer: 0 },
+      { q: 'Che cosa rallegra le anime nel borgo?', options: ['il mare', 'l’odore del vino', 'la nebbia'], answer: 1, at: [4, 5, 6, 7] },
+      { q: 'Che cosa fa il cacciatore?', options: ['Spara agli uccelli.', 'Guarda il cielo fischiando.', 'Dorme.'], answer: 1, at: [10, 11] },
+      { q: 'A che cosa sono paragonati gli uccelli?', options: ['a pensieri in esilio', 'a nuvole', 'a navi'], answer: 0, at: [12, 13, 14, 15] },
     ],
   },
   {
@@ -826,9 +826,9 @@ const WORKS = [
       ['¶ […] C’era, ah! c’era, fuori di quella casa orrenda, fuori di tutti i suoi tormenti, c’era il mondo, tanto, tanto mondo lontano, a cui quel treno s’avviava… Firenze, Bologna, Torino, Venezia…', '[…] Był, ach! był poza tym okropnym domem, poza wszystkimi jego udrękami, był świat, tyle, tyle dalekiego świata, ku któremu zmierzał ten pociąg… Florencja, Bolonia, Turyn, Wenecja…'],
     ],
     questions: [
-      { q: 'Perché il capo-ufficio è arrabbiato?', options: ['Belluca non ha lavorato.', 'Belluca ha rubato.', 'Belluca ha preso il treno.'], answer: 0 },
-      { q: 'Che cosa ha sentito Belluca di notte?', options: ['una voce', 'il fischio di un treno', 'la pioggia'], answer: 1 },
-      { q: 'Che cosa significa per lui quel fischio?', options: ['la morte', 'un pericolo', 'il mondo fuori dalla sua vita'], answer: 2 },
+      { q: 'Perché il capo-ufficio è arrabbiato?', options: ['Belluca non ha lavorato.', 'Belluca ha rubato.', 'Belluca ha preso il treno.'], answer: 0, at: [1] },
+      { q: 'Che cosa ha sentito Belluca di notte?', options: ['una voce', 'il fischio di un treno', 'la pioggia'], answer: 1, at: [7, 11] },
+      { q: 'Che cosa significa per lui quel fischio?', options: ['la morte', 'un pericolo', 'il mondo fuori dalla sua vita'], answer: 2, at: [12] },
     ],
   },
   {
@@ -854,9 +854,9 @@ const WORKS = [
       ['¶ […] Don Abbondio (il lettore se n’è già avveduto) non era nato con un cuor di leone.', '[…] Don Abbondio (czytelnik już to zauważył) nie urodził się z lwim sercem.'],
     ],
     questions: [
-      { q: 'Che cosa vogliono i due uomini?', options: ['soldi', 'impedire un matrimonio', 'un libro'], answer: 1 },
-      { q: 'Com’è don Abbondio?', options: ['coraggioso', 'violento', 'pauroso'], answer: 2 },
-      { q: 'Che cosa significa «mettersi nei miei panni»?', options: ['immaginare di essere al mio posto', 'prendere i miei vestiti', 'lavarsi le mani'], answer: 0 },
+      { q: 'Che cosa vogliono i due uomini?', options: ['soldi', 'impedire un matrimonio', 'un libro'], answer: 1, at: [3, 5] },
+      { q: 'Com’è don Abbondio?', options: ['coraggioso', 'violento', 'pauroso'], answer: 2, at: [7] },
+      { q: 'Che cosa significa «mettersi nei miei panni»?', options: ['immaginare di essere al mio posto', 'prendere i miei vestiti', 'lavarsi le mani'], answer: 0, at: [6] },
     ],
   },
   {
@@ -891,9 +891,9 @@ const WORKS = [
       ['E ’l naufragar m’è dolce in questo mare.', 'i słodko mi jest rozbić się w tym morzu.'],
     ],
     questions: [
-      { q: 'Perché la siepe è importante?', options: ['Nasconde la vista e fa immaginare.', 'È molto alta e bella.', 'Protegge dal vento.'], answer: 0 },
-      { q: 'Che cosa gli ricorda il tempo che passa?', options: ['il mare', 'la voce del vento', 'il colle'], answer: 1 },
-      { q: 'Com’è «naufragare» in questo mare?', options: ['terribile', 'noioso', 'dolce'], answer: 2 },
+      { q: 'Perché la siepe è importante?', options: ['Nasconde la vista e fa immaginare.', 'È molto alta e bella.', 'Protegge dal vento.'], answer: 0, at: [1, 2, 3, 4, 5, 6] },
+      { q: 'Che cosa gli ricorda il tempo che passa?', options: ['il mare', 'la voce del vento', 'il colle'], answer: 1, at: [7, 8, 9, 10] },
+      { q: 'Com’è «naufragare» in questo mare?', options: ['terribile', 'noioso', 'dolce'], answer: 2, at: [14] },
     ],
   },
   {
@@ -931,9 +931,9 @@ const WORKS = [
       ['che mena dritto altrui per ogne calle.', 'która prosto prowadzi każdego po każdej drodze.'],
     ],
     questions: [
-      { q: 'Dove si trova Dante all’inizio?', options: ['in un bosco buio', 'su una montagna', 'a Firenze'], answer: 0 },
-      { q: 'Perché non sa come ci è entrato?', options: ['Era pieno di sonno.', 'Era buio.', 'Lo hanno portato.'], answer: 0 },
-      { q: 'Che cos’è «il pianeta» dell’ultima strofa?', options: ['la luna', 'il sole', 'Marte'], answer: 1 },
+      { q: 'Dove si trova Dante all’inizio?', options: ['in un bosco buio', 'su una montagna', 'a Firenze'], answer: 0, at: [0, 1] },
+      { q: 'Perché non sa come ci è entrato?', options: ['Era pieno di sonno.', 'Era buio.', 'Lo hanno portato.'], answer: 0, at: [9, 10] },
+      { q: 'Che cos’è «il pianeta» dell’ultima strofa?', options: ['la luna', 'il sole', 'Marte'], answer: 1, at: [15, 16, 17] },
     ],
   },
 ];

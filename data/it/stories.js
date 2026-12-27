@@ -31,9 +31,9 @@ export const STORIES = [
       piano: 'powoli (piano piano = powolutku, krok po kroku)',
     },
     questions: [
-      { q: 'Dove abita Anna?', options: ['A Bologna', 'A Cracovia', 'A Roma'], answer: 1 },
-      { q: 'Chi è Marco?', options: ['il figlio di Anna', 'il marito di Kasia', 'il nonno di Sofia'], answer: 1 },
-      { q: 'Perché Anna studia l’italiano?', options: ['per lavoro', 'per parlare con Sofia', 'per andare in vacanza'], answer: 1 },
+      { q: 'Dove abita Anna?', options: ['A Bologna', 'A Cracovia', 'A Roma'], answer: 1, at: [1] },
+      { q: 'Chi è Marco?', options: ['il figlio di Anna', 'il marito di Kasia', 'il nonno di Sofia'], answer: 1, at: [4, 5] },
+      { q: 'Perché Anna studia l’italiano?', options: ['per lavoro', 'per parlare con Sofia', 'per andare in vacanza'], answer: 1, at: [7, 8] },
     ],
   },
   {
@@ -66,9 +66,9 @@ export const STORIES = [
       cinquanta: 'pięćdziesiąt',
     },
     questions: [
-      { q: 'Cosa beve la signora?', options: ['un caffè', 'un cappuccino', 'un tè'], answer: 1 },
-      { q: 'Perché non prende un cornetto alla crema?', options: ['Non le piace.', 'Sono finiti.', 'Costa troppo.'], answer: 1 },
-      { q: 'Quanto paga?', options: ['3,50 €', '5,30 €', '13,50 €'], answer: 0 },
+      { q: 'Cosa beve la signora?', options: ['un caffè', 'un cappuccino', 'un tè'], answer: 1, at: [1] },
+      { q: 'Perché non prende un cornetto alla crema?', options: ['Non le piace.', 'Sono finiti.', 'Costa troppo.'], answer: 1, at: [4] },
+      { q: 'Quanto paga?', options: ['3,50 €', '5,30 €', '13,50 €'], answer: 0, at: [8] },
     ],
   },
   {
@@ -101,9 +101,9 @@ export const STORIES = [
       mondo: 'świat',
     },
     questions: [
-      { q: 'Che giorno è?', options: ['lunedì', 'sabato', 'domenica'], answer: 1 },
-      { q: 'Dov’è la gelateria?', options: ['vicino alla chiesa', 'alla stazione', 'nel parco'], answer: 0 },
-      { q: 'Che cosa prendono?', options: ['un gelato piccolo', 'due caffè', 'due gelati grandi e un bicchiere d’acqua'], answer: 2 },
+      { q: 'Che giorno è?', options: ['lunedì', 'sabato', 'domenica'], answer: 1, at: [0] },
+      { q: 'Dov’è la gelateria?', options: ['vicino alla chiesa', 'alla stazione', 'nel parco'], answer: 0, at: [4] },
+      { q: 'Che cosa prendono?', options: ['un gelato piccolo', 'due caffè', 'due gelati grandi e un bicchiere d’acqua'], answer: 2, at: [8] },
     ],
   },
   {
@@ -137,9 +137,9 @@ export const STORIES = [
       undici: 'jedenaście',
     },
     questions: [
-      { q: 'A che ora si sveglia Marco?', options: ['alle sei e mezza', 'alle otto', 'alle undici'], answer: 0 },
-      { q: 'Dove fa colazione?', options: ['a casa', 'al bar', 'in ufficio'], answer: 1 },
-      { q: 'Cosa fa dopo cena?', options: ['guarda la televisione', 'legge una storia a Sofia', 'pulisce la cucina'], answer: 1 },
+      { q: 'A che ora si sveglia Marco?', options: ['alle sei e mezza', 'alle otto', 'alle undici'], answer: 0, at: [0] },
+      { q: 'Dove fa colazione?', options: ['a casa', 'al bar', 'in ufficio'], answer: 1, at: [2] },
+      { q: 'Cosa fa dopo cena?', options: ['guarda la televisione', 'legge una storia a Sofia', 'pulisce la cucina'], answer: 1, at: [8] },
     ],
   },
   {
@@ -178,9 +178,9 @@ export const STORIES = [
       insieme: 'razem',
     },
     questions: [
-      { q: 'Dove vanno Anna, Kasia e Sofia?', options: ['a Roma', 'a Firenze', 'a Venezia'], answer: 1 },
-      { q: 'Quanti biglietti compra Anna?', options: ['due', 'tre', 'quattro'], answer: 1 },
-      { q: 'Da quale binario parte il treno?', options: ['dal binario tre', 'dal binario cinque', 'dal binario dieci'], answer: 1 },
+      { q: 'Dove vanno Anna, Kasia e Sofia?', options: ['a Roma', 'a Firenze', 'a Venezia'], answer: 1, at: [1] },
+      { q: 'Quanti biglietti compra Anna?', options: ['due', 'tre', 'quattro'], answer: 1, at: [4] },
+      { q: 'Da quale binario parte il treno?', options: ['dal binario tre', 'dal binario cinque', 'dal binario dieci'], answer: 1, at: [7] },
     ],
   },
   {
@@ -215,9 +215,9 @@ export const STORIES = [
       miele: 'miód',
     },
     questions: [
-      { q: 'Cosa ha Sofia?', options: ['la febbre e mal di gola', 'mal di denti', 'una gamba rotta'], answer: 0 },
-      { q: 'Chi va con Sofia dal medico?', options: ['la mamma', 'il papà', 'la nonna'], answer: 2 },
-      { q: 'Cosa deve fare Sofia?', options: ['andare a scuola', 'bere molta acqua e riposare', 'mangiare molto'], answer: 1 },
+      { q: 'Cosa ha Sofia?', options: ['la febbre e mal di gola', 'mal di denti', 'una gamba rotta'], answer: 0, at: [1] },
+      { q: 'Chi va con Sofia dal medico?', options: ['la mamma', 'il papà', 'la nonna'], answer: 2, at: [2] },
+      { q: 'Cosa deve fare Sofia?', options: ['andare a scuola', 'bere molta acqua e riposare', 'mangiare molto'], answer: 1, at: [8] },
     ],
   },
   {
@@ -253,9 +253,9 @@ export const STORIES = [
       solo: 'tylko',
     },
     questions: [
-      { q: 'Quando c’è il mercato?', options: ['il sabato mattina', 'la domenica sera', 'ogni giorno'], answer: 0 },
-      { q: 'Cosa compra la nonna per Sofia?', options: ['un vestito rosso', 'una maglietta gialla', 'le scarpe nere'], answer: 1 },
-      { q: 'Quanto costano i pomodori e le fragole?', options: ['sei euro', 'dieci euro', 'tre euro'], answer: 0 },
+      { q: 'Quando c’è il mercato?', options: ['il sabato mattina', 'la domenica sera', 'ogni giorno'], answer: 0, at: [0] },
+      { q: 'Cosa compra la nonna per Sofia?', options: ['un vestito rosso', 'una maglietta gialla', 'le scarpe nere'], answer: 1, at: [7, 10] },
+      { q: 'Quanto costano i pomodori e le fragole?', options: ['sei euro', 'dieci euro', 'tre euro'], answer: 0, at: [6] },
     ],
   },
   {
@@ -300,9 +300,9 @@ export const STORIES = [
       ride: 'śmieje się (ridere)',
     },
     questions: [
-      { q: 'Dove abitava la nonna da bambina?', options: ['in una grande città', 'in un piccolo paese in campagna', 'al mare'], answer: 1 },
-      { q: 'Che cosa è successo un giorno?', options: ['Il cane è sparito.', 'La casa è caduta.', 'La nonna è partita.'], answer: 0 },
-      { q: 'Dov’era il cane alla fine?', options: ['nel bosco', 'al lago', 'sul letto di Anna'], answer: 2 },
+      { q: 'Dove abitava la nonna da bambina?', options: ['in una grande città', 'in un piccolo paese in campagna', 'al mare'], answer: 1, at: [1] },
+      { q: 'Che cosa è successo un giorno?', options: ['Il cane è sparito.', 'La casa è caduta.', 'La nonna è partita.'], answer: 0, at: [6] },
+      { q: 'Dov’era il cane alla fine?', options: ['nel bosco', 'al lago', 'sul letto di Anna'], answer: 2, at: [9] },
     ],
   },
   {
@@ -342,9 +342,9 @@ export const STORIES = [
       raccontato: 'opowiedziała (raccontare)',
     },
     questions: [
-      { q: 'Perché Anna è andata in centro?', options: ['per comprare un regalo', 'per vedere un amico', 'per mangiare la pizza'], answer: 0 },
-      { q: 'Chi ha aiutato Anna?', options: ['una ragazza in bicicletta', 'Kasia', 'un signore con un cane'], answer: 2 },
-      { q: 'Perché alla fine Anna è contenta?', options: ['Ha trovato un cane.', 'Ha parlato italiano per un’ora.', 'Non ha speso niente.'], answer: 1 },
+      { q: 'Perché Anna è andata in centro?', options: ['per comprare un regalo', 'per vedere un amico', 'per mangiare la pizza'], answer: 0, at: [1] },
+      { q: 'Chi ha aiutato Anna?', options: ['una ragazza in bicicletta', 'Kasia', 'un signore con un cane'], answer: 2, at: [5, 7] },
+      { q: 'Perché alla fine Anna è contenta?', options: ['Ha trovato un cane.', 'Ha parlato italiano per un’ora.', 'Non ha speso niente.'], answer: 1, at: [10] },
     ],
   },
   {
@@ -380,9 +380,9 @@ export const STORIES = [
       però: 'jednak; ale',
     },
     questions: [
-      { q: 'Che cosa voleva preparare Anna?', options: ['una crostata italiana', 'una torta con le mele', 'un gelato'], answer: 1 },
-      { q: 'Perché la torta era nera?', options: ['Era al cioccolato.', 'Il forno era rotto.', 'Anna l’ha dimenticata nel forno.'], answer: 2 },
-      { q: 'Che cosa ha portato la vicina?', options: ['vino e una crostata', 'mele e burro', 'dei fiori'], answer: 0 },
+      { q: 'Che cosa voleva preparare Anna?', options: ['una crostata italiana', 'una torta con le mele', 'un gelato'], answer: 1, at: [1] },
+      { q: 'Perché la torta era nera?', options: ['Era al cioccolato.', 'Il forno era rotto.', 'Anna l’ha dimenticata nel forno.'], answer: 2, at: [4, 6] },
+      { q: 'Che cosa ha portato la vicina?', options: ['vino e una crostata', 'mele e burro', 'dei fiori'], answer: 0, at: [8] },
     ],
   },
   {
@@ -427,9 +427,9 @@ export const STORIES = [
       apriresti: 'otworzyłabyś (aprire, condizionale)',
     },
     questions: [
-      { q: 'Qual era il problema del paese?', options: ['Non c’era più un negozio.', 'Non c’era il sindaco.', 'C’erano troppi turisti.'], answer: 0 },
-      { q: 'Chi ha riaperto il negozio?', options: ['il sindaco', 'una grande azienda', 'sei pensionate'], answer: 2 },
-      { q: 'Che cosa vogliono le donne?', options: ['diventare ricche', 'che il paese resti vivo', 'andare a vivere in città'], answer: 1 },
+      { q: 'Qual era il problema del paese?', options: ['Non c’era più un negozio.', 'Non c’era il sindaco.', 'C’erano troppi turisti.'], answer: 0, at: [1] },
+      { q: 'Chi ha riaperto il negozio?', options: ['il sindaco', 'una grande azienda', 'sei pensionate'], answer: 2, at: [4] },
+      { q: 'Che cosa vogliono le donne?', options: ['diventare ricche', 'che il paese resti vivo', 'andare a vivere in città'], answer: 1, at: [8] },
     ],
   },
   {
@@ -468,9 +468,9 @@ export const STORIES = [
       insegno: 'nauczę (insegnare)',
     },
     questions: [
-      { q: 'Dove lavorava Lucia?', options: ['in una scuola', 'in una farmacia', 'in banca'], answer: 1 },
-      { q: 'Che cosa c’era davvero alle cinque?', options: ['una riunione', 'un esame', 'una festa a sorpresa'], answer: 2 },
-      { q: 'Che cosa propone Anna a Lucia?', options: ['di andare a Cracovia', 'di continuare a lavorare', 'di aprire una farmacia'], answer: 0 },
+      { q: 'Dove lavorava Lucia?', options: ['in una scuola', 'in una farmacia', 'in banca'], answer: 1, at: [0] },
+      { q: 'Che cosa c’era davvero alle cinque?', options: ['una riunione', 'un esame', 'una festa a sorpresa'], answer: 2, at: [3] },
+      { q: 'Che cosa propone Anna a Lucia?', options: ['di andare a Cracovia', 'di continuare a lavorare', 'di aprire una farmacia'], answer: 0, at: [8] },
     ],
   },
   {
@@ -512,9 +512,9 @@ export const STORIES = [
       lucidi: 'błyszczące (occhi lucidi = oczy pełne łez)',
     },
     questions: [
-      { q: 'Dove ha trovato la lettera Anna?', options: ['in un vecchio libro', 'per strada', 'alla posta'], answer: 0 },
-      { q: 'Come hanno trovato Teresa?', options: ['su internet', 'con l’aiuto della polizia', 'grazie all’indirizzo sulla busta'], answer: 2 },
-      { q: 'Che cosa scopre Anna alla fine?', options: ['che Pietro è partito', 'che Teresa e Pietro stanno ancora insieme', 'che la lettera era falsa'], answer: 1 },
+      { q: 'Dove ha trovato la lettera Anna?', options: ['in un vecchio libro', 'per strada', 'alla posta'], answer: 0, at: [1, 2] },
+      { q: 'Come hanno trovato Teresa?', options: ['su internet', 'con l’aiuto della polizia', 'grazie all’indirizzo sulla busta'], answer: 2, at: [6] },
+      { q: 'Che cosa scopre Anna alla fine?', options: ['che Pietro è partito', 'che Teresa e Pietro stanno ancora insieme', 'che la lettera era falsa'], answer: 1, at: [9] },
     ],
   },
   {
@@ -559,9 +559,9 @@ export const STORIES = [
       risolto: 'rozwiązałam, załatwiłam (risolvere)',
     },
     questions: [
-      { q: 'Perché Anna non è partita?', options: ['Aveva perso il passaporto.', 'C’era uno sciopero.', 'Era in ritardo.'], answer: 1 },
-      { q: 'Quanto ha pagato per cambiare il biglietto?', options: ['cinquanta euro', 'venti euro', 'niente'], answer: 2 },
-      { q: 'Perché Anna è orgogliosa?', options: ['Ha risolto tutto da sola in italiano.', 'Ha dormito bene.', 'È arrivata prima di tutti.'], answer: 0 },
+      { q: 'Perché Anna non è partita?', options: ['Aveva perso il passaporto.', 'C’era uno sciopero.', 'Era in ritardo.'], answer: 1, at: [1] },
+      { q: 'Quanto ha pagato per cambiare il biglietto?', options: ['cinquanta euro', 'venti euro', 'niente'], answer: 2, at: [4] },
+      { q: 'Perché Anna è orgogliosa?', options: ['Ha risolto tutto da sola in italiano.', 'Ha dormito bene.', 'È arrivata prima di tutti.'], answer: 0, at: [9, 10] },
     ],
   },
   {
@@ -612,9 +612,9 @@ export const STORIES = [
       tetti: 'dachy',
     },
     questions: [
-      { q: 'Come ordinava Anna al bar la prima volta?', options: ['in polacco', 'indicando con il dito', 'in inglese'], answer: 1 },
-      { q: 'Qual è il segreto di Anna?', options: ['dieci minuti al giorno', 'un corso molto caro', 'una buona memoria'], answer: 0 },
-      { q: 'Che cosa ha deciso Anna?', options: ['di tornare subito a Cracovia', 'di aprire un ristorante', 'di restare tutta l’estate'], answer: 2 },
+      { q: 'Come ordinava Anna al bar la prima volta?', options: ['in polacco', 'indicando con il dito', 'in inglese'], answer: 1, at: [2] },
+      { q: 'Qual è il segreto di Anna?', options: ['dieci minuti al giorno', 'un corso molto caro', 'una buona memoria'], answer: 0, at: [5] },
+      { q: 'Che cosa ha deciso Anna?', options: ['di tornare subito a Cracovia', 'di aprire un ristorante', 'di restare tutta l’estate'], answer: 2, at: [7, 9] },
     ],
   },
 ];

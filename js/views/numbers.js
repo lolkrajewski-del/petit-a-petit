@@ -4,11 +4,12 @@ import { h, clear, sample, pageHeader, progressBar, multipleChoice } from '../ui
 import { icon } from '../icons.js';
 import { t, tr, PRAISE } from '../i18n.js';
 import { generateNumber, numberAnswerMatches, numberOptions } from '../numbers.js';
-import { NUMBER_LEVELS } from '../content.js';
+import { NUMBER_LEVELS, COURSE } from '../content.js';
 import { getState, save, settings } from '../store.js';
 import { speak, stopSpeaking } from '../speech.js';
 import { setKeyHandler } from '../router.js';
 import { noVoiceWarning } from './sounds.js';
+import { explainBlocks } from './explain.js';
 
 const ROUNDS = 10;
 
@@ -69,9 +70,9 @@ export function renderNumberDrill(root, { level }) {
 
     function check() {
       if (answered || !input.value.trim()) return;
-      grade(numberAnswerMatches(input.value, q.answer));
+      grade(numberAnswerMatches(input.value, q.answer), input.value.trim());
     }
-    function grade(right) {
+    function grade(right, chosen) {
       answered = true;
       round++;
       if (right) ok++;
@@ -86,6 +87,7 @@ export function renderNumberDrill(root, { level }) {
         setTimeout(() => fb.isConnected && nextRound(), 1300);
         return;
       }
+      cont.before(explainBlocks(COURSE.explainNumber?.(q, { ok: right, chosen })) ?? '');
       cont.hidden = false;
       setTimeout(() => setKeyHandler((e) => e.key === 'Enter' && nextRound()), 50);
     }
@@ -99,7 +101,7 @@ export function renderNumberDrill(root, { level }) {
 
     const quick = settings().quick;
     const opts = quick ? numberOptions(q) : [];
-    const mc = quick ? multipleChoice({ options: opts.map((o) => ({ main: o })), correct: opts.indexOf(q.show), onAnswer: grade }) : null;
+    const mc = quick ? multipleChoice({ options: opts.map((o) => ({ main: o })), correct: opts.indexOf(q.show), onAnswer: (right, i) => grade(right, opts[i]) }) : null;
 
     root.append(
       h('div', { class: 'session-header' }, h('a', { class: 'icon-btn quit', href: '#/numbers', 'aria-label': t('s.quit') }, icon('close')), progressBar(round / ROUNDS, 'stairs'), h('span', { class: 'counter' }, `${round + 1} / ${ROUNDS}`)),

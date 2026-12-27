@@ -78,6 +78,14 @@ function expandOptional(s) {
   return [...expandOptional(before + after), ...expandOptional(before + m[1] + after)];
 }
 
+/** The same alternatives as they are written, with capitals and punctuation: "petit(e) / grand" -> petit, petite, grand. */
+export const displayAlternatives = (display) =>
+  String(display)
+    .split(/\s+\/\s+|\s*;\s*/)
+    .flatMap(expandOptional)
+    .map((s) => s.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+
 export function stripArticle(s) {
   return s.replace(ARTICLE_RE, '');
 }

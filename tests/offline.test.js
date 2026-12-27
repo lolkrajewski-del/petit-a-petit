@@ -27,7 +27,7 @@ test('the page preloads every module, and the course files', () => {
   const html = readFileSync(new URL('index.html', root), 'utf8');
   const preloaded = [...html.matchAll(/rel="modulepreload" href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(preloaded.toSorted(), CORE.filter((f) => /^js\/|^data\/[^/]+\.js$/.test(f)).toSorted());
-  const [courses, files, fr, it] = [...html.matchAll(/\[('\w+'(?:, '\w+')+)\]/g)].map((m) => m[1].replaceAll("'", '').split(', '));
+  const [courses, files, fr, it] = [...html.matchAll(/\[('[\w-]+'(?:, '[\w-]+')+)\]/g)].map((m) => m[1].replaceAll("'", '').split(', '));
   const expected = CORE.filter((f) => /^data\/\w+\//.test(f)).toSorted();
   const more = { fr, it };
   assert.deepEqual(courses.flatMap((c) => [...files, ...(more[c] ?? [])].map((f) => `data/${c}/${f}.js`)).toSorted(), expected);

@@ -30,9 +30,9 @@ export const STORIES = [
       croissants: 'croissants / croissanty',
     },
     questions: [
-      { q: 'Où habite Léa ?', options: ['À Paris', 'À Lyon', 'À Varsovie'], answer: 1 },
-      { q: 'Quelle est la nationalité de sa mère ?', options: ['française', 'polonaise', 'italienne'], answer: 1 },
-      { q: 'Où travaille Léa ?', options: ['dans une banque', 'dans une boulangerie', 'dans un hôpital'], answer: 1 },
+      { q: 'Où habite Léa ?', options: ['À Paris', 'À Lyon', 'À Varsovie'], answer: 1, at: [1] },
+      { q: 'Quelle est la nationalité de sa mère ?', options: ['française', 'polonaise', 'italienne'], answer: 1, at: [2] },
+      { q: 'Où travaille Léa ?', options: ['dans une banque', 'dans une boulangerie', 'dans un hôpital'], answer: 1, at: [4] },
     ],
   },
   {
@@ -64,9 +64,9 @@ export const STORIES = [
       désolé: 'sorry / przykro mi',
     },
     questions: [
-      { q: 'Qu’est-ce que la femme commande d’abord ?', options: ['un thé', 'un café', 'une bière'], answer: 1 },
-      { q: 'Pourquoi elle ne prend pas de croissant ?', options: ['Il n’y a plus de croissants.', 'Elle n’a pas faim.', 'C’est trop cher.'], answer: 0 },
-      { q: 'Ça coûte combien ?', options: ['4,50 €', '5,40 €', '14,50 €'], answer: 0 },
+      { q: 'Qu’est-ce que la femme commande d’abord ?', options: ['un thé', 'un café', 'une bière'], answer: 1, at: [1] },
+      { q: 'Pourquoi elle ne prend pas de croissant ?', options: ['Il n’y a plus de croissants.', 'Elle n’a pas faim.', 'C’est trop cher.'], answer: 0, at: [4] },
+      { q: 'Ça coûte combien ?', options: ['4,50 €', '5,40 €', '14,50 €'], answer: 0, at: [8] },
     ],
   },
   {
@@ -100,9 +100,9 @@ export const STORIES = [
       chocolat: 'chocolate / czekolada',
     },
     questions: [
-      { q: 'Quel est le métier de Julie ?', options: ['professeur', 'médecin', 'boulangère'], answer: 1 },
-      { q: 'Combien d’enfants ont-ils ?', options: ['un', 'deux', 'trois'], answer: 1 },
-      { q: 'Qui fait un gâteau ?', options: ['Tom', 'la grand-mère', 'Emma'], answer: 1 },
+      { q: 'Quel est le métier de Julie ?', options: ['professeur', 'médecin', 'boulangère'], answer: 1, at: [2] },
+      { q: 'Combien d’enfants ont-ils ?', options: ['un', 'deux', 'trois'], answer: 1, at: [3] },
+      { q: 'Qui fait un gâteau ?', options: ['Tom', 'la grand-mère', 'Emma'], answer: 1, at: [7] },
     ],
   },
   {
@@ -136,9 +136,9 @@ export const STORIES = [
       'dix-huit': 'eighteen / osiemnaście',
     },
     questions: [
-      { q: 'Comment la personne va-t-elle au travail ?', options: ['en bus', 'en métro', 'à vélo'], answer: 1 },
-      { q: 'Avec qui déjeune-t-elle ?', options: ['avec sa sœur', 'avec ses collègues', 'seule'], answer: 1 },
-      { q: 'À quelle heure se couche-t-elle ?', options: ['à dix heures', 'à onze heures', 'à minuit'], answer: 1 },
+      { q: 'Comment la personne va-t-elle au travail ?', options: ['en bus', 'en métro', 'à vélo'], answer: 1, at: [3] },
+      { q: 'Avec qui déjeune-t-elle ?', options: ['avec sa sœur', 'avec ses collègues', 'seule'], answer: 1, at: [5] },
+      { q: 'À quelle heure se couche-t-elle ?', options: ['à dix heures', 'à onze heures', 'à minuit'], answer: 1, at: [9] },
     ],
   },
   {
@@ -172,9 +172,9 @@ export const STORIES = [
       allez: 'go / proszę iść',
     },
     questions: [
-      { q: 'Qu’est-ce qu’Anna cherche ?', options: ['la tour Eiffel', 'le Louvre', 'la gare'], answer: 1 },
-      { q: 'Quelle est l’erreur d’Anna ?', options: ['Elle tourne à droite.', 'Elle prend le métro.', 'Elle va tout droit.'], answer: 0 },
-      { q: 'Qu’est-ce qu’elle achète ?', options: ['un croissant', 'un plan', 'un billet'], answer: 0 },
+      { q: 'Qu’est-ce qu’Anna cherche ?', options: ['la tour Eiffel', 'le Louvre', 'la gare'], answer: 1, at: [1] },
+      { q: 'Quelle est l’erreur d’Anna ?', options: ['Elle tourne à droite.', 'Elle prend le métro.', 'Elle va tout droit.'], answer: 0, at: [6] },
+      { q: 'Qu’est-ce qu’elle achète ?', options: ['un croissant', 'un plan', 'un billet'], answer: 0, at: [8] },
     ],
   },
   {
@@ -210,9 +210,9 @@ export const STORIES = [
       allée: 'gone (f) / poszłam (aller)',
     },
     questions: [
-      { q: 'Comment sont-ils allés à la mer ?', options: ['en train', 'en voiture', 'en avion'], answer: 1 },
-      { q: 'Quel temps a-t-il fait dimanche ?', options: ['Il a fait beau.', 'Il a plu.', 'Il a neigé.'], answer: 1 },
-      { q: 'Qu’est-ce qu’ils ont mangé à midi ?', options: ['du poulet', 'du poisson', 'une pizza'], answer: 1 },
+      { q: 'Comment sont-ils allés à la mer ?', options: ['en train', 'en voiture', 'en avion'], answer: 1, at: [1] },
+      { q: 'Quel temps a-t-il fait dimanche ?', options: ['Il a fait beau.', 'Il a plu.', 'Il a neigé.'], answer: 1, at: [7] },
+      { q: 'Qu’est-ce qu’ils ont mangé à midi ?', options: ['du poulet', 'du poisson', 'une pizza'], answer: 1, at: [4] },
     ],
   },
   {
@@ -250,9 +250,9 @@ export const STORIES = [
       jouais: 'played / bawiłam się (jouer, imparfait)',
     },
     questions: [
-      { q: 'Où habitait-elle quand elle était petite ?', options: ['à Paris', 'dans un village en Pologne', 'à Lyon'], answer: 1 },
-      { q: 'Qu’est-ce que la grand-mère faisait chaque matin ?', options: ['du pain', 'du café', 'de la soupe'], answer: 0 },
-      { q: 'Qui est tombé dans la rivière ?', options: ['le grand-père', 'son frère', 'le chat'], answer: 1 },
+      { q: 'Où habitait-elle quand elle était petite ?', options: ['à Paris', 'dans un village en Pologne', 'à Lyon'], answer: 1, at: [0] },
+      { q: 'Qu’est-ce que la grand-mère faisait chaque matin ?', options: ['du pain', 'du café', 'de la soupe'], answer: 0, at: [2] },
+      { q: 'Qui est tombé dans la rivière ?', options: ['le grand-père', 'son frère', 'le chat'], answer: 1, at: [7] },
     ],
   },
   {
@@ -289,9 +289,9 @@ export const STORIES = [
       plaisir: 'pleasure / przyjemność',
     },
     questions: [
-      { q: 'Qu’est-ce que Marc achète ?', options: ['des fleurs', 'un livre', 'du vin'], answer: 0 },
-      { q: 'Où vont-ils après le film ?', options: ['au café', 'dans un restaurant italien', 'chez Marc'], answer: 1 },
-      { q: 'Comment est Marc à la fin ?', options: ['très nerveux', 'triste', 'content'], answer: 2 },
+      { q: 'Qu’est-ce que Marc achète ?', options: ['des fleurs', 'un livre', 'du vin'], answer: 0, at: [2] },
+      { q: 'Où vont-ils après le film ?', options: ['au café', 'dans un restaurant italien', 'chez Marc'], answer: 1, at: [5] },
+      { q: 'Comment est Marc à la fin ?', options: ['très nerveux', 'triste', 'content'], answer: 2, at: [7, 9] },
     ],
   },
   {
@@ -331,9 +331,9 @@ export const STORIES = [
       devront: 'will have to / będą musieli (devoir)',
     },
     questions: [
-      { q: 'À quel étage est l’appartement ?', options: ['au troisième', 'au quatrième', 'au rez-de-chaussée'], answer: 1 },
-      { q: 'Qu’est-ce que Madame Petit apporte ?', options: ['des fleurs', 'du vin', 'un gâteau'], answer: 2 },
-      { q: 'Comment est le quartier ?', options: ['calme et agréable', 'bruyant', 'dangereux'], answer: 0 },
+      { q: 'À quel étage est l’appartement ?', options: ['au troisième', 'au quatrième', 'au rez-de-chaussée'], answer: 1, at: [1] },
+      { q: 'Qu’est-ce que Madame Petit apporte ?', options: ['des fleurs', 'du vin', 'un gâteau'], answer: 2, at: [6] },
+      { q: 'Comment est le quartier ?', options: ['calme et agréable', 'bruyant', 'dangereux'], answer: 0, at: [4] },
     ],
   },
   {
@@ -371,9 +371,9 @@ export const STORIES = [
       équipe: 'team / drużyna',
     },
     questions: [
-      { q: 'Qu’est-ce que Paul a ?', options: ['un rhume', 'la grippe', 'mal au dos'], answer: 1 },
-      { q: 'Qu’est-ce que le médecin lui interdit ?', options: ['le sport', 'la soupe', 'le café'], answer: 0 },
-      { q: 'Qui a perdu le match ?', options: ['Paul', 'l’équipe de Paul', 'le médecin'], answer: 1 },
+      { q: 'Qu’est-ce que Paul a ?', options: ['un rhume', 'la grippe', 'mal au dos'], answer: 1, at: [4] },
+      { q: 'Qu’est-ce que le médecin lui interdit ?', options: ['le sport', 'la soupe', 'le café'], answer: 0, at: [6] },
+      { q: 'Qui a perdu le match ?', options: ['Paul', 'l’équipe de Paul', 'le médecin'], answer: 1, at: [10] },
     ],
   },
   {
@@ -414,9 +414,9 @@ export const STORIES = [
       choix: 'choice / wybór',
     },
     questions: [
-      { q: 'Pourquoi Julien veut-il quitter Paris ?', options: ['La vie y est chère et stressante.', 'Il a trouvé un travail ailleurs.', 'Emma le veut.'], answer: 0 },
-      { q: 'Qui est content de partir ?', options: ['Emma', 'Hugo', 'Sophie'], answer: 1 },
-      { q: 'Qu’est-ce qu’ils décident ?', options: ['de rester à Paris', 'de vendre leur appartement', 'de louer une maison pour l’été'], answer: 2 },
+      { q: 'Pourquoi Julien veut-il quitter Paris ?', options: ['La vie y est chère et stressante.', 'Il a trouvé un travail ailleurs.', 'Emma le veut.'], answer: 0, at: [1] },
+      { q: 'Qui est content de partir ?', options: ['Emma', 'Hugo', 'Sophie'], answer: 1, at: [8] },
+      { q: 'Qu’est-ce qu’ils décident ?', options: ['de rester à Paris', 'de vendre leur appartement', 'de louer une maison pour l’été'], answer: 2, at: [9] },
     ],
   },
   {
@@ -457,9 +457,9 @@ export const STORIES = [
       chacun: 'everyone / każdy',
     },
     questions: [
-      { q: 'Pourquoi Camille a-t-elle commencé ce défi ?', options: ['Elle avait vu un documentaire.', 'Son patron le lui avait demandé.', 'Elle voulait maigrir.'], answer: 0 },
-      { q: 'Où achète-t-elle ses fruits et légumes ?', options: ['au supermarché', 'au marché', 'en ligne'], answer: 1 },
-      { q: 'Qu’est-ce qu’elle a remarqué à la fin du mois ?', options: ['Elle avait dépensé moins.', 'Elle était malade.', 'Ses collègues avaient commencé aussi.'], answer: 0 },
+      { q: 'Pourquoi Camille a-t-elle commencé ce défi ?', options: ['Elle avait vu un documentaire.', 'Son patron le lui avait demandé.', 'Elle voulait maigrir.'], answer: 0, at: [1] },
+      { q: 'Où achète-t-elle ses fruits et légumes ?', options: ['au supermarché', 'au marché', 'en ligne'], answer: 1, at: [3] },
+      { q: 'Qu’est-ce qu’elle a remarqué à la fin du mois ?', options: ['Elle avait dépensé moins.', 'Elle était malade.', 'Ses collègues avaient commencé aussi.'], answer: 0, at: [9] },
     ],
   },
   {
@@ -500,9 +500,9 @@ export const STORIES = [
       nouvelle: 'news / wiadomość',
     },
     questions: [
-      { q: 'Comment Anna a-t-elle découvert le français ?', options: ['en regardant des films', 'à l’école', 'grâce à un ami'], answer: 0 },
-      { q: 'Pourquoi le polonais d’Anna est-il utile ?', options: ['La directrice est polonaise.', 'Beaucoup de clients viennent de Pologne.', 'L’agence va ouvrir à Varsovie.'], answer: 1 },
-      { q: 'Quand reçoit-elle la réponse ?', options: ['lundi matin', 'vendredi', 'jeudi soir'], answer: 2 },
+      { q: 'Comment Anna a-t-elle découvert le français ?', options: ['en regardant des films', 'à l’école', 'grâce à un ami'], answer: 0, at: [4] },
+      { q: 'Pourquoi le polonais d’Anna est-il utile ?', options: ['La directrice est polonaise.', 'Beaucoup de clients viennent de Pologne.', 'L’agence va ouvrir à Varsovie.'], answer: 1, at: [7] },
+      { q: 'Quand reçoit-elle la réponse ?', options: ['lundi matin', 'vendredi', 'jeudi soir'], answer: 2, at: [10] },
     ],
   },
   {
@@ -544,9 +544,9 @@ export const STORIES = [
       remboursé: 'refunded / zwróciła (rembourser)',
     },
     questions: [
-      { q: 'Pourquoi le vol a-t-il été annulé ?', options: ['à cause de la neige', 'à cause d’une grève', 'à cause d’un problème technique'], answer: 1 },
-      { q: 'Où ont-ils dormi ?', options: ['à l’aéroport', 'chez des amis', 'dans un hôtel près de l’aéroport'], answer: 2 },
-      { q: 'Qu’est-ce que Julie a fait en rentrant ?', options: ['Elle a réservé un autre voyage.', 'Elle a rempli un formulaire pour se plaindre.', 'Elle a écrit à l’hôtel.'], answer: 1 },
+      { q: 'Pourquoi le vol a-t-il été annulé ?', options: ['à cause de la neige', 'à cause d’une grève', 'à cause d’un problème technique'], answer: 1, at: [3] },
+      { q: 'Où ont-ils dormi ?', options: ['à l’aéroport', 'chez des amis', 'dans un hôtel près de l’aéroport'], answer: 2, at: [7] },
+      { q: 'Qu’est-ce que Julie a fait en rentrant ?', options: ['Elle a réservé un autre voyage.', 'Elle a rempli un formulaire pour se plaindre.', 'Elle a écrit à l’hôtel.'], answer: 1, at: [10] },
     ],
   },
   {
@@ -589,9 +589,9 @@ export const STORIES = [
       révise: 'revise (subjunctive) / powtórzyła (réviser)',
     },
     questions: [
-      { q: 'Comment Ola a-t-elle appris le français ?', options: ['avec une application, un peu chaque jour', 'à l’université', 'en habitant en France'], answer: 0 },
-      { q: 'Qu’est-ce que le pêcheur lui a dit ?', options: ['qu’elle parlait très bien', 'qu’elle devait parler plus lentement', 'qu’il ne la comprenait pas'], answer: 0 },
-      { q: 'Quel est son prochain objectif ?', options: ['retourner en Bretagne', 'passer le DELF B1', 'apprendre l’italien'], answer: 1 },
+      { q: 'Comment Ola a-t-elle appris le français ?', options: ['avec une application, un peu chaque jour', 'à l’université', 'en habitant en France'], answer: 0, at: [0, 2] },
+      { q: 'Qu’est-ce que le pêcheur lui a dit ?', options: ['qu’elle parlait très bien', 'qu’elle devait parler plus lentement', 'qu’il ne la comprenait pas'], answer: 0, at: [6] },
+      { q: 'Quel est son prochain objectif ?', options: ['retourner en Bretagne', 'passer le DELF B1', 'apprendre l’italien'], answer: 1, at: [10] },
     ],
   },
 ];

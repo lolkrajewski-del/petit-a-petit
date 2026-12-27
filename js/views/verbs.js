@@ -7,6 +7,7 @@ import { getState } from '../store.js';
 import { courseTabs } from './course.js';
 import { renderSession } from './session.js';
 import { segmented } from './home.js';
+import { explanation } from './explain.js';
 
 const formIds = (verbId, tense) => PERSONS.map((_, p) => `c:${verbId}:${tense}:${p}`);
 const inReviews = (verbId) => Object.keys(getState().cards).filter((k) => k.startsWith(`c:${verbId}:`)).length;
@@ -43,6 +44,7 @@ export function renderVerb(root, { id }) {
   const tenses = tensesOf(verb);
   if (!tenses.some((x) => x.id === lastTense)) lastTense = tenses[0].id;
   const table = h('div', { class: 'conj-table' });
+  const how = h('div'); // how the tense is formed and when it is used
   const action = h('div', { class: 'stack sticky-actions' });
 
   const draw = () => {
@@ -59,6 +61,8 @@ export function renderVerb(root, { id }) {
         ),
       );
     });
+    const blocks = COURSE.explainTense?.(verb, lastTense) ?? [];
+    clear(how).append(blocks.length ? explanation(blocks) : '');
     clear(action);
     const practised = formIds(id, lastTense).some((k) => getState().cards[k]);
     action.append(h('a', { class: 'btn primary block', href: `#/verb-practice/${id}/${lastTense}` }, practised ? t('v.practiseAgain') : t('v.practise')));
@@ -96,6 +100,7 @@ export function renderVerb(root, { id }) {
     ),
     tabs,
     table,
+    how,
     action,
   );
 }

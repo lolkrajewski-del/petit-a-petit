@@ -29,8 +29,8 @@ export const READINGS = [
     ],
     glossary: { grand: 'tall / wysoki', sac: 'bag / torba', rose: 'rose / róża', ici: 'here / tutaj', là: 'there, here / tam, tu', aussi: 'too / też', chat: 'cat / kot', café: 'coffee / kawa', 'est-ce': 'is it (question) / czy to (pytanie)', Paul: 'a man’s name / imię męskie', Marie: 'a woman’s name / imię żeńskie', Thomas: 'a man’s name / imię męskie' },
     questions: [
-      { q: 'Qui a un chat ?', options: ['l’homme', 'la femme', 'Paul'], answer: 1 },
-      { q: 'L’homme, c’est qui ?', options: ['Thomas', 'Paul', 'Marie'], answer: 0 },
+      { q: 'Qui a un chat ?', options: ['l’homme', 'la femme', 'Paul'], answer: 1, at: [6] },
+      { q: 'L’homme, c’est qui ?', options: ['Thomas', 'Paul', 'Marie'], answer: 0, at: [9] },
     ],
   },
   {
@@ -56,9 +56,9 @@ export const READINGS = [
     ],
     glossary: { Cracovie: 'Kraków / Kraków', Varsovie: 'Warsaw / Warszawa', anglais: 'English / angielski', polonais: 'Polish / polski', polonaise: 'Polish / Polka', français: 'French / francuski', étudiant: 'student / student', sympas: 'nice / mili', banque: 'bank / bank', 'autre chose que': 'something other than / coś innego niż', autre: 'other / inny', chose: 'thing / rzecz', Lille: 'a city in northern France / miasto na północy Francji', 'soixante-huit': 'sixty-eight / sześćdziesiąt osiem', dzień: 'Polish! / po polsku!', dobry: 'Polish! / po polsku!', Kasia: 'a woman’s name / imię żeńskie', Hugo: 'a man’s name / imię męskie', Odile: 'a woman’s name / imię żeńskie' },
     questions: [
-      { q: 'Où travaille Kasia ?', options: ['dans un café', 'dans une banque', 'à l’école'], answer: 1 },
-      { q: 'Pourquoi Hugo veut-il parler polonais ?', options: ['pour la mère de sa copine', 'pour son travail', 'pour son fils'], answer: 0 },
-      { q: 'Où est le bébé ?', options: ['à Lille', 'à Cracovie', 'à Varsovie'], answer: 2 },
+      { q: 'Où travaille Kasia ?', options: ['dans un café', 'dans une banque', 'à l’école'], answer: 1, at: [1] },
+      { q: 'Pourquoi Hugo veut-il parler polonais ?', options: ['pour la mère de sa copine', 'pour son travail', 'pour son fils'], answer: 0, at: [6] },
+      { q: 'Où est le bébé ?', options: ['à Lille', 'à Cracovie', 'à Varsovie'], answer: 2, at: [10] },
     ],
   },
   {
@@ -84,9 +84,9 @@ export const READINGS = [
     ],
     glossary: { 'à côté': 'next to / obok', côté: 'side (à côté de = next to) / bok (à côté de = obok)', porte: 'door / drzwi', loin: 'far / daleko', minutes: 'minutes / minuty', bouge: 'move / ruszaj się', arrive: 'I’m coming (arriver) / już idę (arriver)', commande: 'order / zamawiam', carte: 'map; menu; card / mapa; menu; karta', ville: 'city / miasto', bon: 'good (ah bon ? = really?) / dobry (ah bon ? = naprawdę?)', Marcel: 'a man’s name / imię męskie', Marcelle: 'a woman’s name / imię żeńskie', Inès: 'a woman’s name / imię żeńskie' },
     questions: [
-      { q: 'Quel est le problème ?', options: ['Il n’y a plus de café.', 'Ce sont deux cafés différents.', 'Inès est malade.'], answer: 1 },
-      { q: 'Où est Inès ?', options: ['à côté de la porte', 'dans la rue', 'à la maison'], answer: 0 },
-      { q: 'Pourquoi veut-elle une carte de la ville ?', options: ['C’est un cadeau.', 'Pour manger.', 'C’est une blague.'], answer: 2 },
+      { q: 'Quel est le problème ?', options: ['Il n’y a plus de café.', 'Ce sont deux cafés différents.', 'Inès est malade.'], answer: 1, at: [6, 7] },
+      { q: 'Où est Inès ?', options: ['à côté de la porte', 'dans la rue', 'à la maison'], answer: 0, at: [3] },
+      { q: 'Pourquoi veut-elle une carte de la ville ?', options: ['C’est un cadeau.', 'Pour manger.', 'C’est une blague.'], answer: 2, at: [10, 11] },
     ],
   },
   {
@@ -119,9 +119,9 @@ export const READINGS = [
     ],
     glossary: { facile: 'easy / łatwe', contente: 'happy, pleased / zadowolona', gâteau: 'cake / ciasto', chocolat: 'chocolate / czekolada', devant: 'in front of / przed', journée: 'day / dzień', minuit: 'midnight / północ', cuisine: 'kitchen / kuchnia', table: 'table / stół', commence: 'start / zaczynam', petit: 'small / mały', 'pain au chocolat': 'chocolate pastry / bułka z czekoladą' },
     questions: [
-      { q: 'Qui mange le gâteau au chocolat ?', options: ['la sœur', 'la mère', 'personne'], answer: 0 },
-      { q: 'Que fait-elle jeudi ?', options: ['Elle mange du pain.', 'Elle pense au gâteau.', 'Elle travaille.'], answer: 1 },
-      { q: 'Que se passe-t-il samedi, à minuit ?', options: ['Elle dort.', 'Elle mange sans doute le pain au chocolat.', 'Sa sœur arrive.'], answer: 1 },
+      { q: 'Qui mange le gâteau au chocolat ?', options: ['la sœur', 'la mère', 'personne'], answer: 0, at: [9] },
+      { q: 'Que fait-elle jeudi ?', options: ['Elle mange du pain.', 'Elle pense au gâteau.', 'Elle travaille.'], answer: 1, at: [11] },
+      { q: 'Que se passe-t-il samedi, à minuit ?', options: ['Elle dort.', 'Elle mange sans doute le pain au chocolat.', 'Sa sœur arrive.'], answer: 1, at: [16, 18] },
     ],
   },
   {
@@ -150,9 +150,9 @@ export const READINGS = [
     ],
     glossary: { montagnes: 'mountains / góry', lac: 'lake / jezioro', plan: 'plan; map / plan; mapa', boulangerie: 'bakery / piekarnia', croissant: 'croissant / croissant', vieille: 'old / stara', petites: 'small / małe', partout: 'everywhere / wszędzie', marché: 'market / targ', tournez: 'turn / skręć', église: 'church / kościół', bleue: 'blue / niebieska', froide: 'cold / zimna', même: 'even / nawet', juillet: 'July / lipiec', midi: 'noon / południe', train: 'train / pociąg', treize: 'thirteen / trzynaście', quatorze: 'fourteen / czternaście', Annecy: 'a town in the Alps / miasto w Alpach', prenez: 'take / weź', gauche: 'left / lewo', droite: 'right / prawo', droit: 'straight (tout droit) / prosto (tout droit)' },
     questions: [
-      { q: 'Où est la boulangerie ?', options: ['à gauche', 'à droite', 'dans la gare'], answer: 0 },
-      { q: 'Quand y a-t-il un marché ?', options: ['le lundi', 'le vendredi', 'le samedi'], answer: 1 },
-      { q: 'Que veut dire la fin du texte ?', options: ['Il n’y a pas de train.', 'On a envie de rester.', 'La gare est loin.'], answer: 1 },
+      { q: 'Où est la boulangerie ?', options: ['à gauche', 'à droite', 'dans la gare'], answer: 0, at: [4] },
+      { q: 'Quand y a-t-il un marché ?', options: ['le lundi', 'le vendredi', 'le samedi'], answer: 1, at: [8] },
+      { q: 'Que veut dire la fin du texte ?', options: ['Il n’y a pas de train.', 'On a envie de rester.', 'La gare est loin.'], answer: 1, at: [14] },
     ],
   },
   {
@@ -183,9 +183,9 @@ export const READINGS = [
     ],
     glossary: { vendre: 'to sell / sprzedać (à vendre = na sprzedaż)', solide: 'solid / solidny', appartement: 'flat / mieszkanie', vélo: 'bike / rower', rouge: 'red / czerwony', cherche: 'is looking for / szuka', piano: 'piano / pianino', zéro: 'zero / zero', noir: 'black / czarny', sixième: 'sixth / szósty', étage: 'floor / piętro', ascenseur: 'lift / winda', forts: 'strong / silni', blanc: 'white / biały', gris: 'grey / szary', perdu: 'lost / zgubiony', depuis: 'since / od', Biscuit: 'the cat’s name / imię kota', cuisine: 'kitchen / kuchnia', table: 'table / stół', nouvel: 'new (before a vowel) / nowy (przed samogłoską)', gentille: 'nice (f) / miła', belle: 'beautiful / piękna' },
     questions: [
-      { q: 'Pourquoi la famille vend-elle la table ?', options: ['Elle est trop vieille.', 'La nouvelle cuisine est petite.', 'Elle est trop chère.'], answer: 1 },
-      { q: 'Pourquoi le piano est-il gratuit ?', options: ['Il est difficile à descendre.', 'Il est cassé.', 'Il est très petit.'], answer: 0 },
-      { q: 'Biscuit, c’est…', options: ['un gâteau', 'un chat perdu', 'un vélo'], answer: 1 },
+      { q: 'Pourquoi la famille vend-elle la table ?', options: ['Elle est trop vieille.', 'La nouvelle cuisine est petite.', 'Elle est trop chère.'], answer: 1, at: [3] },
+      { q: 'Pourquoi le piano est-il gratuit ?', options: ['Il est difficile à descendre.', 'Il est cassé.', 'Il est très petit.'], answer: 0, at: [11] },
+      { q: 'Biscuit, c’est…', options: ['un gâteau', 'un chat perdu', 'un vélo'], answer: 1, at: [14] },
     ],
   },
   {
@@ -218,9 +218,9 @@ export const READINGS = [
     ],
     glossary: { polonaise: 'Polish / Polka', soupe: 'soup / zupa', salade: 'salad, lettuce / sałata', dessert: 'dessert / deser', regarde: 'looks at / patrzy', tarte: 'tart / tarta', mot: 'word / słowo', fini: 'finished / skończony', arrive: 'arrives / przychodzi', soir: 'evening / wieczór', français: 'French / francuski', 'vingt-trois': 'twenty-three / dwadzieścia trzy', Morel: 'a surname / nazwisko', Ola: 'a Polish name / polskie imię', Zoé: 'a girl’s name / imię dziewczynki', },
     questions: [
-      { q: 'Pourquoi Ola est-elle nerveuse ?', options: ['Elle n’aime pas la soupe.', 'Elle ne parle pas bien français.', 'Elle a froid.'], answer: 1 },
-      { q: 'Qu’est-ce qu’il y a après la salade ?', options: ['du poulet', 'du fromage', 'de la soupe'], answer: 1 },
-      { q: 'Qu’est-ce qu’Ola ne comprend pas ?', options: ['le mot « tarte »', 'comment ils mangent autant', 'la question de Zoé'], answer: 1 },
+      { q: 'Pourquoi Ola est-elle nerveuse ?', options: ['Elle n’aime pas la soupe.', 'Elle ne parle pas bien français.', 'Elle a froid.'], answer: 1, at: [2] },
+      { q: 'Qu’est-ce qu’il y a après la salade ?', options: ['du poulet', 'du fromage', 'de la soupe'], answer: 1, at: [14] },
+      { q: 'Qu’est-ce qu’Ola ne comprend pas ?', options: ['le mot « tarte »', 'comment ils mangent autant', 'la question de Zoé'], answer: 1, at: [18] },
     ],
   },
   {
@@ -252,9 +252,9 @@ export const READINGS = [
     ],
     glossary: { frigo: 'fridge / lodówka', bienvenue: 'welcome / witaj', voici: 'here is / oto', quelques: 'a few / kilka', tourner: 'to turn / przekręcić', marche: 'works / działa', gentiment: 'kindly / miło', chanter: 'to sing / śpiewać', utiliser: 'to use / używać', bleue: 'blue / niebieska', droit: 'right (avoir le droit = be allowed) / prawo (avoir le droit = mieć pozwolenie)', fois: 'times / razy', contraire: 'opposite / przeciwieństwo', 'jusqu’à': 'until / do', Nice: 'a city on the Riviera / Nicea', dort: 'sleeps / śpi', 'P.-S': 'P.S. / PS', S: 'P.S. / PS', P: 'P.S. / PS', Julien: 'a man’s name / imię męskie', Clara: 'a woman’s name / imię żeńskie' },
     questions: [
-      { q: 'Où dort le chat ?', options: ['dans le petit lit', 'dans le grand lit', 'sur la chaise bleue'], answer: 1 },
-      { q: 'Que se passe-t-il si le chat n’a pas mangé à sept heures ?', options: ['Il fait du bruit.', 'Il sort.', 'Il dort encore.'], answer: 0 },
-      { q: 'Qui est vraiment le chef de cet appartement ?', options: ['Clara', 'Julien', 'le chat'], answer: 2 },
+      { q: 'Où dort le chat ?', options: ['dans le petit lit', 'dans le grand lit', 'sur la chaise bleue'], answer: 1, at: [7] },
+      { q: 'Que se passe-t-il si le chat n’a pas mangé à sept heures ?', options: ['Il fait du bruit.', 'Il sort.', 'Il dort encore.'], answer: 0, at: [9] },
+      { q: 'Qui est vraiment le chef de cet appartement ?', options: ['Clara', 'Julien', 'le chat'], answer: 2, at: [7, 11] },
     ],
   },
 
@@ -290,9 +290,9 @@ export const READINGS = [
     ],
     glossary: { vue: 'view / widok', réservé: 'booked / zarezerwowałam', mai: 'May / maj', genou: 'knee / kolano', ascenseur: 'lift / winda', 'd’avance': 'in advance / z góry', charmant: 'charming / uroczy', étage: 'floor / piętro', juste: 'just / tuż', escalier: 'stairs / schody', détail: 'detail / szczegół', donne: 'gives (donner sur = look onto) / daje (donner sur = wychodzić na)', port: 'harbour / port', bateaux: 'boats / łodzie, statki', calme: 'quiet / cichy', parking: 'car park / parking', préférez: 'prefer / woli Pani', cordialement: 'kind regards / z poważaniem', marin: 'sailor / marynarz', debout: 'standing, up / na nogach', bouchons: 'plugs, corks / zatyczki, korki', oreilles: 'ears / uszy', pendant: 'for, during / przez', Lis: 'a Polish surname / polskie nazwisko', Goff: 'a Breton surname / bretońskie nazwisko', Yves: 'a man’s name / imię męskie', Anna: 'a woman’s name / imię żeńskie' },
     questions: [
-      { q: 'Pourquoi Anna demande-t-elle s’il y a un ascenseur ?', options: ['Ses valises sont lourdes.', 'Son père a mal au genou.', 'Elle a peur des escaliers.'], answer: 1 },
-      { q: 'Quel est le problème de la chambre avec vue sur le port ?', options: ['le bruit très tôt', 'le prix', 'l’étage'], answer: 0 },
-      { q: 'Pourquoi est-ce parfait pour le père ?', options: ['Il dort beaucoup.', 'Il n’aime pas la mer.', 'Il se lève tôt et aime les bateaux.'], answer: 2 },
+      { q: 'Pourquoi Anna demande-t-elle s’il y a un ascenseur ?', options: ['Ses valises sont lourdes.', 'Son père a mal au genou.', 'Elle a peur des escaliers.'], answer: 1, at: [2] },
+      { q: 'Quel est le problème de la chambre avec vue sur le port ?', options: ['le bruit très tôt', 'le prix', 'l’étage'], answer: 0, at: [12] },
+      { q: 'Pourquoi est-ce parfait pour le père ?', options: ['Il dort beaucoup.', 'Il n’aime pas la mer.', 'Il se lève tôt et aime les bateaux.'], answer: 2, at: [18] },
     ],
   },
   {
@@ -324,9 +324,9 @@ export const READINGS = [
     ],
     glossary: { puces: 'fleas (marché aux puces = flea market) / pchły (marché aux puces = pchli targ)', spécial: 'special / szczególny', imaginer: 'to imagine / wyobrażać sobie', 'ce jour-là': 'that day / tego dnia', 'jour-là': 'that day / tamtego dnia', veste: 'jacket / kurtka', seulement: 'only / tylko', cassée: 'broken / zepsuta', lampe: 'lamp / lampa', boutons: 'buttons / guziki', vendeur: 'seller / sprzedawca', vieil: 'old (before a vowel) / stary (przed samogłoską)', appartement: 'flat / mieszkanie', léger: 'light / lekki', poche: 'pocket / kieszeń', numéro: 'number / numer', papier: 'paper / kartka', plié: 'folded / złożony', phrase: 'sentence / zdanie', écrite: 'written / napisane', vérité: 'truth / prawda', répondu: 'answered / odpowiedział', coûte: 'costs / kosztuje', Lilas: 'lilacs (a street name) / bzy (nazwa ulicy)', Nina: 'a woman’s name / imię żeńskie', Louis: 'a man’s name / imię męskie' },
     questions: [
-      { q: 'Pourquoi Nina achète-t-elle le manteau ?', options: ['Pour l’offrir.', 'Elle a froid et il lui plaît.', 'Elle cherche une clé.'], answer: 1 },
-      { q: 'D’où vient le manteau ?', options: ['d’un magasin neuf', 'd’un appartement rue des Lilas', 'de chez Louis'], answer: 1 },
-      { q: 'Qu’est-ce que Nina trouve dans la poche ?', options: ['une clé et un papier', 'de l’argent', 'une photo'], answer: 0 },
+      { q: 'Pourquoi Nina achète-t-elle le manteau ?', options: ['Pour l’offrir.', 'Elle a froid et il lui plaît.', 'Elle cherche une clé.'], answer: 1, at: [3, 6] },
+      { q: 'D’où vient le manteau ?', options: ['d’un magasin neuf', 'd’un appartement rue des Lilas', 'de chez Louis'], answer: 1, at: [7] },
+      { q: 'Qu’est-ce que Nina trouve dans la poche ?', options: ['une clé et un papier', 'de l’argent', 'une photo'], answer: 0, at: [11, 14] },
     ],
   },
   {
@@ -361,9 +361,9 @@ export const READINGS = [
     ],
     glossary: { 'à côté': 'next to / obok', côté: 'side / bok', réfléchi: 'thought / zastanowił się', 'grand-mère': 'grandmother / babcia', boîte: 'box / skrzynka, pudełko', lettres: 'letters / listy', adresse: 'address / adres', immeuble: 'block of flats / blok', immeubles: 'blocks of flats / bloki', chaque: 'each / każda', midi: 'noon / południe', derrière: 'behind / za', seulement: 'only / tylko', secrets: 'secrets / tajemnice', courrier: 'post, mail / poczta', rendre: 'to give back / oddać', souri: 'smiled / uśmiechnęła się', excellente: 'excellent / znakomita', excuse: 'excuse / wymówka', bleue: 'blue / niebieska', numéro: 'number / numer', phrase: 'sentence / zdanie', Samir: 'a man’s name / imię męskie', Nina: 'a woman’s name / imię żeńskie', Lilas: 'lilacs (a street name) / bzy (nazwa ulicy)' },
     questions: [
-      { q: 'Selon Samir, la clé ouvre…', options: ['une maison', 'une boîte aux lettres', 'une voiture'], answer: 1 },
-      { q: 'Où est la rue des Lilas ?', options: ['derrière la gare', 'près du bureau', 'à côté du marché'], answer: 0 },
-      { q: 'Pourquoi Nina hésite-t-elle ?', options: ['Elle est fatiguée.', 'Ce sont les secrets de quelqu’un.', 'Elle n’aime pas Samir.'], answer: 1 },
+      { q: 'Selon Samir, la clé ouvre…', options: ['une maison', 'une boîte aux lettres', 'une voiture'], answer: 1, at: [7] },
+      { q: 'Où est la rue des Lilas ?', options: ['derrière la gare', 'près du bureau', 'à côté du marché'], answer: 0, at: [12] },
+      { q: 'Pourquoi Nina hésite-t-elle ?', options: ['Elle est fatiguée.', 'Ce sont les secrets de quelqu’un.', 'Elle n’aime pas Samir.'], answer: 1, at: [14] },
     ],
   },
   {
@@ -397,9 +397,9 @@ export const READINGS = [
     ],
     glossary: { parfait: 'perfect / idealny', seulement: 'only / tylko', déçu: 'disappointed / rozczarowany', quarante: 'forty / czterdzieści', ri: 'laughed / roześmiał się', gaspacho: 'gazpacho (cold soup) / gazpacho (chłodnik)', fleurs: 'flowers / kwiaty', reste: 'rest / reszta', citron: 'lemon / cytryna', meilleure: 'best / najlepsza', quartier: 'neighbourhood / okolica', 'dix-sept': 'seventeen / siedemnaście', conseil: 'piece of advice / rada', toilettes: 'toilets / toalety', midi: 'noon / południe', drôle: 'funny / zabawny', sera: 'will be / będzie', revenez: 'come back / wróć', côté: 'side (à côté de = next to) / bok (à côté de = obok)', 'en plus': 'what’s more / poza tym', tarte: 'tart / tarta', Claire: 'a woman’s name / imię żeńskie', Bernard: 'a man’s name / imię męskie', Fatou: 'a woman’s name / imię żeńskie' },
     questions: [
-      { q: 'Pourquoi faut-il réserver ?', options: ['Le restaurant est petit.', 'C’est très cher.', 'Il est loin.'], answer: 0 },
-      { q: 'Qu’est-ce que Bernard n’a pas compris ?', options: ['le prix du menu', 'que sa soupe se mange froide', 'le nom du restaurant'], answer: 1 },
-      { q: 'Quand est-ce moins cher ?', options: ['le soir', 'à midi', 'en hiver'], answer: 1 },
+      { q: 'Pourquoi faut-il réserver ?', options: ['Le restaurant est petit.', 'C’est très cher.', 'Il est loin.'], answer: 0, at: [4] },
+      { q: 'Qu’est-ce que Bernard n’a pas compris ?', options: ['le prix du menu', 'que sa soupe se mange froide', 'le nom du restaurant'], answer: 1, at: [7, 9] },
+      { q: 'Quand est-ce moins cher ?', options: ['le soir', 'à midi', 'en hiver'], answer: 1, at: [15] },
     ],
   },
   {
@@ -435,9 +435,9 @@ export const READINGS = [
     ],
     glossary: { 'dix-neuf': 'nineteen (19:00 = 7 pm) / dziewiętnaście', modernes: 'modern / nowoczesne', immeubles: 'blocks of flats / bloki', sombre: 'dark / ciemny', odeur: 'smell / zapach', entrée: 'entrance; starter / wejście; przystawka', boîtes: 'boxes / skrzynki', boîte: 'box / skrzynka', lettres: 'letters / listy', dessin: 'drawing / rysunek', hirondelle: 'swallow (bird) / jaskółka', voix: 'voice / głos', derrière: 'behind / za', pantoufles: 'slippers / kapcie', montré: 'showed / pokazała', raconté: 'told / opowiedziała', enfin: 'well; at last / to znaczy; wreszcie', mars: 'March / marzec', troisième: 'third / trzecie', neveu: 'nephew / siostrzeniec, bratanek', meubles: 'furniture / meble', facteur: 'postman / listonosz', continue: 'keeps on / dalej (robi)', numéro: 'number / numer', 'tout de suite': 'at once / od razu', suite: 'continuation (tout de suite = at once) / ciąg dalszy (tout de suite = od razu)', intérieur: 'inside / środek', 'vingt-cinq': 'twenty-five / dwadzieścia pięć', 'vingt-six': 'twenty-six / dwadzieścia sześć', 'vingt-sept': 'twenty-seven / dwadzieścia siedem', 'quatre-vingt-quatre': 'eighty-four / osiemdziesiąt cztery', vendu: 'sold / sprzedał', seulement: 'only / tylko', eux: 'them / nich', Odette: 'a woman’s name / imię żeńskie', Marchand: 'a surname / nazwisko', Samir: 'a man’s name / imię męskie', Nina: 'a woman’s name / imię żeńskie', Louis: 'a man’s name / imię męskie', Lilas: 'lilacs (a street name) / bzy (nazwa ulicy)' },
     questions: [
-      { q: 'Pourquoi le voisin appelle-t-il cette dame « Hirondelle » ?', options: ['Elle voyageait beaucoup.', 'Elle chantait tout le temps.', 'C’est son vrai nom.'], answer: 1 },
-      { q: 'Pourquoi Odette a-t-elle déménagé ?', options: ['à cause de l’escalier', 'à cause du bruit', 'pour vivre avec Louis'], answer: 0 },
-      { q: 'Qui a envoyé les neuf lettres ?', options: ['le neveu', 'le facteur', 'Louis'], answer: 2 },
+      { q: 'Pourquoi le voisin appelle-t-il cette dame « Hirondelle » ?', options: ['Elle voyageait beaucoup.', 'Elle chantait tout le temps.', 'C’est son vrai nom.'], answer: 1, at: [11] },
+      { q: 'Pourquoi Odette a-t-elle déménagé ?', options: ['à cause de l’escalier', 'à cause du bruit', 'pour vivre avec Louis'], answer: 0, at: [13] },
+      { q: 'Qui a envoyé les neuf lettres ?', options: ['le neveu', 'le facteur', 'Louis'], answer: 2, at: [20] },
     ],
   },
   {
@@ -468,9 +468,9 @@ export const READINGS = [
     ],
     glossary: { mamie: 'grandma / babcia', recette: 'recipe / przepis', assez: 'enough / dosyć', noté: 'noted down / zanotowałam', grammes: 'grams / gramy', farine: 'flour / mąka', bol: 'bowl / miska', mélangez: 'mix / mieszaj', doigts: 'fingers / palce', vite: 'quickly / szybko', ajoutez: 'add / dodaj', boule: 'ball / kula', laissez: 'leave / zostaw', pâte: 'dough / ciasto', profitait: 'took advantage of / korzystała z', critiquer: 'to criticise / krytykować', pendant: 'during / podczas', coupez: 'cut / pokrój', tranches: 'slices / plasterki', fines: 'thin / cienkie', allumez: 'turn on / włącz', four: 'oven / piekarnik', degrés: 'degrees / stopnie', étalez: 'roll out / rozwałkuj', moule: 'tin / forma', posez: 'lay / połóż', cercle: 'circle / koło', environ: 'about / około', horloge: 'clock / zegar', sent: 'smells / pachnie', prêt: 'ready / gotowe', tarte: 'tart / tarta', quarante: 'forty / czterdzieści', 'd’abord': 'first / najpierw', 'grand-mère': 'grandmother / babcia', },
     questions: [
-      { q: 'Pourquoi la grand-mère disait-elle « assez » ?', options: ['Elle n’aimait pas les questions.', 'Elle cuisinait sans mesurer.', 'Elle était au régime.'], answer: 1 },
-      { q: 'Pourquoi faut-il mélanger vite ?', options: ['Le beurre doit rester froid.', 'On a faim.', 'Le four est chaud.'], answer: 0 },
-      { q: 'Comment sait-on que la tarte est prête ?', options: ['à l’odeur', 'à la couleur du four', 'après une heure exactement'], answer: 0 },
+      { q: 'Pourquoi la grand-mère disait-elle « assez » ?', options: ['Elle n’aimait pas les questions.', 'Elle cuisinait sans mesurer.', 'Elle était au régime.'], answer: 1, at: [0, 1] },
+      { q: 'Pourquoi faut-il mélanger vite ?', options: ['Le beurre doit rester froid.', 'On a faim.', 'Le four est chaud.'], answer: 0, at: [5] },
+      { q: 'Comment sait-on que la tarte est prête ?', options: ['à l’odeur', 'à la couleur du four', 'après une heure exactement'], answer: 0, at: [15, 16] },
     ],
   },
   {
@@ -509,9 +509,9 @@ export const READINGS = [
     ],
     glossary: { 's’ennuie': 'is bored (s’ennuyer) / nudzi się (s’ennuyer)', posées: 'laid / położyła', lendemain: 'next day / następny dzień', téléphoné: 'phoned / zadzwoniła', neveu: 'nephew / siostrzeniec', tante: 'aunt / ciocia', vit: 'lives / mieszka, żyje', Tilleuls: 'lime trees (name of the home) / lipy (nazwa domu)', retraite: 'retirement / emerytura', canal: 'canal / kanał', tram: 'tram / tramwaj', dame: 'lady / pani', dont: 'whose / której', assise: 'sitting / siedząca', souri: 'smiled / uśmiechnęła się', 'vous va': 'suits you / pasuje pani', mieux: 'better / lepiej', poche: 'pocket / kieszeń', boîte: 'box / skrzynka', tremblaient: 'were shaking / drżały', comptait: 'was counting / liczyła', continué: 'kept going / kontynuował', moment: 'moment / chwila', pendant: 'for / przez', puis: 'then / potem', 'asseyez-vous': 'sit down / niech pani usiądzie', mademoiselle: 'miss / panienko', soixante: 'sixty / sześćdziesiąt', lettres: 'letters / listy', 'a-t-il': 'he (said) / (powiedział) on', 'a-t-elle': 'she (said) / (powiedziała) ona', 'dit-on': 'does one say / mówi się', Odette: 'a woman’s name / imię żeńskie', Nina: 'a woman’s name / imię żeńskie', Louis: 'a man’s name / imię męskie' },
     questions: [
-      { q: 'Qu’est-ce que Nina a fait des lettres pendant la nuit ?', options: ['Elle les a lues.', 'Elle les a laissées fermées.', 'Elle les a jetées.'], answer: 1 },
-      { q: 'Comment Odette réagit-elle en voyant le manteau ?', options: ['Elle sourit.', 'Elle se met en colère.', 'Elle ne le reconnaît pas.'], answer: 0 },
-      { q: 'Que veut dire « il a donc continué » ?', options: ['Louis a écrit tous les mois.', 'Louis a déménagé.', 'Louis est venu la voir.'], answer: 0 },
+      { q: 'Qu’est-ce que Nina a fait des lettres pendant la nuit ?', options: ['Elle les a lues.', 'Elle les a laissées fermées.', 'Elle les a jetées.'], answer: 1, at: [0, 1] },
+      { q: 'Comment Odette réagit-elle en voyant le manteau ?', options: ['Elle sourit.', 'Elle se met en colère.', 'Elle ne le reconnaît pas.'], answer: 0, at: [13] },
+      { q: 'Que veut dire « il a donc continué » ?', options: ['Louis a écrit tous les mois.', 'Louis a déménagé.', 'Louis est venu la voir.'], answer: 0, at: [19] },
     ],
   },
   {
@@ -544,9 +544,9 @@ export const READINGS = [
     ],
     glossary: { papi: 'grandpa / dziadek', mamie: 'grandma / babcia', groupe: 'group / grupa', ceci: 'this / to', signé: 'signed / podpisano', signer: 'to sign / podpisywać', chérie: 'darling / kochanie', papier: 'paper / kartka', plombier: 'plumber / hydraulik', pouce: 'thumb / kciuk', derrière: 'behind / z tyłu', apporter: 'to bring / przynieść', midi: 'noon / południe', 'rien du tout': 'nothing at all / zupełnie nic', tarte: 'tart / tarta', envoie: 'send / przyślij', 'envoie-nous': 'send us / przyślij nam', bravo: 'well done / brawo', maman: 'mum / mama', papa: 'dad / tata', Médor: 'a typical dog’s name / typowe imię psa', Roux: 'a surname / nazwisko', Lucie: 'a woman’s name / imię żeńskie', Tom: 'a man’s name / imię męskie', Gérard: 'a man’s name / imię męskie' },
     questions: [
-      { q: 'Quelle erreur fait Papi ?', options: ['Il donne son mot de passe.', 'Il oublie le déjeuner.', 'Il perd son téléphone.'], answer: 0 },
-      { q: 'Qu’est-ce qu’on voit sur la photo ?', options: ['Mamie', 'le chien', 'le pouce de Papi'], answer: 2 },
-      { q: 'Qui vient déjeuner dimanche ?', options: ['seulement la famille', 'la famille et le plombier', 'personne'], answer: 1 },
+      { q: 'Quelle erreur fait Papi ?', options: ['Il donne son mot de passe.', 'Il oublie le déjeuner.', 'Il perd son téléphone.'], answer: 0, at: [6] },
+      { q: 'Qu’est-ce qu’on voit sur la photo ?', options: ['Mamie', 'le chien', 'le pouce de Papi'], answer: 2, at: [13] },
+      { q: 'Qui vient déjeuner dimanche ?', options: ['seulement la famille', 'la famille et le plombier', 'personne'], answer: 1, at: [15, 17] },
     ],
   },
   {
@@ -587,9 +587,9 @@ export const READINGS = [
     ],
     glossary: { cabaret: 'cabaret / kabaret', piano: 'piano / pianino', 'se taisait': 'fell silent / milkli', taisait: 'was silent (se taire) / milczał (se taire)', peu: 'little / mało', épouser: 'to marry / poślubić', Argentine: 'Argentina / Argentyna', vérité: 'truth / prawda', menti: 'lied / skłamałam', autre: 'other (quelqu’un d’autre = someone else) / inny (quelqu’un d’autre = ktoś inny)', lendemain: 'next day / następny dzień', 'là-bas': 'over there / tam', puis: 'then / potem', reçu: 'received / dostałam', morte: 'dead / martwa (était morte = zmarła)', voix: 'voice / głos', phrase: 'sentence / zdanie', papier: 'paper / kartka', courage: 'courage / odwaga', poche: 'pocket / kieszeń', mise: 'put / włożyłam', doucement: 'gently / łagodnie', cru: 'believed / pomyślał', enveloppe: 'envelope / koperta', timbre: 'stamp / znaczek', argentin: 'Argentine / argentyński', français: 'French / francuski', 'quatre-vingt-six': 'eighty-six / osiemdziesiąt sześć', pendant: 'for / przez', Buenos: 'Buenos Aires / Buenos Aires', Aires: 'Buenos Aires / Buenos Aires', Odette: 'a woman’s name / imię żeńskie', Nina: 'a woman’s name / imię żeńskie', Louis: 'a man’s name / imię męskie' },
     questions: [
-      { q: 'Pourquoi Odette a-t-elle refusé de partir ?', options: ['Elle aimait un autre homme.', 'Sa mère était malade.', 'Elle avait peur de l’avion.'], answer: 1 },
-      { q: 'Quelle est « la vérité » que Louis ne connaît pas ?', options: ['Elle l’aimait.', 'Elle a eu un enfant.', 'Elle ne savait pas chanter.'], answer: 0 },
-      { q: 'Que nous apprend le timbre français ?', options: ['La lettre est fausse.', 'Louis est peut-être en France.', 'La lettre est très vieille.'], answer: 1 },
+      { q: 'Pourquoi Odette a-t-elle refusé de partir ?', options: ['Elle aimait un autre homme.', 'Sa mère était malade.', 'Elle avait peur de l’avion.'], answer: 1, at: [9] },
+      { q: 'Quelle est « la vérité » que Louis ne connaît pas ?', options: ['Elle l’aimait.', 'Elle a eu un enfant.', 'Elle ne savait pas chanter.'], answer: 0, at: [8] },
+      { q: 'Que nous apprend le timbre français ?', options: ['La lettre est fausse.', 'Louis est peut-être en France.', 'La lettre est très vieille.'], answer: 1, at: [24, 25] },
     ],
   },
   {
@@ -622,9 +622,9 @@ export const READINGS = [
     ],
     glossary: { ferme: 'farm / gospodarstwo', quitté: 'left / wyjechałam z', oncle: 'uncle / wujek', coq: 'cockerel / kogut', plu: 'rained / padało', journée: 'day / dzień', traire: 'to milk / doić', patiente: 'patient / cierpliwa', demi: 'half / pół', 'demi-verre': 'half a glass / pół szklanki', sauf: 'except / oprócz', colline: 'hill / wzgórze', chêne: 'oak / dąb', partout: 'everywhere / wszędzie', herbe: 'grass / trawa', retrouvé: 'found again / odnalazłam', mouillé: 'wet / mokry', inquiète: 'worries / niepokoi', 'avait l’air': 'looked / wyglądał', air: 'air (avoir l’air = look) / powietrze (avoir l’air = wyglądać)', vexé: 'offended / urażony', disparaissent: 'disappear / znikają', boue: 'mud / błoto', folle: 'crazy / szalona', côté: 'side (à côté de = next to) / bok (à côté de = obok)', Duchesse: 'Duchess / Księżna', blanches: 'white / białe', y: 'there / tam' },
     questions: [
-      { q: 'Pourquoi la première journée n’est-elle pas calme ?', options: ['à cause de l’oncle', 'à cause du coq', 'à cause du train'], answer: 1 },
-      { q: 'Pourquoi monte-t-elle sur la colline ?', options: ['pour avoir du réseau', 'pour voir la vache', 'pour courir'], answer: 0 },
-      { q: 'Quelle est sans doute son « idée folle » ?', options: ['acheter un téléphone', 'vivre à la campagne', 'vendre du fromage à son oncle'], answer: 1 },
+      { q: 'Pourquoi la première journée n’est-elle pas calme ?', options: ['à cause de l’oncle', 'à cause du coq', 'à cause du train'], answer: 1, at: [2] },
+      { q: 'Pourquoi monte-t-elle sur la colline ?', options: ['pour avoir du réseau', 'pour voir la vache', 'pour courir'], answer: 0, at: [10, 11] },
+      { q: 'Quelle est sans doute son « idée folle » ?', options: ['acheter un téléphone', 'vivre à la campagne', 'vendre du fromage à son oncle'], answer: 1, at: [18] },
     ],
   },
 
@@ -670,10 +670,10 @@ export const READINGS = [
     ],
     glossary: { tendu: 'held out / podała', enveloppe: 'envelope / koperta', lunettes: 'glasses / okulary', 'd’abord': 'first / najpierw', fâchée: 'angry / zła', imbécile: 'fool / głupiec', 'sans doute': 'probably / pewnie', doute: 'doubt (sans doute = probably) / wątpliwość (sans doute = pewnie)', 'petite-fille': 'granddaughter / wnuczka', océan: 'ocean / ocean', dû: 'had to (j’aurais dû = I should have) / musiał (j’aurais dû = powinienem był)', 'avais l’air': 'looked / wyglądałaś', air: 'air, look / powietrze, wygląd', sûre: 'sure / pewna', poser: 'to ask (a question); to put / zadać (pytanie); położyć', menti: 'lied / skłamaliśmy', taisant: 'keeping silent (se taire) / milcząc (se taire)', regrette: 'regret / żałuję', acceptais: 'agreed / zgodziłabyś się', entendait: 'heard / słychać było', bateaux: 'boats / łodzie', canal: 'canal / kanał', enlevé: 'took off / zdjęła', essuyées: 'wiped / wytarła', 's’est mise à': 'started to / zaczęła', mise: 'put (se mettre à = start) / położona (se mettre à = zacząć)', infirmières: 'nurses / pielęgniarki', suivant: 'following / następny', bouquet: 'bunch / bukiet', lilas: 'lilacs / bez', canne: 'walking stick / laska', prêté: 'lent / pożyczyła', occasion: 'occasion / okazja', servi: 'served / podana', plaint: 'complained / skarżył się', 'quant à': 'as for / co do', garde: 'keeps / trzyma', poche: 'pocket / kieszeń', rappelle: 'reminds / przypomina', 'il vaut mieux': 'it is better / lepiej', vaut: 'is worth (il vaut mieux = it is better) / jest wart (il vaut mieux = lepiej)', puis: 'then / potem', soixante: 'sixty / sześćdziesiąt', 'là': 'there / tam', touchait: 'touched / dotykał', longtemps: 'for a long time / długo', Tilleuls: 'lime trees (name of the home) / lipy (nazwa domu)', Odette: 'a woman’s name / imię żeńskie', Nina: 'a woman’s name / imię żeńskie', Louis: 'a man’s name / imię męskie', Samir: 'a man’s name / imię męskie', 'soir-là': 'that evening / tamtego wieczoru', 'a-t-elle': 'she (said) / (powiedziała) ona', rire: 'to laugh; laugh / śmiać się; śmiech' },
     questions: [
-      { q: 'Pourquoi Odette demande-t-elle à Nina de lire ?', options: ['Elle a perdu ses lunettes.', 'Elle est trop émue pour lire elle-même.', 'La lettre est en espagnol.'], answer: 1 },
-      { q: 'Qu’est-ce que Louis savait depuis le début ?', options: ['qu’Odette avait menti', 'qu’Odette était mariée', 'où était la clé'], answer: 0 },
-      { q: 'Pourquoi le dîner a-t-il été servi en retard ?', options: ['Il y a eu un accident.', 'Tout le monde écoutait la musique.', 'Louis avait raté son train.'], answer: 1 },
-      { q: 'Que suggère la dernière phrase ?', options: ['Nina et Samir se rapprochent.', 'Nina va déménager.', 'La clé ouvre une autre boîte.'], answer: 0 },
+      { q: 'Pourquoi Odette demande-t-elle à Nina de lire ?', options: ['Elle a perdu ses lunettes.', 'Elle est trop émue pour lire elle-même.', 'La lettre est en espagnol.'], answer: 1, at: [1, 2] },
+      { q: 'Qu’est-ce que Louis savait depuis le début ?', options: ['qu’Odette avait menti', 'qu’Odette était mariée', 'où était la clé'], answer: 0, at: [12] },
+      { q: 'Pourquoi le dîner a-t-il été servi en retard ?', options: ['Il y a eu un accident.', 'Tout le monde écoutait la musique.', 'Louis avait raté son train.'], answer: 1, at: [24, 25] },
+      { q: 'Que suggère la dernière phrase ?', options: ['Nina et Samir se rapprochent.', 'Nina va déménager.', 'La clé ouvre une autre boîte.'], answer: 0, at: [28] },
     ],
   },
   {
@@ -702,9 +702,9 @@ export const READINGS = [
     ],
     glossary: { volait: 'was stealing / kradł', arrêté: 'arrested / zatrzymała', caves: 'cellars / piwnice', cave: 'cellar / piwnica', région: 'region / region', plusieurs: 'several / kilka', meules: 'wheels (of cheese) / kręgi (sera)', disparu: 'disappeared / zniknęło', valeur: 'value / wartość', environ: 'about / około', total: 'total / suma', février: 'February / luty', fromagère: 'cheesemaker / serowarka', remarqué: 'noticed / zauważyła', vide: 'empty / puste', étagère: 'shelf / półka', accusé: 'accused / oskarżyłam', juré: 'swore / przysiągł', innocent: 'innocent / niewinny', miettes: 'crumbs / okruszki', pull: 'jumper / sweter', suivante: 'following / następny', opération: 'operation / operacja', gendarmes: 'gendarmes (police) / żandarmi', gendarme: 'gendarme / żandarm', installé: 'installed / zainstalowali', caméra: 'camera / kamera', images: 'pictures / obrazy', élégant: 'elegant / elegancki', tranquillement: 'calmly / spokojnie', frappe: 'taps, hits / uderza', marteau: 'hammer / młotek', repart: 'leaves again / wychodzi', professionnel: 'professional / zawodowiec', âgé: 'aged / w wieku', 'en effet': 'indeed / rzeczywiście', effet: 'effect (en effet = indeed) / efekt (en effet = rzeczywiście)', ancien: 'former; old / dawny', contrôleur: 'inspector / kontroler', licencié: 'laid off / zwolniony', gardait: 'kept / trzymał', parfaitement: 'perfectly / doskonale', aménagée: 'fitted out / urządzona', déclaré: 'stated / oświadczył', enquêteurs: 'investigators / śledczy', protéger: 'to protect / chronić', rendues: 'returned / zwrócone', propriétaires: 'owners / właściciele', selon: 'according to / według', hésite: 'hesitates / waha się', 'porter plainte': 'press charges / wnieść oskarżenie', plainte: 'complaint / skarga', proposer: 'to offer / zaproponować', 'raconte-t-elle': 'she tells / opowiada', quarante: 'forty / czterdzieści', 'd’abord': 'first / najpierw', Jura: 'a mountain region in eastern France / górski region we wschodniej Francji', Martine: 'a woman’s name / imię żeńskie', Vuillet: 'a surname / nazwisko', police: 'police / policja', 'soixante-deux': 'sixty-two / sześćdziesiąt dwa', 'trente-huit': 'thirty-eight / trzydzieści osiem', 'a-t-il': 'he (said) / (powiedział) on' },
     questions: [
-      { q: 'Comment sait-on que le mari de Martine est innocent ?', options: ['Il n’aimait pas le fromage.', 'Il était à l’hôpital.', 'La caméra l’a filmé.'], answer: 1 },
-      { q: 'Pourquoi l’homme frappait-il les fromages ?', options: ['pour les casser', 'pour choisir le meilleur', 'pour faire du bruit'], answer: 1 },
-      { q: 'Quelle était sa vraie raison ?', options: ['gagner de l’argent', 'se venger de Martine', 'laisser vieillir les fromages'], answer: 2 },
+      { q: 'Comment sait-on que le mari de Martine est innocent ?', options: ['Il n’aimait pas le fromage.', 'Il était à l’hôpital.', 'La caméra l’a filmé.'], answer: 1, at: [5] },
+      { q: 'Pourquoi l’homme frappait-il les fromages ?', options: ['pour les casser', 'pour choisir le meilleur', 'pour faire du bruit'], answer: 1, at: [7] },
+      { q: 'Quelle était sa vraie raison ?', options: ['gagner de l’argent', 'se venger de Martine', 'laisser vieillir les fromages'], answer: 2, at: [11] },
     ],
   },
   {
@@ -742,9 +742,9 @@ export const READINGS = [
     ],
     glossary: { ancienne: 'former / była', comptable: 'accountant / księgowa', interprète: 'interpreter / tłumacz ustny', 'petit-fils': 'grandson / wnuk', né: 'born / urodzony', honte: 'shame (avoir honte = be ashamed) / wstyd (avoir honte = wstydzić się)', remarqué: 'noticed / zauważyłam', vite: 'fast / szybko', devoirs: 'homework / praca domowa', méthode: 'method / metoda', chaque: 'every / każdy', 'n’en ai pas envie': 'don’t feel like it / nie mam na to ochoty', envie: 'desire / ochota', page: 'page / strona', voix: 'voice (à voix haute = aloud) / głos (à voix haute = na głos)', haute: 'high; loud / wysoka; głośna', patient: 'patient / cierpliwy', avalent: 'swallow / połykają', moitié: 'half / połowa', souvenir: 'memory / wspomnienie', pleine: 'full; pregnant (of an animal) / pełna; ciężarna (o zwierzęciu)', bizarrement: 'strangely / dziwnie', gendre: 'son-in-law / zięć', corrige: 'corrects / poprawia', prononciation: 'pronunciation / wymowa', sévère: 'strict / surowy', croissant: 'croissant / croissant', puis: 'then / potem', cours: 'class, course / kurs, zajęcia', Toulouse: 'a city in the south of France / Tuluza', 'soixante-treize': 'seventy-three / siedemdziesiąt trzy', Teresa: 'a woman’s name / imię żeńskie', Wrona: 'a surname / nazwisko', Gdańsk: 'a city in Poland / Gdańsk', 'avez-vous': 'do you have / czy ma pani', Français: 'the French; French / Francuzi; francuski' },
     questions: [
-      { q: 'Pourquoi Teresa a-t-elle appris le français ?', options: ['pour son travail', 'pour parler avec son petit-fils', 'pour vivre à Paris'], answer: 1 },
-      { q: 'Pourquoi le téléphone est-il difficile ?', options: ['On ne voit pas les gestes.', 'Elle entend mal.', 'C’est trop cher.'], answer: 0 },
-      { q: 'Que faut-il dire quand on a trop mangé ?', options: ['« Je suis pleine. »', 'Surtout pas « je suis pleine » !', '« J’attends un petit. »'], answer: 1 },
+      { q: 'Pourquoi Teresa a-t-elle appris le français ?', options: ['pour son travail', 'pour parler avec son petit-fils', 'pour vivre à Paris'], answer: 1, at: [4] },
+      { q: 'Pourquoi le téléphone est-il difficile ?', options: ['On ne voit pas les gestes.', 'Elle entend mal.', 'C’est trop cher.'], answer: 0, at: [14, 15] },
+      { q: 'Que faut-il dire quand on a trop mangé ?', options: ['« Je suis pleine. »', 'Surtout pas « je suis pleine » !', '« J’attends un petit. »'], answer: 1, at: [17, 19] },
     ],
   },
   {
@@ -778,9 +778,9 @@ export const READINGS = [
     ],
     glossary: { retrouve: 'finds again / odnajduje', cerveau: 'brain / mózg', révise: 'revises / powtarza', révisez: 'revise / powtarzaj', plaisanterie: 'joke / żart', 'pendant que': 'while / podczas gdy', pendant: 'during / podczas', chercheurs: 'researchers / badacze', longtemps: 'a long time / długo', expérience: 'experiment; experience / eksperyment; doświadczenie', célèbre: 'famous / słynny', publiée: 'published / opublikowany', listes: 'lists / listy', syllabes: 'syllables / sylaby', éveillés: 'awake / nie śpiący', ceux: 'those / ci', sommeil: 'sleep / sen', profond: 'deep / głęboki', semble: 'seems / wydaje się', rejouer: 'to replay / odtwarzać', vécu: 'lived, experienced / przeżył', bibliothécaire: 'librarian / bibliotekarz', rangeait: 'was putting away / układał', range: 'puts away / układa', fermeture: 'closing / zamknięcie', lendemain: 'next day / następny dzień', remplace: 'replaces / zastępuje', étude: 'study / nauka', grammaire: 'grammar / gramatyka', oreiller: 'pillow / poduszka', cou: 'neck / szyja', apportés: 'brought / przyniesione', concrètement: 'in practice / konkretnie', fatiguer: 'to tire / męczyć', régulières: 'regular / regularne', 'posez-vous': 'ask yourself / zadaj sobie', article: 'article / artykuł', facilement: 'easily / łatwo', 'passe-t-il': 'happens / dzieje się', 'd’abord': 'first / najpierw', enfin: 'finally / wreszcie', seulement: 'only / tylko', attention: 'careful / uwaga', nouveaux: 'new / nowe', journée: 'day / dzień' },
     questions: [
-      { q: 'Que montre l’expérience de 1924 ?', options: ['On oublie moins quand on dort après avoir appris.', 'On apprend en dormant.', 'Les étudiants dorment trop.'], answer: 0 },
-      { q: 'À quoi le cerveau est-il comparé ?', options: ['à un livre', 'à un bibliothécaire', 'à un étudiant'], answer: 1 },
-      { q: 'Quel conseil donne l’article ?', options: ['étudier toute la nuit', 'mettre un livre sous l’oreiller', 'se poser des questions le matin'], answer: 2 },
+      { q: 'Que montre l’expérience de 1924 ?', options: ['On oublie moins quand on dort après avoir appris.', 'On apprend en dormant.', 'Les étudiants dorment trop.'], answer: 0, at: [5] },
+      { q: 'À quoi le cerveau est-il comparé ?', options: ['à un livre', 'à un bibliothécaire', 'à un étudiant'], answer: 1, at: [8] },
+      { q: 'Quel conseil donne l’article ?', options: ['étudier toute la nuit', 'mettre un livre sous l’oreiller', 'se poser des questions le matin'], answer: 2, at: [16] },
     ],
   },
   {
@@ -811,9 +811,9 @@ export const READINGS = [
     ],
     glossary: { décide: 'decides / decyduje', phare: 'lighthouse / latarnia morska', pose: 'asks / zadaje', gardienne: 'keeper / strażniczka', remplacé: 'replaced / zastąpiona', née: 'born / urodzona', technicien: 'technician / technik', installer: 'to install / zainstalować', machine: 'machine / maszyna', 'mal de mer': 'seasickness / choroba morska', promis: 'promised / obiecane', tempête: 'storm / sztorm', autrement: 'otherwise / inaczej', originale: 'original / oryginalna', devine: 'guesses / domyśla się', assez: 'fairly; enough / dość', vite: 'quickly / szybko', solitaires: 'loners / samotnicy', surprend: 'surprises / zaskakuje', manière: 'way / sposób', raconter: 'to tell / opowiadać', réalisatrice: 'film director (f) / reżyserka', filme: 'films / filmuje', vagues: 'waves / fale', silence: 'silence / cisza', entend: 'hears / słyszy', odeur: 'smell / zapach', magnifique: 'magnificent / wspaniała', rôle: 'role / rola', regard: 'look / spojrzenie', acteurs: 'actors / aktorzy', acteur: 'actor / aktor', dialogue: 'dialogue / dialog', page: 'page / strona', parfois: 'sometimes / czasem', naturel: 'natural / naturalny', surtout: 'especially / zwłaszcza', scènes: 'scenes / sceny', action: 'action / akcja', risquez: 'risk / ryzykujesz', endormir: 'to put to sleep (s’endormir = fall asleep) / uśpić (s’endormir = zasnąć)', acceptez: 'accept / zgadzasz się', ralentir: 'to slow down / zwolnić', envie: 'desire / ochota', longtemps: 'a long time / długo', salle: 'cinema, room / sala', quitter: 'to leave / opuścić', Bretagne: 'Brittany / Bretania', Jeanne: 'a woman’s name / imię żeńskie', Kervella: 'a Breton surname / bretońskie nazwisko', Armelle: 'a woman’s name / imię żeńskie', Malik: 'a man’s name / imię męskie', Yolande: 'a woman’s name / imię żeńskie', Prigent: 'a Breton surname / bretońskie nazwisko', presque: 'almost / prawie' },
     questions: [
-      { q: 'Pourquoi Armelle doit-elle partir ?', options: ['Elle est malade.', 'Un ordinateur va faire son travail.', 'L’île est dangereuse.'], answer: 1 },
-      { q: 'Que critique l’auteur ?', options: ['une histoire peu originale', 'l’actrice principale', 'les images'], answer: 0 },
-      { q: 'À qui l’auteur déconseille-t-il le film ?', options: ['à ceux qui aiment la mer', 'aux personnes seules', 'à ceux qui veulent de l’action'], answer: 2 },
+      { q: 'Pourquoi Armelle doit-elle partir ?', options: ['Elle est malade.', 'Un ordinateur va faire son travail.', 'L’île est dangereuse.'], answer: 1, at: [2] },
+      { q: 'Que critique l’auteur ?', options: ['une histoire peu originale', 'l’actrice principale', 'les images'], answer: 0, at: [7] },
+      { q: 'À qui l’auteur déconseille-t-il le film ?', options: ['à ceux qui aiment la mer', 'aux personnes seules', 'à ceux qui veulent de l’action'], answer: 2, at: [14] },
     ],
   },
   {
@@ -854,9 +854,9 @@ export const READINGS = [
     ],
     glossary: { théière: 'teapot / czajniczek do herbaty', objet: 'subject; object / temat; przedmiot', commande: 'order / zamówienie', n: 'no. / nr', site: 'website / strona internetowa', livrée: 'delivered / dostarczona', livraison: 'delivery / dostawa', mars: 'March / marzec', reçu: 'received / otrzymałam', reçois: 'receive / otrzymam', colis: 'parcel / paczka', retard: 'delay / opóźnienie', contenait: 'contained / zawierała', arrosoir: 'watering can / konewka', arrose: 'waters / podlewa', reconnais: 'admit; recognise / przyznaję; rozpoznaję', reconnaissante: 'grateful / wdzięczna', article: 'item / artykuł', rembourser: 'to refund / zwrócić pieniądze', remboursée: 'refunded / otrzyma pani zwrot', 'veuillez agréer': 'please accept (letter formula) / proszę przyjąć (formuła w liście)', veuillez: 'please (formal) / proszę (formalnie)', agréer: 'to accept / przyjąć', salutations: 'greetings / pozdrowienia', distinguées: 'distinguished / wyrazy szacunku', ravis: 'delighted / zachwyceni', plaise: 'pleases (subjunctive of plaire) / podoba się (subjonctif od plaire)', hésitez: 'hesitate / wahaj się', commentaire: 'comment / komentarz', ceci: 'this / to', automatique: 'automatic / automatyczna', crains: 'fear / obawiam się', être: 'to be; being / być; istota', humain: 'human / człowiek, ludzki', répète: 'repeat / powtarzam', tulipes: 'tulips / tulipany', 'd’ici': 'by (d’ici vendredi) / do (d’ici vendredi = do piątku)', adresserai: 'will address / zwrócę się', association: 'association / organizacja', consommateurs: 'consumers / konsumenci', assure: 'assure / zapewniam', erreur: 'mistake / pomyłka', plantes: 'plants / rośliny', planté: 'planted / posadziłam', 'paraît-il': 'it seems / podobno', satisfait: 'satisfied / zadowolony', frais: 'costs / koszty', gardez: 'keep / proszę zatrzymać', excuses: 'apologies / przeprosiny', cordialement: 'regards / pozdrawiam', parfaite: 'perfect / idealna', Hélène: 'a woman’s name / imię żeńskie', Baudry: 'a surname / nazwisko', Farid: 'a man’s name / imię męskie', désolé: 'sorry / przykro mi' },
     questions: [
-      { q: 'Quel est le problème de départ ?', options: ['Le colis est cassé.', 'Hélène a reçu le mauvais objet.', 'La théière est trop chère.'], answer: 1 },
-      { q: 'Pourquoi la première réponse est-elle ridicule ?', options: ['Une machine a mal compris le message.', 'Farid est en colère.', 'Elle est en anglais.'], answer: 0 },
-      { q: 'Que devient l’arrosoir ?', options: ['Hélène le renvoie.', 'Hélène l’utilise pour ses tulipes.', 'Farid le reprend.'], answer: 1 },
+      { q: 'Quel est le problème de départ ?', options: ['Le colis est cassé.', 'Hélène a reçu le mauvais objet.', 'La théière est trop chère.'], answer: 1, at: [2, 3] },
+      { q: 'Pourquoi la première réponse est-elle ridicule ?', options: ['Une machine a mal compris le message.', 'Farid est en colère.', 'Elle est en anglais.'], answer: 0, at: [9, 11] },
+      { q: 'Que devient l’arrosoir ?', options: ['Hélène le renvoie.', 'Hélène l’utilise pour ses tulipes.', 'Farid le reprend.'], answer: 1, at: [25] },
     ],
   },
 
@@ -893,9 +893,9 @@ export const READINGS = [
     ],
     glossary: { rend: 'gives back (se rendre compte = realise) / oddaje (se rendre compte = zdawać sobie sprawę)', habitants: 'inhabitants / mieszkańcy', habitant: 'inhabitant / mieszkaniec', boulanger: 'baker / piekarz', retraite: 'retirement / emerytura', successeur: 'successor / następca', proche: 'near / bliski', kilomètres: 'kilometres / kilometry', 'se rend pas compte': 'doesn’t realise / nie zdaje sobie sprawy', 'tant qu’on': 'as long as one / dopóki', tant: 'so much (tant que = as long as) / tyle (tant que = dopóki)', soupire: 'sighs / wzdycha', prétexte: 'excuse / pretekst', installé: 'installed / zainstalowała', installées: 'settled / osiedliły się', distributeur: 'vending machine / automat', automatique: 'automatic / automatyczny', baguettes: 'baguettes / bagietki', baguette: 'baguette / bagietka', appareil: 'machine / urządzenie', fonctionnait: 'worked / działał', parfaitement: 'perfectly / doskonale', collé: 'stuck / przykleił', affiche: 'poster / plakat', institutrice: 'primary-school teacher / nauczycielka', créer: 'to create / stworzyć', coopérative: 'cooperative / spółdzielnia', part: 'share / udział', parts: 'shares / udziały', 'en quelque sorte': 'in a way / w pewnym sensie', sorte: 'sort, kind / rodzaj', copropriétaire: 'co-owner / współwłaściciel', four: 'oven / piec', nourrisson: 'newborn / niemowlę', 'dit-on': 'they say / jak mówią', annonce: 'advert / ogłoszenie', précisait: 'specified / precyzowało', candidat: 'applicant / kandydat', levain: 'sourdough / zakwas', supporter: 'to put up with / znosić', 'chanter juste': 'sing in tune / czysto śpiewać', juste: 'just; right / po prostu; dokładnie', villageois: 'villagers / mieszkańcy wsi', retenu: 'chose / wybrali', trentenaires: 'people in their thirties / trzydziestolatkowie', las: 'weary / zmęczeni', parisienne: 'Parisian / paryskie', simple: 'simple / proste', 'pour autant': 'for all that / mimo to', autant: 'as much (pour autant = for all that) / tyle (pour autant = mimo to)', divisait: 'divided / dzieliła', assez: 'enough / dość', failli: 'nearly (did) / o mało nie', organiser: 'to organise / zorganizować', vote: 'vote / głosowanie', tranché: 'settled the matter / rozstrzygnęła', proposant: 'offering / proponując', versions: 'versions / wersje', baptisées: 'named, christened / ochrzczone', bénéficiaire: 'profitable / dochodowa', commune: 'municipality / gmina', élus: 'elected officials / radni', région: 'region / region', modèle: 'model / model', hausse: 'raises / unosi', épaules: 'shoulders (hausser les épaules = shrug) / ramiona (hausser les épaules = wzruszyć ramionami)', envie: 'desire / ochota', vendues: 'sold / sprzedane', dont: 'including; of which / w tym; którego', cuite: 'baked / wypieczona', 'saint-aubin': 'a village name / nazwa wsi', Josiane: 'a woman’s name / imię żeńskie', Ibrahim: 'a man’s name / imię męskie', Solène: 'a woman’s name / imię żeńskie', chaque: 'each / każdy', 'd’abord': 'first / najpierw', 'soixante-dix-huit': 'seventy-eight / siedemdziesiąt osiem', 'dix-huit': 'eighteen / osiemnaście', 'vingt-quatre': 'twenty-four / dwadzieścia cztery', cinquante: 'fifty / pięćdziesiąt' },
     questions: [
-      { q: 'Selon Josiane, à quoi servait surtout la boulangerie ?', options: ['à acheter du bon pain', 'à avoir des nouvelles des autres', 'à économiser de l’argent'], answer: 1 },
-      { q: 'Pourquoi le distributeur a-t-il échoué ?', options: ['Il tombait en panne.', 'Il coûtait trop cher.', 'Il ne remplaçait pas le contact humain.'], answer: 2 },
-      { q: 'Comment le problème de la cuisson a-t-il été réglé ?', options: ['par un vote', 'en vendant deux sortes de baguettes', 'en changeant de boulanger'], answer: 1 },
+      { q: 'Selon Josiane, à quoi servait surtout la boulangerie ?', options: ['à acheter du bon pain', 'à avoir des nouvelles des autres', 'à économiser de l’argent'], answer: 1, at: [3] },
+      { q: 'Pourquoi le distributeur a-t-il échoué ?', options: ['Il tombait en panne.', 'Il coûtait trop cher.', 'Il ne remplaçait pas le contact humain.'], answer: 2, at: [5, 6] },
+      { q: 'Comment le problème de la cuisson a-t-il été réglé ?', options: ['par un vote', 'en vendant deux sortes de baguettes', 'en changeant de boulanger'], answer: 1, at: [17] },
     ],
   },
   {
@@ -929,9 +929,9 @@ export const READINGS = [
     ],
     glossary: { psychologue: 'psychologist / psycholog', allemand: 'German / niemiecki', publia: 'published (publier, passé simple) / opublikował', résultats: 'results / wyniki', expérience: 'experiment / eksperyment', 'à la fois': 'both, at once / zarazem', unique: 'only / jedyny', cobaye: 'guinea pig / królik doświadczalny', milliers: 'thousands / tysiące', syllabes: 'syllables / sylaby', dépourvues: 'devoid / pozbawione', sens: 'meaning; sense / sens', telles: 'such / takie', mesuré: 'measured / zmierzył', verdict: 'verdict / werdykt', brutal: 'brutal / brutalny', bout: 'end (au bout de = after) / koniec (au bout de = po)', moitié: 'half / połowa', évanouie: 'vanished / ulotniła się', subsiste: 'remains / pozostaje', tiers: 'third / jedna trzecia', environ: 'about / około', chute: 'fall / spadek', ralentit: 'slows down / zwalnia', survécu: 'survived / przetrwało', considérer: 'to regard / uważać', oubli: 'forgetting / zapominanie', défaut: 'defect / wada', fabrication: 'manufacture / produkcja', imaginez: 'imagine / wyobraź sobie', reteniez: 'remembered (retenir) / zapamiętywałaś (retenir)', visage: 'face / twarz', croisé: 'passed / minięta', conversation: 'conversation / rozmowa', incapable: 'unable / niezdolna', distinguer: 'to distinguish / odróżnić', essentiel: 'the essential / to, co istotne', accessoire: 'the incidental / to, co drugorzędne', ménage: 'housework / porządki', cerveau: 'brain / mózg', jette: 'throws away / wyrzuca', garder: 'to keep / zachować', étranger: 'foreign / obcy', mérite: 'deserves / zasługuje', préférence: 'preference / preferencja', effacer: 'to erase (s’effacer = fade) / wymazać (s’effacer = zacierać się)', paradoxe: 'paradox / paradoks', relire: 'to reread / czytać ponownie', liste: 'list / lista', impression: 'impression / wrażenie', maîtriser: 'to master / opanować', 'alors qu’un': 'whereas one / podczas gdy jeden', effort: 'effort / wysiłek', efforts: 'efforts / wysiłki', maladroit: 'clumsy / niezdarny', trace: 'trace / ślad', durable: 'lasting / trwały', autrement: 'otherwise (autrement dit = in other words) / inaczej (autrement dit = innymi słowy)', difficulté: 'difficulty / trudność', ennemie: 'enemy / wróg', mémoire: 'memory / pamięć', outil: 'tool / narzędzie', espacer: 'to space out / rozłożyć w czasie', réviser: 'to revise / powtarzać', rassure: 'reassures / uspokaja', instruit: 'teaches / uczy', échappera: 'will escape / umknie', instant: 'moment / chwila', graver: 'to engrave / wyryć', profondément: 'deeply / głęboko', autant: 'as much (pour autant = for all that) / tyle (pour autant = mimo to)', auteur: 'author / autor', 'faut-il': 'must we / czy trzeba', 'cherchez-le': 'look for it / poszukaj go', 'trouvez-le': 'find it / znajdź je', 'regardez-le': 'look at it / spójrz na nie', puis: 'then / potem', chaque: 'every / każdy', chances: 'chances / szanse', sûr: 'certain / pewne', parfois: 'sometimes / czasem', Hermann: 'a man’s name / imię męskie', Ebbinghaus: 'German psychologist (1850–1909) / niemiecki psycholog (1850–1909)', ZOF: 'nonsense syllable / sylaba bez sensu', KAL: 'nonsense syllable / sylaba bez sensu', passez: 'move on / przejdź dalej', },
     questions: [
-      { q: 'Qui servait de cobaye à Ebbinghaus ?', options: ['ses étudiants', 'lui-même', 'des enfants'], answer: 1 },
-      { q: 'Pourquoi l’oubli est-il utile ?', options: ['Il permet de garder l’essentiel.', 'Il repose les yeux.', 'Il améliore l’humeur.'], answer: 0 },
-      { q: 'Quelle méthode laisse la trace la plus durable ?', options: ['relire souvent', 'apprendre tout en une soirée', 'faire l’effort de se rappeler, à intervalles'], answer: 2 },
+      { q: 'Qui servait de cobaye à Ebbinghaus ?', options: ['ses étudiants', 'lui-même', 'des enfants'], answer: 1, at: [0] },
+      { q: 'Pourquoi l’oubli est-il utile ?', options: ['Il permet de garder l’essentiel.', 'Il repose les yeux.', 'Il améliore l’humeur.'], answer: 0, at: [8, 9] },
+      { q: 'Quelle méthode laisse la trace la plus durable ?', options: ['relire souvent', 'apprendre tout en une soirée', 'faire l’effort de se rappeler, à intervalles'], answer: 2, at: [12, 13] },
     ],
   },
   {
@@ -973,9 +973,9 @@ export const READINGS = [
     ],
     glossary: { arrêté: 'stopped / przestałem', dessus: 'above / na górze', dessous: 'below / na dole', emménagé: 'moved in / wprowadziłam się', violon: 'violin / skrzypce', 'd’ailleurs': 'besides, in fact / zresztą', ailleurs: 'elsewhere (d’ailleurs = besides) / gdzie indziej (d’ailleurs = zresztą)', généreux: 'generous / wielkoduszny', attaquait: 'attacked / atakował', précises: 'precise, sharp / punktualnie', valse: 'waltz / walc', trébuchait: 'stumbled / potykał się', neuvième: 'ninth / dziewiąty', dixième: 'tenth / dziesiąty', mesure: 'bar (music); measure / takt; miara', mesures: 'bars (music) / takty', recommençait: 'started again / zaczynał od nowa', patiente: 'patient / cierpliwa', ironique: 'sarcastic / ironiczna', franchement: 'frankly, downright / wręcz', désagréable: 'unpleasant / nieprzyjemna', tapais: 'banged / waliłam', tapé: 'banged / zastukał', plafond: 'ceiling / sufit', balai: 'broom / szczotka, miotła', glissé: 'slipped / wsunęłam', supplie: 'begs / błaga', épargner: 'to spare / oszczędzić', lendemain: 'next day / następny dzień', surlendemain: 'two days later / dwa dni później', silence: 'silence / cisza', surprise: 'surprised, caught / zaskoczona, przyłapana', bout: 'end / koniec', 'n’y tenant plus': 'unable to stand it / nie mogąc wytrzymać', tenant: 'holding / trzymając', soixantaine: 'about sixty / około sześćdziesiątki', tasse: 'cup / filiżanka', air: 'look; air / wygląd; powietrze', 's’attend à': 'expects / spodziewa się', grondé: 'told off / skarcony', 'rassurez-vous': 'don’t worry / proszę być spokojną', justement: 'exactly / właśnie', archet: 'bow (violin) / smyczek', promis: 'promised / obiecała', 'fait faux bond': 'let down, stood up / zawiódł', faux: 'false / fałszywy', bond: 'leap / skok', parvenue: 'managed / zdołała', assise: 'sat down / usiadłam', tant: 'so many / tyle', hésité: 'hesitated / zawahał się', repris: 'took up again / znów wziął', mauvais: 'bad / kiepscy', locataire: 'tenant / lokator', quatrième: 'fourth / czwarte', échangé: 'exchanged / wymieniliśmy', regard: 'glance / spojrzenie', 'm’a-t-il': 'he (told) me / (powiedział) mi', entendu: 'heard / słyszałam', puis: 'then / potem', doigts: 'fingers / palce', 'd’abord': 'at first / najpierw', même: 'even; same / nawet; ten sam', serait: 'would be / byłoby', piano: 'piano / pianino', celle: 'the one / ta' },
     questions: [
-      { q: 'Pourquoi la valse s’arrête-t-elle toujours à la neuvième mesure ?', options: ['Le violon est cassé.', 'Sa femme n’a pas eu le temps de lui apprendre la suite.', 'La voisine tape au plafond.'], answer: 1 },
-      { q: 'Que ressent la narratrice pendant la semaine de silence ?', options: ['un vrai soulagement', 'un manque', 'de l’indifférence'], answer: 1 },
-      { q: 'Comment les deux voisins réagissent-ils à la fin ?', options: ['Ils arrêtent de jouer.', 'Ils se fâchent.', 'Ils font du mécontent un invité.'], answer: 2 },
+      { q: 'Pourquoi la valse s’arrête-t-elle toujours à la neuvième mesure ?', options: ['Le violon est cassé.', 'Sa femme n’a pas eu le temps de lui apprendre la suite.', 'La voisine tape au plafond.'], answer: 1, at: [17, 18] },
+      { q: 'Que ressent la narratrice pendant la semaine de silence ?', options: ['un vrai soulagement', 'un manque', 'de l’indifférence'], answer: 1, at: [8] },
+      { q: 'Comment les deux voisins réagissent-ils à la fin ?', options: ['Ils arrêtent de jouer.', 'Ils se fâchent.', 'Ils font du mécontent un invité.'], answer: 2, at: [26, 27] },
     ],
   },
   {
@@ -1015,9 +1015,9 @@ export const READINGS = [
     ],
     glossary: { 'm’ennuyais': 'was bored (s’ennuyer) / nudziłam się (s’ennuyer)', cabine: 'cab / kabina', ligne: 'line / linia', lignes: 'lines / linie', parisien: 'Parisian / paryskie', raconte: 'tells / opowiada', millions: 'millions / miliony', frôlent: 'brush past / ocierają się o', chaque: 'every / każdy', 'devient-on': 'does one become / zostaje się', conductrice: 'driver (f) / maszynistka, kierowczyni', hasard: 'chance / przypadek', cas: 'case / przypadek', vendeuse: 'shop assistant / sprzedawczyni', affiche: 'poster / plakat', station: 'station / stacja', justement: 'precisely / właśnie', époque: 'time, era / czasy', élevé: 'raised / wychowałam', adolescents: 'teenagers / nastolatkowie', respire: 'breathes / oddycha', moitié: 'half / połowa', trajet: 'journey / trasa', 'en plein air': 'in the open air / na powietrzu', plein: 'full / pełny', air: 'air / powietrze', franchit: 'crosses / przekracza', tour: 'tower / wieża', surgit: 'looms up / wyłania się', 'd’un coup': 'suddenly / nagle', coup: 'blow, stroke / cios, uderzenie', milliers: 'thousands / tysiące', ralentis: 'slow down / zwalniam', voyageurs: 'passengers / pasażerowie', ignorent: 'don’t know / nie wiedzą', recoiffent: 'fix their hair / poprawiają włosy', vitre: 'window pane / szyba', embrassent: 'kiss / całują się', secondes: 'seconds / sekundy', 'assiste à': 'witnesses / jest świadkiem', assiste: 'witnesses (assister à) / jest świadkiem (assister à)', centaine: 'about a hundred / setka', automatique: 'automatic / automatyczne', remplacer: 'to replace / zastąpić', certaines: 'some / niektóre', prétendre: 'to claim / twierdzić', roulent: 'run / jeżdżą', ponctuels: 'punctual / punktualne', grève: 'strike / strajk', 'en revanche': 'on the other hand / za to', revanche: 'revenge (en revanche = on the other hand) / rewanż (en revanche = za to)', décembre: 'December / grudzień', aucun: 'no, not one / żaden', micro: 'microphone / mikrofon', rame: 'train (metro) / skład metra', silence: 'silence / cisza', applaudir: 'to applaud / bić brawo', 'à travers': 'through / przez', travers: 'through (à travers) / przez (à travers)', cessé: 'stopped / przestałam', 'va-t-il': 'is it going to / czy będzie', entendu: 'heard / usłyszałam', puis: 'then / potem', 'soir-là': 'that evening / tamtego wieczoru', Nadia: 'a woman’s name / imię żeńskie', Belkacem: 'a surname / nazwisko', Seine: 'the river in Paris / Sekwana', Eiffel: 'the Eiffel Tower / wieża Eiffla', 'bir-hakeim': 'a metro station / stacja metra' },
     questions: [
-      { q: 'Que veut dire Nadia avec ses « trois adolescents » ?', options: ['Elle a déjà affronté pire que le noir.', 'Ses enfants conduisent aussi.', 'Elle n’a pas le temps de travailler.'], answer: 0 },
-      { q: 'Pourquoi aime-t-elle la ligne 6 ?', options: ['Elle est très courte.', 'Elle passe souvent à l’extérieur.', 'Elle est automatique.'], answer: 1 },
-      { q: 'Que pense-t-elle des métros automatiques ?', options: ['Ils sont dangereux.', 'Ils tombent souvent en panne.', 'Ils marchent bien, mais il leur manque l’humain.'], answer: 2 },
+      { q: 'Que veut dire Nadia avec ses « trois adolescents » ?', options: ['Elle a déjà affronté pire que le noir.', 'Ses enfants conduisent aussi.', 'Elle n’a pas le temps de travailler.'], answer: 0, at: [6, 7] },
+      { q: 'Pourquoi aime-t-elle la ligne 6 ?', options: ['Elle est très courte.', 'Elle passe souvent à l’extérieur.', 'Elle est automatique.'], answer: 1, at: [9, 10] },
+      { q: 'Que pense-t-elle des métros automatiques ?', options: ['Ils sont dangereux.', 'Ils tombent souvent en panne.', 'Ils marchent bien, mais il leur manque l’humain.'], answer: 2, at: [19, 21] },
     ],
   },
 
@@ -1051,9 +1051,9 @@ export const READINGS = [
     ],
     glossary: { souvient: 'remembers (se souvenir) / pamięta (se souvenir)', 'elle-même': 'herself / ona sama', court: 'runs (courir); short / biega (courir); krótki', détour: 'detour / objazd, okrężna droga', 'se rendre': 'to go, get to / udać się', hâte: 'hurry / pośpiech', aucune: 'no, not any / żadna', épargne: 'spares / oszczędza', embouteillages: 'traffic jams / korki', 'sens interdits': 'one-way streets (no entry) / zakazy wjazdu', sens: 'direction; sense / kierunek; sens', interdits: 'forbidden / zakazane', occasion: 'occasion / okazja', ombragées: 'shady / zacienione', librairies: 'bookshops / księgarnie', improbables: 'improbable / nieprawdopodobne', inconnus: 'strangers / nieznajomi', jadis: 'formerly / niegdyś', chemin: 'way / droga', plaide: 'plead / agituję', carte: 'map / mapa', routière: 'road (adj.) / drogowa', diabolique: 'diabolical / diabelski', nul: 'no one / nikt', replier: 'to fold back up / złożyć z powrotem', constate: 'observe / stwierdzam', efficacité: 'efficiency / wydajność', 'à force de': 'by dint of / wskutek ciągłego', force: 'force / siła', supprimer: 'to eliminate / usuwać', superflu: 'the superfluous / to, co zbędne', 'raconte-t-on': 'do we tell / opowiada się', certainement: 'certainly / z pewnością', correspondance: 'connection / przesiadka', manquée: 'missed / przegapiona', auberge: 'inn / gospoda', miteuse: 'shabby / podła', échoué: 'washed up / wylądowali', 'par dépit': 'for want of better / z braku lepszego', dépit: 'spite, pique / złość, zawód', échecs: 'chess / szachy', trichant: 'cheating / oszukując', trajet: 'journey / trasa', appartienne: 'belongs (subjunctive) / należy (subjonctif)', 'en propre': 'as our own / na własność', 'il en va de même': 'the same goes for / tak samo jest z', désormais: 'from now on / odtąd', formuler: 'to formulate / sformułować', 'si bien qu’il': 'so that he / tak że', or: 'yet, now (connector) / otóż', précisément: 'precisely / właśnie', intervalle: 'interval / przerwa', feuilletant: 'leafing through / kartkując', dictionnaire: 'dictionary / słownik', page: 'page / strona', tombait: 'fell (tomber sur = stumble on) / wpadało się (tomber sur = natrafić na)', objectera: 'will object / zarzuci', lenteur: 'slowness / powolność', luxe: 'luxury / luksus', crèche: 'nursery / żłobek', 'n’a que faire de': 'has no use for / nie obchodzą jej', aussi: 'so (at the start); also / toteż (na początku zdania); także', 's’agit-il': 'is it a matter of / chodzi o', flâner: 'to stroll / przechadzać się', quelquefois: 'sometimes / czasem', exprès: 'on purpose / celowo', éteint: 'switched off / wyłączyłam', mouillée: 'wet / przemoczona', ignorais: 'did not know / nie wiedziałam', existence: 'existence / istnienie', contraire: 'contrary / przeciwieństwo', objet: 'object / przedmiot', vite: 'quickly / szybko', tort: 'wrong / brak racji', deuxième: 'second / druga', conversations: 'conversations / rozmowy', dame: 'lady / pani', retour: 'return / powrót', seulement: 'only / tylko', partie: 'part / część', places: 'squares / place', quel: 'what / jaki', propre: 'own; clean / własny; czysty' },
     questions: [
-      { q: 'Quelle est la thèse de l’autrice ?', options: ['Il faut revenir aux cartes routières.', 'Ce qu’on gagne en efficacité, on le perd en souvenirs.', 'Les voyages sont inutiles.'], answer: 1 },
-      { q: 'Quelle objection accepte-t-elle ?', options: ['Tout le monde n’a pas le temps de flâner.', 'Le téléphone se trompe souvent.', 'Les librairies sont trop chères.'], answer: 0 },
-      { q: 'Que signifie « aussi » dans « Aussi ne s’agit-il pas de flâner toujours » ?', options: ['également', 'c’est pourquoi', 'autant'], answer: 1 },
+      { q: 'Quelle est la thèse de l’autrice ?', options: ['Il faut revenir aux cartes routières.', 'Ce qu’on gagne en efficacité, on le perd en souvenirs.', 'Les voyages sont inutiles.'], answer: 1, at: [3] },
+      { q: 'Quelle objection accepte-t-elle ?', options: ['Tout le monde n’a pas le temps de flâner.', 'Le téléphone se trompe souvent.', 'Les librairies sont trop chères.'], answer: 0, at: [11, 12] },
+      { q: 'Que signifie « aussi » dans « Aussi ne s’agit-il pas de flâner toujours » ?', options: ['également', 'c’est pourquoi', 'autant'], answer: 1, at: [12, 13] },
     ],
   },
   {
@@ -1090,9 +1090,9 @@ export const READINGS = [
     ],
     glossary: { prit: 'took (prendre, passé simple) / wziął (prendre)', retraite: 'retirement / emerytura', tournées: 'rounds / obchody', tournée: 'round / obchód', découvrit: 'discovered (découvrir) / odkryto (découvrir)', rangée: 'tucked away / schowany', doublure: 'lining / podszewka', sacoche: 'bag, satchel / torba', cachée: 'hidden / ukryty', fallut: 'was necessary (falloir) / trzeba było (falloir)', découdre: 'to unstitch / rozpruć', cuir: 'leather / skóra', extraire: 'to extract / wydobyć', enveloppe: 'envelope / koperta', jaunie: 'yellowed / pożółkła', cachet: 'postmark / stempel', adresse: 'address / adres', certaine: 'a certain / niejaka', bourg: 'village / wieś, miasteczko', or: 'now, yet (connector) / otóż', mercerie: 'haberdashery / pasmanteria', pas: 'step; not / krok; nie', receveur: 'postmaster / naczelnik poczty', scrupuleux: 'scrupulous / skrupulatny', convoqua: 'summoned (convoquer) / wezwał (convoquer)', 'vous rendez-vous compte': 'do you realise / czy zdaje pan sobie sprawę', compte: 'account (se rendre compte = realise) / konto (se rendre compte = zdawać sobie sprawę)', casquette: 'cap / czapka', écolier: 'schoolboy / uczeń', faute: 'fault / wina', nia: 'denied (nier) / zaprzeczył (nier)', permission: 'permission / pozwolenie', vit: 'saw (voir, passé simple) / zobaczył (voir)', recousue: 'sewn up again / zaszyta', 'en bandoulière': 'slung over the shoulder / na ramieniu', bandoulière: 'shoulder strap / pasek na ramię', rideaux: 'curtains / firanki, zasłony', bougèrent: 'stirred (bouger) / poruszyły się (bouger)', poussa: 'pushed (pousser) / pchnął (pousser)', clochette: 'little bell / dzwoneczek', tinta: 'tinkled (tinter) / zabrzęczał (tinter)', tinter: 'to tinkle / brzęczeć', posa: 'laid (poser) / położył (poser)', comptoir: 'counter / lada', parmi: 'among / wśród', bobines: 'reels / szpulki', mit: 'put (mettre) / włożyła (mettre)', lunettes: 'glasses / okulary', examina: 'examined (examiner) / obejrzała (examiner)', écriture: 'handwriting / pismo', rougit: 'blushed (rougir) / zarumieniła się (rougir)', âge: 'age / wiek', vôtre: 'yours / pański', 'en main propre': 'in person / do rąk własnych', timbrée: 'stamped / opatrzony znaczkiem', exprès: 'on purpose / celowo', obligé: 'obliged / zmuszony', lendemain: 'next day / następny dzień', courrier: 'mail / poczta', courage: 'courage / odwaga', distribuer: 'to deliver / doręczyć', retourna: 'turned over (retourner) / odwróciła (retourner)', retourner: 'to turn over / odwrócić', soupesa: 'weighed in her hand (soupeser) / zważyła w dłoni (soupeser)', dehors: 'outside / na zewnątrz', rabattait: 'was driving down / zacinał', vitrine: 'shop window / witryna', lever: 'to raise / podnieść', déclara: 'declared (déclarer) / oświadczyła (déclarer)', règlement: 'rules / przepisy', vu: 'given; seen / zważywszy na; widziany', circonstances: 'circumstances / okoliczności', ignore: 'does not know / nie wie', guettait: 'was keeping watch / czatował', seuil: 'doorway, threshold / próg', écriteau: 'sign / tabliczka', 'de nouveau': 'again / znowu', 'de mémoire de': 'in living memory of / jak pamięcią sięgnąć', mémoire: 'memory / pamięć', Kerlouanais: 'people of Kerlouan / mieszkańcy Kerlouan', Kerlouan: 'a village in Brittany / wieś w Bretanii', Yann: 'a Breton man’s name / bretońskie imię męskie', Bihan: 'a Breton surname / bretońskie nazwisko', Kerouédan: 'a Breton surname / bretońskie nazwisko', papier: 'paper / papier', quarante: 'forty / czterdzieści', 'quarante-cinq': 'forty-five / czterdzieści pięć', tourna: 'turned (tourner) / obrócił (tourner)', expliqua: 'explained (expliquer) / wyjaśnił (expliquer)', demanda: 'asked (demander) / poprosił (demander)', ouvrit: 'opened (ouvrir) / otworzyła (ouvrir)', 'dit-il': 'he said / powiedział', 'dit-elle': 'she said / powiedziała', 'celle-ci': 'this one / ta', donc: 'so / więc', quitté: 'left / opuściła', doigts: 'fingers / palce', suite: 'continuation (tout de suite = at once) / ciąg dalszy (tout de suite = od razu)' },
     questions: [
-      { q: 'Qui avait écrit la lettre ?', options: ['le receveur', 'Yann lui-même', 'un ancien fiancé de Marie'], answer: 1 },
-      { q: 'Pourquoi l’avait-il mise à la poste ?', options: ['pour se forcer à la remettre', 'pour qu’un autre la porte', 'par erreur'], answer: 0 },
-      { q: 'Que laisse entendre la fin ?', options: ['Marie est furieuse.', 'Marie prend sa retraite.', 'Marie et Yann ont beaucoup à se dire.'], answer: 2 },
+      { q: 'Qui avait écrit la lettre ?', options: ['le receveur', 'Yann lui-même', 'un ancien fiancé de Marie'], answer: 1, at: [12, 13] },
+      { q: 'Pourquoi l’avait-il mise à la poste ?', options: ['pour se forcer à la remettre', 'pour qu’un autre la porte', 'par erreur'], answer: 0, at: [15] },
+      { q: 'Que laisse entendre la fin ?', options: ['Marie est furieuse.', 'Marie prend sa retraite.', 'Marie et Yann ont beaucoup à se dire.'], answer: 2, at: [20, 21] },
     ],
   },
   {
@@ -1125,9 +1125,9 @@ export const READINGS = [
     ],
     glossary: { mis: 'gave, put (mettre) / dałam (mettre)', écrivis: 'wrote (écrire) / napisałam (écrire)', appel: 'call / rozmowa telefoniczna', appels: 'calls / rozmowy telefoniczne', voix: 'voice / głos', suave: 'honeyed / słodki', assure: 'assures / zapewnia', entrecoupée: 'interspersed / przeplatana', manifestement: 'evidently / najwyraźniej', enregistré: 'recorded / nagrany', fond: 'bottom / dno', baignoire: 'bathtub / wanna', société: 'company; society / firma; społeczeństwo', réserve: 'has in store / szykuje', importance: 'importance / znaczenie', simplement: 'simply / prosto', prélevait: 'charged, debited / pobierano', abonnement: 'subscription / abonament', chaîne: 'channel / kanał', tapez: 'press / wciśnij', prévu: 'provided for, planned / przewidziane', aspirent: 'aspire / pragną', 'au bout de': 'at the end of / pod koniec', bout: 'end / koniec', sonate: 'sonata / sonata', humain: 'human / ludzka', décrocha: 'picked up (décrocher) / odebrał (décrocher)', décrochent: 'pick up / odbierają', juger: 'to judge / sądzić', exposai: 'set out (exposer) / przedstawiłam (exposer)', cas: 'case / przypadek', courtoisie: 'courtesy / uprzejmość', glaciale: 'icy / lodowata', répété: 'rehearsed / przećwiczyła', tirade: 'speech, tirade / tyrada', douche: 'shower / prysznic', consulta: 'consulted (consulter) / sprawdził (consulter)', soupira: 'sighed (soupirer) / westchnął (soupirer)', annonça: 'announced (annoncer) / oznajmił (annoncer)', résilier: 'to cancel (a contract) / zrezygnować (z umowy)', recommandée: 'registered / polecony', service: 'department / dział', 'en mesure de': 'in a position to / w stanie', mesure: 'measure / miara', communiquer: 'to pass on / przekazać', adresse: 'address / adres', tempêter: 'to storm, rage / wściekać się', mourais: 'was dying / umierałam', envie: 'desire / ochota', plutôt: 'rather, instead / raczej', crier: 'to shout / krzyczeć', 'se fit': 'there was, fell (se faire) / zapadła (se faire)', fit: 'made (faire) / zrobiła (faire)', silence: 'silence / cisza', bruit: 'noise / hałas', officiellement: 'officially / oficjalnie', officieusement: 'unofficially / nieoficjalnie', 'reprit-il': 'he went on / podjął', 'plus bas': 'more quietly / ciszej', bas: 'low / nisko', coutume: 'custom / zwyczaj', roi: 'king / król', rois: 'kings / królowie', coupé: 'cut / ścięto', royaumes: 'kingdoms / królestwa', reçus: 'received (recevoir) / dostałam (recevoir)', satisfait: 'satisfied / zadowolony', échange: 'exchange / rozmowa', 'notez-le': 'rate him / oceń go', évidemment: 'obviously / oczywiście', case: 'box (on a form) / rubryka', commentaires: 'comments / uwagi', demandai: 'asked (demander) / spytałam (demander)', 'êtes-vous': 'are you / czy jest pan', quarante: 'forty / czterdzieści', troisième: 'third / trzecia', faudrait: 'would be necessary / trzeba by', Vivaldi: 'the composer / kompozytor', Kevin: 'a man’s name / imię męskie', ceux: 'those / ci', celle: 'the one / ta', puis: 'then / potem', souhaitez: 'wish / życzysz sobie', pourtant: 'yet / jednak', 'en viens à': 'am coming to / dochodzę do tego, że', meilleurs: 'better / lepsze' },
     questions: [
-      { q: 'Quelle est l’ironie de « Tapez 1… Tapez 2… » ?', options: ['On ne peut pas choisir de partir.', 'Les touches ne marchent pas.', 'Il faut déjà être client.'], answer: 0 },
-      { q: 'Pourquoi Kevin l’aide-t-il ?', options: ['Le règlement l’y oblige.', 'Elle l’a traité avec humanité.', 'Elle l’a menacé.'], answer: 1 },
-      { q: 'À quoi l’autrice fait-elle allusion avec « on a coupé la tête au dernier » ?', options: ['à un conte', 'au licenciement de Kevin', 'à la Révolution française'], answer: 2 },
+      { q: 'Quelle est l’ironie de « Tapez 1… Tapez 2… » ?', options: ['On ne peut pas choisir de partir.', 'Les touches ne marchent pas.', 'Il faut déjà être client.'], answer: 0, at: [4, 5] },
+      { q: 'Pourquoi Kevin l’aide-t-il ?', options: ['Le règlement l’y oblige.', 'Elle l’a traité avec humanité.', 'Elle l’a menacé.'], answer: 1, at: [12] },
+      { q: 'À quoi l’autrice fait-elle allusion avec « on a coupé la tête au dernier » ?', options: ['à un conte', 'au licenciement de Kevin', 'à la Révolution française'], answer: 2, at: [16] },
     ],
   },
 ];

@@ -10,6 +10,7 @@ import { EXTRA } from './extra.js';
 import { BEYOND } from './beyond.js';
 import { VERBS, TENSES, PERSONS, conj } from './verbs.js';
 import { NUMBER_LEVELS, numberToItalian } from './numbers.js';
+import { explain, explainRule, explainLesson, explainTense, explainNumber, explainSound, otherForm, withReasons } from './explain.js';
 
 const PRAISE = ['Perfetto!', 'Brava!', 'Ottimo!', 'Esatto!', 'Benissimo!', 'Giusto!', 'Fantastico!', 'Bravissima!'];
 
@@ -200,15 +201,23 @@ export default {
 
   glossary: GLOSSARY,
   vocab: { UNITS: [...UNITS, ...B2.UNITS, ...C1.UNITS], FIELDS },
-  LESSONS: [...LESSONS, ...B2.LESSONS, ...C1.LESSONS],
+  LESSONS: withReasons('lesson', [...LESSONS, ...B2.LESSONS, ...C1.LESSONS]),
   SOUNDS,
   STORIES: [...STORIES, ...B2.STORIES, ...C1.STORIES],
-  EXTRA,
-  BEYOND,
+  EXTRA: withReasons('set', EXTRA),
+  BEYOND: { ...BEYOND, guides: withReasons('set', BEYOND.guides) },
   VERBS,
   TENSES,
   PERSONS,
   conj,
+  // Longer explanations, on request (js/views/explain.js draws them).
+  explain,
+  explainRule,
+  explainLesson,
+  explainTense,
+  explainNumber,
+  explainSound,
+  otherForm,
   NUMBER_LEVELS,
   numberWords: (n) => (n < 1e6 ? numberToItalian(n) : String(n)),
   PRAISE,

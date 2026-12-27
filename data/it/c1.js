@@ -654,9 +654,9 @@ export const STORIES = [
       fette: 'kawałki, plastry',
     },
     questions: [
-      { q: 'Dove ha trovato la lettera Elvira?', options: ['in un caffè', 'in un vecchio dizionario', 'in una parrocchia'], answer: 1 },
-      { q: 'Che cosa aveva creduto Nives per tutta la vita?', options: ['che Tullio non le avesse scritto', 'che Tullio fosse a Trieste', 'che la lettera fosse di Elvira'], answer: 0 },
-      { q: 'Che cosa fa Nives con la lettera?', options: ['La brucia.', 'La legge ad alta voce.', 'La mette via per leggerla dopo.'], answer: 2 },
+      { q: 'Dove ha trovato la lettera Elvira?', options: ['in un caffè', 'in un vecchio dizionario', 'in una parrocchia'], answer: 1, at: [0] },
+      { q: 'Che cosa aveva creduto Nives per tutta la vita?', options: ['che Tullio non le avesse scritto', 'che Tullio fosse a Trieste', 'che la lettera fosse di Elvira'], answer: 0, at: [7] },
+      { q: 'Che cosa fa Nives con la lettera?', options: ['La brucia.', 'La legge ad alta voce.', 'La mette via per leggerla dopo.'], answer: 2, at: [9, 10] },
     ],
   },
   {
@@ -695,9 +695,9 @@ export const STORIES = [
       finché: 'dopóki',
     },
     questions: [
-      { q: 'Perché i due paesi si detestano?', options: ['per una campana', 'per una strada', 'per una scuola'], answer: 0 },
-      { q: 'Come salvano la scuola e l’ambulatorio?', options: ['Rubano la lettera.', 'Pagano una multa.', 'Li usano tutti insieme.'], answer: 2 },
-      { q: 'Che cosa lascia capire il finale?', options: ['I sindaci si sposano.', 'La vecchia lite non è del tutto finita.', 'La campana è in chiesa.'], answer: 1 },
+      { q: 'Perché i due paesi si detestano?', options: ['per una campana', 'per una strada', 'per una scuola'], answer: 0, at: [1] },
+      { q: 'Come salvano la scuola e l’ambulatorio?', options: ['Rubano la lettera.', 'Pagano una multa.', 'Li usano tutti insieme.'], answer: 2, at: [8, 9] },
+      { q: 'Che cosa lascia capire il finale?', options: ['I sindaci si sposano.', 'La vecchia lite non è del tutto finita.', 'La campana è in chiesa.'], answer: 1, at: [11] },
     ],
   },
   {
@@ -736,9 +736,9 @@ export const STORIES = [
       onde: 'fale',
     },
     questions: [
-      { q: 'Come ripara il gommone lo zio?', options: ['con la mozzarella', 'con un tappo', 'con le forcine'], answer: 0 },
-      { q: 'Qual è il problema della barca?', options: ['Affonda.', 'Non passa dalla porta.', 'Costa troppo.'], answer: 1 },
-      { q: 'Che cosa diventa la barca?', options: ['un letto', 'un tavolo', 'un divano'], answer: 2 },
+      { q: 'Come ripara il gommone lo zio?', options: ['con la mozzarella', 'con un tappo', 'con le forcine'], answer: 0, at: [3] },
+      { q: 'Qual è il problema della barca?', options: ['Affonda.', 'Non passa dalla porta.', 'Costa troppo.'], answer: 1, at: [7] },
+      { q: 'Che cosa diventa la barca?', options: ['un letto', 'un tavolo', 'un divano'], answer: 2, at: [8] },
     ],
   },
 ];

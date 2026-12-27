@@ -11,6 +11,7 @@ import { fold } from './course.js';
 import { getState, save, settings } from '../store.js';
 import { speak, stopSpeaking } from '../speech.js';
 import { noVoiceWarning } from './sounds.js';
+import { explainBlocks } from './explain.js';
 
 /** "Story · 180 words · Best after unit 12" */
 const about = (s) =>
@@ -243,6 +244,8 @@ export function storyReader(story, { onFinish }) {
           if (right) score++;
           line.textContent = right ? `✓ ${sample(PRAISE)}` : '✕';
           line.className = `feedback-line ${right ? 'ok' : 'bad'}`;
+          // Where the text says so, if the question knows it (`at`: numbers of its sentences).
+          if (!right && q.at) line.after(explainBlocks([{ type: 'examples', title: t('e.where'), items: q.at.map((i) => ({ text: story.sentences[i][0], meaning: translationOf(story.sentences[i]) })) }]));
           if (answered === story.questions.length) finishBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         },
       });

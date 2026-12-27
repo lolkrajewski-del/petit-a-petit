@@ -35,6 +35,7 @@ const CORE = [
   'js/content.js',
   'js/course.js',
   'js/exercises.js',
+  'js/explain.js',
   'js/fsrs.js',
   'js/i18n.js',
   'js/icons.js',
@@ -50,6 +51,7 @@ const CORE = [
   'js/theme.js',
   'js/ui.js',
   'js/views/course.js',
+  'js/views/explain.js',
   'js/views/extra.js',
   'js/views/grammar.js',
   'js/views/home.js',
@@ -68,8 +70,8 @@ const CORE = [
   'data/kit.js',
   'data/science.js',
   ...['index', 'vocab', 'grammar', 'sounds', 'stories', 'b2', 'c1', 'verbs', 'numbers'].flatMap((f) => [`data/fr/${f}.js`, `data/it/${f}.js`, `data/es/${f}.js`, `data/el/${f}.js`, `data/pl/${f}.js`]),
-  ...['readings', 'extra', 'beyond'].map((f) => `data/fr/${f}.js`),
-  ...['extra', 'beyond'].map((f) => `data/it/${f}.js`),
+  ...['readings', 'extra', 'beyond', 'explain'].map((f) => `data/fr/${f}.js`),
+  ...['extra', 'beyond', 'explain', 'explain-a', 'explain-b', 'explain-c', 'explain-sets'].map((f) => `data/it/${f}.js`),
 ];
 
 self.addEventListener('install', (event) => {
