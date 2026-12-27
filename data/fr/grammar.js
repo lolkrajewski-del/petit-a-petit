@@ -1,9 +1,15 @@
-// Grammar micro-lessons. Each one is short, contrasts French with Polish and English
+// Grammar lessons. Each one contrasts French with Polish and English
 // (where Polish intuition helps, it says so), and ends with practice items. After the
 // lesson, the practice items join the spaced-repetition reviews, so the rules are
 // retrieved again and again instead of read once and forgotten.
 //
-// In the HTML, <b class="say">…</b> marks French that can be tapped to hear it.
+// Each one opens with its rule in a sentence or two ("In short"), so that it can be read in ten
+// seconds. Then it says why it works like that, gives the forms in full tables and puts the
+// things that get mixed up side by side. (B2 and C1: b2.js, c1.js.) A test checks this structure
+// and compares the verb tables with the conjugation data.
+//
+// In the HTML, <b class="say">…</b> marks French that can be tapped to hear it; "say quiet" does
+// the same without the icon, for single words in tables, where it would drop to a line of its own.
 // Exercise types:
 //   mc    – { q, options, answer }               (answer = the correct option text)
 //   cloze – { fr: 'Je {suis} ici.', en, pl, hint }
@@ -16,22 +22,32 @@ export const LESSONS = [
     after: 'u02',
     title: { en: 'Gender & articles: le, la, un, une', pl: 'Rodzaj i rodzajniki: le, la, un, une' },
     body: `
-<p>Every French noun is <b>masculine</b> or <b>feminine</b>. There is no neuter.</p>
-<div class="callout pl">🇵🇱 You already think in genders — a big head start over English speakers. But the gender often differs from Polish: <b class="say">le lait</b> (m) vs <i>mleko</i> (n), <b class="say">la table</b> (f) vs <i>stół</i> (m). So always learn the noun <b>with its article</b>.</div>
+<div class="callout tip">📌 <b>In short:</b> Every French noun is masculine or feminine, and a small word in front of it, the <b>article</b>, shows which: <b class="say">le</b> / <b class="say">un</b> for masculine, <b class="say">la</b> / <b class="say">une</b> for feminine. Learn them as one piece: <b class="say">la table</b>, <b class="say">le lait</b>.</div>
 <table>
 <tr><th></th><th>masculine</th><th>feminine</th><th>plural</th></tr>
-<tr><td>the</td><td><b class="say">le</b> chat</td><td><b class="say">la</b> maison</td><td><b class="say">les</b> amis</td></tr>
-<tr><td>a / some</td><td><b class="say">un</b> chat</td><td><b class="say">une</b> maison</td><td><b class="say">des</b> amis</td></tr>
+<tr><td>the</td><td><b class="say quiet">le chat</b></td><td><b class="say quiet">la maison</b></td><td><b class="say quiet">les amis</b></td></tr>
+<tr><td>a, some</td><td><b class="say quiet">un chat</b></td><td><b class="say quiet">une maison</b></td><td><b class="say quiet">des amis</b></td></tr>
 </table>
-<p>Before a vowel or a silent h, <b>le</b> and <b>la</b> become <b class="say">l'</b>: <b class="say">l'eau</b>, <b class="say">l'homme</b>.</p>
-<div class="callout pl">🇵🇱 Polish has no articles at all, so this is the new habit to build. French almost never leaves a noun "naked": <b class="say">J'aime le café</b> (I like coffee — coffee in general takes <i>le</i>).</div>
-<h3>Gender clues from the ending</h3>
+<p>Before a vowel or a silent h, <b>le</b> and <b>la</b> shrink to <b class="say">l'</b>: <b class="say">l'eau</b> (water), <b class="say">l'homme</b> (man). This is only for the sound, so that two vowels don't collide.</p>
+<div class="callout pl">🇵🇱 You already think in genders, which is a big head start. But the gender is often a different one: <i>mleko</i> is neuter and <b class="say">le lait</b> is masculine, <i>stół</i> is masculine and <b class="say">la table</b> is feminine. French has no neuter at all.</div>
+<h3>Le or un? "The" or "a"</h3>
+<p>Polish just says <i>książka</i>. French has to show whether we know which one:</p>
 <ul>
-<li>Usually <b>feminine</b>: -tion, -sion, -té, -ure, -ette, -ence, -ance, -ie → <b class="say">la nation</b>, <b class="say">la liberté</b>, <b class="say">la voiture</b></li>
-<li>Usually <b>masculine</b>: -ment, -age, -eau, -isme, -er → <b class="say">le moment</b>, <b class="say">le fromage</b>, <b class="say">le manteau</b></li>
-<li>Famous exceptions: <b class="say">la plage</b>, <b class="say">l'eau</b> (f), <b class="say">le problème</b>, <b class="say">le musée</b></li>
+<li><b class="say">J'ai un chien.</b> — <i>Mam psa.</i> (a dog, mentioned for the first time)</li>
+<li><b class="say">Le chien dort.</b> — <i>Pies śpi.</i> (that dog, the one we are talking about)</li>
+<li><b class="say">J'aime le café.</b> — <i>Lubię kawę.</i> (coffee in general: also <b class="say">le</b>)</li>
 </ul>
-<div class="callout tip">👂 In speech, the plural -s is silent: <b class="say">le chat</b> and <b class="say">les chats</b> differ only by the article — [lə] vs [le]. Listen for it!</div>`,
+<p>A noun almost never stands without an article, so if a sentence sounds "naked", something is missing.</p>
+<h3>Guessing the gender from the ending</h3>
+<table>
+<tr><th>usually feminine</th><th>usually masculine</th></tr>
+<tr><td>-tion, -sion: <b class="say">la nation</b></td><td>-ment: <b class="say">le moment</b></td></tr>
+<tr><td>-té: <b class="say">la liberté</b></td><td>-age: <b class="say">le fromage</b></td></tr>
+<tr><td>-ure: <b class="say">la voiture</b></td><td>-eau: <b class="say">le manteau</b></td></tr>
+<tr><td>-ette, -ence, -ance, -ie: <b class="say">la vie</b></td><td>-isme, -er: <b class="say">le papier</b></td></tr>
+</table>
+<p>Common exceptions: <b class="say">la plage</b> (beach), <b class="say">l'eau</b> (feminine), <b class="say">le problème</b>, <b class="say">le musée</b>.</p>
+<div class="callout tip">👂 The plural -s is silent. <b class="say">Le chat</b> and <b class="say">les chats</b> differ only in the article: [lə] and [le]. That is where to listen.</div>`,
     how: [
       { en: 'Look at the end of the word. *-tion, -té, -ure, -ette, -ence, -ie* point to *la*; *-age, -ment, -eau, -isme* point to *le*. This works for well over half of all nouns.', pl: 'Spójrz na koniec słowa. *-tion, -té, -ure, -ette, -ence, -ie* wskazują na *la*, a *-age, -ment, -eau, -isme* na *le*. To działa w dużo ponad połowie rzeczowników.' },
       { en: 'Decide what you mean. One of several, or something new: *un, une, des*. A particular one, or the whole kind in general: *le, la, les*.', pl: 'Zdecyduj, o co chodzi. Jeden z wielu albo coś nowego: *un, une, des*. Ten konkretny albo cały gatunek w ogóle: *le, la, les*.' },
@@ -71,25 +87,32 @@ export const LESSONS = [
     after: 'u02',
     title: { en: 'Être & avoir: to be and to have', pl: 'Être i avoir: być i mieć' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Être</b> is "to be", <b class="say">avoir</b> is "to have". Both are irregular and turn up in every other sentence, so these twelve forms are worth learning by heart. Always say the pronoun too.</div>
 <table>
-<tr><th colspan="2">être — to be</th><th colspan="2">avoir — to have</th></tr>
-<tr><td>je</td><td><b class="say">je suis</b></td><td>j'</td><td><b class="say">j'ai</b></td></tr>
-<tr><td>tu</td><td><b class="say">tu es</b></td><td>tu</td><td><b class="say">tu as</b></td></tr>
-<tr><td>il / elle / on</td><td><b class="say">il est</b></td><td>il / elle / on</td><td><b class="say">il a</b></td></tr>
-<tr><td>nous</td><td><b class="say">nous sommes</b></td><td>nous</td><td><b class="say">nous avons</b></td></tr>
-<tr><td>vous</td><td><b class="say">vous êtes</b></td><td>vous</td><td><b class="say">vous avez</b></td></tr>
-<tr><td>ils / elles</td><td><b class="say">ils sont</b></td><td>ils / elles</td><td><b class="say">ils ont</b></td></tr>
+<tr><th></th><th>être, być</th><th>avoir, mieć</th></tr>
+<tr><td>je</td><td><b class="say">je suis</b> — jestem</td><td><b class="say">j'ai</b> — mam</td></tr>
+<tr><td>tu</td><td><b class="say">tu es</b> — jesteś</td><td><b class="say">tu as</b> — masz</td></tr>
+<tr><td>il / elle / on</td><td><b class="say">il est</b> — jest</td><td><b class="say">il a</b> — ma</td></tr>
+<tr><td>nous</td><td><b class="say">nous sommes</b> — jesteśmy</td><td><b class="say">nous avons</b> — mamy</td></tr>
+<tr><td>vous</td><td><b class="say">vous êtes</b> — jesteście</td><td><b class="say">vous avez</b> — macie</td></tr>
+<tr><td>ils / elles</td><td><b class="say">ils sont</b> — są</td><td><b class="say">ils ont</b> — mają</td></tr>
 </table>
-<div class="callout pl">🇵🇱 In Polish the ending tells you who: <i>jestem, jesteś</i>. French endings are often silent, so the <b>pronoun is compulsory</b>: never just "suis" — always <b class="say">je suis</b>.</div>
-<h3>Where French says "have" and English says "be"</h3>
-<p>Polish is your friend here — it often works like French:</p>
-<ul>
-<li>Age: <b class="say">J'ai vingt-cinq ans.</b> — <i>Mam 25 lat.</i> (not "I am 25")</li>
-<li><b class="say">J'ai froid.</b> — <i>Zimno mi.</i> · <b class="say">J'ai faim.</b> — <i>Jestem głodna</i> (lit. "I have hunger")</li>
-<li><b class="say">J'ai raison.</b> — <i>Mam rację.</i> · <b class="say">J'ai peur.</b> — <i>Boję się</i> (lit. "I have fear")</li>
-</ul>
-<div class="callout pl">🇵🇱 Jobs take no article, as in Polish: <b class="say">Je suis médecin.</b> — <i>Jestem lekarzem.</i></div>
-<div class="callout tip">👂 <b class="say">ils sont</b> [ilsɔ̃] = they are · <b class="say">ils ont</b> [ilzɔ̃] = they have. The only difference is s vs z!</div>`,
+<div class="callout pl">🇵🇱 <i>Jestem</i> is a whole sentence in Polish, because the ending says who. In French many forms sound alike, so the <b>pronoun does that job</b> and can't be left out: never just "suis", always <b class="say">je suis</b>.</div>
+<h3>When French "has" and English "is"</h3>
+<p>Trust Polish here, because it often works like French:</p>
+<table>
+<tr><th>avoir</th><th>Polish</th><th>English</th></tr>
+<tr><td><b class="say">J'ai vingt-cinq ans.</b></td><td>Mam 25 lat.</td><td>I'm 25.</td></tr>
+<tr><td><b class="say">J'ai raison.</b></td><td>Mam rację.</td><td>I'm right.</td></tr>
+<tr><td><b class="say">J'ai faim.</b></td><td>Jestem głodna.</td><td>I'm hungry.</td></tr>
+<tr><td><b class="say">J'ai froid.</b></td><td>Zimno mi.</td><td>I'm cold.</td></tr>
+<tr><td><b class="say">J'ai peur.</b></td><td>Boję się.</td><td>I'm afraid.</td></tr>
+</table>
+<p>The last three work like "I have hunger, cold, fear": what you feel in your body is something you <b>have</b>.</p>
+<h3>Jobs: no article</h3>
+<p><b class="say">Je suis médecin.</b> — <i>Jestem lekarzem.</i> Just as in Polish, nothing stands before the job. English needs "a doctor".</p>
+<div class="callout tip">💡 <b class="say">On</b> is the everyday word for "we" and takes the form of <b class="say">il</b>: <b class="say">On est prêts.</b> — <i>We're ready.</i></div>
+<div class="callout tip">👂 One sound makes the difference: <b class="say">ils sont</b> [ilsɔ̃] is "they are", <b class="say">ils ont</b> [ilzɔ̃] is "they have".</div>`,
     how: [
       { en: 'Ask whether it is about being or having. Who, what, where, what kind: *être*. Owning, age, hunger, cold, fear, being right: *avoir*.', pl: 'Zapytaj, czy chodzi o bycie, czy o posiadanie. Kto, co, gdzie, jaki: *être*. Własność, wiek, głód, zimno, strach, racja: *avoir*.' },
       { en: "Find the subject and take its form. *Je suis, tu es, il est, nous sommes, vous êtes, ils sont*; *j'ai, tu as, il a, nous avons, vous avez, ils ont*.", pl: "Znajdź podmiot i weź jego formę. *Je suis, tu es, il est, nous sommes, vous êtes, ils sont*; *j'ai, tu as, il a, nous avons, vous avez, ils ont*." },
@@ -129,21 +152,29 @@ export const LESSONS = [
     after: 'u03',
     title: { en: 'Present tense of -er verbs', pl: 'Czas teraźniejszy czasowników na -er' },
     body: `
-<p>90% of French verbs end in <b>-er</b> and are perfectly regular. Drop <b>-er</b> and add the endings:</p>
+<div class="callout tip">📌 <b>In short:</b> Take off <b>-er</b> and add an ending for each person: <b class="say">parler</b> → <b class="say">je parle</b>. Nine out of ten French verbs work like this, and four of the six forms sound exactly the same.</div>
 <table>
-<tr><th colspan="2">parler — to speak</th><th>sounds like</th></tr>
-<tr><td>je parl<b>e</b></td><td><b class="say">je parle</b></td><td>[paʁl]</td></tr>
-<tr><td>tu parl<b>es</b></td><td><b class="say">tu parles</b></td><td>[paʁl]</td></tr>
-<tr><td>il / elle parl<b>e</b></td><td><b class="say">elle parle</b></td><td>[paʁl]</td></tr>
-<tr><td>nous parl<b>ons</b></td><td><b class="say">nous parlons</b></td><td>[paʁlɔ̃]</td></tr>
-<tr><td>vous parl<b>ez</b></td><td><b class="say">vous parlez</b></td><td>[paʁle]</td></tr>
-<tr><td>ils / elles parl<b>ent</b></td><td><b class="say">ils parlent</b></td><td>[paʁl] — the -ent is silent!</td></tr>
+<tr><th>parler, to speak</th><th>you write</th><th>you hear</th></tr>
+<tr><td>je</td><td>parl<b>e</b></td><td><b class="say">je parle</b> [paʁl]</td></tr>
+<tr><td>tu</td><td>parl<b>es</b></td><td><b class="say">tu parles</b> [paʁl]</td></tr>
+<tr><td>il / elle / on</td><td>parl<b>e</b></td><td><b class="say">elle parle</b> [paʁl]</td></tr>
+<tr><td>nous</td><td>parl<b>ons</b></td><td><b class="say">nous parlons</b> [paʁlɔ̃]</td></tr>
+<tr><td>vous</td><td>parl<b>ez</b></td><td><b class="say">vous parlez</b> [paʁle]</td></tr>
+<tr><td>ils / elles</td><td>parl<b>ent</b></td><td><b class="say">ils parlent</b> [paʁl]</td></tr>
 </table>
-<div class="callout pl">🇵🇱 In Polish you <i>hear</i> the person: <i>mówię, mówisz, mówią</i>. In French, four of the six forms sound identical — the pronoun carries the information. Write the endings, but don't pronounce them.</div>
-<div class="callout en">🇬🇧 One French present = both "I speak" and "I'm speaking" — just like Polish <i>mówię</i>.</div>
+<p>What is left after you drop -er (<b>parl-</b>) is called the <b>stem</b>. It stays the same, only the ending changes. Of the endings you hear just two, <b>-ons</b> and <b>-ez</b>. The <b>-ent</b> of <b class="say">ils parlent</b> is silent!</p>
+<div class="callout pl">🇵🇱 In Polish you <i>hear</i> the person: <i>mówię, mówisz, mówią</i>. In French the ending is mostly for the eye, and the pronoun tells the listener who it is. So write the endings, but don't pronounce them.</div>
+<h3>One present for two English ones</h3>
+<p><b class="say">Je travaille.</b> is both "I work" and "I'm working", like Polish <i>pracuję</i>. There is no French "I am working" with <b class="say">être</b>, so never say "je suis travailler".</p>
 <ul>
-<li>Before a vowel or silent h, je → j': <b class="say">j'aime</b>, <b class="say">j'habite</b></li>
-<li>Small spelling tweaks: <b class="say">nous mangeons</b> (keep the g soft), <b class="say">nous commençons</b>, <b class="say">j'achète</b></li>
+<li><b class="say">J'habite à Lyon.</b> — <i>I live in Lyon.</i></li>
+<li><b class="say">Vous travaillez où&nbsp;?</b> — <i>Where do you work?</i></li>
+<li><b class="say">Ils aiment le cinéma.</b> — <i>They love the cinema.</i></li>
+</ul>
+<h3>Two small details</h3>
+<ul>
+<li>before a vowel or silent h, <b class="say">je</b> becomes <b class="say">j'</b>: <b class="say">j'aime</b>, <b class="say">j'habite</b>, <b class="say">j'écoute</b></li>
+<li>the spelling protects the sound: <b class="say">nous mangeons</b> keeps an e so that g stays soft, <b class="say">nous commençons</b> gets a ç so that c stays [s]</li>
 </ul>`,
     how: [
       { en: 'Take the infinitive and drop *-er*: *parler* gives *parl-*, *habiter* gives *habit-*. This stem does not change.', pl: 'Weź bezokolicznik i odetnij *-er*: *parler* daje *parl-*, *habiter* daje *habit-*. Ten temat się nie zmienia.' },
@@ -185,22 +216,27 @@ export const LESSONS = [
     after: 'u06',
     title: { en: 'Negation: ne… pas (and friends)', pl: 'Przeczenie: ne… pas (i spółka)' },
     body: `
-<p>French negation <b>wraps around the verb</b>: <b class="say">Je ne parle pas.</b> Before a vowel, ne → n': <b class="say">Je n'aime pas.</b></p>
-<div class="callout pl">🇵🇱 Great news: French loves double negation, just like Polish (and unlike English).<br>
-<b class="say">Je ne vois rien.</b> — <i>Nic nie widzę.</i><br>
-<b class="say">Je ne bois jamais de café.</b> — <i>Nigdy nie piję kawy.</i><br>
-<b class="say">Il n'y a personne.</b> — <i>Nikogo nie ma.</i></div>
+<div class="callout tip">📌 <b>In short:</b> French says "no" twice, with one word on each side of the verb: <b class="say">je <u>ne</u> parle <u>pas</u></b>. To say "never" or "nothing", you swap the second word.</div>
 <table>
-<tr><td><b>ne… pas</b></td><td>not</td><td><i>nie</i></td></tr>
-<tr><td><b>ne… jamais</b></td><td>never</td><td><i>nigdy nie</i></td></tr>
-<tr><td><b>ne… rien</b></td><td>nothing</td><td><i>nic nie</i></td></tr>
-<tr><td><b>ne… personne</b></td><td>nobody</td><td><i>nikt nie</i></td></tr>
-<tr><td><b>ne… plus</b></td><td>no longer</td><td><i>już nie</i></td></tr>
+<tr><th>second word</th><th>Polish</th><th>example</th></tr>
+<tr><td><b>ne… pas</b></td><td>nie</td><td><b class="say">Je ne comprends pas.</b> — <i>I don't understand.</i></td></tr>
+<tr><td><b>ne… jamais</b></td><td>nigdy nie</td><td><b class="say">Je ne bois jamais de café.</b> — <i>I never drink coffee.</i></td></tr>
+<tr><td><b>ne… rien</b></td><td>nic nie</td><td><b class="say">Je ne vois rien.</b> — <i>I can't see anything.</i></td></tr>
+<tr><td><b>ne… personne</b></td><td>nikt nie</td><td><b class="say">Il n'y a personne.</b> — <i>There's nobody.</i></td></tr>
+<tr><td><b>ne… plus</b></td><td>już nie</td><td><b class="say">Je ne fume plus.</b> — <i>I don't smoke any more.</i></td></tr>
 </table>
-<h3>un, une, des, du → de after a negative</h3>
-<p><b class="say">J'ai un chien.</b> → <b class="say">Je n'ai pas de chien.</b></p>
-<div class="callout pl">🇵🇱 This is the French version of the Polish genitive after negation: <i>Mam psa → Nie mam psa.</i> Same instinct, different tool.</div>
-<div class="callout tip">🗣️ In casual speech the <i>ne</i> often disappears: <b class="say">Je sais pas.</b> <b class="say">C'est pas grave.</b> Understand it, but write it with <i>ne</i>.</div>`,
+<p>Before a vowel <b class="say">ne</b> becomes <b class="say">n'</b>: <b class="say">Je n'aime pas le thé.</b> — <i>I don't like tea.</i></p>
+<div class="callout pl">🇵🇱 <i>Nigdy nie</i>, <i>nic nie</i>, <i>nikt nie</i>: two negatives in one sentence are normal for you, and French thinks the same way. Only remember that <b>pas</b> leaves when another word comes in: <b class="say">je ne vois rien</b>, never "pas rien".</div>
+<h3>After "not", un and du become de</h3>
+<table>
+<tr><th>yes</th><th>no</th></tr>
+<tr><td><b class="say">J'ai un chien.</b><br>I have a dog.</td><td><b class="say">Je n'ai pas de chien.</b><br>I don't have a dog.</td></tr>
+<tr><td><b class="say">J'ai de l'argent.</b><br>I have some money.</td><td><b class="say">Je n'ai pas d'argent.</b><br>I have no money.</td></tr>
+<tr><td><b class="say">J'aime le café.</b><br>I like coffee.</td><td><b class="say">Je n'aime pas le café.</b><br>I don't like coffee.</td></tr>
+</table>
+<p>The idea: there is no dog, so there is no "one" to count. Only <b class="say">un, une, des, du, de la</b> change. <b class="say">Le, la, les</b> stay, as in the last row, and so does everything after <b class="say">être</b>: <b class="say">Ce n'est pas un problème.</b></p>
+<div class="callout pl">🇵🇱 You have this instinct from the genitive: <i>mam psa</i>, but <i>nie mam <b>psa</b>, nie mam <b>czasu</b></i>. Where Polish changes the ending of the noun, French changes the little word.</div>
+<div class="callout tip">💡 In casual speech <b class="say">ne</b> often vanishes: <b class="say">Je sais pas.</b> <b class="say">C'est pas grave.</b> Understand it, but write <b class="say">ne</b>.</div>`,
     how: [
       { en: 'Find the conjugated verb and wrap it: *ne* before, *pas* after. *Je parle* becomes *Je ne parle pas*.', pl: 'Znajdź odmieniony czasownik i obejmij go: *ne* przed, *pas* po. *Je parle* zmienia się w *Je ne parle pas*.' },
       { en: "Before a vowel or silent h, *ne* becomes *n'*: *Je n'aime pas, il n'habite pas ici*.", pl: "Przed samogłoską i niemym h *ne* skraca się do *n'*: *Je n'aime pas, il n'habite pas ici*." },
@@ -239,26 +275,28 @@ export const LESSONS = [
     after: 'u06',
     title: { en: 'Asking questions', pl: 'Zadawanie pytań' },
     body: `
-<p>Three ways to ask "Are you coming?", from casual to formal:</p>
-<ol>
-<li>Just raise your voice: <b class="say">Tu viens ?</b> (the most common in speech)</li>
-<li>Put <b>est-ce que</b> in front: <b class="say">Est-ce que tu viens ?</b></li>
-<li>Swap verb and pronoun: <b class="say">Viens-tu ?</b> (formal / written)</li>
-</ol>
-<div class="callout pl">🇵🇱 <b>Est-ce que</b> works exactly like Polish <i>czy</i>: put it in front of any statement to turn it into a yes/no question. <i>Czy mówisz po francusku?</i> = <b class="say">Est-ce que tu parles français ?</b></div>
+<div class="callout tip">📌 <b>In short:</b> For a yes / no question, put <b class="say">est-ce que</b> in front of a normal sentence and change nothing else: <b class="say">Tu viens.</b> → <b class="say">Est-ce que tu viens&nbsp;?</b> It is Polish <i>czy</i>.</div>
+<h3>One question, three styles</h3>
+<table>
+<tr><td>in a chat</td><td><b class="say quiet">Tu viens&nbsp;?</b></td><td>same words, voice goes up</td></tr>
+<tr><td>anywhere</td><td><b class="say">Est-ce que tu viens&nbsp;?</b></td><td><i>czy</i> + the sentence</td></tr>
+<tr><td>formal, written</td><td><b class="say quiet">Viens-tu&nbsp;?</b></td><td>verb first, then a hyphen</td></tr>
+</table>
+<p>All three mean "Are you coming?". When in doubt, take the middle one, it is never wrong.</p>
 <h3>Question words</h3>
 <table>
-<tr><td><b class="say">qui</b></td><td>who</td><td><i>kto</i></td></tr>
-<tr><td><b class="say">qu'est-ce que</b> / <b class="say">quoi</b></td><td>what</td><td><i>co</i></td></tr>
-<tr><td><b class="say">où</b></td><td>where</td><td><i>gdzie</i></td></tr>
-<tr><td><b class="say">quand</b></td><td>when</td><td><i>kiedy</i></td></tr>
-<tr><td><b class="say">comment</b></td><td>how</td><td><i>jak</i></td></tr>
-<tr><td><b class="say">pourquoi</b></td><td>why</td><td><i>dlaczego</i></td></tr>
-<tr><td><b class="say">combien</b></td><td>how much / many</td><td><i>ile</i></td></tr>
-<tr><td><b class="say">quel / quelle</b></td><td>which / what</td><td><i>który / która / jaki</i></td></tr>
+<tr><td><b class="say quiet">qui</b></td><td>who, kto</td><td><b class="say">Qui est là&nbsp;?</b> — <i>Who's there?</i></td></tr>
+<tr><td><b class="say quiet">qu'est-ce que</b></td><td>what, co</td><td><b class="say">Qu'est-ce que tu fais&nbsp;?</b> — <i>What are you doing?</i></td></tr>
+<tr><td><b class="say quiet">où</b></td><td>where, gdzie</td><td><b class="say">Où est la gare&nbsp;?</b> — <i>Where's the station?</i></td></tr>
+<tr><td><b class="say quiet">quand</b></td><td>when, kiedy</td><td><b class="say">Quand est-ce que tu pars&nbsp;?</b> — <i>When are you leaving?</i></td></tr>
+<tr><td><b class="say quiet">comment</b></td><td>how, jak</td><td><b class="say">Comment tu t'appelles&nbsp;?</b> — <i>What's your name?</i></td></tr>
+<tr><td><b class="say quiet">pourquoi</b></td><td>why, dlaczego</td><td><b class="say">Pourquoi tu ris&nbsp;?</b> — <i>Why are you laughing?</i></td></tr>
+<tr><td><b class="say quiet">combien</b></td><td>how much, ile</td><td><b class="say">Combien ça coûte&nbsp;?</b> — <i>How much is it?</i></td></tr>
+<tr><td><b class="say quiet">quel, quelle</b></td><td>which, który</td><td><b class="say">Quelle heure est-il&nbsp;?</b> — <i>What time is it?</i></td></tr>
 </table>
-<p>In speech, the question word often goes at the end: <b class="say">Tu habites où ?</b> <b class="say">Tu fais quoi ?</b></p>
-<div class="callout pl">🇵🇱 <b>quel / quelle / quels / quelles</b> agrees with the noun, like <i>który / która / którzy</i>: <b class="say">Quelle heure est-il ?</b></div>`,
+<h3>"What" has two shapes</h3>
+<p>At the start it is long, <b class="say">Qu'est-ce que tu fais&nbsp;?</b>. At the end, in casual speech, it is short: <b class="say">Tu fais quoi&nbsp;?</b> Other question words like the end too: <b class="say">Tu habites où&nbsp;?</b></p>
+<div class="callout pl">🇵🇱 <b class="say">Quel</b> agrees with its noun, exactly like <i>który, która, które</i>: <b class="say">quel livre, quelle heure, quels livres, quelles heures</b>. All four sound the same, [kɛl].</div>`,
     how: [
       { en: 'Yes or no question? Put *est-ce que* in front and change nothing else: *Tu viens* becomes *Est-ce que tu viens ?* It is Polish _czy_.', pl: 'Pytanie na tak lub nie? Postaw na początku *est-ce que* i nie zmieniaj nic więcej: *Tu viens* daje *Est-ce que tu viens ?* To polskie _czy_.' },
       { en: 'Asking for information? Question word + *est-ce que* + normal order: *Où est-ce que tu habites ?*', pl: 'Pytasz o informację? Słowo pytające + *est-ce que* + zwykły szyk: *Où est-ce que tu habites ?*' },
@@ -295,18 +333,27 @@ export const LESSONS = [
     after: 'u03',
     title: { en: 'Future with aller, recent past with venir de', pl: 'Przyszłość z aller, niedawna przeszłość z venir de' },
     body: `
-<p>The easiest way to talk about the future: <b>aller</b> (present) + <b>infinitive</b>.</p>
-<p><b class="say">Je vais manger.</b> — I'm going to eat. · <b class="say">On va voir.</b> — We'll see.</p>
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Aller</b> + a verb in the dictionary form is "going to": <b class="say">je vais manger</b> — I'm going to eat. <b class="say">Venir de</b> + the same form is "just": <b class="say">je viens de manger</b> — I've just eaten.</div>
 <table>
-<tr><td>je <b class="say">vais</b></td><td>nous <b class="say">allons</b></td></tr>
-<tr><td>tu <b class="say">vas</b></td><td>vous <b class="say">allez</b></td></tr>
-<tr><td>il / elle <b class="say">va</b></td><td>ils / elles <b class="say">vont</b></td></tr>
+<tr><th></th><th>soon: aller</th><th>a moment ago: venir de</th></tr>
+<tr><td>je</td><td><b class="say quiet">je vais manger</b></td><td><b class="say">je viens de manger</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">tu vas manger</b></td><td><b class="say">tu viens de manger</b></td></tr>
+<tr><td>il / elle / on</td><td><b class="say quiet">il va manger</b></td><td><b class="say">il vient de manger</b></td></tr>
+<tr><td>nous</td><td><b class="say">nous allons manger</b></td><td><b class="say">nous venons de manger</b></td></tr>
+<tr><td>vous</td><td><b class="say quiet">vous allez manger</b></td><td><b class="say">vous venez de manger</b></td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">ils vont manger</b></td><td><b class="say">ils viennent de manger</b></td></tr>
 </table>
-<div class="callout en">🇬🇧 Exactly like English "I'm going to…". It's the most common way to express the future in spoken French.</div>
-<div class="callout pl">🇵🇱 In Polish you'd often use the perfective future (<i>zjem, zobaczymy</i>) — in French, just reach for <b>aller + infinitive</b>.</div>
-<h3>Just did something: venir de + infinitive</h3>
-<p><b class="say">Je viens de manger.</b> — I've just eaten. (<i>Właśnie zjadłam.</i>)</p>
-<p>Negative: <b class="say">Je ne vais pas partir.</b> — the ne… pas goes around <i>aller</i>.</p>`,
+<p>Only the first verb changes. The second one stays in the <b>infinitive</b>, the form you find in the dictionary.</p>
+<ul>
+<li><b class="say">On va voir.</b> — <i>We'll see.</i></li>
+<li><b class="say">Tu vas aimer ce film.</b> — <i>You're going to love this film.</i></li>
+<li><b class="say">Je viens d'arriver.</b> — <i>I've just arrived.</i> (<b class="say">de</b> becomes <b class="say">d'</b> before a vowel)</li>
+</ul>
+<div class="callout en">🇬🇧 The first half is just like English "I'm going to eat", and just as common. It is the normal way to talk about the near future in conversation.</div>
+<div class="callout pl">🇵🇱 Polish does this with other tools: the future is often one perfective verb (<i>zjem, zobaczymy</i>), and "just" is the word <i>właśnie</i>: <i>Właśnie zjadłam.</i> In French you need two verbs each time.</div>
+<h3>In the negative</h3>
+<p><b class="say">Ne… pas</b> goes around the verb that changes, not around both: <b class="say">Je ne vais pas partir.</b> — <i>I'm not going to leave.</i></p>
+<div class="callout tip">💡 Don't add anything after <b class="say">aller</b>: <b class="say">je vais partir</b>, not "je vais à partir". But <b class="say">venir</b> does need its <b class="say">de</b>. Without it, <b class="say">je viens manger</b> means "I'm coming to eat".</div>`,
     how: [
       { en: 'For something about to happen, conjugate only *aller*: *je vais, tu vas, il va, nous allons, vous allez, ils vont*.', pl: 'Gdy coś ma się zaraz stać, odmień tylko *aller*: *je vais, tu vas, il va, nous allons, vous allez, ils vont*.' },
       { en: 'Add the second verb in the infinitive, untouched: *je vais manger, ils vont partir*.', pl: 'Dodaj drugi czasownik w bezokoliczniku, bez zmian: *je vais manger, ils vont partir*.' },
@@ -343,20 +390,33 @@ export const LESSONS = [
     after: 'u12',
     title: { en: 'Adjectives: agreement and position', pl: 'Przymiotniki: zgoda i miejsce w zdaniu' },
     body: `
-<p>Adjectives agree with the noun in gender and number:</p>
+<div class="callout tip">📌 <b>In short:</b> An adjective copies the gender and number of its noun, and it usually stands <b>after</b> it: <b class="say">une voiture rouge</b> — a red car.</div>
 <table>
 <tr><th></th><th>singular</th><th>plural</th></tr>
-<tr><td>masculine</td><td><b class="say">petit</b></td><td><b class="say">petits</b></td></tr>
-<tr><td>feminine</td><td><b class="say">petite</b></td><td><b class="say">petites</b></td></tr>
+<tr><td>masculine</td><td><b class="say quiet">petit</b></td><td><b class="say quiet">petits</b></td></tr>
+<tr><td>feminine</td><td><b class="say quiet">petite</b></td><td><b class="say quiet">petites</b></td></tr>
 </table>
-<div class="callout pl">🇵🇱 Just like Polish <i>mały / mała / małe</i> — you do this already without thinking.</div>
-<p>Often the feminine <b>-e</b> makes a silent consonant audible: <b class="say">petit</b> [pəti] → <b class="say">petite</b> [pətit], <b class="say">vert</b> → <b class="say">verte</b>.</p>
-<p>Irregular pairs: beau / <b class="say">belle</b>, nouveau / <b class="say">nouvelle</b>, vieux / <b class="say">vieille</b>, blanc / <b class="say">blanche</b>, heureux / <b class="say">heureuse</b>, bon / <b class="say">bonne</b>.</p>
-<h3>Position: usually AFTER the noun</h3>
-<p><b class="say">un vin rouge</b>, <b class="say">une ville française</b>, <b class="say">une idée intéressante</b></p>
-<div class="callout pl">🇵🇱 Polish usually puts adjectives first (<i>czerwone wino</i>) — French flips it.</div>
-<p>Exceptions go <b>before</b> — remember <b>BAGS</b>: <b>B</b>eauty, <b>A</b>ge, <b>G</b>oodness, <b>S</b>ize: <b class="say">un beau jour</b>, <b class="say">une jeune femme</b>, <b class="say">un bon restaurant</b>, <b class="say">un petit chat</b>.</p>
-<p>Before a masculine vowel: <b class="say">un bel homme</b>, <b class="say">un nouvel ami</b>, <b class="say">un vieil ami</b>.</p>`,
+<p>So the basic recipe is <b>-e</b> for feminine and <b>-s</b> for plural. If the word already ends in -e, nothing is added for the feminine: <b class="say">un pull rouge, une robe rouge</b>.</p>
+<div class="callout pl">🇵🇱 You do this all day long: <i>mały, mała, małe</i>. Only the order is new. Polish says <i>czerwone wino</i>, French says "wine red", <b class="say">un vin rouge</b>.</div>
+<div class="callout tip">👂 The feminine <b>-e</b> is silent, but it wakes up the consonant before it: <b class="say">petit</b> [pəti], <b class="say">petite</b> [pətit]; <b class="say">vert</b> [vɛʁ], <b class="say">verte</b> [vɛʁt]. That is how you hear the difference.</div>
+<h3>Common pairs that change more</h3>
+<table>
+<tr><td><b class="say">beau</b> → <b class="say">belle</b></td><td>beautiful</td></tr>
+<tr><td><b class="say">nouveau</b> → <b class="say">nouvelle</b></td><td>new</td></tr>
+<tr><td><b class="say">vieux</b> → <b class="say">vieille</b></td><td>old</td></tr>
+<tr><td><b class="say">bon</b> → <b class="say">bonne</b></td><td>good</td></tr>
+<tr><td><b class="say">blanc</b> → <b class="say">blanche</b></td><td>white</td></tr>
+<tr><td><b class="say">heureux</b> → <b class="say">heureuse</b></td><td>happy</td></tr>
+</table>
+<h3>Before or after the noun?</h3>
+<table>
+<tr><th>after: most adjectives</th><th>before: a short list</th></tr>
+<tr><td><b class="say">une ville française</b><br>a French city</td><td><b class="say">un petit chat</b><br>a small cat</td></tr>
+<tr><td><b class="say">une idée intéressante</b><br>an interesting idea</td><td><b class="say">une jeune femme</b><br>a young woman</td></tr>
+<tr><td><b class="say">des chaussures noires</b><br>black shoes</td><td><b class="say">un bon restaurant</b><br>a good restaurant</td></tr>
+</table>
+<p>Colours, nationalities and longer words go after. The short everyday ones go before, and "BAGS" helps you remember them: <b>B</b>eauty (<b class="say">beau, joli</b>), <b>A</b>ge (<b class="say">jeune, vieux, nouveau</b>), <b>G</b>oodness (<b class="say">bon, mauvais</b>), <b>S</b>ize (<b class="say">grand, petit, gros</b>).</p>
+<div class="callout tip">💡 Three of them have a special form before a masculine noun that starts with a vowel, so that the words link nicely: <b class="say">un bel homme</b>, <b class="say">un nouvel ami</b>, <b class="say">un vieil ami</b>.</div>`,
     how: [
       { en: 'Find the noun and its gender and number. The adjective copies them: masculine *petit*, feminine *petite*, plural *petits, petites*.', pl: 'Znajdź rzeczownik, jego rodzaj i liczbę. Przymiotnik je kopiuje: męski *petit*, żeński *petite*, mnoga *petits, petites*.' },
       { en: 'Make the feminine: add *-e*. If there is already an -e, nothing changes (*rouge*). *-eux* gives *-euse*, and a few double the consonant: *bon, bonne*.', pl: 'Utwórz formę żeńską: dodaj *-e*. Jeśli -e już jest, nic się nie zmienia (*rouge*). *-eux* daje *-euse*, a niektóre podwajają spółgłoskę: *bon, bonne*.' },
@@ -395,19 +455,27 @@ export const LESSONS = [
     after: 'u04',
     title: { en: 'My, your, his, her: mon, ma, mes…', pl: 'Mój, twój, jego, jej: mon, ma, mes…' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> "My, your, his" agree with the <b>thing</b>, not with the owner: <b class="say">mon livre, ma robe, mes clés</b>. So <b class="say">sa voiture</b> is both "his car" and "her car".</div>
 <table>
-<tr><th></th><th>m</th><th>f</th><th>plural</th></tr>
-<tr><td>my</td><td><b class="say">mon</b></td><td><b class="say">ma</b></td><td><b class="say">mes</b></td></tr>
-<tr><td>your (tu)</td><td><b class="say">ton</b></td><td><b class="say">ta</b></td><td><b class="say">tes</b></td></tr>
-<tr><td>his / her</td><td><b class="say">son</b></td><td><b class="say">sa</b></td><td><b class="say">ses</b></td></tr>
-<tr><td>our</td><td colspan="2"><b class="say">notre</b></td><td><b class="say">nos</b></td></tr>
-<tr><td>your (vous)</td><td colspan="2"><b class="say">votre</b></td><td><b class="say">vos</b></td></tr>
-<tr><td>their</td><td colspan="2"><b class="say">leur</b></td><td><b class="say">leurs</b></td></tr>
+<tr><th></th><th>masculine</th><th>feminine</th><th>plural</th></tr>
+<tr><td>my</td><td><b class="say quiet">mon</b></td><td><b class="say quiet">ma</b></td><td><b class="say quiet">mes</b></td></tr>
+<tr><td>your (tu)</td><td><b class="say quiet">ton</b></td><td><b class="say quiet">ta</b></td><td><b class="say quiet">tes</b></td></tr>
+<tr><td>his, her</td><td><b class="say quiet">son</b></td><td><b class="say quiet">sa</b></td><td><b class="say quiet">ses</b></td></tr>
+<tr><td>our</td><td><b class="say quiet">notre</b></td><td><b class="say quiet">notre</b></td><td><b class="say quiet">nos</b></td></tr>
+<tr><td>your (vous)</td><td><b class="say quiet">votre</b></td><td><b class="say quiet">votre</b></td><td><b class="say quiet">vos</b></td></tr>
+<tr><td>their</td><td><b class="say quiet">leur</b></td><td><b class="say quiet">leur</b></td><td><b class="say quiet">leurs</b></td></tr>
 </table>
-<h3>The big trap: son / sa agree with the THING, not the owner</h3>
-<p><b class="say">sa voiture</b> = his car <i>or</i> her car (voiture is feminine). <b class="say">son frère</b> = his <i>or</i> her brother.</p>
-<div class="callout pl">🇵🇱 Polish <i>jego / jej</i> depends on the owner — French doesn't care who owns it. Think of Polish <i>swój / swoja</i> instead: it changes with the object, not the owner. <i>Anna kocha swojego brata</i> = <b class="say">Anna aime son frère.</b></div>
-<p>Before a vowel, <b>ma → mon</b> (just for the sound): <b class="say">mon amie</b>, <b class="say">mon école</b>.</p>`,
+<h3>Son or sa? Look at the thing</h3>
+<table>
+<tr><th>Paul</th><th>Anna</th></tr>
+<tr><td><b class="say">Paul et son frère</b><br>Paul and his brother</td><td><b class="say">Anna et son frère</b><br>Anna and her brother</td></tr>
+<tr><td><b class="say">Paul et sa voiture</b><br>Paul and his car</td><td><b class="say">Anna et sa voiture</b><br>Anna and her car</td></tr>
+</table>
+<p>Both columns are identical. <b class="say">Frère</b> is masculine, so <b class="say">son</b>; <b class="say">voiture</b> is feminine, so <b class="say">sa</b>. Who owns it only becomes clear from the rest of the sentence.</p>
+<div class="callout pl">🇵🇱 Don't think of <i>jego / jej</i>, which look at the owner. Think of <i>swój, swoja, swoje</i>, which look at the thing: <i>Anna kocha <b>swojego</b> brata</i> = <b class="say">Anna aime son frère.</b></div>
+<h3>Feminine, but mon</h3>
+<p>Before a vowel or silent h, <b class="say">ma, ta, sa</b> turn into <b class="say">mon, ton, son</b>, because "ma amie" is hard to say: <b class="say">mon amie</b> (my friend, a woman), <b class="say">son école</b> (his or her school), <b class="say">ton idée</b> (your idea). The noun stays feminine: <b class="say">mon amie est arrivée</b>.</p>
+<div class="callout tip">💡 <b class="say">Leur</b> and <b class="say">leurs</b> sound the same. Add the -s when there are several things: <b class="say">leur maison</b> — <i>their house</i>, <b class="say">leurs enfants</b> — <i>their children</i>.</div>`,
     how: [
       { en: 'Look at the thing that is owned, not at the owner. Is it masculine, feminine or plural?', pl: 'Spójrz na rzecz posiadaną, a nie na właściciela. Jest męska, żeńska czy w liczbie mnogiej?' },
       { en: 'Pick the row by the owner: *mon* (my), *ton* (your), *son* (his or her), *notre, votre, leur*.', pl: 'Wybierz wiersz według właściciela: *mon* (mój), *ton* (twój), *son* (jego lub jej), *notre, votre, leur*.' },
@@ -446,18 +514,29 @@ export const LESSONS = [
     after: 'u05',
     title: { en: '"Some": du, de la, des', pl: '„Trochę”: du, de la, des' },
     body: `
-<p>For an unspecified amount of something, French uses the <b>partitive</b>:</p>
+<div class="callout tip">📌 <b>In short:</b> For "some, an unmeasured amount" French has its own small word: <b class="say">du pain, de la soupe, de l'eau, des pommes</b>. English often says nothing at all here, French can't.</div>
 <table>
-<tr><td><b class="say">du</b> (m)</td><td><b class="say">Je bois du café.</b></td></tr>
-<tr><td><b class="say">de la</b> (f)</td><td><b class="say">Je mange de la viande.</b></td></tr>
-<tr><td><b class="say">de l'</b> (vowel)</td><td><b class="say">Je bois de l'eau.</b></td></tr>
-<tr><td><b class="say">des</b> (plural)</td><td><b class="say">Je mange des pommes.</b></td></tr>
+<tr><td><b class="say quiet">du</b></td><td>masculine</td><td><b class="say">Je bois du café.</b> — <i>I drink coffee.</i></td></tr>
+<tr><td><b class="say quiet">de la</b></td><td>feminine</td><td><b class="say">Je mange de la viande.</b> — <i>I eat meat.</i></td></tr>
+<tr><td><b class="say quiet">de l'</b></td><td>before a vowel</td><td><b class="say">Je bois de l'eau.</b> — <i>I drink water.</i></td></tr>
+<tr><td><b class="say quiet">des</b></td><td>plural</td><td><b class="say">Je mange des pommes.</b> — <i>I eat apples.</i></td></tr>
 </table>
-<div class="callout pl">🇵🇱 This is the French twin of the Polish <b>partitive genitive</b>: <i>Napiję się wody</i> (some water) vs <i>Wypiję wodę</i> (the water). <i>Daj mi chleba</i> = <b class="say">Donne-moi du pain.</b></div>
-<p>Likes and general statements use <b>le / la / les</b>: <b class="say">J'aime le café</b> (coffee in general) but <b class="say">Je bois du café</b> (some coffee).</p>
-<h3>After negatives and quantities → just de</h3>
-<p><b class="say">Je ne bois pas de café.</b> · <b class="say">beaucoup de café</b> · <b class="say">un peu de sucre</b> · <b class="say">un kilo de pommes</b></p>
-<div class="callout pl">🇵🇱 Again like Polish genitive: <i>nie piję kawy, dużo kawy, trochę cukru, kilo jabłek</i>.</div>`,
+<div class="callout pl">🇵🇱 This is the twin of the Polish genitive for "some": <i>napiję się <b>wody</b></i> (some water), but <i>wypiję <b>wodę</b></i> (the water that is there). <i>Daj mi chleba</i> = <b class="say">Donne-moi du pain.</b></div>
+<h3>Some of it, or the whole idea?</h3>
+<table>
+<tr><th>some of it: du, de la, des</th><th>in general: le, la, les</th></tr>
+<tr><td><b class="say">Je bois du café.</b><br>I drink (some) coffee.</td><td><b class="say">J'aime le café.</b><br>I like coffee.</td></tr>
+<tr><td><b class="say">Je voudrais du fromage.</b><br>I'd like some cheese.</td><td><b class="say">Je déteste le fromage.</b><br>I hate cheese.</td></tr>
+</table>
+<p>With <b class="say">aimer, adorer, préférer, détester</b> you judge the whole thing, so you need <b class="say">le, la, les</b>. With "drink, eat, buy, have, want" you mean a portion.</p>
+<h3>Only de is left</h3>
+<p>After a negative and after any word of quantity, <b class="say">du, de la, des</b> shrink to <b class="say">de</b> (<b class="say">d'</b> before a vowel):</p>
+<ul>
+<li><b class="say">Je ne bois pas de café.</b> — <i>I don't drink coffee.</i></li>
+<li><b class="say">beaucoup de gens</b> — <i>a lot of people</i> · <b class="say">un peu de sucre</b> — <i>a little sugar</i></li>
+<li><b class="say">un kilo de pommes</b> — <i>a kilo of apples</i> · <b class="say">un verre d'eau</b> — <i>a glass of water</i></li>
+</ul>
+<div class="callout pl">🇵🇱 Polish does the same with one case for all of these: <i>nie piję <b>kawy</b>, dużo <b>kawy</b>, kilo <b>jabłek</b></i>. If Polish has a genitive after a quantity, French has a plain <b class="say">de</b>.</div>`,
     how: [
       { en: "Ask if it is an unmeasured amount of something. Then it needs a partitive: masculine *du*, feminine *de la*, before a vowel *de l'*, plural *des*.", pl: "Zapytaj, czy to nieokreślona ilość czegoś. Wtedy potrzebny jest rodzajnik cząstkowy: męski *du*, żeński *de la*, przed samogłoską *de l'*, mnoga *des*." },
       { en: 'Is the verb *aimer, adorer, préférer, détester*? Then you mean the thing in general: *le, la, les*.', pl: 'Czasownik to *aimer, adorer, préférer, détester*? Wtedy mówisz o rzeczy w ogóle: *le, la, les*.' },
@@ -495,19 +574,35 @@ export const LESSONS = [
     after: 'u14',
     title: { en: 'Past tense: passé composé with avoir', pl: 'Czas przeszły: passé composé z avoir' },
     body: `
-<p>The everyday past tense = <b>avoir</b> (present) + <b>past participle</b>:</p>
-<p><b class="say">J'ai mangé.</b> · <b class="say">Tu as fini ?</b> · <b class="say">Nous avons vu un film.</b></p>
-<div class="callout en">🇬🇧 It looks like the English present perfect ("I have eaten"), but it's used for finished events: <b class="say">Hier, j'ai mangé une pizza.</b> = Yesterday I <i>ate</i> a pizza.</div>
-<div class="callout pl">🇵🇱 Think of the Polish <b>perfective past</b>: <i>zjadłam, zrobiłam, kupiłam</i> → <b class="say">j'ai mangé</b>, <b class="say">j'ai fait</b>, <b class="say">j'ai acheté</b>. A completed, one-off event.</div>
+<div class="callout tip">📌 <b>In short:</b> Finished events in the past have two parts: <b class="say">avoir</b> in the present + a <b>past participle</b>. <b class="say">J'ai mangé</b> — I ate, <i>zjadłam</i>.</div>
+<table>
+<tr><td>je</td><td><b class="say quiet">j'ai mangé</b></td><td>zjadłam</td></tr>
+<tr><td>tu</td><td><b class="say quiet">tu as mangé</b></td><td>zjadłaś</td></tr>
+<tr><td>il / elle / on</td><td><b class="say quiet">elle a mangé</b></td><td>zjadła</td></tr>
+<tr><td>nous</td><td><b class="say quiet">nous avons mangé</b></td><td>zjedliśmy</td></tr>
+<tr><td>vous</td><td><b class="say quiet">vous avez mangé</b></td><td>zjedliście</td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">ils ont mangé</b></td><td>zjedli</td></tr>
+</table>
+<p><b class="say">Avoir</b> tells you who. The participle (<i>eaten, done, seen</i>) stays the same for everybody: here a man and a woman say it alike.</p>
+<div class="callout pl">🇵🇱 Think of the <b>perfective</b> past: <i>zjadłam, zrobiłam, kupiłam</i> → <b class="say">j'ai mangé, j'ai fait, j'ai acheté</b>. One completed event.</div>
+<div class="callout en">🇬🇧 It looks like "I have eaten", but it is simply "I ate", and it goes happily with a date: <b class="say">Hier, j'ai mangé une pizza.</b> — <i>Yesterday I ate a pizza.</i></div>
 <h3>Making the participle</h3>
 <table>
-<tr><td>-er → <b>-é</b></td><td>parler → <b class="say">parlé</b></td></tr>
-<tr><td>-ir → <b>-i</b></td><td>finir → <b class="say">fini</b></td></tr>
-<tr><td>-re → <b>-u</b></td><td>attendre → <b class="say">attendu</b></td></tr>
+<tr><th>verb in</th><th>participle</th><th>example</th></tr>
+<tr><td>-er</td><td><b>-é</b></td><td><b class="say">parler</b> → <b class="say">parlé</b></td></tr>
+<tr><td>-ir</td><td><b>-i</b></td><td><b class="say">finir</b> → <b class="say">fini</b></td></tr>
+<tr><td>-re</td><td><b>-u</b></td><td><b class="say">attendre</b> → <b class="say">attendu</b></td></tr>
 </table>
-<p>Common irregulars: faire → <b class="say">fait</b>, prendre → <b class="say">pris</b>, mettre → <b class="say">mis</b>, dire → <b class="say">dit</b>, voir → <b class="say">vu</b>, boire → <b class="say">bu</b>, lire → <b class="say">lu</b>, avoir → <b class="say">eu</b>, être → <b class="say">été</b>, pouvoir → <b class="say">pu</b>, vouloir → <b class="say">voulu</b>.</p>
-<p>Negation wraps around <i>avoir</i>: <b class="say">Je n'ai pas compris.</b></p>
-<div class="callout tip">👂 <b class="say">parlé</b>, <b class="say">parler</b> and <b class="say">parlez</b> all sound the same: [paʁle].</div>`,
+<p>The most useful verbs are irregular. They are easier to remember in groups:</p>
+<ul>
+<li><b>-u</b>: <b class="say">vu</b> (voir, see), <b class="say">bu</b> (boire, drink), <b class="say">lu</b> (lire, read), <b class="say">eu</b> (avoir, have), <b class="say">pu</b> (pouvoir, can), <b class="say">voulu</b> (vouloir, want)</li>
+<li><b>-is</b>: <b class="say">pris</b> (prendre, take), <b class="say">mis</b> (mettre, put), <b class="say">compris</b> (comprendre, understand)</li>
+<li><b>-it</b>: <b class="say">dit</b> (dire, say), <b class="say">écrit</b> (écrire, write)</li>
+<li>on their own: <b class="say">fait</b> (faire, do), <b class="say">été</b> (être, be)</li>
+</ul>
+<h3>In the negative</h3>
+<p><b class="say">Ne… pas</b> goes around <b class="say">avoir</b>, and the participle waits outside: <b class="say">Je n'ai pas compris.</b> — <i>I didn't understand.</i></p>
+<div class="callout tip">👂 <b class="say">Parlé</b>, <b class="say">parler</b> and <b class="say">parlez</b> sound the same, [paʁle]. After <b class="say">j'ai</b> it is always the one with <b>-é</b>.</div>`,
     how: [
       { en: "Take *avoir* in the present for your subject: *j'ai, tu as, il a, nous avons, vous avez, ils ont*.", pl: "Weź *avoir* w czasie teraźniejszym dla swojego podmiotu: *j'ai, tu as, il a, nous avons, vous avez, ils ont*." },
       { en: 'Make the participle: *-er* gives *-é*, *-ir* gives *-i*, *-re* gives *-u*. Look out for the irregular ones: *fait, pris, vu, bu, lu, eu, été*.', pl: 'Utwórz imiesłów: *-er* daje *-é*, *-ir* daje *-i*, *-re* daje *-u*. Uważaj na nieregularne: *fait, pris, vu, bu, lu, eu, été*.' },
@@ -543,16 +638,36 @@ export const LESSONS = [
     after: 'u14',
     title: { en: 'Passé composé with être', pl: 'Passé composé z être' },
     body: `
-<p>About 15 verbs — mostly <b>movement</b> and <b>change of state</b> — use <b>être</b> instead of avoir:</p>
-<p>aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, rentrer, revenir, devenir… plus <b>all reflexive verbs</b>.</p>
-<p><b class="say">Je suis allé au cinéma.</b> · <b class="say">Elle est partie hier.</b></p>
-<h3>The participle agrees with the subject</h3>
+<div class="callout tip">📌 <b>In short:</b> With about fifteen verbs of <b>coming, going and changing</b> the first part is <b class="say">être</b>, not <b class="say">avoir</b>, and the participle agrees with the person: <b class="say">elle est allée</b> — she went.</div>
 <table>
-<tr><td><b class="say">il est allé</b></td><td><b class="say">elle est allée</b></td></tr>
-<tr><td><b class="say">ils sont allés</b></td><td><b class="say">elles sont allées</b></td></tr>
+<tr><th></th><th>a man says</th><th>a woman says</th></tr>
+<tr><td>je</td><td><b class="say quiet">je suis allé</b></td><td><b class="say quiet">je suis allée</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">tu es allé</b></td><td><b class="say quiet">tu es allée</b></td></tr>
+<tr><td>il / elle</td><td><b class="say quiet">il est allé</b></td><td><b class="say quiet">elle est allée</b></td></tr>
+<tr><td>nous</td><td><b class="say quiet">nous sommes allés</b></td><td><b class="say">nous sommes allées</b></td></tr>
+<tr><td>vous</td><td><b class="say quiet">vous êtes allés</b></td><td><b class="say quiet">vous êtes allées</b></td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">ils sont allés</b></td><td><b class="say quiet">elles sont allées</b></td></tr>
 </table>
-<div class="callout pl">🇵🇱 You already do this! Polish past tense agrees with gender: <i>poszedł / poszła / poszli / poszły</i>. With être, French does the same: <b class="say">il est allé</b> / <b class="say">elle est allée</b>.</div>
-<div class="callout tip">👂 allé, allée, allés, allées all <i>sound</i> the same — the agreement is only visible in writing.</div>`,
+<p>A mixed group takes the masculine <b class="say">allés</b>. A polite <b class="say">vous</b> to one person has no -s: <b class="say">vous êtes allée</b>.</p>
+<div class="callout pl">🇵🇱 You do this already! <i>poszedł, poszła, poszli, poszły</i> change with the person, and so do <b class="say">allé, allée, allés, allées</b>. With <b class="say">avoir</b> nothing changes, with <b class="say">être</b> it works as in Polish.</div>
+<h3>Which verbs? Learn them in pairs</h3>
+<table>
+<tr><td><b class="say">aller</b> go</td><td><b class="say">venir</b> come (<b class="say">venu</b>)</td></tr>
+<tr><td><b class="say">arriver</b> arrive</td><td><b class="say">partir</b> leave</td></tr>
+<tr><td><b class="say">entrer</b> go in</td><td><b class="say">sortir</b> go out</td></tr>
+<tr><td><b class="say">monter</b> go up</td><td><b class="say">descendre</b> go down (<b class="say">descendu</b>)</td></tr>
+<tr><td><b class="say">naître</b> be born (<b class="say">né</b>)</td><td><b class="say">mourir</b> die (<b class="say">mort</b>)</td></tr>
+<tr><td><b class="say">rester</b> stay</td><td><b class="say">tomber</b> fall</td></tr>
+</table>
+<p>Their relatives too (<b class="say">revenir, rentrer, devenir</b>), and <b>every reflexive verb</b>: <b class="say">je me suis levée</b> — <i>I got up</i>.</p>
+<h3>When you're not sure</h3>
+<p>Can you ask "what?" after the verb? Then it is <b class="say">avoir</b>, even if there is movement in it.</p>
+<table>
+<tr><th>être: no "what?"</th><th>avoir: "what?"</th></tr>
+<tr><td><b class="say">Je suis sortie.</b><br>I went out.</td><td><b class="say">J'ai sorti la poubelle.</b><br>I took out (what?) the bin.</td></tr>
+<tr><td><b class="say">Elle est montée.</b><br>She went up.</td><td><b class="say">Elle a monté la valise.</b><br>She took up (what?) the suitcase.</td></tr>
+</table>
+<div class="callout tip">👂 <b class="say">Allé, allée, allés, allées</b> all sound the same. The agreement is only for writing.</div>`,
     how: [
       { en: 'Ask whether the verb is on the list. Mostly coming, going, staying, being born, dying: *aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir* and their relatives. Plus every reflexive verb.', pl: 'Sprawdź, czy czasownik jest na liście. Głównie przychodzenie, odchodzenie, zostawanie, narodziny i śmierć: *aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir* i pochodne. Do tego wszystkie zwrotne.' },
       { en: 'If it is, use *être* in the present: *je suis, tu es, elle est…* If not, use *avoir*.', pl: 'Jeśli tak, użyj *être* w czasie teraźniejszym: *je suis, tu es, elle est…* Jeśli nie, *avoir*.' },
@@ -589,16 +704,29 @@ export const LESSONS = [
     after: 'u16',
     title: { en: 'Imparfait vs passé composé — your Polish superpower', pl: 'Imparfait a passé composé — twoja polska supermoc' },
     body: `
-<p>The <b>imparfait</b> describes the background: habits, states, ongoing actions.</p>
-<p><b class="say">Quand j'étais petite, je jouais au parc.</b> — When I was little, I used to play in the park.</p>
-<p>Form: take the <i>nous</i> form, drop <b>-ons</b>, add <b>-ais, -ais, -ait, -ions, -iez, -aient</b>: nous parl<i>ons</i> → <b class="say">je parlais</b>. Only <i>être</i> is irregular: <b class="say">j'étais</b>.</p>
-<div class="callout pl">🇵🇱 <b>Your secret weapon is Polish aspect.</b><br>
-• imperfective (<i>niedokonany</i>): <i>robiłam, czytałam, mieszkałam</i> → <b>imparfait</b>: <b class="say">je faisais</b>, <b class="say">je lisais</b>, <b class="say">j'habitais</b><br>
-• perfective (<i>dokonany</i>): <i>zrobiłam, przeczytałam</i> → <b>passé composé</b>: <b class="say">j'ai fait</b>, <b class="say">j'ai lu</b><br>
-<i>Czytałam książkę, kiedy zadzwonił telefon</i> = <b class="say">Je lisais un livre quand le téléphone a sonné.</b><br>
-English speakers find this the hardest part of French. You already feel it.</div>
-<div class="callout tip">⚠️ Where the analogy breaks: an activity with a clear time limit uses the <b>passé composé</b>, even if Polish uses the imperfective. <i>Tańczyliśmy do północy</i> = <b class="say">Nous avons dansé jusqu'à minuit.</b> <i>Mieszkałam w Paryżu dwa lata</i> = <b class="say">J'ai habité à Paris pendant deux ans.</b></div>
-<div class="callout tip">👂 -ais, -ait, -aient all sound the same: [ɛ].</div>`,
+<div class="callout tip">📌 <b>In short:</b> Say it in Polish. <i>Robiłam</i> (imperfective) → <b>imparfait</b>: <b class="say">je faisais</b>. <i>Zrobiłam</i> (perfective) → <b>passé composé</b>: <b class="say">j'ai fait</b>.</div>
+<h3>Making the imparfait</h3>
+<p>Take the <b class="say">nous</b> form of the present, drop <b>-ons</b>, add the endings. It works for every verb but one.</p>
+<table>
+<tr><th></th><th>parler (nous parlons)</th><th>faire (nous faisons)</th><th>être</th></tr>
+<tr><td>je</td><td><b class="say quiet">parlais</b></td><td><b class="say quiet">faisais</b></td><td><b class="say quiet">étais</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">parlais</b></td><td><b class="say quiet">faisais</b></td><td><b class="say quiet">étais</b></td></tr>
+<tr><td>il / elle</td><td><b class="say quiet">parlait</b></td><td><b class="say quiet">faisait</b></td><td><b class="say quiet">était</b></td></tr>
+<tr><td>nous</td><td><b class="say quiet">parlions</b></td><td><b class="say quiet">faisions</b></td><td><b class="say quiet">étions</b></td></tr>
+<tr><td>vous</td><td><b class="say quiet">parliez</b></td><td><b class="say quiet">faisiez</b></td><td><b class="say quiet">étiez</b></td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">parlaient</b></td><td><b class="say quiet">faisaient</b></td><td><b class="say quiet">étaient</b></td></tr>
+</table>
+<div class="callout tip">👂 <b>-ais, -ait, -aient</b> all sound the same, [ɛ].</div>
+<h3>Two tenses, two questions</h3>
+<table>
+<tr><th>what was it like? → imparfait</th><th>what happened? → passé composé</th></tr>
+<tr><td>background: <b class="say">Il faisait froid.</b><br>It was cold.</td><td>event: <b class="say">Il a neigé.</b><br>It snowed.</td></tr>
+<tr><td>habit: <b class="say">Je jouais au parc tous les jours.</b><br>I used to play in the park every day.</td><td>once: <b class="say">Hier, j'ai joué au tennis.</b><br>Yesterday I played tennis.</td></tr>
+<tr><td>in progress: <b class="say">J'écrivais une lettre.</b><br>I was writing a letter.</td><td>done: <b class="say">J'ai écrit une lettre.</b><br>I wrote a letter.</td></tr>
+</table>
+<p>In one sentence, something is going on and something else happens: <b class="say">Je lisais quand le téléphone a sonné.</b> — <i>Czytałam, kiedy zadzwonił telefon.</i></p>
+<div class="callout pl">🇵🇱 This is your superpower. English speakers struggle with this for years, because English doesn't show the difference in the verb. <b>Aspect</b> does, and you choose it without thinking.</div>
+<div class="callout tip">⚠️ One trap: when you say <b>how long</b> it lasted and it is over, French wants the passé composé, although Polish stays imperfective: <b class="say">J'ai habité à Paris pendant deux ans.</b> — <i>Mieszkałam w Paryżu dwa lata.</i> <b class="say">Nous avons dansé jusqu'à minuit.</b> — <i>Tańczyliśmy do północy.</i></div>`,
     how: [
       { en: 'Say it in Polish and look at the verb. _Robiłam, czytałam, mieszkałam_: imparfait. _Zrobiłam, przeczytałam, zamieszkałam_: passé composé.', pl: 'Powiedz to po polsku i spójrz na czasownik. _Robiłam, czytałam, mieszkałam_: imparfait. _Zrobiłam, przeczytałam, zamieszkałam_: passé composé.' },
       { en: "Check for a closed length of time: *pendant deux ans, jusqu'à minuit, trois fois*. Then it is passé composé, even if Polish uses an imperfective verb.", pl: "Sprawdź, czy jest zamknięty odcinek czasu: *pendant deux ans, jusqu'à minuit, trois fois*. Wtedy passé composé, nawet jeśli po polsku czasownik jest niedokonany." },
@@ -634,17 +762,35 @@ English speakers find this the hardest part of French. You already feel it.</div
     after: 'u14',
     title: { en: 'Reflexive verbs: the French "się"', pl: 'Czasowniki zwrotne: francuskie „się”' },
     body: `
-<p>Reflexive verbs come with a pronoun that matches the subject:</p>
+<div class="callout tip">📌 <b>In short:</b> These are the <i>się</i> verbs. The little word changes with the person (<b class="say">me, te, se, nous, vous, se</b>) and stands before the verb: <b class="say">je me lève</b> — I get up.</div>
 <table>
-<tr><td><b class="say">je me lève</b></td><td><b class="say">nous nous levons</b></td></tr>
-<tr><td><b class="say">tu te lèves</b></td><td><b class="say">vous vous levez</b></td></tr>
-<tr><td><b class="say">il se lève</b></td><td><b class="say">ils se lèvent</b></td></tr>
+<tr><td>je</td><td><b class="say quiet">je me lève</b></td><td>wstaję</td></tr>
+<tr><td>tu</td><td><b class="say quiet">tu te lèves</b></td><td>wstajesz</td></tr>
+<tr><td>il / elle</td><td><b class="say quiet">il se lève</b></td><td>wstaje</td></tr>
+<tr><td>nous</td><td><b class="say quiet">nous nous levons</b></td><td>wstajemy</td></tr>
+<tr><td>vous</td><td><b class="say quiet">vous vous levez</b></td><td>wstajecie</td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">ils se lèvent</b></td><td>wstają</td></tr>
 </table>
-<div class="callout pl">🇵🇱 These are the Polish <b>"się" verbs</b>: <i>myć się</i> = <b class="say">se laver</b>, <i>nazywać się</i> = <b class="say">s'appeler</b>, <i>budzić się</i> = <b class="say">se réveiller</b>, <i>kłaść się</i> = <b class="say">se coucher</b>.<br>
-The difference: Polish <i>się</i> never changes, French changes it with the person — <b>me, te, se, nous, vous, se</b>.</div>
-<p>Before a vowel: me → m', te → t', se → s': <b class="say">je m'appelle</b>, <b class="say">tu t'appelles</b>.</p>
-<p>They don't always match: <i>uczyć się</i> = <b class="say">apprendre</b> (no se), but <b class="say">se promener</b> = <i>spacerować</i> (no się).</p>
-<p>Negation: <b class="say">Je ne me lève pas.</b> Past: always with être — <b class="say">Je me suis levée tôt.</b></p>`,
+<p>In the dictionary you'll find them with <b>se</b>: <b class="say">se lever, se laver</b>. Before a vowel it shortens: <b class="say">je m'appelle</b>, <b class="say">tu t'appelles</b>, <b class="say">elle s'appelle</b>.</p>
+<div class="callout pl">🇵🇱 Polish has one <i>się</i> for everybody, and it can wander around the sentence. In French it has five shapes and one place: right before the verb.</div>
+<h3>What the little word adds</h3>
+<table>
+<tr><th>to someone or something else</th><th>to yourself</th></tr>
+<tr><td><b class="say">Je lave la voiture.</b><br>I wash the car.</td><td><b class="say">Je me lave.</b><br>I wash (myself).</td></tr>
+<tr><td><b class="say">Je réveille Paul.</b><br>I wake Paul up.</td><td><b class="say">Je me réveille à six heures.</b><br>I wake up at six.</td></tr>
+</table>
+<h3>They don't always match Polish</h3>
+<table>
+<tr><th>się only in Polish</th><th>se only in French</th></tr>
+<tr><td><i>uczyć się</i> — <b class="say">apprendre</b></td><td><i>wstawać</i> — <b class="say">se lever</b></td></tr>
+<tr><td><i>śmiać się</i> — <b class="say">rire</b></td><td><i>spacerować</i> — <b class="say">se promener</b></td></tr>
+<tr><td><i>bawić się</i> — <b class="say">jouer</b></td><td><i>odpoczywać</i> — <b class="say">se reposer</b></td></tr>
+</table>
+<h3>Negative and past</h3>
+<ul>
+<li><b class="say">ne</b> comes before the little word: <b class="say">Je ne me lève pas tôt.</b> — <i>I don't get up early.</i></li>
+<li>in the past it is always <b class="say">être</b>, and the participle agrees: <b class="say">Je me suis levée tôt.</b> — <i>I got up early.</i> (a man writes <b class="say">levé</b>)</li>
+</ul>`,
     how: [
       { en: 'Match the pronoun to the subject: *je me, tu te, il se, nous nous, vous vous, ils se*. Polish has one _się_, French has five words.', pl: 'Dopasuj zaimek do podmiotu: *je me, tu te, il se, nous nous, vous vous, ils se*. Polski ma jedno _się_, francuski pięć słów.' },
       { en: "Put it right before the verb. Before a vowel or silent h, it shrinks: *je m'appelle, tu t'habilles, elle s'appelle*.", pl: "Postaw go tuż przed czasownikiem. Przed samogłoską i niemym h się skraca: *je m'appelle, tu t'habilles, elle s'appelle*." },
@@ -679,16 +825,36 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u17',
     title: { en: 'Object pronouns: le, la, lui, leur', pl: 'Zaimki dopełnienia: le, la, lui, leur' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> Don't repeat the noun: put a small pronoun <b>before the verb</b>. "Whom? what?" is <b class="say">le, la, les</b>; "to whom?" is <b class="say">lui, leur</b>: <b class="say">je le vois</b>, <b class="say">je lui parle</b>.</div>
 <table>
-<tr><th>direct (whom? what?)</th><th>indirect (to whom?)</th></tr>
-<tr><td>me, te, <b>le, la</b>, nous, vous, <b>les</b></td><td>me, te, <b>lui</b>, nous, vous, <b>leur</b></td></tr>
-<tr><td><b class="say">Je le vois.</b> — I see him / it.</td><td><b class="say">Je lui parle.</b> — I talk to him / her.</td></tr>
+<tr><th></th><th>whom? what? (biernik)</th><th>to whom? (celownik)</th></tr>
+<tr><td>me</td><td><b class="say quiet">me</b></td><td><b class="say quiet">me</b></td></tr>
+<tr><td>you</td><td><b class="say quiet">te</b></td><td><b class="say quiet">te</b></td></tr>
+<tr><td>him</td><td><b class="say quiet">le</b></td><td><b class="say quiet">lui</b></td></tr>
+<tr><td>her</td><td><b class="say quiet">la</b></td><td><b class="say quiet">lui</b></td></tr>
+<tr><td>us</td><td><b class="say quiet">nous</b></td><td><b class="say quiet">nous</b></td></tr>
+<tr><td>you (vous)</td><td><b class="say quiet">vous</b></td><td><b class="say quiet">vous</b></td></tr>
+<tr><td>them</td><td><b class="say quiet">les</b></td><td><b class="say quiet">leur</b></td></tr>
 </table>
-<div class="callout pl">🇵🇱 You know this system from cases: direct = <b>biernik</b> (<i>go, ją, je</i>), indirect = <b>celownik</b> (<i>mu, jej, im</i>). <b>lui</b> = <i>mu / jej</i>, <b>leur</b> = <i>im</i>.</div>
-<h3>Position: BEFORE the verb</h3>
-<p><b class="say">Je t'aime.</b> (<i>Kocham cię</i>) · <b class="say">Je le connais.</b> (<i>Znam go</i>) · <b class="say">Je ne la vois pas.</b> (<i>Nie widzę jej</i>)</p>
-<div class="callout pl">🇵🇱 Polish puts these after the verb; French always puts them in front of the conjugated verb. With an infinitive they go before the infinitive: <b class="say">Je vais le voir.</b></div>
-<p>le / la → l' before a vowel: <b class="say">Je l'aime.</b></p>`,
+<p>Only the third person has two forms, so "me, you, us" need no thinking. <b class="say">Le, la, les</b> are also "it, them" for things: <b class="say">Le livre&nbsp;? Je le lis.</b> — <i>The book? I'm reading it.</i></p>
+<div class="callout pl">🇵🇱 You know this from cases: <i>widzę <b>go</b></i> → <b class="say">je le vois</b>, <i>mówię <b>mu</b>, mówię <b>jej</b></i> → <b class="say">je lui parle</b>. Notice that French has one word, <b class="say">lui</b>, for both <i>mu</i> and <i>jej</i>.</div>
+<h3>When the Polish question misleads</h3>
+<p>The <b>French</b> verb decides. If it takes <b class="say">à</b> before a person, use <b class="say">lui, leur</b>:</p>
+<table>
+<tr><th>Polish</th><th>French</th></tr>
+<tr><td><i>dzwonię <b>do niego</b></i></td><td><b class="say">Je lui téléphone.</b> (téléphoner à)</td></tr>
+<tr><td><i>pytam <b>go</b></i></td><td><b class="say">Je lui demande.</b> (demander à)</td></tr>
+<tr><td><i>pomagam <b>mu</b></i></td><td><b class="say">Je l'aide.</b> (aider quelqu'un, no <b class="say">à</b>)</td></tr>
+<tr><td><i>słucham <b>go</b></i></td><td><b class="say">Je l'écoute.</b> (écouter quelqu'un, no <b class="say">à</b>)</td></tr>
+</table>
+<h3>Where it stands</h3>
+<ul>
+<li>before the verb: <b class="say">Je t'aime.</b> — <i>I love you.</i></li>
+<li>in the negative, inside <b class="say">ne… pas</b>: <b class="say">Je ne la vois pas.</b> — <i>I can't see her.</i></li>
+<li>with two verbs, before the one it belongs to: <b class="say">Je vais le voir.</b> — <i>I'm going to see him.</i></li>
+</ul>
+<p>Before a vowel <b class="say">me, te, le, la</b> lose their vowel: <b class="say">Je l'aime.</b></p>
+<div class="callout tip">💡 <b class="say">Tu me manques</b> is "I miss you", but it is built like <i>brakuje mi ciebie</i>: you are missing <b>to me</b>.</div>`,
     how: [
       { en: 'Ask the Polish case question. _Kogo? co?_ (biernik) needs a direct pronoun: *me, te, le, la, nous, vous, les*. _Komu?_ (celownik) needs an indirect one: *me, te, lui, nous, vous, leur*.', pl: 'Zadaj pytanie o przypadek. _Kogo? co?_ (biernik) to zaimek bliższy: *me, te, le, la, nous, vous, les*. _Komu?_ (celownik) to dalszy: *me, te, lui, nous, vous, leur*.' },
       { en: 'Check the French verb, because it decides. If it takes *à* before a person (*parler à, téléphoner à, demander à, répondre à*), use *lui, leur*.', pl: 'Sprawdź czasownik francuski, bo to on decyduje. Jeśli przed osobą ma *à* (*parler à, téléphoner à, demander à, répondre à*), użyj *lui, leur*.' },
@@ -725,14 +891,25 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u16',
     title: { en: 'In / to places: à, en, au, aux', pl: 'W / do: à, en, au, aux' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> For towns use <b class="say">à</b>, for countries it depends on gender: <b class="say">en</b> for feminine ones, <b class="say">au</b> for masculine, <b class="say">aux</b> for plural. The same word means both "in" and "to".</div>
 <table>
-<tr><td>cities</td><td><b class="say">à Paris</b>, <b class="say">à Varsovie</b></td></tr>
-<tr><td>feminine countries (most end in -e)</td><td><b class="say">en France</b>, <b class="say">en Pologne</b></td></tr>
-<tr><td>masculine countries</td><td><b class="say">au Canada</b>, <b class="say">au Japon</b></td></tr>
-<tr><td>plural countries</td><td><b class="say">aux États-Unis</b></td></tr>
+<tr><th></th><th>in, to</th><th>from</th></tr>
+<tr><td>town</td><td><b class="say quiet">à Paris</b></td><td><b class="say quiet">de Paris</b></td></tr>
+<tr><td>country in -e (feminine)</td><td><b class="say">en France, en Pologne</b></td><td><b class="say">de France, de Pologne</b></td></tr>
+<tr><td>other country (masculine)</td><td><b class="say">au Canada, au Japon</b></td><td><b class="say">du Canada, du Japon</b></td></tr>
+<tr><td>plural country</td><td><b class="say quiet">aux États-Unis</b></td><td><b class="say quiet">des États-Unis</b></td></tr>
 </table>
-<div class="callout pl">🇵🇱 One preposition covers both <i>w</i> and <i>do</i>: <b class="say">Je suis en France</b> (<i>jestem we Francji</i>) and <b class="say">Je vais en France</b> (<i>jadę do Francji</i>).</div>
-<p>Coming <b>from</b>: <b class="say">de Paris</b>, <b class="say">de Pologne</b>, <b class="say">du Canada</b>, <b class="say">des États-Unis</b>.</p>`,
+<h3>How to know the gender of a country</h3>
+<p>Look at the last letter. <b>-e</b> means feminine: <b class="say">la France, la Pologne, l'Italie, l'Allemagne</b>. Anything else is masculine: <b class="say">le Canada, le Portugal, le Maroc</b>. A few in -e break the rule and are masculine: <b class="say">le Mexique, le Cambodge</b>.</p>
+<p>A country that begins with a vowel takes <b class="say">en</b> in any case, because it is easier to say: <b class="say">en Iran</b>, <b class="say">en Israël</b>.</p>
+<div class="callout pl">🇵🇱 Polish separates <i>w</i> and <i>do</i>: <i>jestem <b>we</b> Francji</i>, <i>jadę <b>do</b> Francji</i>. French has one word for both, and the verb makes the difference: <b class="say">Je suis en France.</b> <b class="say">Je vais en France.</b></div>
+<h3>Seeing the pattern</h3>
+<p><b class="say">Au</b> is just <b>à + le</b> melted together, and <b class="say">aux</b> is <b>à + les</b>. <b class="say">Du</b> is <b>de + le</b>. So masculine countries keep their article hidden inside the little word, while <b class="say">en</b> has none: <b class="say">au Canada</b> is "at the Canada", <b class="say">en France</b> is simply "in France".</p>
+<ul>
+<li><b class="say">J'habite à Varsovie, en Pologne.</b> — <i>I live in Warsaw, in Poland.</i></li>
+<li><b class="say">Il travaille au Canada.</b> — <i>He works in Canada.</i></li>
+<li><b class="say">Je viens de Pologne.</b> — <i>I come from Poland.</i></li>
+</ul>`,
     how: [
       { en: 'Is it a city? Then *à*, with no article: *à Lyon, à Varsovie*.', pl: 'To miasto? Wtedy *à*, bez rodzajnika: *à Lyon, à Varsovie*.' },
       { en: 'Is it a country? Look at the last letter. Ending in *-e* it is feminine and takes *en*: *en France, en Pologne, en Italie*. So does any country beginning with a vowel: *en Iran*.', pl: 'To kraj? Spójrz na ostatnią literę. Zakończony na *-e* jest żeński i ma *en*: *en France, en Pologne, en Italie*. Tak samo każdy kraj na samogłoskę: *en Iran*.' },
@@ -769,18 +946,34 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u15',
     title: { en: 'Irregular verbs in the present', pl: 'Czasowniki nieregularne w czasie teraźniejszym' },
     body: `
-<p>The verbs you use most are irregular — learn them as sound patterns, not rules.</p>
+<div class="callout tip">📌 <b>In short:</b> The most common verbs are irregular, but not chaotic. Learn each one in three pieces: <b class="say">je / tu / il</b> (they sound the same), <b class="say">nous / vous</b>, and <b class="say">ils</b>.</div>
 <table>
-<tr><th></th><th>faire (do)</th><th>prendre (take)</th><th>finir (finish)</th><th>attendre (wait)</th></tr>
-<tr><td>je</td><td><b class="say">fais</b></td><td><b class="say">prends</b></td><td><b class="say">finis</b></td><td><b class="say">attends</b></td></tr>
-<tr><td>tu</td><td>fais</td><td>prends</td><td>finis</td><td>attends</td></tr>
-<tr><td>il / elle</td><td>fait</td><td>prend</td><td>finit</td><td>attend</td></tr>
-<tr><td>nous</td><td><b class="say">faisons</b></td><td><b class="say">prenons</b></td><td><b class="say">finissons</b></td><td><b class="say">attendons</b></td></tr>
-<tr><td>vous</td><td><b class="say">faites</b></td><td>prenez</td><td>finissez</td><td>attendez</td></tr>
-<tr><td>ils / elles</td><td><b class="say">font</b></td><td><b class="say">prennent</b></td><td><b class="say">finissent</b></td><td><b class="say">attendent</b></td></tr>
+<tr><th></th><th>faire, do</th><th>prendre, take</th><th>mettre, put</th></tr>
+<tr><td>je</td><td><b class="say quiet">fais</b></td><td><b class="say quiet">prends</b></td><td><b class="say quiet">mets</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">fais</b></td><td><b class="say quiet">prends</b></td><td><b class="say quiet">mets</b></td></tr>
+<tr><td>il / elle</td><td><b class="say quiet">fait</b></td><td><b class="say quiet">prend</b></td><td><b class="say quiet">met</b></td></tr>
+<tr><td>nous</td><td><b class="say quiet">faisons</b></td><td><b class="say quiet">prenons</b></td><td><b class="say quiet">mettons</b></td></tr>
+<tr><td>vous</td><td><b class="say quiet">faites</b></td><td><b class="say quiet">prenez</b></td><td><b class="say quiet">mettez</b></td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">font</b></td><td><b class="say quiet">prennent</b></td><td><b class="say quiet">mettent</b></td></tr>
 </table>
-<div class="callout tip">👂 The good news: <i>je, tu, il</i> almost always sound the same — <b class="say">je prends, tu prends, il prend</b> are all [pʁɑ̃]. Only <i>nous, vous, ils</i> need real attention, and in <i>ils prennent</i> you hear the final consonant.</div>
-<div class="callout pl">🇵🇱 You are used to this from Polish: <i>móc → mogę, możesz</i>, <i>iść → idę</i>. Verbs like <b class="say">prendre, apprendre, comprendre</b> share one pattern, just as <i>brać, zabrać, wybrać</i> do in Polish.</div>`,
+<table>
+<tr><th></th><th>finir, finish</th><th>attendre, wait</th><th>boire, drink</th></tr>
+<tr><td>je</td><td><b class="say quiet">finis</b></td><td><b class="say quiet">attends</b></td><td><b class="say quiet">bois</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">finis</b></td><td><b class="say quiet">attends</b></td><td><b class="say quiet">bois</b></td></tr>
+<tr><td>il / elle</td><td><b class="say quiet">finit</b></td><td><b class="say quiet">attend</b></td><td><b class="say quiet">boit</b></td></tr>
+<tr><td>nous</td><td><b class="say quiet">finissons</b></td><td><b class="say quiet">attendons</b></td><td><b class="say quiet">buvons</b></td></tr>
+<tr><td>vous</td><td><b class="say quiet">finissez</b></td><td><b class="say quiet">attendez</b></td><td><b class="say quiet">buvez</b></td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">finissent</b></td><td><b class="say quiet">attendent</b></td><td><b class="say quiet">boivent</b></td></tr>
+</table>
+<h3>What repeats</h3>
+<ul>
+<li>The singular endings are always silent: <b>-s, -s, -t</b> (or nothing after d: <b class="say">il prend</b>).</li>
+<li><b class="say">Finir</b> has many followers with <b>-iss-</b> in the plural: <b class="say">choisir</b> (choose), <b class="say">réussir</b> (succeed), <b class="say">grandir</b> (grow).</li>
+<li>Families share one pattern: <b class="say">prendre, apprendre, comprendre</b> · <b class="say">attendre, vendre, répondre</b> · <b class="say">mettre, permettre</b>.</li>
+</ul>
+<div class="callout tip">👂 <b class="say">Je prends, tu prends, il prend</b> are all [pʁɑ̃]. In <b class="say">ils prennent</b> [pʁɛn] you suddenly hear the n. That final consonant is how you tell "they" from "he".</div>
+<div class="callout pl">🇵🇱 You're used to this: <i>brać</i> gives <i>biorę, bierzesz</i>, and <i>zabrać, wybrać</i> follow it. If you know one verb of a French family, you know them all.</div>
+<div class="callout tip">💡 Only three verbs (and their relatives) have a <b class="say">vous</b> form without -ez: <b class="say">vous êtes</b>, <b class="say">vous faites</b>, <b class="say">vous dites</b>.</div>`,
     how: [
       { en: 'Learn each verb in three pieces: the singular sound (*je, tu, il*), the *nous / vous* stem, and *ils*.', pl: 'Ucz się każdego czasownika w trzech kawałkach: brzmienie liczby pojedynczej (*je, tu, il*), temat *nous / vous* i *ils*.' },
       { en: 'In the singular write *-s, -s, -t*: *je finis, tu finis, il finit*. Verbs in *-dre* have nothing after the d: *il prend, il attend*. *Pouvoir* and *vouloir* write -x: *je peux*.', pl: 'W liczbie pojedynczej pisz *-s, -s, -t*: *je finis, tu finis, il finit*. Czasowniki na *-dre* nie mają nic po d: *il prend, il attend*. *Pouvoir* i *vouloir* piszą -x: *je peux*.' },
@@ -817,19 +1010,27 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u09',
     title: { en: 'Telling the time and the date', pl: 'Godziny i daty' },
     body: `
-<p><b class="say">Quelle heure est-il ?</b> — <b class="say">Il est huit heures.</b></p>
+<div class="callout tip">📌 <b>In short:</b> Start with <b class="say">il est</b>, then the hour with the word <b class="say">heures</b>: <b class="say">il est huit heures</b>. Up to half past you add minutes, after it you subtract them from the next hour.</div>
 <table>
-<tr><td>8:00</td><td><b class="say">huit heures</b></td></tr>
-<tr><td>8:15</td><td><b class="say">huit heures et quart</b></td></tr>
-<tr><td>8:30</td><td><b class="say">huit heures et demie</b></td></tr>
-<tr><td>8:45</td><td><b class="say">neuf heures moins le quart</b></td></tr>
-<tr><td>8:50</td><td><b class="say">neuf heures moins dix</b></td></tr>
-<tr><td>12:00 / 0:00</td><td><b class="say">midi</b> / <b class="say">minuit</b></td></tr>
+<tr><td>8:00</td><td><b class="say quiet">huit heures</b></td><td></td></tr>
+<tr><td>8:10</td><td><b class="say quiet">huit heures dix</b></td><td>eight + ten</td></tr>
+<tr><td>8:15</td><td><b class="say">huit heures et quart</b></td><td>+ a quarter</td></tr>
+<tr><td>8:30</td><td><b class="say">huit heures et demie</b></td><td>+ a half</td></tr>
+<tr><td>8:45</td><td><b class="say">neuf heures moins le quart</b></td><td>nine − a quarter</td></tr>
+<tr><td>8:50</td><td><b class="say">neuf heures moins dix</b></td><td>nine − ten</td></tr>
+<tr><td>12:00</td><td><b class="say quiet">midi</b></td><td>noon</td></tr>
+<tr><td>0:00</td><td><b class="say quiet">minuit</b></td><td>midnight</td></tr>
 </table>
-<p>Timetables use the 24-hour clock: <b class="say">dix-huit heures trente</b> (18:30). "At" is <b>à</b>: <b class="say">à sept heures</b>.</p>
+<p>The question is <b class="say">Quelle heure est-il&nbsp;?</b> — <i>What time is it?</i> One o'clock is feminine, because <b class="say">heure</b> is: <b class="say">une heure</b>. "At" is <b class="say">à</b>: <b class="say">Le film commence à sept heures.</b> — <i>The film starts at seven.</i> Timetables use 24 hours and plain numbers: <b class="say">dix-huit heures trente</b> — 18:30.</p>
+<div class="callout pl">🇵🇱 The half is a trap. <i>Wpół do dziewiątej</i> looks ahead to nine, French looks back to eight: <b class="say">huit heures <u>et demie</u></b>.</div>
 <h3>Dates</h3>
-<p><b class="say">le quatorze juillet</b>, <b class="say">le vingt-cinq décembre</b> — but <b class="say">le premier mai</b>. Months and days take no capital letter.</p>
-<div class="callout pl">🇵🇱 Polish uses ordinals for dates (<i>czternastego lipca</i>), French uses plain numbers: <i>le quatorze</i>, not "le quatorzième". Only the 1st is <b>premier</b>. And <i>wpół do dziewiątej</i> is <b>huit</b> heures et demie — French counts from the hour that has passed.</div>`,
+<p><b class="say">Le</b> + plain number + month: <b class="say">le quatorze juillet</b> — <i>14 July</i>, <b class="say">le vingt-cinq décembre</b>. Only the first of the month is special: <b class="say">le premier mai</b>.</p>
+<ul>
+<li><b class="say">On est le trois mars.</b> — <i>It's the third of March.</i></li>
+<li><b class="say">Je pars lundi.</b> — <i>I'm leaving on Monday.</i> (no word for "on")</li>
+<li><b class="say">le lundi</b> — <i>on Mondays, every Monday</i></li>
+</ul>
+<div class="callout pl">🇵🇱 Polish counts dates with ordinals, <i>czternasty lipca</i>. French says "the fourteen July", with an ordinary number.</div>`,
     how: [
       { en: "Start with *il est* and the hour, always with the word *heures*: *il est cinq heures*. One o'clock is *une heure*. Noon and midnight stand alone: *midi, minuit*.", pl: 'Zacznij od *il est* i godziny, zawsze ze słowem *heures*: *il est cinq heures*. Pierwsza to *une heure*. Południe i północ stoją same: *midi, minuit*.' },
       { en: 'In the first half hour, add: *et quart, et demie, dix, vingt-cinq*.', pl: 'W pierwszej połowie godziny dodawaj: *et quart, et demie, dix, vingt-cinq*.' },
@@ -866,16 +1067,28 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u15',
     title: { en: 'Where things are: sur, sous, devant…', pl: 'Gdzie co jest: sur, sous, devant…' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> Short words go straight before the noun: <b class="say">sur la table</b>. Longer ones need <b class="say">de</b>: <b class="say">à côté <u>de</u> la table</b>. The noun itself never changes.</div>
 <table>
-<tr><td><b class="say">sur</b></td><td>on</td><td><i>na</i></td><td><b class="say">devant</b></td><td>in front of</td><td><i>przed</i></td></tr>
-<tr><td><b class="say">sous</b></td><td>under</td><td><i>pod</i></td><td><b class="say">derrière</b></td><td>behind</td><td><i>za</i></td></tr>
-<tr><td><b class="say">dans</b></td><td>in</td><td><i>w</i></td><td><b class="say">entre</b></td><td>between</td><td><i>między</i></td></tr>
-<tr><td><b class="say">à côté de</b></td><td>next to</td><td><i>obok</i></td><td><b class="say">en face de</b></td><td>opposite</td><td><i>naprzeciwko</i></td></tr>
-<tr><td><b class="say">près de</b></td><td>near</td><td><i>blisko</i></td><td><b class="say">loin de</b></td><td>far from</td><td><i>daleko od</i></td></tr>
+<tr><th>straight to the noun</th><th></th><th></th></tr>
+<tr><td><b class="say quiet">sur</b></td><td>on, na</td><td><b class="say">Les clés sont sur la table.</b> — <i>The keys are on the table.</i></td></tr>
+<tr><td><b class="say quiet">sous</b></td><td>under, pod</td><td><b class="say">Le chat est sous le lit.</b> — <i>The cat is under the bed.</i></td></tr>
+<tr><td><b class="say quiet">dans</b></td><td>in, w</td><td><b class="say">Le lait est dans le frigo.</b> — <i>The milk is in the fridge.</i></td></tr>
+<tr><td><b class="say quiet">devant</b></td><td>in front of, przed</td><td><b class="say">Je t'attends devant la gare.</b> — <i>I'll wait for you outside the station.</i></td></tr>
+<tr><td><b class="say quiet">derrière</b></td><td>behind, za</td><td><b class="say">Il est derrière toi.</b> — <i>He's behind you.</i></td></tr>
+<tr><td><b class="say quiet">entre</b></td><td>between, między</td><td><b class="say">entre la poste et la banque</b> — <i>between the post office and the bank</i></td></tr>
 </table>
-<p><b>de + le = du</b>, <b>de + les = des</b>: <b class="say">à côté du lit</b>, <b class="say">près des magasins</b> (but <b class="say">à côté de la gare</b>).</p>
-<p><b class="say">Il y a</b> = there is / there are: <b class="say">Il y a un parc près de chez moi.</b></p>
-<div class="callout pl">🇵🇱 Polish changes the noun's case after a preposition (<i>na stole, pod stołem, przed domem</i>). French never does — the noun stays the same; only <i>de + le</i> merges into <i>du</i>.</div>`,
+<table>
+<tr><th>with de</th><th></th><th></th></tr>
+<tr><td><b class="say quiet">à côté de</b></td><td>next to, obok</td><td><b class="say">à côté de la gare</b> — <i>next to the station</i></td></tr>
+<tr><td><b class="say quiet">en face de</b></td><td>opposite, naprzeciwko</td><td><b class="say">en face du cinéma</b> — <i>opposite the cinema</i></td></tr>
+<tr><td><b class="say quiet">près de</b></td><td>near, blisko</td><td><b class="say">près des magasins</b> — <i>near the shops</i></td></tr>
+<tr><td><b class="say quiet">loin de</b></td><td>far from, daleko od</td><td><b class="say">loin de Paris</b> — <i>far from Paris</i></td></tr>
+</table>
+<p><b class="say">De</b> melts into the article: de + le = <b class="say">du</b>, de + les = <b class="say">des</b>. With <b class="say">la</b> and <b class="say">l'</b> nothing happens: <b class="say">près de la gare</b>, <b class="say">près de l'hôtel</b>.</p>
+<div class="callout pl">🇵🇱 After a preposition Polish changes the noun: <i>na stole, pod stołem, przed domem</i>. French changes nothing in the noun, there are no cases. All you watch is <b class="say">du</b> and <b class="say">des</b>.</div>
+<h3>There is: il y a</h3>
+<p>To say that something <b>is somewhere</b>, French uses <b class="say">il y a</b>, for one thing or for many: <b class="say">Il y a un parc près de chez moi.</b> — <i>There's a park near my place.</i> <b class="say">Il y a deux chambres.</b> — <i>There are two bedrooms.</i></p>
+<div class="callout tip">💡 <b class="say">Devant</b> is a place, <b class="say">avant</b> is a time: <b class="say">devant la maison</b> (in front of the house), <b class="say">avant le dîner</b> (before dinner). Polish has one <i>przed</i> for both.</div>`,
     how: [
       { en: 'Pick the preposition. Short ones go straight to the noun: *sur, sous, dans, devant, derrière, entre*.', pl: 'Wybierz przyimek. Krótkie łączą się z rzeczownikiem wprost: *sur, sous, dans, devant, derrière, entre*.' },
       { en: 'Longer ones need *de*: *à côté de, en face de, près de, loin de, au milieu de*.', pl: 'Dłuższe potrzebują *de*: *à côté de, en face de, près de, loin de, au milieu de*.' },
@@ -911,14 +1124,27 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u12',
     title: { en: 'This and that: ce, cet, cette, ces', pl: 'Ten, ta, to: ce, cet, cette, ces' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> "This" copies the gender and number of its noun: <b class="say">ce livre, cette maison, ces enfants</b>. Before a masculine noun with a vowel, <b class="say">ce</b> becomes <b class="say">cet</b>: <b class="say">cet homme</b>.</div>
 <table>
-<tr><td>masculine</td><td><b class="say">ce livre</b></td><td>this / that book</td></tr>
-<tr><td>masculine + vowel or h</td><td><b class="say">cet homme</b>, <b class="say">cet été</b></td><td>this man, this summer</td></tr>
-<tr><td>feminine</td><td><b class="say">cette maison</b></td><td>this house</td></tr>
-<tr><td>plural</td><td><b class="say">ces enfants</b></td><td>these children</td></tr>
+<tr><th></th><th>example</th><th>meaning</th></tr>
+<tr><td>masculine</td><td><b class="say quiet">ce livre</b></td><td>this book</td></tr>
+<tr><td>masculine + vowel, silent h</td><td><b class="say quiet">cet hôtel</b></td><td>this hotel</td></tr>
+<tr><td>feminine</td><td><b class="say quiet">cette voiture</b></td><td>this car</td></tr>
+<tr><td>plural, both</td><td><b class="say quiet">ces chaussures</b></td><td>these shoes</td></tr>
 </table>
-<p>To contrast "this" and "that", add <b>-ci</b> and <b>-là</b>: <b class="say">ce pull-ci ou ce pull-là ?</b></p>
-<div class="callout pl">🇵🇱 <i>ten / ta / to / te</i> map neatly onto <b>ce / cette / ces</b>. French usually does not separate <i>ten</i> from <i>tamten</i> — only with -ci / -là. Useful chunks: <b class="say">ce soir</b> (<i>dziś wieczorem</i>), <b class="say">cette semaine</b> (<i>w tym tygodniu</i>), <b class="say">cet été</b> (<i>tego lata</i>).</div>`,
+<p><b class="say">Cet</b> exists only for the sound: "ce homme" would be two vowels in a row. It sounds exactly like <b class="say">cette</b>, [sɛt], so by ear the masculine <b class="say">cet ami</b> and the feminine <b class="say">cette amie</b> are the same.</p>
+<div class="callout pl">🇵🇱 <b class="say">Ce, cette, ces</b> are <i>ten, ta, te</i>. As in Polish, the word looks at the noun's gender, but remember that it is the French gender: <i>ta książka</i> is <b class="say">ce livre</b>.</div>
+<h3>This or that?</h3>
+<p>Usually French doesn't care whether something is near or far: <b class="say">ce livre</b> is both <i>ten</i> and <i>tamten</i>. When it matters, add <b>-ci</b> (here) or <b>-là</b> (there) after the noun: <b class="say">Tu préfères ce pull-ci ou ce pull-là&nbsp;?</b> — <i>Do you prefer this sweater or that one?</i></p>
+<h3>Time words worth knowing whole</h3>
+<table>
+<tr><td><b class="say">ce soir</b></td><td>tonight</td></tr>
+<tr><td><b class="say">ce matin</b></td><td>this morning</td></tr>
+<tr><td><b class="say">cette semaine</b></td><td>this week</td></tr>
+<tr><td><b class="say">cet été</b></td><td>this summer</td></tr>
+<tr><td><b class="say">cette année</b></td><td>this year</td></tr>
+</table>
+<div class="callout tip">⚠️ <b class="say">Ces</b> and <b class="say">ses</b> sound the same. <b class="say">Ces enfants</b> are "these children", <b class="say">ses enfants</b> are "his or her children". Test it with Polish: <i>te</i> or <i>swoje, jego, jej</i>?</div>`,
     how: [
       { en: 'Find the gender and number of the noun: feminine *cette*, plural *ces*, for both genders.', pl: 'Ustal rodzaj i liczbę rzeczownika: żeński *cette*, liczba mnoga *ces*, dla obu rodzajów.' },
       { en: 'Masculine: look at the first letter. Consonant *ce livre*, vowel or silent h *cet ami, cet hôtel*.', pl: 'Męski: spójrz na pierwszą literę. Spółgłoska *ce livre*, samogłoska lub nieme h *cet ami, cet hôtel*.' },
@@ -954,18 +1180,31 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u22',
     title: { en: 'Can, want, must: pouvoir, vouloir, devoir, il faut', pl: 'Móc, chcieć, musieć: pouvoir, vouloir, devoir, il faut' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> After <b class="say">je peux, je veux, je dois</b> the next verb stays in the infinitive, as in Polish: <b class="say">Je peux venir.</b> — <i>Mogę przyjść.</i> For <i>trzeba</i> there is <b class="say">il faut</b>.</div>
 <table>
-<tr><th></th><th>pouvoir (can)</th><th>vouloir (want)</th><th>devoir (must)</th></tr>
-<tr><td>je</td><td><b class="say">peux</b></td><td><b class="say">veux</b></td><td><b class="say">dois</b></td></tr>
-<tr><td>tu</td><td>peux</td><td>veux</td><td>dois</td></tr>
-<tr><td>il / elle</td><td>peut</td><td>veut</td><td>doit</td></tr>
-<tr><td>nous</td><td>pouvons</td><td>voulons</td><td>devons</td></tr>
-<tr><td>vous</td><td>pouvez</td><td>voulez</td><td>devez</td></tr>
-<tr><td>ils / elles</td><td><b class="say">peuvent</b></td><td><b class="say">veulent</b></td><td><b class="say">doivent</b></td></tr>
+<tr><th></th><th>pouvoir, can</th><th>vouloir, want</th><th>devoir, must</th></tr>
+<tr><td>je</td><td><b class="say quiet">peux</b></td><td><b class="say quiet">veux</b></td><td><b class="say quiet">dois</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">peux</b></td><td><b class="say quiet">veux</b></td><td><b class="say quiet">dois</b></td></tr>
+<tr><td>il / elle</td><td><b class="say quiet">peut</b></td><td><b class="say quiet">veut</b></td><td><b class="say quiet">doit</b></td></tr>
+<tr><td>nous</td><td><b class="say quiet">pouvons</b></td><td><b class="say quiet">voulons</b></td><td><b class="say quiet">devons</b></td></tr>
+<tr><td>vous</td><td><b class="say quiet">pouvez</b></td><td><b class="say quiet">voulez</b></td><td><b class="say quiet">devez</b></td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">peuvent</b></td><td><b class="say quiet">veulent</b></td><td><b class="say quiet">doivent</b></td></tr>
 </table>
-<p>The next verb stays in the infinitive: <b class="say">Je peux venir.</b> <b class="say">Tu dois partir ?</b> <b class="say">Nous voulons manger.</b></p>
-<div class="callout pl">🇵🇱 Exactly like Polish: <i>mogę przyjść, musisz iść, chcemy jeść</i>. And <b class="say">il faut</b> + infinitive is your old friend <i>trzeba</i>: <b class="say">Il faut acheter du pain.</b> — <i>Trzeba kupić chleb.</i> No person, no change.</div>
-<div class="callout tip">💡 To ask politely, use <b class="say">Tu peux m'aider ?</b> or the softer <b class="say">Je voudrais…</b> you already know.</div>`,
+<p>The vowel is one thing where the ending is silent (<b>peu-, veu-, doi-</b>) and another before <b>-ons, -ez</b> (<b>pou-, vou-, de-</b>). It is like a boot: <b class="say">je, tu, il</b> and <b class="say">ils</b> go together, <b class="say">nous</b> and <b class="say">vous</b> stand apart.</p>
+<ul>
+<li><b class="say">Tu peux m'aider&nbsp;?</b> — <i>Can you help me?</i></li>
+<li><b class="say">Nous voulons partir tôt.</b> — <i>We want to leave early.</i></li>
+<li><b class="say">Ils doivent se reposer.</b> — <i>They have to rest.</i></li>
+</ul>
+<div class="callout pl">🇵🇱 <i>Mogę przyjść, chcemy jeść, musisz iść</i>: the same two-verb sentence, with nothing in between. No <b class="say">de</b>, no <b class="say">à</b>.</div>
+<h3>Il faut = trzeba</h3>
+<p>It has one form and no person: <b class="say">Il faut acheter du pain.</b> — <i>Trzeba kupić chleb.</i> <b class="say">Il ne faut pas crier.</b> — <i>Nie wolno krzyczeć.</i> Look out for the last one: in the negative it means "you mustn't", not "you don't have to".</p>
+<h3>Can: pouvoir or savoir?</h3>
+<table>
+<tr><th>pouvoir: możesz, wolno ci</th><th>savoir: umiesz</th></tr>
+<tr><td><b class="say">Je peux nager ici&nbsp;?</b><br>Can I swim here? (am I allowed?)</td><td><b class="say">Je sais nager.</b><br>I can swim. (I have learnt how)</td></tr>
+</table>
+<div class="callout tip">💡 To ask politely, soften it: <b class="say">Je voudrais un café.</b> — <i>I'd like a coffee.</i> <b class="say">Je veux un café</b> sounds like a child's demand.</div>`,
     how: [
       { en: 'Conjugate only the first verb. The singular endings are *-x, -x, -t* for *pouvoir* and *vouloir*, *-s, -s, -t* for *devoir*.', pl: 'Odmień tylko pierwszy czasownik. Końcówki liczby pojedynczej to *-x, -x, -t* dla *pouvoir* i *vouloir*, *-s, -s, -t* dla *devoir*.' },
       { en: 'Watch the vowel: *eu* or *oi* where the ending is silent (*je peux, ils veulent, ils doivent*), *ou* or *e* before *-ons, -ez* (*nous pouvons, vous devez*).', pl: 'Uważaj na samogłoskę: *eu* lub *oi*, gdy końcówka jest niema (*je peux, ils veulent, ils doivent*), *ou* lub *e* przed *-ons, -ez* (*nous pouvons, vous devez*).' },
@@ -1002,11 +1241,34 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u21',
     title: { en: 'The future: futur simple', pl: 'Czas przyszły: futur simple' },
     body: `
-<p>Take the infinitive and add the endings of <i>avoir</i>: <b>-ai, -as, -a, -ons, -ez, -ont</b>. Verbs in -re drop the final e.</p>
-<p><b class="say">je parlerai</b>, <b class="say">tu finiras</b>, <b class="say">il prendra</b>, <b class="say">nous partirons</b>, <b class="say">vous dormirez</b>, <b class="say">ils liront</b></p>
-<p>Irregular stems (the endings never change): <b class="say">je serai</b> (être), <b class="say">j'aurai</b> (avoir), <b class="say">j'irai</b> (aller), <b class="say">je ferai</b> (faire), <b class="say">je viendrai</b> (venir), <b class="say">je pourrai</b> (pouvoir), <b class="say">je voudrai</b> (vouloir), <b class="say">je verrai</b> (voir), <b class="say">je saurai</b> (savoir), <b class="say">je devrai</b> (devoir), <b class="say">il faudra</b> (il faut).</p>
-<p>In conversation, the near future <b class="say">je vais partir</b> is more common for things about to happen; the futur simple is for plans, promises and predictions: <b class="say">Demain, il fera beau.</b></p>
-<div class="callout pl">🇵🇱 Polish has <i>będę robić</i> and <i>zrobię</i>; French has one form for both: <b class="say">je ferai</b>. And after <b>quand</b>, French uses the future just like Polish: <i>Kiedy będę duża…</i> = <b class="say">Quand je serai grande…</b> (English says "when I <i>am</i> big" — you won't make that mistake).</div>`,
+<div class="callout tip">📌 <b>In short:</b> One word instead of two: "I will speak" is <b class="say">je parlerai</b>. Take the whole infinitive and add <b>-ai, -as, -a, -ons, -ez, -ont</b>, the same endings for every verb.</div>
+<table>
+<tr><th></th><th>parler</th><th>finir</th><th>prendre</th></tr>
+<tr><td>je</td><td><b class="say quiet">parlerai</b></td><td><b class="say quiet">finirai</b></td><td><b class="say quiet">prendrai</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">parleras</b></td><td><b class="say quiet">finiras</b></td><td><b class="say quiet">prendras</b></td></tr>
+<tr><td>il / elle</td><td><b class="say quiet">parlera</b></td><td><b class="say quiet">finira</b></td><td><b class="say quiet">prendra</b></td></tr>
+<tr><td>nous</td><td><b class="say quiet">parlerons</b></td><td><b class="say quiet">finirons</b></td><td><b class="say quiet">prendrons</b></td></tr>
+<tr><td>vous</td><td><b class="say quiet">parlerez</b></td><td><b class="say quiet">finirez</b></td><td><b class="say quiet">prendrez</b></td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">parleront</b></td><td><b class="say quiet">finiront</b></td><td><b class="say quiet">prendront</b></td></tr>
+</table>
+<p>Verbs in <b>-re</b> drop their last e first: <b class="say">prendre</b> → <b class="say">je prendrai</b>. The endings are easy to remember: they are the present of <b class="say">avoir</b> (<b class="say">ai, as, a, ont</b>) glued on. And there is always an <b>r</b> before them, which is what you hear.</p>
+<h3>Irregular beginnings, regular endings</h3>
+<table>
+<tr><td><b class="say">je serai</b> (être)</td><td><b class="say">j'aurai</b> (avoir)</td></tr>
+<tr><td><b class="say">j'irai</b> (aller)</td><td><b class="say">je ferai</b> (faire)</td></tr>
+<tr><td><b class="say">je viendrai</b> (venir)</td><td><b class="say">je verrai</b> (voir)</td></tr>
+<tr><td><b class="say">je pourrai</b> (pouvoir)</td><td><b class="say">je voudrai</b> (vouloir)</td></tr>
+<tr><td><b class="say">je devrai</b> (devoir)</td><td><b class="say">je saurai</b> (savoir)</td></tr>
+<tr><td><b class="say">il faudra</b> (il faut)</td><td><b class="say">il pleuvra</b> (il pleut)</td></tr>
+</table>
+<h3>Je vais partir or je partirai?</h3>
+<table>
+<tr><th>aller + infinitive</th><th>futur simple</th></tr>
+<tr><td>soon, already decided</td><td>later: plans, promises, forecasts</td></tr>
+<tr><td><b class="say">Attends, je vais t'aider.</b><br>Wait, I'm going to help you.</td><td><b class="say">Un jour, j'irai au Japon.</b><br>One day I'll go to Japan.</td></tr>
+</table>
+<p>In conversation the two often overlap, so choosing the "wrong" one is rarely a mistake.</p>
+<div class="callout pl">🇵🇱 Polish has <i>będę robić</i> and <i>zrobię</i>. French has one form for both: <b class="say">je ferai</b>. And after <b class="say">quand</b> the future stays, just as in Polish: <i>kiedy <b>będę</b> duża</i> = <b class="say">quand je serai grande</b>. English says "when I am big", so here follow your Polish, not your English.</div>`,
     how: [
       { en: 'Take the whole infinitive as the stem: *parler-, finir-*. Verbs in *-re* drop the e: *prendr-, lir-*.', pl: 'Weź cały bezokolicznik jako temat: *parler-, finir-*. Czasowniki na *-re* tracą e: *prendr-, lir-*.' },
       { en: 'If the verb is irregular, use its special stem: *ser-, aur-, ir-, fer-, viendr-, pourr-, voudr-, verr-, saur-, devr-*.', pl: 'Jeśli czasownik jest nieregularny, użyj jego tematu: *ser-, aur-, ir-, fer-, viendr-, pourr-, voudr-, verr-, saur-, devr-*.' },
@@ -1042,16 +1304,24 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u24',
     title: { en: 'Comparing: plus, moins, aussi, le meilleur', pl: 'Porównywanie: plus, moins, aussi, le meilleur' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> Put <b class="say">plus</b> (more), <b class="say">moins</b> (less) or <b class="say">aussi</b> (as) before the adjective and <b class="say">que</b> after it: <b class="say">plus grand que</b> — bigger than.</div>
 <table>
-<tr><td><b class="say">plus grand que</b></td><td>bigger than</td><td><i>większy niż</i></td></tr>
-<tr><td><b class="say">moins cher que</b></td><td>less expensive than</td><td><i>tańszy niż</i></td></tr>
-<tr><td><b class="say">aussi beau que</b></td><td>as beautiful as</td><td><i>tak piękny jak</i></td></tr>
-<tr><td><b class="say">le plus grand</b>, <b class="say">la plus belle</b></td><td>the biggest, the most beautiful</td><td><i>największy, najpiękniejsza</i></td></tr>
+<tr><td><b class="say quiet">plus grand que</b></td><td>bigger than</td><td><b class="say">Paris est plus grand que Lyon.</b> — <i>Paris is bigger than Lyon.</i></td></tr>
+<tr><td><b class="say quiet">moins cher que</b></td><td>cheaper than</td><td><b class="say">Le bus est moins cher que le train.</b> — <i>The bus is cheaper than the train.</i></td></tr>
+<tr><td><b class="say quiet">aussi grand que</b></td><td>as tall as</td><td><b class="say">Marie est aussi grande que sa sœur.</b> — <i>Marie is as tall as her sister.</i></td></tr>
 </table>
-<p>With nouns: <b class="say">plus de temps</b>, <b class="say">moins d'argent</b>, <b class="say">autant de livres</b> (as many books).</p>
-<h3>Irregular: good and well</h3>
-<p><b>bon → meilleur → le meilleur</b> (adjective): <b class="say">un meilleur film</b>.<br><b>bien → mieux → le mieux</b> (adverb): <b class="say">Elle chante mieux.</b></p>
-<div class="callout pl">🇵🇱 This is exactly the Polish split: <i>dobry → lepszy</i> = <b>bon → meilleur</b>, <i>dobrze → lepiej</i> = <b>bien → mieux</b>. If Polish says <i>lepszy</i>, French says <i>meilleur</i>; if <i>lepiej</i>, then <i>mieux</i>. English speakers mix these up; you have a built-in test.</div>`,
+<p>There is one word for "than" and "as", <b class="say">que</b>. The adjective still agrees with its noun: <b class="say">grande</b>, because it's Marie.</p>
+<h3>Comparing amounts</h3>
+<p>With a noun you need <b class="say">de</b>, as after every quantity: <b class="say">plus de temps</b> — <i>more time</i>, <b class="say">moins de bruit</b> — <i>less noise</i>. "As much, as many" is <b class="say">autant de</b>: <b class="say">autant de livres que toi</b> — <i>as many books as you</i>.</p>
+<h3>Better: meilleur or mieux?</h3>
+<table>
+<tr><th>adjective: what kind?</th><th>adverb: how?</th></tr>
+<tr><td><b class="say">bon</b> → <b class="say">meilleur</b><br>dobry → lepszy</td><td><b class="say">bien</b> → <b class="say">mieux</b><br>dobrze → lepiej</td></tr>
+<tr><td><b class="say">Ce gâteau est meilleur.</b><br>This cake is better.</td><td><b class="say">Elle chante mieux que moi.</b><br>She sings better than me.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 English says "better" for both and gets it wrong in French all the time. You have a test built in: <i>lepszy</i> is <b class="say">meilleur</b>, <i>lepiej</i> is <b class="say">mieux</b>. And <i>gorszy, gorzej</i> is usually just <b class="say">moins bon, moins bien</b>.</div>
+<h3>The biggest, the best</h3>
+<p>Add the article: <b class="say">le plus grand, la plus belle, les plus chers</b>, and <b class="say">le meilleur</b> for "the best". "In" the world or the town is <b class="say">de</b>: <b class="say">la plus belle ville du monde</b> — <i>the most beautiful city in the world</i>.</p>`,
     how: [
       { en: 'Compare with *plus, moins* or *aussi* + adjective + *que*: *plus grand que, aussi grand que*.', pl: 'Porównuj przez *plus, moins* lub *aussi* + przymiotnik + *que*: *plus grand que, aussi grand que*.' },
       { en: "With a noun, add *de*: *plus de temps, moins de bruit, autant d'argent*. *Aussi* gives way to *autant*.", pl: "Przy rzeczowniku dodaj *de*: *plus de temps, moins de bruit, autant d'argent*. *Aussi* ustępuje *autant*." },
@@ -1088,10 +1358,29 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u25',
     title: { en: 'Little pronouns y and en', pl: 'Małe zaimki y i en' },
     body: `
-<p><b>y</b> replaces <b>à + a place or a thing</b>: <b class="say">Tu vas à Paris ? — Oui, j'y vais.</b> · <b class="say">Tu penses à ton examen ? — Oui, j'y pense.</b></p>
-<p><b>en</b> replaces <b>de / du / des + a thing</b>, and any quantity: <b class="say">Tu veux du café ? — Oui, j'en veux.</b> · <b class="say">Tu as des enfants ? — Oui, j'en ai deux.</b></p>
-<p>Like other object pronouns they go <b>before the verb</b>. You already know two fixed phrases with them: <b class="say">il y a</b> and <b class="say">On y va !</b> (Let's go!).</p>
-<div class="callout pl">🇵🇱 <b>y</b> is often Polish <i>tam</i> (<i>idę tam</i> = <b class="say">j'y vais</b>). <b>en</b> has no direct equivalent: think of it as <i>tego / ich</i> with numbers — <i>mam ich dwoje</i> = <b class="say">j'en ai deux</b>. French cannot leave the quantity hanging: <i>j'ai deux</i> alone is wrong.</div>`,
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Y</b> stands for a place or for <b class="say">à</b> + a thing. <b class="say">En</b> stands for <b class="say">de</b> + a thing or for a quantity. Both go before the verb: <b class="say">j'y vais</b>, <b class="say">j'en veux</b>.</div>
+<h3>See what disappears</h3>
+<table>
+<tr><th>full sentence</th><th>short</th></tr>
+<tr><td><b class="say">Je vais <u>à Paris</u>.</b><br>I'm going to Paris.</td><td><b class="say">J'y vais.</b><br>I'm going <b>there</b>.</td></tr>
+<tr><td><b class="say">Je pense <u>à mon examen</u>.</b><br>I'm thinking about my exam.</td><td><b class="say">J'y pense.</b><br>I'm thinking <b>about it</b>.</td></tr>
+<tr><td><b class="say">Je veux <u>du café</u>.</b><br>I want some coffee.</td><td><b class="say">J'en veux.</b><br>I want <b>some</b>.</td></tr>
+<tr><td><b class="say">Je parle <u>de mon travail</u>.</b><br>I'm talking about my work.</td><td><b class="say">J'en parle.</b><br>I'm talking <b>about it</b>.</td></tr>
+<tr><td><b class="say">J'ai <u>deux enfants</u>.</b><br>I have two children.</td><td><b class="say">J'en ai deux.</b><br>I have two <b>(of them)</b>.</td></tr>
+</table>
+<p>So don't look at the English "about it". Look at the little word the French verb wants: <b class="say">penser <u>à</u></b> gives <b class="say">y</b>, <b class="say">parler <u>de</u></b> gives <b class="say">en</b>.</p>
+<div class="callout pl">🇵🇱 <b class="say">Y</b> is often <i>tam</i>: <i>idę tam</i> = <b class="say">j'y vais</b>. <b class="say">En</b> is <i>tego, ich</i>: <i>mam <b>ich</b> dwoje</i> = <b class="say">j'en ai deux</b>. Polish lets you say just <i>mam dwoje</i>. French can't leave the number hanging, so "j'ai deux" is wrong.</div>
+<h3>En or le?</h3>
+<table>
+<tr><th>some of it: en</th><th>exactly that: le, la, les</th></tr>
+<tr><td><b class="say">Du café&nbsp;? J'en veux.</b><br>Coffee? I'd like some.</td><td><b class="say">Ton café&nbsp;? Je le bois.</b><br>Your coffee? I'm drinking it.</td></tr>
+</table>
+<h3>Where they stand</h3>
+<ul>
+<li>before the verb: <b class="say">Il n'y en a plus.</b> — <i>There is none left.</i></li>
+<li>before the infinitive they belong to: <b class="say">Je vais y aller.</b> — <i>I'm going to go there.</i></li>
+</ul>
+<div class="callout tip">💡 You know both already from fixed phrases: <b class="say">il <u>y</u> a</b> (there is), <b class="say">on <u>y</u> va&nbsp;!</b> (let's go!), <b class="say">je m'<u>en</u> vais</b> (I'm leaving). For people after <b class="say">à</b> use <b class="say">lui, leur</b>, not <b class="say">y</b>.</div>`,
     how: [
       { en: 'See what would follow the verb. *À* + a place or a thing: use *y*. *Penser à, aller à, jouer à*.', pl: 'Sprawdź, co stałoby po czasowniku. *À* + miejsce lub rzecz: użyj *y*. *Penser à, aller à, jouer à*.' },
       { en: "*De, du, des* + a thing, or a number: use *en*. *J'en veux, j'en parle, j'en ai trois*.", pl: "*De, du, des* + rzecz albo liczba: użyj *en*. *J'en veux, j'en parle, j'en ai trois*." },
@@ -1128,15 +1417,25 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u26',
     title: { en: 'Giving instructions: the imperative', pl: 'Polecenia: tryb rozkazujący' },
     body: `
-<p>Use the <i>tu</i>, <i>nous</i> or <i>vous</i> form of the present, without the pronoun:</p>
+<div class="callout tip">📌 <b>In short:</b> To give an order, take the present and drop the pronoun: <b class="say">tu viens</b> → <b class="say">viens&nbsp;!</b> There are three forms, as in Polish: to one friend, to "us", and to <b class="say">vous</b>.</div>
 <table>
-<tr><td>tu</td><td><b class="say">Viens !</b></td><td><b class="say">Finis !</b></td><td><b class="say">Mange !</b> (no -s for -er verbs)</td></tr>
-<tr><td>nous</td><td><b class="say">Venons !</b></td><td><b class="say">Finissons !</b></td><td><b class="say">Mangeons !</b></td></tr>
-<tr><td>vous</td><td><b class="say">Venez !</b></td><td><b class="say">Finissez !</b></td><td><b class="say">Mangez !</b></td></tr>
+<tr><th></th><th>venir</th><th>finir</th><th>manger</th></tr>
+<tr><td>tu</td><td><b class="say quiet">viens&nbsp;!</b></td><td><b class="say quiet">finis&nbsp;!</b></td><td><b class="say quiet">mange&nbsp;!</b></td></tr>
+<tr><td>nous</td><td><b class="say quiet">venons&nbsp;!</b></td><td><b class="say quiet">finissons&nbsp;!</b></td><td><b class="say quiet">mangeons&nbsp;!</b></td></tr>
+<tr><td>vous</td><td><b class="say quiet">venez&nbsp;!</b></td><td><b class="say quiet">finissez&nbsp;!</b></td><td><b class="say quiet">mangez&nbsp;!</b></td></tr>
 </table>
-<p>Irregular: <b class="say">sois, soyons, soyez</b> (être), <b class="say">aie, ayons, ayez</b> (avoir). Formal letters use <b class="say">veuillez</b> (please…).</p>
-<p>Pronouns go <b>after</b> the verb with a hyphen, and me / te become moi / toi: <b class="say">Donne-moi le sel.</b> <b class="say">Lève-toi !</b> In the negative they go back in front: <b class="say">Ne me donne pas ça.</b></p>
-<div class="callout pl">🇵🇱 Polish has the same three forms: <i>chodź! chodźmy! chodźcie!</i> = <b class="say">viens ! venons ! venez !</b> The <i>nous</i> form is your <i>-my</i>: <b class="say">Allons-y !</b> — <i>Chodźmy!</i></div>`,
+<p>Verbs in <b>-er</b> lose the -s of <b class="say">tu</b>: <b class="say">tu manges</b>, but <b class="say">mange&nbsp;!</b> So does <b class="say">aller</b>: <b class="say">va&nbsp;!</b> You can't hear it, it is only spelling.</p>
+<p>Two everyday irregulars: <b class="say">être</b> → <b class="say">sois, soyons, soyez</b> and <b class="say">avoir</b> → <b class="say">aie, ayons, ayez</b>: <b class="say">Soyez patients.</b> — <i>Be patient.</i> <b class="say">N'aie pas peur.</b> — <i>Don't be afraid.</i></p>
+<div class="callout pl">🇵🇱 <i>Chodź! Chodźmy! Chodźcie!</i> = <b class="say">Viens&nbsp;! Venons&nbsp;! Venez&nbsp;!</b> The <b class="say">nous</b> form is your <i>-my</i>: <b class="say">Allons-y&nbsp;!</b> — <i>Chodźmy!</i> And <b class="say">vous</b> also covers <i>proszę przyjść</i>, said to one person politely.</div>
+<h3>Where the pronoun goes</h3>
+<table>
+<tr><th>do it: after, with a hyphen</th><th>don't: before, as usual</th></tr>
+<tr><td><b class="say">Donne-moi le sel.</b><br>Give me the salt.</td><td><b class="say">Ne me donne pas ça.</b><br>Don't give me that.</td></tr>
+<tr><td><b class="say">Lève-toi&nbsp;!</b><br>Get up!</td><td><b class="say">Ne te lève pas.</b><br>Don't get up.</td></tr>
+<tr><td><b class="say">Regarde-le.</b><br>Look at him.</td><td><b class="say">Ne le regarde pas.</b><br>Don't look at him.</td></tr>
+</table>
+<p>At the end of the sentence <b class="say">me</b> and <b class="say">te</b> are too weak to be heard, so they become <b class="say">moi</b> and <b class="say">toi</b>.</p>
+<div class="callout tip">💡 Before <b class="say">y</b> and <b class="say">en</b> the -s comes back, just for the sound: <b class="say">Vas-y&nbsp;!</b> — <i>Go on!</i> <b class="say">Manges-en&nbsp;!</b> — <i>Eat some!</i></div>`,
     how: [
       { en: 'Take the present in *tu, nous* or *vous* and drop the pronoun: *finis ! finissons ! finissez !*', pl: 'Weź czas teraźniejszy przy *tu, nous* lub *vous* i opuść zaimek: *finis ! finissons ! finissez !*' },
       { en: 'For *-er* verbs and *aller*, drop the -s of *tu*: *parle ! va !* It comes back before *y* and *en*, for the sound: *vas-y ! manges-en !*', pl: 'Przy czasownikach na *-er* i *aller* usuń -s z formy *tu*: *parle ! va !* Wraca przed *y* i *en*, dla brzmienia: *vas-y ! manges-en !*' },
@@ -1173,14 +1472,24 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u27',
     title: { en: 'Who, which, where: qui, que, où', pl: 'Który, która, gdzie: qui, que, où' },
     body: `
-<p>To join two sentences, French chooses the word by its <b>job</b> in the second sentence:</p>
+<div class="callout tip">📌 <b>In short:</b> To join two sentences, look at what comes <b>next</b>. A verb? <b class="say">Qui</b>. A person who does something? <b class="say">Que</b>. A place or a time? <b class="say">Où</b>.</div>
+<h3>One sentence out of two</h3>
+<p><i>I have a friend. <b>The friend</b> lives in Lyon.</i> → <b class="say">J'ai un ami qui habite à Lyon.</b> The friend does the living, he is the <b>subject</b>, so <b class="say">qui</b>.</p>
+<p><i>I'm reading a book. The book is good.</i> → <b class="say">Le livre que je lis est bon.</b> I do the reading, the book is what I read, the <b>object</b>, so <b class="say">que</b>.</p>
 <table>
-<tr><td><b>qui</b></td><td>subject — a verb follows</td><td><b class="say">la femme qui parle</b></td></tr>
-<tr><td><b>que</b></td><td>object — a subject follows</td><td><b class="say">le livre que je lis</b></td></tr>
-<tr><td><b>où</b></td><td>place or time</td><td><b class="say">la ville où j'habite</b>, <b class="say">le jour où…</b></td></tr>
+<tr><th>word</th><th>what follows</th><th>example</th></tr>
+<tr><td><b class="say quiet">qui</b></td><td>a verb</td><td><b class="say">la femme qui parle</b> — <i>the woman who is speaking</i></td></tr>
+<tr><td><b class="say quiet">que</b></td><td>a subject, then a verb</td><td><b class="say">le film que j'ai vu</b> — <i>the film I saw</i></td></tr>
+<tr><td><b class="say quiet">où</b></td><td>a subject, then a verb</td><td><b class="say">la ville où j'habite</b> — <i>the town where I live</i></td></tr>
 </table>
-<p><i>que</i> becomes <i>qu'</i> before a vowel (<b class="say">le film qu'il aime</b>); <i>qui</i> never does.</p>
-<div class="callout pl">🇵🇱 Polish uses one word, <i>który</i>, and shows the job with its case: <i>który</i> (mianownik) ≈ <b>qui</b>, <i>którego / którą</i> (biernik) ≈ <b>que</b>, <i>w którym</i> ≈ <b>où</b>. Ask yourself which form of <i>który</i> you would use — the case tells you the French word.</div>`,
+<p><b class="say">Qui</b> and <b class="say">que</b> work for people and for things alike: <b class="say">le train qui arrive</b>, <b class="say">l'homme que tu vois</b>. So forget the English "who / which".</p>
+<div class="callout pl">🇵🇱 The case of <i>który</i> tells you the answer. <i>Kobieta, <b>która</b> mówi</i> (mianownik) → <b class="say">qui</b>. <i>Film, <b>który</b> widziałam, kobieta, <b>którą</b> znam</i> (biernik) → <b class="say">que</b>. <i>Miasto, <b>w którym</b> mieszkam</i> → <b class="say">où</b>.</div>
+<h3>Two details</h3>
+<ul>
+<li><b class="say">que</b> becomes <b class="say">qu'</b> before a vowel: <b class="say">le film qu'il aime</b>. <b class="say">Qui</b> never shortens: <b class="say">l'ami qui arrive</b>.</li>
+<li><b class="say">où</b> is also for time: <b class="say">le jour où je t'ai rencontré</b> — <i>the day I met you</i>. Never "quand" here.</li>
+</ul>
+<div class="callout en">🇬🇧 English often drops the word: "the film I saw". French never does: <b class="say">le film <u>que</u> j'ai vu</b>.</div>`,
     how: [
       { en: 'Look at what comes right after the gap. A verb? The word is the subject: *qui*. A new subject (*je, tu, Marie*)? The word is the object: *que*.', pl: 'Spójrz, co stoi zaraz po luce. Czasownik? Słowo jest podmiotem: *qui*. Nowy podmiot (*je, tu, Marie*)? Słowo jest dopełnieniem: *que*.' },
       { en: 'Is it a place or a moment in which something happens? Then *où*, also for time: *le jour où*.', pl: 'To miejsce albo chwila, w której coś się dzieje? Wtedy *où*, także o czasie: *le jour où*.' },
@@ -1216,14 +1525,26 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u32',
     title: { en: 'Time: depuis, il y a, pendant, dans', pl: 'Czas: depuis, il y a, pendant, dans' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Depuis</b>: since, and it still goes on. <b class="say">Pendant</b>: for, and it's over. <b class="say">Il y a</b>: ago. <b class="say">Dans</b>: in (from now). <b class="say">En</b>: how long it takes.</div>
 <table>
-<tr><td><b class="say">depuis</b></td><td>since / for (still true)</td><td><i>od</i></td><td><b class="say">J'habite ici depuis deux ans.</b></td></tr>
-<tr><td><b class="say">il y a</b></td><td>ago</td><td><i>temu</i></td><td><b class="say">Je suis arrivée il y a trois jours.</b></td></tr>
-<tr><td><b class="say">pendant</b></td><td>for (finished)</td><td><i>przez</i></td><td><b class="say">J'ai dormi pendant huit heures.</b></td></tr>
-<tr><td><b class="say">dans</b></td><td>in (future)</td><td><i>za</i></td><td><b class="say">Je pars dans une semaine.</b></td></tr>
-<tr><td><b class="say">en</b></td><td>within (how long it takes)</td><td><i>w</i></td><td><b class="say">J'ai lu le livre en deux jours.</b></td></tr>
+<tr><td><b class="say quiet">depuis</b></td><td>od</td><td><b class="say">J'habite ici depuis deux ans.</b> — <i>I've lived here for two years.</i></td></tr>
+<tr><td><b class="say quiet">pendant</b></td><td>przez</td><td><b class="say">J'ai habité ici pendant deux ans.</b> — <i>I lived here for two years.</i></td></tr>
+<tr><td><b class="say quiet">il y a</b></td><td>temu</td><td><b class="say">Je suis arrivée il y a deux ans.</b> — <i>I came two years ago.</i></td></tr>
+<tr><td><b class="say quiet">dans</b></td><td>za</td><td><b class="say">Je pars dans deux jours.</b> — <i>I'm leaving in two days.</i></td></tr>
+<tr><td><b class="say quiet">en</b></td><td>w</td><td><b class="say">J'ai lu le livre en deux jours.</b> — <i>I read the book in two days.</i></td></tr>
 </table>
-<div class="callout pl">🇵🇱 With <b>depuis</b>, French uses the present, exactly like Polish: <i>Mieszkam tu od dwóch lat</i> = <b class="say">J'habite ici depuis deux ans.</b> English needs "I have been living"; you don't. And <i>za tydzień</i> is <b>dans</b>, not <i>en</i> — <i>w tydzień</i> (how long it took) is <b>en</b>.</div>`,
+<h3>On a timeline</h3>
+<table>
+<tr><th>past</th><th>now</th><th>future</th></tr>
+<tr><td><b class="say">il y a deux jours</b><br>dwa dni temu</td><td><b class="say">aujourd'hui</b><br>dziś</td><td><b class="say">dans deux jours</b><br>za dwa dni</td></tr>
+</table>
+<h3>Depuis or pendant? Is it still true?</h3>
+<table>
+<tr><th>still true: depuis + present</th><th>over: pendant + past</th></tr>
+<tr><td><b class="say">Je travaille ici depuis 2020.</b><br>I've worked here since 2020.</td><td><b class="say">J'ai travaillé ici pendant un an.</b><br>I worked here for a year.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 With <b class="say">depuis</b> follow your Polish: <i>mieszk<b>am</b> tu <b>od</b> dwóch lat</i>, present tense, because you still live here. English makes you say "I have been living".</div>
+<div class="callout tip">⚠️ Two traps. <b class="say">Il y a</b> also means "there is", so look for a stretch of time after it. And English "in two days" is two different things: <b class="say">dans deux jours</b> (<i>za dwa dni</i>) and <b class="say">en deux jours</b> (<i>w dwa dni</i>).</div>`,
     how: [
       { en: "Still true now? *Depuis* + present: *j'habite ici depuis deux ans*, _od dwóch lat_.", pl: "Trwa do teraz? *Depuis* + czas teraźniejszy: *j'habite ici depuis deux ans*, _od dwóch lat_." },
       { en: 'A point in the past, _temu_? *Il y a* + time, with a past tense: *je suis arrivée il y a deux ans*.', pl: 'Punkt w przeszłości, _temu_? *Il y a* + czas, z czasem przeszłym: *je suis arrivée il y a deux ans*.' },
@@ -1260,11 +1581,29 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u33',
     title: { en: 'How: adverbs in -ment, bien and bon', pl: 'Jak: przysłówki na -ment, bien i bon' },
     body: `
-<p>Most adverbs = feminine adjective + <b>-ment</b>:</p>
-<p><b class="say">lent → lente → lentement</b> · <b class="say">heureux → heureuse → heureusement</b> · <b class="say">doux → douce → doucement</b></p>
-<p>Adjectives ending in a vowel use the masculine: <b class="say">vrai → vraiment</b>, <b class="say">poli → poliment</b>. Endings -ant / -ent give <b>-amment / -emment</b>, both said [amɑ̃]: <b class="say">constamment</b>, <b class="say">évidemment</b>.</p>
-<p>Irregular: <b>bon → bien</b>, <b>mauvais → mal</b>. Short adverbs sit between the auxiliary and the participle: <b class="say">J'ai bien dormi.</b></p>
-<div class="callout pl">🇵🇱 -ment plays the role of Polish -o / -e: <i>szybki → szybko</i>, <i>prawdziwy → prawdziwie</i>. And <i>dobry / dobrze</i> is <b>bon / bien</b>: the cake is <b class="say">bon</b> (<i>dobre</i>), she sings <b class="say">bien</b> (<i>dobrze</i>).</div>`,
+<div class="callout tip">📌 <b>In short:</b> An <b>adverb</b> says how something is done. Take the feminine adjective and add <b>-ment</b>: <i>lent → lente →</i> <b class="say">lentement</b> — slowly.</div>
+<table>
+<tr><td><b class="say">lent, lente</b> → <b class="say">lentement</b></td><td>slowly</td></tr>
+<tr><td><b class="say">heureux, heureuse</b> → <b class="say">heureusement</b></td><td>luckily</td></tr>
+<tr><td><b class="say">doux, douce</b> → <b class="say">doucement</b></td><td>gently, softly</td></tr>
+<tr><td><b class="say">vrai</b> → <b class="say">vraiment</b></td><td>really</td></tr>
+<tr><td><b class="say">poli</b> → <b class="say">poliment</b></td><td>politely</td></tr>
+</table>
+<p>The last two take a shortcut: if the masculine already ends in a vowel, add <b>-ment</b> straight to it.</p>
+<p>Adjectives in <b>-ant</b> and <b>-ent</b> give <b>-amment</b> and <b>-emment</b>: <b class="say">constant</b> → <b class="say">constamment</b>, <b class="say">évident</b> → <b class="say">évidemment</b>. Both are pronounced [amɑ̃].</p>
+<div class="callout pl">🇵🇱 <b>-ment</b> does the work of Polish <i>-o, -ie</i>: <i>powolny → powoli</i>, <i>prawdziwy → prawdziwie</i>.</div>
+<h3>Good or well?</h3>
+<table>
+<tr><th>about a thing or person: adjective</th><th>about an action: adverb</th></tr>
+<tr><td><b class="say">Ce gâteau est bon.</b><br>This cake is good.</td><td><b class="say">Elle chante bien.</b><br>She sings well.</td></tr>
+<tr><td><b class="say">un mauvais film</b><br>a bad film</td><td><b class="say">Il dort mal.</b><br>He sleeps badly.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 <i>Dobry</i> is <b class="say">bon</b>, <i>dobrze</i> is <b class="say">bien</b>. If your Polish says <i>dobrze</i>, don't let English "good" pull you to <b class="say">bon</b>.</div>
+<h3>Where it stands</h3>
+<ul>
+<li>after a simple verb: <b class="say">Il parle lentement.</b> — <i>He speaks slowly.</i></li>
+<li>in the past, a short one goes in the middle: <b class="say">J'ai bien dormi.</b> — <i>I slept well.</i> A long one can wait until the end: <b class="say">Il a parlé lentement.</b></li>
+</ul>`,
     how: [
       { en: 'Ask what the word describes. A noun needs an adjective (_dobry_, *bon*). A verb needs an adverb (_dobrze_, *bien*).', pl: 'Zapytaj, co słowo określa. Rzeczownik wymaga przymiotnika (_dobry_, *bon*). Czasownik wymaga przysłówka (_dobrze_, *bien*).' },
       { en: 'Make the adverb from the feminine adjective: *lente* + *-ment*. If the masculine ends in a vowel, start from that: *vrai, vraiment*.', pl: 'Przysłówek utwórz od żeńskiej formy przymiotnika: *lente* + *-ment*. Jeśli męska kończy się samogłoską, zacznij od niej: *vrai, vraiment*.' },
@@ -1301,15 +1640,30 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u31',
     title: { en: 'All, every, some: tout, chaque, quelques', pl: 'Wszystko, każdy, kilka: tout, chaque, quelques' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Tout</b> agrees with its noun and keeps the article after it. Singular means the <b>whole</b> of something, plural means <b>every</b>: <b class="say">toute la semaine</b> — all week, <b class="say">toutes les semaines</b> — every week.</div>
 <table>
-<tr><td><b class="say">tout le temps</b></td><td>all the time</td><td><b class="say">toute la journée</b></td><td>all day</td></tr>
-<tr><td><b class="say">tous les jours</b></td><td>every day</td><td><b class="say">toutes les semaines</b></td><td>every week</td></tr>
-<tr><td><b class="say">chaque jour</b></td><td>each day</td><td><b class="say">quelques amis</b></td><td>a few friends</td></tr>
-<tr><td><b class="say">quelqu'un</b></td><td>somebody</td><td><b class="say">quelque chose</b></td><td>something</td></tr>
-<tr><td><b class="say">plusieurs</b></td><td>several</td><td><b class="say">certains</b></td><td>some (people)</td></tr>
+<tr><th>whole: singular</th><th>every: plural</th></tr>
+<tr><td><b class="say">tout le temps</b><br>all the time</td><td><b class="say">tous les jours</b><br>every day</td></tr>
+<tr><td><b class="say">toute la journée</b><br>all day long</td><td><b class="say">toutes les nuits</b><br>every night</td></tr>
 </table>
-<p><b>tout</b> agrees: tout / toute / tous / toutes. As a pronoun, <i>tous</i> is said [tus]: <b class="say">Ils sont tous là.</b></p>
-<div class="callout pl">🇵🇱 <i>codziennie</i> = <b class="say">tous les jours</b> (literally "all the days"); <i>każdego dnia</i> = <b class="say">chaque jour</b>. <b>chaque</b> never takes a plural, just like <i>każdy</i>. "Something + adjective" needs <b>de</b>: <i>coś ciepłego</i> = <b class="say">quelque chose de chaud</b> — almost the Polish genitive.</div>`,
+<p>Four forms: <b class="say">tout, toute, tous, toutes</b>. When it stands alone for people, <b class="say">tous</b> is said with a final s, [tus]: <b class="say">Ils sont tous là.</b> — <i>They're all here.</i></p>
+<div class="callout pl">🇵🇱 <b class="say">Tous les jours</b> is literally "all the days", and it means <i>codziennie</i>. Watch the pair <i>cały dzień</i> (<b class="say">toute la journée</b>) and <i>co dzień</i> (<b class="say">tous les jours</b>): only the number changes.</div>
+<h3>Each, some, several</h3>
+<table>
+<tr><td><b class="say quiet">chaque</b></td><td>each, każdy</td><td><b class="say">chaque jour</b> — <i>each day</i> (always singular, no article)</td></tr>
+<tr><td><b class="say quiet">quelques</b></td><td>a few, kilka</td><td><b class="say">J'ai quelques questions.</b> — <i>I have a few questions.</i></td></tr>
+<tr><td><b class="say quiet">plusieurs</b></td><td>several</td><td><b class="say">plusieurs fois</b> — <i>several times</i></td></tr>
+<tr><td><b class="say quiet">certains</b></td><td>some, niektórzy</td><td><b class="say">Certains disent que…</b> — <i>Some say that…</i></td></tr>
+</table>
+<h3>Somebody, something</h3>
+<table>
+<tr><th>yes</th><th>no</th></tr>
+<tr><td><b class="say">quelqu'un</b><br>somebody</td><td><b class="say">personne</b><br>nobody</td></tr>
+<tr><td><b class="say">quelque chose</b><br>something</td><td><b class="say">rien</b><br>nothing</td></tr>
+<tr><td><b class="say">quelque part</b><br>somewhere</td><td><b class="say">nulle part</b><br>nowhere</td></tr>
+</table>
+<p>An adjective after these needs <b class="say">de</b> and stays masculine: <b class="say">quelque chose de chaud</b> — <i>something warm</i>, <b class="say">rien de spécial</b> — <i>nothing special</i>.</p>
+<div class="callout pl">🇵🇱 Polish does the same with the genitive: <i>coś ciepł<b>ego</b></i>, <i>nic specjaln<b>ego</b></i>.</div>`,
     how: [
       { en: '*Tout* agrees with the noun and keeps the article after it: *tout le temps, toute la nuit, tous les jours, toutes les nuits*.', pl: '*Tout* zgadza się z rzeczownikiem, a po nim zostaje rodzajnik: *tout le temps, toute la nuit, tous les jours, toutes les nuits*.' },
       { en: 'Singular means the whole of one thing, plural means every one: *toute la semaine* is all week, *toutes les semaines* is every week.', pl: 'Liczba pojedyncza to cała jedna rzecz, mnoga to każda: *toute la semaine* to cały tydzień, *toutes les semaines* to co tydzień.' },
@@ -1346,17 +1700,33 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u34',
     title: { en: 'Would: the conditional', pl: 'Tryb przypuszczający: conditionnel' },
     body: `
-<p>Future stem + imparfait endings <b>-ais, -ais, -ait, -ions, -iez, -aient</b>:</p>
-<p><b class="say">je parlerais</b>, <b class="say">tu finirais</b>, <b class="say">il prendrait</b>, <b class="say">nous serions</b>, <b class="say">vous auriez</b>, <b class="say">elles iraient</b></p>
-<p>The irregular stems are the same as in the future: ser-, aur-, ir-, fer-, pourr-, voudr-, devr-, viendr-, verr-, saur-, <b class="say">il faudrait</b>.</p>
+<div class="callout tip">📌 <b>In short:</b> This is Polish <i>-bym, -byś, -by</i> in one word: <b class="say">je voudrais</b> — chciałabym. Take the stem of the future and the endings of the imparfait.</div>
 <table>
-<tr><td>politeness</td><td><b class="say">Pourriez-vous m'aider ?</b></td></tr>
-<tr><td>advice</td><td><b class="say">Tu devrais dormir.</b> <b class="say">À ta place, je partirais.</b></td></tr>
-<tr><td>wishes</td><td><b class="say">J'aimerais voyager.</b></td></tr>
-<tr><td>unconfirmed news</td><td><b class="say">Le ministre serait malade.</b> (reportedly)</td></tr>
+<tr><th></th><th>parler</th><th>être</th><th>pouvoir</th></tr>
+<tr><td>je</td><td><b class="say quiet">parlerais</b></td><td><b class="say quiet">serais</b></td><td><b class="say quiet">pourrais</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">parlerais</b></td><td><b class="say quiet">serais</b></td><td><b class="say quiet">pourrais</b></td></tr>
+<tr><td>il / elle</td><td><b class="say quiet">parlerait</b></td><td><b class="say quiet">serait</b></td><td><b class="say quiet">pourrait</b></td></tr>
+<tr><td>nous</td><td><b class="say quiet">parlerions</b></td><td><b class="say quiet">serions</b></td><td><b class="say quiet">pourrions</b></td></tr>
+<tr><td>vous</td><td><b class="say quiet">parleriez</b></td><td><b class="say quiet">seriez</b></td><td><b class="say quiet">pourriez</b></td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">parleraient</b></td><td><b class="say quiet">seraient</b></td><td><b class="say quiet">pourraient</b></td></tr>
 </table>
-<div class="callout pl">🇵🇱 This is Polish <i>-bym, -byś, -by</i> glued into one word: <i>chciałabym</i> = <b>je voudrais</b>, <i>powinnaś</i> = <b>tu devrais</b>, <i>mógłbyś</i> = <b>tu pourrais</b>, <i>trzeba by</i> = <b>il faudrait</b>.</div>
-<div class="callout tip">👂 <b class="say">je parlerai</b> (future) and <b class="say">je parlerais</b> (conditional) sound almost the same. In writing, the -s matters; in speech, context does the work.</div>`,
+<p>If you know the future, you know the irregular ones: <b class="say">j'aurai</b> → <b class="say">j'aurais</b>, <b class="say">je ferai</b> → <b class="say">je ferais</b>, <b class="say">j'irai</b> → <b class="say">j'irais</b>, <b class="say">je viendrai</b> → <b class="say">je viendrais</b>, <b class="say">il faudra</b> → <b class="say">il faudrait</b>.</p>
+<h3>What it's for</h3>
+<table>
+<tr><td>politeness</td><td><b class="say">Pourriez-vous m'aider&nbsp;?</b> — <i>Could you help me?</i></td></tr>
+<tr><td>advice</td><td><b class="say">Tu devrais dormir.</b> — <i>You should sleep.</i></td></tr>
+<tr><td>in your place</td><td><b class="say">À ta place, je partirais.</b> — <i>If I were you, I'd leave.</i></td></tr>
+<tr><td>wishes</td><td><b class="say">J'aimerais voyager.</b> — <i>I'd like to travel.</i></td></tr>
+<tr><td>unconfirmed news</td><td><b class="say">Le ministre serait malade.</b> — <i>The minister is reportedly ill.</i></td></tr>
+</table>
+<h3>How much softer it sounds</h3>
+<table>
+<tr><th>direct</th><th>polite</th></tr>
+<tr><td><b class="say">Je veux un café.</b><br>I want a coffee.</td><td><b class="say">Je voudrais un café.</b><br>I'd like a coffee.</td></tr>
+<tr><td><b class="say">Tu dois te reposer.</b><br>You must rest.</td><td><b class="say">Tu devrais te reposer.</b><br>You should rest.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Check your Polish sentence for <i>by</i>: <i>chciała<b>by</b>m, powinna<b>ś by</b>ła, trzeba <b>by</b></i>. If it is there, French most likely wants the conditional.</div>
+<div class="callout tip">👂 <b class="say">Je parlerai</b> (I will) and <b class="say">je parlerais</b> (I would) sound almost the same. In writing the -s decides. In speech, the rest of the sentence does.</div>`,
     how: [
       { en: 'Take the future stem of the verb: *parler-, finir-, prendr-*, or the irregular *ser-, aur-, ir-, fer-, pourr-, voudr-, devr-*.', pl: 'Weź temat czasu przyszłego: *parler-, finir-, prendr-* albo nieregularny *ser-, aur-, ir-, fer-, pourr-, voudr-, devr-*.' },
       { en: 'Add the endings of the imparfait: *-ais, -ais, -ait, -ions, -iez, -aient*. So the form is half future, half past.', pl: 'Dodaj końcówki imparfait: *-ais, -ais, -ait, -ions, -iez, -aient*. Forma jest więc w połowie przyszła, w połowie przeszła.' },
@@ -1392,13 +1762,21 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u34',
     title: { en: 'If…: si-clauses', pl: 'Jeśli… / gdyby…: zdania z si' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> <b>Jeśli</b> (possible): <b class="say">si</b> + present, then future. <b>Gdyby</b> (imagined): <b class="say">si</b> + imparfait, then conditional. Right after <b class="say">si</b> there is never a future or a conditional.</div>
 <table>
-<tr><th>real possibility</th><td><b>si + présent → futur</b></td><td><b class="say">S'il fait beau, on ira à la plage.</b></td></tr>
-<tr><th>imagined</th><td><b>si + imparfait → conditionnel</b></td><td><b class="say">Si j'avais le temps, j'apprendrais le piano.</b></td></tr>
+<tr><th>possible: jeśli</th><th>imagined: gdyby</th></tr>
+<tr><td><b class="say">Si j'ai le temps, je viendrai.</b><br>If I have time, I'll come.</td><td><b class="say">Si j'avais le temps, je viendrais.</b><br>If I had time, I would come. (but I don't)</td></tr>
+<tr><td><b class="say">S'il fait beau, on ira à la plage.</b><br>If the weather's nice, we'll go to the beach.</td><td><b class="say">S'il faisait beau, on irait à la plage.</b><br>If the weather were nice, we'd go to the beach.</td></tr>
 </table>
-<p>Never put the future or the conditional right after <b>si</b>. <i>si + il</i> = <b>s'il</b> (but <i>si elle</i>).</p>
-<p>Bonus: <b>si on</b> + imparfait makes a suggestion: <b class="say">Si on allait au cinéma ?</b> — How about going to the cinema?</p>
-<div class="callout pl">🇵🇱 Polish splits these the same way: <i>jeśli</i> (real) vs <i>gdyby</i> (imagined). But Polish puts <i>-by</i> in both halves (<i>Gdybym miała czas, nauczyłabym się</i>), while French uses the imparfait after si: <b>Si j'avais</b>… — like English "if I <i>had</i>". "Si j'aurais" is the classic mistake.</div>`,
+<p>Look at the pairs: in each column the two halves belong together. <b class="say">J'ai</b> goes with <b class="say">viendrai</b>, <b class="say">j'avais</b> with <b class="say">viendrais</b>. You can turn the halves round, and each keeps its tense: <b class="say">Je viendrais si j'avais le temps.</b></p>
+<div class="callout pl">🇵🇱 Polish has <i>by</i> in <b>both</b> halves: <i>gdy<b>bym</b> miała czas, przyszła<b>bym</b></i>. French has it only in the second one. After <b class="say">si</b> comes the plain imparfait, and "si j'aurais" is the most famous mistake in French.</div>
+<div class="callout en">🇬🇧 The imagined type is built like English: "if I <b>had</b>…, I <b>would</b>…". A past form after "if", but the meaning is now.</div>
+<h3>Small things</h3>
+<ul>
+<li><b class="say">si</b> + <b class="say">il</b> = <b class="say">s'il</b>. Before <b class="say">elle</b> and <b class="say">on</b> nothing changes: <b class="say">si elle vient</b>, <b class="say">si on part</b>.</li>
+<li><b class="say">Si on</b> + imparfait makes a suggestion: <b class="say">Si on allait au cinéma&nbsp;?</b> — <i>How about going to the cinema?</i></li>
+</ul>
+<div class="callout tip">💡 <b class="say">Si</b> also means "whether", and then any tense can follow: <b class="say">Je ne sais pas s'il viendra.</b> — <i>Nie wiem, <b>czy</b> przyjdzie.</i></div>`,
     how: [
       { en: 'Decide: _jeśli_ or _gdyby_? A real possibility or something only imagined?', pl: 'Zdecyduj: _jeśli_ czy _gdyby_? Prawdziwa możliwość czy tylko wyobrażenie?' },
       { en: "_Jeśli_: present after *si*, future (or an order) in the other half. *S'il pleut, je resterai.*", pl: "_Jeśli_: po *si* czas teraźniejszy, w drugiej połowie przyszły (albo rozkaz). *S'il pleut, je resterai.*" },
@@ -1435,14 +1813,31 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u35',
     title: { en: 'Had done: the plus-que-parfait', pl: 'Czas zaprzeszły: plus-que-parfait' },
     body: `
-<p>The past before another past: <b>imparfait of avoir / être + past participle</b>.</p>
-<p><b class="say">Quand je suis arrivée, le film avait déjà commencé.</b> — When I arrived, the film had already started.</p>
+<div class="callout tip">📌 <b>In short:</b> The "past before the past": one thing had happened <b>before</b> another. It is <b class="say">avoir</b> or <b class="say">être</b> in the imparfait + participle: <b class="say">j'avais mangé</b> — I had eaten.</div>
+<h3>Which came first?</h3>
 <table>
-<tr><td><b class="say">j'avais mangé</b></td><td><b class="say">j'étais parti(e)</b></td></tr>
-<tr><td><b class="say">nous avions fini</b></td><td><b class="say">nous étions rentré(e)s</b></td></tr>
+<tr><th>first</th><th>then</th></tr>
+<tr><td>the film started</td><td>I arrived</td></tr>
 </table>
-<p>Same auxiliary and same agreement as in the passé composé. A very common regret: <b class="say">Si j'avais su !</b> — If only I had known!</p>
-<div class="callout pl">🇵🇱 Polish has almost lost its pluperfect (<i>byłam poszła</i> sounds archaic), so it shows the order with words like <i>już</i> or <i>wcześniej</i>: <i>Kiedy przyszłam, film już się zaczął.</i> French marks it with the tense: <b>avait commencé</b>. Ask yourself: did it happen before another past moment? Then it's plus-que-parfait.</div>`,
+<p><b class="say">Quand je suis arrivée, le film avait déjà commencé.</b> — <i>When I arrived, the film had already started.</i> With the plain <b class="say">a commencé</b>, it would start at the moment you came in.</p>
+<h3>How to build it</h3>
+<p>Take the passé composé you know and move the first part into the imparfait: <b class="say">j'ai</b> → <b class="say">j'avais</b>, <b class="say">je suis</b> → <b class="say">j'étais</b>. The participle and its agreement stay as they were.</p>
+<table>
+<tr><th></th><th>with avoir</th><th>with être</th></tr>
+<tr><td>je</td><td><b class="say quiet">j'avais mangé</b></td><td><b class="say quiet">j'étais partie</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">tu avais mangé</b></td><td><b class="say quiet">tu étais partie</b></td></tr>
+<tr><td>il / elle</td><td><b class="say quiet">elle avait mangé</b></td><td><b class="say quiet">elle était partie</b></td></tr>
+<tr><td>nous</td><td><b class="say quiet">nous avions mangé</b></td><td><b class="say">nous étions partis</b></td></tr>
+<tr><td>vous</td><td><b class="say quiet">vous aviez mangé</b></td><td><b class="say quiet">vous étiez partis</b></td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">ils avaient mangé</b></td><td><b class="say">ils étaient partis</b></td></tr>
+</table>
+<ul>
+<li><b class="say">J'avais oublié.</b> — <i>I had forgotten.</i></li>
+<li><b class="say">Je ne savais pas qu'elle était partie.</b> — <i>I didn't know she had left.</i></li>
+<li><b class="say">Si j'avais su&nbsp;!</b> — <i>If only I had known!</i></li>
+</ul>
+<div class="callout pl">🇵🇱 Polish has almost lost this tense. <i>Byłam poszła</i> sounds like a very old book, so we show the order with <i>już</i> or <i>wcześniej</i>: <i>kiedy przyszłam, film <b>już</b> się zaczął</i>. In French the verb itself has to show it.</div>
+<div class="callout tip">💡 <b class="say">Déjà</b> (already) and <b class="say">jamais</b> (never) go in the middle: <b class="say">Je n'avais jamais vu la mer.</b> — <i>I had never seen the sea.</i></div>`,
     how: [
       { en: 'Find the two past moments and ask which came first. The earlier one gets the plus-que-parfait.', pl: 'Znajdź dwa momenty w przeszłości i zapytaj, który był pierwszy. Wcześniejszy dostaje plus-que-parfait.' },
       { en: "Take *avoir* or *être* in the imparfait, the same auxiliary as in the passé composé: *j'avais, j'étais*.", pl: "Weź *avoir* lub *être* w imparfait, ten sam czasownik posiłkowy co w passé composé: *j'avais, j'étais*." },
@@ -1478,13 +1873,34 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u36',
     title: { en: 'The subjunctive: forms and il faut que', pl: 'Tryb łączący: formy i il faut que' },
     body: `
-<p>The <b>subjonctif</b> is the mood for what is wanted, needed or felt rather than stated as fact. It almost always comes after <b>que</b>.</p>
-<p>Take the <i>ils</i> form of the present, drop -ent, add <b>-e, -es, -e, -ions, -iez, -ent</b>: ils prennent → <b class="say">que je prenne</b>, ils finissent → <b class="say">que tu finisses</b>. For most verbs <i>nous</i> and <i>vous</i> look like the imparfait: <b class="say">que nous prenions</b>.</p>
-<p>Seven irregulars to learn by heart: <b class="say">que je sois</b> (être), <b class="say">que j'aie</b> (avoir), <b class="say">que j'aille</b> (aller), <b class="say">que je fasse</b> (faire), <b class="say">que je puisse</b> (pouvoir), <b class="say">que je sache</b> (savoir), <b class="say">que je veuille</b> (vouloir).</p>
-<h3>il faut que</h3>
-<p><b class="say">Il faut que je parte.</b> — I have to go. <b class="say">Il faut que tu sois patiente.</b> — You have to be patient.</p>
-<div class="callout pl">🇵🇱 Polish has a cousin of the subjunctive: <i>żeby</i> + past form. <i>Chcę, żebyś przyszła</i> = <b class="say">Je veux que tu viennes.</b> <i>Trzeba, żebym wyszła</i> = <b class="say">Il faut que je parte.</b> Rule of thumb: where Polish says <i>żeby</i>, French usually needs the subjonctif.</div>
-<div class="callout tip">👂 For -er verbs, <i>je, tu, il, ils</i> sound exactly like the present (<i>que je parle</i>). You only hear the subjunctive in the irregulars and in nous / vous, so focus on those.</div>`,
+<div class="callout tip">📌 <b>In short:</b> The <b>subjonctif</b> is the verb form for things that are wanted, needed or felt, not reported as facts. It stands after <b class="say">que</b>: <b class="say">Il faut que je parte</b> — I have to go.</div>
+<table>
+<tr><th>fact</th><th>not a fact, but a need</th></tr>
+<tr><td><b class="say">Tu es patiente.</b><br>You are patient.</td><td><b class="say">Il faut que tu sois patiente.</b><br>You have to be patient.</td></tr>
+<tr><td><b class="say">Il part.</b><br>He's leaving.</td><td><b class="say">Il faut qu'il parte.</b><br>He has to leave.</td></tr>
+</table>
+<h3>How to build it</h3>
+<p>Take the <b class="say">ils</b> form of the present, drop <b>-ent</b> and add <b>-e, -es, -e, -ent</b>. For <b class="say">nous</b> and <b class="say">vous</b> borrow the imparfait.</p>
+<table>
+<tr><th></th><th>parler (ils parlent)</th><th>finir (ils finissent)</th><th>prendre (ils prennent)</th></tr>
+<tr><td>je</td><td><b class="say quiet">parle</b></td><td><b class="say quiet">finisse</b></td><td><b class="say quiet">prenne</b></td></tr>
+<tr><td>tu</td><td><b class="say quiet">parles</b></td><td><b class="say quiet">finisses</b></td><td><b class="say quiet">prennes</b></td></tr>
+<tr><td>il / elle</td><td><b class="say quiet">parle</b></td><td><b class="say quiet">finisse</b></td><td><b class="say quiet">prenne</b></td></tr>
+<tr><td>nous</td><td><b class="say quiet">parlions</b></td><td><b class="say quiet">finissions</b></td><td><b class="say quiet">prenions</b></td></tr>
+<tr><td>vous</td><td><b class="say quiet">parliez</b></td><td><b class="say quiet">finissiez</b></td><td><b class="say quiet">preniez</b></td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">parlent</b></td><td><b class="say quiet">finissent</b></td><td><b class="say quiet">prennent</b></td></tr>
+</table>
+<h3>Seven to know by heart</h3>
+<table>
+<tr><td><b class="say">que je sois</b> (être)</td><td><b class="say">que j'aie</b> (avoir)</td></tr>
+<tr><td><b class="say">que j'aille</b> (aller)</td><td><b class="say">que je fasse</b> (faire)</td></tr>
+<tr><td><b class="say">que je puisse</b> (pouvoir)</td><td><b class="say">que je sache</b> (savoir)</td></tr>
+<tr><td><b class="say">que je veuille</b> (vouloir)</td><td></td></tr>
+</table>
+<p>With <b class="say">nous</b> and <b class="say">vous</b> watch four of them: <b class="say">que nous soyons, que vous soyez</b> · <b class="say">que nous ayons, que vous ayez</b> · <b class="say">que nous fassions, que vous fassiez</b> · <b class="say">que nous allions, que vous alliez</b>.</p>
+<div class="callout pl">🇵🇱 Polish has a cousin: <i>żeby</i> with a past form. <i>Trzeba, <b>żebym wyszła</b></i> = <b class="say">Il faut que je parte.</b> <i>Chcę, <b>żebyś przyszła</b></i> = <b class="say">Je veux que tu viennes.</b> Where Polish says <i>żeby</i>, French usually wants the subjonctif.</div>
+<div class="callout tip">👂 With -er verbs most forms sound like the present: <b class="say">je parle</b>, <b class="say">que je parle</b>. You really hear the subjonctif only in the irregular ones, so start with those.</div>
+<div class="callout tip">💡 No particular person? Then no <b class="say">que</b>: <b class="say">Il faut travailler.</b> — <i>Trzeba pracować.</i></div>`,
     how: [
       { en: 'Look at what stands before *que*. *Il faut que* always calls for the subjunctive.', pl: 'Spójrz, co stoi przed *que*. *Il faut que* zawsze wymaga subjonctif.' },
       { en: 'Is the verb one of the seven irregulars? Then use *sois, aie, aille, fasse, puisse, sache, veuille*.', pl: 'Czasownik jest jednym z siedmiu nieregularnych? Wtedy *sois, aie, aille, fasse, puisse, sache, veuille*.' },
@@ -1521,15 +1937,28 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u39',
     title: { en: 'Subjunctive after wishes, feelings and doubt', pl: 'Subjonctif po życzeniach, uczuciach i wątpliwościach' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> Wishes, feelings and doubts call for the subjunctive. Facts, thoughts and hopes keep the normal form. And with <b>one person</b> in both halves, use the infinitive.</div>
 <table>
-<tr><td>wanting</td><td>vouloir que, aimer que, préférer que</td><td><b class="say">Je veux que tu viennes.</b></td></tr>
-<tr><td>feelings</td><td>être content(e) que, avoir peur que, regretter que</td><td><b class="say">Je suis contente que tu sois là.</b></td></tr>
-<tr><td>doubt</td><td>douter que, je ne pense pas que, je ne crois pas que</td><td><b class="say">Je ne crois pas qu'il vienne.</b></td></tr>
-<tr><td>necessity, possibility</td><td>il faut que, il est possible que, il est important que</td><td><b class="say">Il est possible qu'il pleuve.</b></td></tr>
+<tr><th>subjunctive</th><th>normal form (indicative)</th></tr>
+<tr><td><b class="say">Je veux qu'il vienne.</b><br>I want him to come.</td><td><b class="say">Je sais qu'il vient.</b><br>I know he's coming.</td></tr>
+<tr><td><b class="say">Je ne crois pas qu'il vienne.</b><br>I don't think he's coming.</td><td><b class="say">Je crois qu'il vient.</b><br>I think he's coming.</td></tr>
+<tr><td><b class="say">J'ai peur qu'il soit malade.</b><br>I'm afraid he's ill.</td><td><b class="say">J'espère qu'il va bien.</b><br>I hope he's well.</td></tr>
 </table>
-<p>Facts and beliefs take the normal indicative: <b class="say">Je pense qu'il vient.</b> <b class="say">Je sais qu'elle est là.</b> <b class="say">J'espère que tu vas bien.</b></p>
-<p>Same person in both halves? Use the infinitive: <b class="say">Je veux partir.</b> (not "je veux que je parte").</p>
-<div class="callout pl">🇵🇱 Polish makes the same split: <i>Chcę, <b>żebyś</b> przyszła</i> → subjonctif; <i>Myślę, <b>że</b> przyjdzie</i> → indicative. Watch out for <b>espérer</b>: <i>mam nadzieję, że…</i> uses <i>że</i>, and French uses the indicative too.</div>`,
+<h3>What sets it off</h3>
+<ul>
+<li><b>wanting</b>: <b class="say">vouloir que, préférer que</b>: <b class="say">Je préfère que tu restes.</b> — <i>I'd rather you stayed.</i></li>
+<li><b>feeling</b>: <b class="say">être content que, avoir peur que, regretter que</b>: <b class="say">Je suis contente que tu sois là.</b> — <i>I'm glad you're here.</i></li>
+<li><b>doubt</b>: <b class="say">douter que, ne pas penser que, ne pas croire que</b></li>
+<li><b>need and possibility</b>: <b class="say">il faut que, il est possible que, il est important que</b>: <b class="say">Il est possible qu'il pleuve.</b> — <i>It may rain.</i></li>
+</ul>
+<div class="callout pl">🇵🇱 Listen to your Polish. <i>Chcę, <b>żebyś</b> przyszła, nie sądzę, <b>żeby</b> przyszedł</i> → subjunctive. <i>Myślę, <b>że</b> przyjdzie</i> → normal form. One group doesn't fit: after feelings Polish says <i>że</i> (<i>cieszę się, <b>że</b> jesteś</i>), and French still wants the subjunctive.</div>
+<h3>One person or two?</h3>
+<table>
+<tr><th>one person: infinitive</th><th>two people: que + subjunctive</th></tr>
+<tr><td><b class="say">Je veux partir.</b><br>I want to leave.</td><td><b class="say">Je veux que tu partes.</b><br>I want you to leave.</td></tr>
+<tr><td><b class="say">J'ai peur de tomber.</b><br>I'm afraid of falling.</td><td><b class="say">J'ai peur que tu tombes.</b><br>I'm afraid you'll fall.</td></tr>
+</table>
+<div class="callout tip">⚠️ <b class="say">Espérer</b> looks like a wish, but it takes the normal form: <b class="say">J'espère que tu vas bien.</b> Think of Polish <i>mam nadzieję, <b>że</b></i>.</div>`,
     how: [
       { en: 'Test the Polish sentence. _Żeby, żebyś_: subjunctive. _Że_ after thinking, knowing, saying: indicative.', pl: 'Sprawdź polskie zdanie. _Żeby, żebyś_: subjonctif. _Że_ po myśleniu, wiedzy i mówieniu: tryb oznajmujący.' },
       { en: 'Feelings need care: _cieszę się, że_ has _że_, but French wants the subjunctive: *je suis contente que tu sois là*.', pl: 'Uważaj na uczucia: _cieszę się, że_ ma _że_, ale francuski wymaga subjonctif: *je suis contente que tu sois là*.' },
@@ -1566,14 +1995,34 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u44',
     title: { en: 'Linking ideas: cause, contrast, purpose', pl: 'Łączenie myśli: przyczyna, kontrast, cel' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> Two questions decide. Does a <b>noun</b> or a <b>whole sentence</b> follow? And is it a reason, a contrast or a purpose?</div>
 <table>
-<tr><th>cause</th><td><b class="say">parce que</b> (because), <b class="say">puisque</b> (since), <b class="say">grâce à</b> (thanks to), <b class="say">à cause de</b> (because of)</td></tr>
-<tr><th>contrast</th><td><b class="say">pourtant</b> (yet), <b class="say">alors que</b> (whereas), <b class="say">malgré</b> + noun (despite), <b class="say">bien que</b> + subjonctif (although)</td></tr>
-<tr><th>purpose</th><td><b class="say">pour</b> + infinitive, <b class="say">pour que</b> + subjonctif, <b class="say">afin de</b> (in order to, formal)</td></tr>
-<tr><th>consequence</th><td><b class="say">donc</b>, <b class="say">alors</b>, <b class="say">c'est pourquoi</b> (that's why)</td></tr>
+<tr><th>+ noun</th><th>+ sentence</th></tr>
+<tr><td><b class="say">à cause de la neige</b><br>because of the snow</td><td><b class="say">parce qu'il neige</b><br>because it's snowing</td></tr>
+<tr><td><b class="say">malgré la pluie</b><br>despite the rain</td><td><b class="say">bien qu'il pleuve</b><br>although it's raining</td></tr>
+<tr><td><b class="say">pour ton anniversaire</b><br>for your birthday</td><td><b class="say">pour que tu sois contente</b><br>so that you're happy</td></tr>
 </table>
-<p><b class="say">Bien qu'il soit tard, je travaille encore.</b> · <b class="say">Je t'explique pour que tu comprennes.</b></p>
-<div class="callout pl">🇵🇱 The same pairs exist in Polish: <i>dzięki</i> = <b>grâce à</b> (a good result), <i>przez / z powodu</i> = <b>à cause de</b> (a bad one); <i>skoro</i> = <b>puisque</b>; <i>chociaż</i> = <b>bien que</b>; <i>żeby</i> = <b>pour que</b>. The last two take the subjonctif, just as <i>żeby</i> takes its special form in Polish.</div>`,
+<h3>Reason</h3>
+<table>
+<tr><td><b class="say quiet">parce que</b></td><td>because, bo</td><td><b class="say">Je reste, parce que je suis fatiguée.</b> — <i>I'm staying because I'm tired.</i></td></tr>
+<tr><td><b class="say quiet">puisque</b></td><td>since, skoro</td><td><b class="say">Puisque tu es là, aide-moi.</b> — <i>Since you're here, help me.</i></td></tr>
+<tr><td><b class="say quiet">grâce à</b></td><td>thanks to, dzięki</td><td><b class="say">J'ai réussi grâce à toi.</b> — <i>I succeeded thanks to you.</i></td></tr>
+<tr><td><b class="say quiet">à cause de</b></td><td>because of, przez</td><td><b class="say">Le train est en retard à cause de la neige.</b> — <i>The train is late because of the snow.</i></td></tr>
+</table>
+<div class="callout pl">🇵🇱 <b class="say">Grâce à</b> and <b class="say">à cause de</b> are <i>dzięki</i> and <i>przez</i>: one for a good result, one for a bad one.</div>
+<h3>Contrast</h3>
+<table>
+<tr><td><b class="say quiet">pourtant</b></td><td>and yet</td><td><b class="say">Il est riche, pourtant il n'est pas heureux.</b> — <i>He's rich, and yet he isn't happy.</i></td></tr>
+<tr><td><b class="say quiet">alors que</b></td><td>whereas</td><td><b class="say">Il dort, alors que je travaille.</b> — <i>He's asleep, while I'm working.</i></td></tr>
+<tr><td><b class="say quiet">bien que</b></td><td>although</td><td><b class="say">Bien qu'il soit tard, je travaille.</b> — <i>Although it's late, I'm working.</i></td></tr>
+</table>
+<h3>Purpose and result</h3>
+<table>
+<tr><td><b class="say">pour</b> + infinitive</td><td>in order to</td><td><b class="say">Je lis pour apprendre.</b> — <i>I read to learn.</i></td></tr>
+<tr><td><b class="say quiet">pour que</b></td><td>so that</td><td><b class="say">Je parle lentement pour que tu comprennes.</b> — <i>I speak slowly so that you understand.</i></td></tr>
+<tr><td><b class="say quiet">donc, alors</b></td><td>so</td><td><b class="say">Il pleut, donc je reste.</b> — <i>It's raining, so I'm staying.</i></td></tr>
+</table>
+<div class="callout tip">⚠️ Only two words here want the subjunctive: <b class="say">bien que</b> and <b class="say">pour que</b>. With <b class="say">pour que</b> think of <i>żeby</i>. <b class="say">Bien que</b> you simply have to remember.</div>`,
     how: [
       { en: 'See what follows the gap. A noun: *à cause de, grâce à, malgré*. A whole clause: *parce que, puisque, bien que, pour que, alors que*.', pl: 'Sprawdź, co stoi po luce. Rzeczownik: *à cause de, grâce à, malgré*. Całe zdanie: *parce que, puisque, bien que, pour que, alors que*.' },
       { en: 'For a cause, ask if the result is good or bad: *grâce à* (_dzięki_) or *à cause de* (_przez_).', pl: 'Przy przyczynie zapytaj, czy skutek jest dobry, czy zły: *grâce à* (_dzięki_) czy *à cause de* (_przez_).' },
@@ -1610,10 +2059,29 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u38',
     title: { en: 'dont, ce qui, ce que', pl: 'dont, ce qui, ce que' },
     body: `
-<p><b>dont</b> replaces <b>de + something</b>. Parler de → <b class="say">le film dont je parle</b>; avoir besoin de → <b class="say">le livre dont j'ai besoin</b>. It also means "whose": <b class="say">une amie dont le frère est médecin</b>.</p>
-<p><b>ce qui / ce que</b> = "what" when there is no noun to refer to. The qui / que choice works as before:</p>
-<p><b class="say">Ce qui m'intéresse, c'est l'histoire.</b> (subject — a verb follows)<br><b class="say">Je ne sais pas ce que tu veux.</b> (object — a subject follows)</p>
-<div class="callout pl">🇵🇱 <b>dont</b> ≈ every <i>który</i> that Polish pairs with <i>o</i> or a genitive: <i>film, o którym mówię</i>; <i>przyjaciółka, której brat…</i>. And <b>ce que / ce qui</b> = <i>to, co</i>: <i>Nie wiem, czego chcesz</i> = <b>Je ne sais pas ce que tu veux</b>; <i>To, co mnie interesuje…</i> = <b>Ce qui m'intéresse…</b></div>`,
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Dont</b> replaces <b class="say">de</b> + something: <b class="say">le film dont je parle</b> — the film I'm talking about. When there is no noun at all, "what" is <b class="say">ce qui</b> or <b class="say">ce que</b>.</div>
+<h3>Dont: look for a hidden de</h3>
+<table>
+<tr><th>the verb</th><th>joined with dont</th></tr>
+<tr><td><b class="say">parler <u>de</u></b><br>talk about</td><td><b class="say">le film dont je parle</b><br>the film I'm talking about</td></tr>
+<tr><td><b class="say">avoir besoin <u>de</u></b><br>need</td><td><b class="say">le livre dont j'ai besoin</b><br>the book I need</td></tr>
+<tr><td><b class="say">rêver <u>de</u></b><br>dream of</td><td><b class="say">la maison dont je rêve</b><br>the house I dream of</td></tr>
+<tr><td><b class="say">être fier <u>de</u></b><br>be proud of</td><td><b class="say">le travail dont je suis fière</b><br>the work I'm proud of</td></tr>
+</table>
+<p>It also means "whose": <b class="say">une amie dont le frère est médecin</b> — <i>a friend whose brother is a doctor</i>. The noun keeps its article (<b class="say">le frère</b>, not "son frère").</p>
+<div class="callout pl">🇵🇱 <b class="say">Dont</b> covers two kinds of <i>który</i>: <i>film, <b>o którym</b> mówię</i> and <i>przyjaciółka, <b>której</b> brat jest lekarzem</i>. The Polish preposition isn't a safe guide, though. The French verb decides: <i>potrzebuję</i> has no preposition, <b class="say">avoir besoin <u>de</u></b> does.</div>
+<h3>Que or dont?</h3>
+<table>
+<tr><th>verb without de: que</th><th>verb with de: dont</th></tr>
+<tr><td><b class="say">le livre que je lis</b><br>the book I'm reading (lire)</td><td><b class="say">le livre dont je parle</b><br>the book I'm talking about (parler <b>de</b>)</td></tr>
+</table>
+<h3>Ce qui, ce que: "to, co"</h3>
+<p>They work like <b class="say">qui</b> and <b class="say">que</b>, only without a noun in front:</p>
+<ul>
+<li><b class="say">ce qui</b> + verb: <b class="say">Ce qui m'intéresse, c'est l'histoire.</b> — <i>What interests me is history.</i></li>
+<li><b class="say">ce que</b> + subject: <b class="say">Je ne sais pas ce que tu veux.</b> — <i>I don't know what you want.</i></li>
+</ul>
+<div class="callout pl">🇵🇱 <i><b>To, co</b> mnie interesuje</i>, <i>nie wiem, <b>czego</b> chcesz</i>. In Polish you may drop <i>to</i>. In French <b class="say">ce</b> must be there.</div>`,
     how: [
       { en: 'Think of the verb with its preposition. Is it *parler de, avoir besoin de, rêver de, se souvenir de, être fier de*? Then *dont*.', pl: 'Pomyśl o czasowniku razem z przyimkiem. Czy to *parler de, avoir besoin de, rêver de, se souvenir de, être fier de*? Wtedy *dont*.' },
       { en: 'Is it “whose”? Also *dont*, and the noun keeps its article: *une amie dont le frère est médecin*.', pl: 'Znaczy _którego, której_ (czyj)? Też *dont*, a rzeczownik zachowuje rodzajnik: *une amie dont le frère est médecin*.' },
@@ -1649,14 +2117,24 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u37',
     title: { en: 'While doing: the gérondif (en + -ant)', pl: 'Robiąc coś: gérondif (en + -ant)' },
     body: `
-<p>Take the <i>nous</i> form, replace -ons with <b>-ant</b>, put <b>en</b> in front:</p>
-<p>nous parlons → <b class="say">en parlant</b> · nous finissons → <b class="say">en finissant</b> · nous faisons → <b class="say">en faisant</b><br>Three irregulars: <b class="say">en étant</b>, <b class="say">en ayant</b>, <b class="say">en sachant</b>.</p>
+<div class="callout tip">📌 <b>In short:</b> <b class="say">En</b> + a verb in <b>-ant</b> is Polish <i>-ąc</i>: <b class="say">en travaillant</b> — pracując. It says "while doing" or "by doing", and the same person does both things.</div>
+<h3>How to build it</h3>
+<p>Take the <b class="say">nous</b> form of the present and swap <b>-ons</b> for <b>-ant</b>:</p>
 <table>
-<tr><td>while</td><td><b class="say">Je chante en cuisinant.</b></td></tr>
-<tr><td>by (how)</td><td><b class="say">On apprend en pratiquant.</b></td></tr>
-<tr><td>when / on</td><td><b class="say">En arrivant, j'ai vu Paul.</b></td></tr>
+<tr><td><b class="say">nous parlons</b> → <b class="say">en parlant</b></td><td>speaking, mówiąc</td></tr>
+<tr><td><b class="say">nous finissons</b> → <b class="say">en finissant</b></td><td>finishing, kończąc</td></tr>
+<tr><td><b class="say">nous faisons</b> → <b class="say">en faisant</b></td><td>doing, robiąc</td></tr>
 </table>
-<div class="callout pl">🇵🇱 The gérondif is your <i>-ąc</i>: <i>śpiewam, gotując</i> = <b>je chante en cuisinant</b>; <i>ucząc się</i> = <b>en apprenant</b>. And the rule is the same as in Polish: both actions must be done by the same person.</div>`,
+<p>Three are irregular: <b class="say">en étant</b> (être), <b class="say">en ayant</b> (avoir), <b class="say">en sachant</b> (savoir). The form never changes, whoever does it.</p>
+<h3>Three meanings</h3>
+<table>
+<tr><td>while</td><td><b class="say">Je chante en cuisinant.</b> — <i>I sing while cooking.</i></td></tr>
+<tr><td>by, how</td><td><b class="say">On apprend en faisant des erreurs.</b> — <i>You learn by making mistakes.</i></td></tr>
+<tr><td>when</td><td><b class="say">En arrivant, j'ai vu Paul.</b> — <i>When I arrived, I saw Paul.</i></td></tr>
+</table>
+<p>You don't have to choose. It's one form, and the sentence shows which meaning fits.</p>
+<div class="callout pl">🇵🇱 <i>Śpiewam, <b>gotując</b>.</i> The rule is the same as in Polish school: one person for both actions. "En sortant, il pleuvait" is as wrong as <i>„wychodząc, padał deszcz”</i>. Two different subjects? Then <b class="say">quand</b> or <b class="say">pendant que</b>: <b class="say">Quand je suis sortie, il pleuvait.</b></div>
+<div class="callout en">🇬🇧 Don't let English "-ing" fool you. "I am reading" is just <b class="say">je lis</b>, or <b class="say">je suis en train de lire</b> if you want to stress "right now".</div>`,
     how: [
       { en: 'Take the *nous* form of the present and swap *-ons* for *-ant*: *nous mangeons, mangeant*. Three differ: *étant, ayant, sachant*.', pl: 'Weź formę *nous* czasu teraźniejszego i zamień *-ons* na *-ant*: *nous mangeons, mangeant*. Trzy są inne: *étant, ayant, sachant*.' },
       { en: 'Put *en* in front. Together they mean _-ąc_: at the same time, or by doing so.', pl: 'Postaw przed tym *en*. Razem to polskie _-ąc_: w tym samym czasie albo dzięki czemuś.' },
@@ -1692,20 +2170,27 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u46',
     title: { en: 'Reported speech: he said that…', pl: 'Mowa zależna: powiedział, że…' },
     body: `
-<p>« Je suis fatigué. » → <b class="say">Il dit qu'il est fatigué.</b></p>
+<div class="callout tip">📌 <b>In short:</b> To report someone's words, choose the link: <b class="say">que</b> (that), <b class="say">si</b> (whether), <b class="say">de</b> (to). If they spoke in the past, the tense also moves one step back.</div>
+<h3>Which link?</h3>
 <table>
-<tr><td>yes / no question</td><td><b>si</b></td><td><b class="say">Elle me demande si je viens.</b></td></tr>
-<tr><td>question word</td><td>stays</td><td><b class="say">Il demande où tu habites.</b></td></tr>
-<tr><td>qu'est-ce que</td><td><b>ce que</b></td><td><b class="say">Je me demande ce qu'il veut.</b></td></tr>
-<tr><td>order</td><td><b>de</b> + infinitive</td><td><b class="say">Il m'a dit de partir.</b></td></tr>
+<tr><th>they said</th><th>you report</th></tr>
+<tr><td>statement: <b class="say">«&nbsp;Je suis fatigué.&nbsp;»</b></td><td><b class="say">Il dit qu'il est fatigué.</b><br>He says he's tired.</td></tr>
+<tr><td>yes / no question: <b class="say">«&nbsp;Tu viens&nbsp;?&nbsp;»</b></td><td><b class="say">Il demande si je viens.</b><br>He's asking if I'm coming.</td></tr>
+<tr><td>question word: <b class="say">«&nbsp;Où habites-tu&nbsp;?&nbsp;»</b></td><td><b class="say">Il demande où j'habite.</b><br>He's asking where I live.</td></tr>
+<tr><td>"what": <b class="say">«&nbsp;Qu'est-ce que tu veux&nbsp;?&nbsp;»</b></td><td><b class="say">Il demande ce que je veux.</b><br>He's asking what I want.</td></tr>
+<tr><td>order: <b class="say">«&nbsp;Pars&nbsp;!&nbsp;»</b></td><td><b class="say">Il me dit de partir.</b><br>He's telling me to leave.</td></tr>
 </table>
-<h3>After a past verb (il a dit, elle a demandé), the tenses step back</h3>
+<p>After the link comes normal word order, without <b class="say">est-ce que</b> and without a question mark.</p>
+<h3>When he said it in the past</h3>
 <table>
-<tr><td>présent → imparfait</td><td><b class="say">Il a dit qu'il était fatigué.</b></td></tr>
-<tr><td>passé composé → plus-que-parfait</td><td><b class="say">Il a dit qu'il avait fini.</b></td></tr>
-<tr><td>futur → conditionnel</td><td><b class="say">Il a dit qu'il viendrait.</b></td></tr>
+<tr><th>his words</th><th>after il a dit que…</th></tr>
+<tr><td><b class="say">«&nbsp;Je suis fatigué.&nbsp;»</b></td><td><b class="say">Il a dit qu'il était fatigué.</b><br>…that he was tired.</td></tr>
+<tr><td><b class="say">«&nbsp;J'ai fini.&nbsp;»</b></td><td><b class="say">Il a dit qu'il avait fini.</b><br>…that he had finished.</td></tr>
+<tr><td><b class="say">«&nbsp;Je viendrai.&nbsp;»</b></td><td><b class="say">Il a dit qu'il viendrait.</b><br>…that he would come.</td></tr>
 </table>
-<div class="callout pl">🇵🇱 Polish keeps the original tense: <i>Powiedział, że jest zmęczony.</i> French shifts it back, like English: <b>Il a dit qu'il était fatigué.</b> Polish <i>czy</i> in an indirect question is <b>si</b>: <i>Pyta, czy przyjdę</i> = <b>Il demande si je viens</b>.</div>`,
+<p>Three steps to remember: present → imparfait, passé composé → plus-que-parfait, future → conditional.</p>
+<div class="callout pl">🇵🇱 Polish keeps the original tense: <i>powiedział, że <b>jest</b> zmęczony</i>. So this is the place to follow English instead: "he said he <b>was</b> tired". The link is easier: <i>czy</i> is <b class="say">si</b>, and <i>żeby</i> is <b class="say">de</b> + infinitive.</div>
+<div class="callout tip">💡 Change the people and the time words too: <b class="say">je</b> → <b class="say">il</b>, <b class="say">mon</b> → <b class="say">son</b>, <b class="say">demain</b> → <b class="say">le lendemain</b> (the next day), <b class="say">hier</b> → <b class="say">la veille</b> (the day before).</div>`,
     how: [
       { en: 'Choose the link: statement *que*, yes or no question *si*, _co_ *ce que* or *ce qui*, other question words unchanged, an order *de* + infinitive.', pl: 'Wybierz łącznik: stwierdzenie *que*, pytanie na tak lub nie *si*, _co_ *ce que* lub *ce qui*, inne słowa pytające bez zmian, polecenie *de* + bezokolicznik.' },
       { en: "Change the people: *« Je suis malade »* becomes *elle dit qu'elle est malade*.", pl: "Zmień osoby: *« Je suis malade »* daje *elle dit qu'elle est malade*." },
@@ -1742,11 +2227,27 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u35',
     title: { en: 'The passive, and how French avoids it', pl: 'Strona bierna i jak Francuzi jej unikają' },
     body: `
-<p><b>être + past participle</b> (agreeing with the subject) + <b>par</b>:</p>
-<p><b class="say">La maison a été construite en 1900.</b> · <b class="say">Le président est élu par les citoyens.</b> · <b class="say">Les résultats seront publiés demain.</b></p>
-<p>The tense sits on <i>être</i>: est construit (present), a été construit (past), sera construit (future).</p>
-<p>French uses the passive less than English. In speech, <b>on</b> is the usual choice: <b class="say">On m'a volé mon vélo.</b> (My bike was stolen.) A reflexive verb also works: <b class="say">Ça se mange froid.</b> (It's eaten cold.)</p>
-<div class="callout pl">🇵🇱 Polish has the same <i>został zbudowany</i>, and French <b>on</b> often matches the Polish impersonal forms: <i>Ukradziono mi rower</i> = <b class="say">On m'a volé mon vélo.</b> <i>Mówi się, że…</i> = <b class="say">On dit que…</b></div>`,
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Être</b> + participle turns the sentence round, so that the thing comes first: <b class="say">Le livre est écrit par Hugo.</b> "By" is <b class="say">par</b>. In speech French prefers <b class="say">on</b>.</div>
+<table>
+<tr><th>active</th><th>passive</th></tr>
+<tr><td><b class="say">Hugo a écrit ce livre.</b><br>Hugo wrote this book.</td><td><b class="say">Ce livre a été écrit par Hugo.</b><br>This book was written by Hugo.</td></tr>
+</table>
+<h3>Only être shows the time</h3>
+<table>
+<tr><td>now</td><td><b class="say">La porte est fermée par le gardien.</b> — <i>The door is closed by the caretaker.</i></td></tr>
+<tr><td>past</td><td><b class="say">La maison a été construite en 1900.</b> — <i>The house was built in 1900.</i></td></tr>
+<tr><td>past, description</td><td><b class="say">Le roi était aimé de tous.</b> — <i>The king was loved by all.</i></td></tr>
+<tr><td>future</td><td><b class="say">Les résultats seront publiés demain.</b> — <i>The results will be published tomorrow.</i></td></tr>
+</table>
+<p>The participle agrees with the subject, as it always does after <b class="say">être</b>: <b class="say">la maison… construite</b>, <b class="say">les résultats… publiés</b>.</p>
+<h3>What people really say</h3>
+<table>
+<tr><th>bookish</th><th>everyday</th></tr>
+<tr><td><b class="say">Mon vélo a été volé.</b></td><td><b class="say">On m'a volé mon vélo.</b><br>My bike was stolen.</td></tr>
+<tr><td><b class="say">Ce vin est bu frais.</b></td><td><b class="say">Ce vin se boit frais.</b><br>This wine is drunk chilled.</td></tr>
+</table>
+<p><b class="say">On</b> means "somebody, people". <b class="say">Se</b> + verb says how something is normally done: <b class="say">Ça se mange froid.</b> — <i>You eat it cold.</i></p>
+<div class="callout pl">🇵🇱 Both have a Polish twin. <b class="say">On</b> is the form <i>ukradziono, mówi się</i>: <b class="say">On dit que…</b> — <i>Mówi się, że…</i> And <b class="say">se boit</b> is <i>pije się</i>. So when Polish has no person in the sentence, reach for <b class="say">on</b> or <b class="say">se</b>.</div>`,
     how: [
       { en: 'Put the receiver of the action first and let *être* carry the tense: *est, a été, était, sera*.', pl: 'Postaw na początku to, co podlega czynności, a czas niech pokaże *être*: *est, a été, était, sera*.' },
       { en: 'Add the participle and let it agree with the subject: *la lettre est écrite*.', pl: 'Dodaj imiesłów i uzgodnij go z podmiotem: *la lettre est écrite*.' },
@@ -1783,11 +2284,27 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u43',
     title: { en: 'Two pronouns together: je te le donne', pl: 'Dwa zaimki naraz: je te le donne' },
     body: `
-<p>Before the verb the order is fixed:</p>
-<p><b>me / te / se / nous / vous</b> → <b>le / la / les</b> → <b>lui / leur</b> → <b>y</b> → <b>en</b></p>
-<p><b class="say">Je te le donne.</b> · <b class="say">Je le lui donne.</b> · <b class="say">Il y en a.</b> · <b class="say">Je vous en prie.</b></p>
-<p>In a positive command they go after the verb, direct object first: <b class="say">Donne-le-moi !</b> <b class="say">Dis-le-lui.</b></p>
-<div class="callout pl">🇵🇱 Polish lets you shuffle these (<i>daję ci go / daję go ci</i>); French has one order only. Learn three chunks and the rest follows: <b class="say">je te le dis</b>, <b class="say">je le lui dis</b>, <b class="say">il y en a</b>.</div>`,
+<div class="callout tip">📌 <b>In short:</b> The order is fixed. First <b class="say">me, te, nous, vous</b>, then <b class="say">le, la, les</b>, then <b class="say">lui, leur</b>, and last <b class="say">y, en</b>: <b class="say">je te le donne</b>, <b class="say">je le lui donne</b>.</div>
+<table>
+<tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>me, te, se, nous, vous</td><td>le, la, les</td><td>lui, leur</td><td>y</td><td>en</td></tr>
+</table>
+<p>You never need more than two of them at once, so in practice there are two patterns:</p>
+<table>
+<tr><th>to me, to you: person first</th><th>to him, her, them: thing first</th></tr>
+<tr><td><b class="say">Je te le donne.</b><br>I'm giving it to you.</td><td><b class="say">Je le lui donne.</b><br>I'm giving it to him.</td></tr>
+<tr><td><b class="say">Il me la montre.</b><br>He's showing it to me.</td><td><b class="say">Il la leur montre.</b><br>He's showing it to them.</td></tr>
+</table>
+<p>With <b class="say">en</b> it is simple, because <b class="say">en</b> is always last: <b class="say">Je t'en donne.</b> — <i>I'll give you some.</i> <b class="say">Il y en a.</b> — <i>There is some.</i></p>
+<div class="callout pl">🇵🇱 In Polish you can shuffle: <i>daję ci go, daję go ci</i>. In French only one order exists, and it doesn't follow logic. Learn three sentences by ear and the rest will follow: <b class="say">je te le dis</b>, <b class="say">je le lui dis</b>, <b class="say">il y en a</b>.</div>
+<h3>In an order</h3>
+<table>
+<tr><th>do it: verb, thing, person</th><th>don't: normal order</th></tr>
+<tr><td><b class="say">Donne-le-moi&nbsp;!</b><br>Give it to me!</td><td><b class="say">Ne me le donne pas&nbsp;!</b><br>Don't give it to me!</td></tr>
+<tr><td><b class="say">Dis-le-lui&nbsp;!</b><br>Tell him!</td><td><b class="say">Ne le lui dis pas&nbsp;!</b><br>Don't tell him!</td></tr>
+</table>
+<p>This one is easy for once: "give it to me" has the same order in English.</p>
+<div class="callout tip">💡 In fast speech <b class="say">je le lui dis</b> often shrinks to [ʒlɥi di]. Don't worry if you only hear <b class="say">lui</b>.</div>`,
     how: [
       { en: 'First the person who is not “third”: *me, te, se, nous, vous*.', pl: 'Najpierw osoba inna niż trzecia: *me, te, se, nous, vous*.' },
       { en: 'Then the thing: *le, la, les*. After it, a third person: *lui, leur*. So *te le*, but *le lui*.', pl: 'Potem rzecz: *le, la, les*. Po niej trzecia osoba: *lui, leur*. Czyli *te le*, ale *le lui*.' },
@@ -1824,15 +2341,35 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u42',
     title: { en: 'The one, mine: celui, le mien', pl: 'Ten, mój: celui, le mien' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> Don't repeat the noun. "Mine" is article + form: <b class="say">le mien, la mienne</b>. "The one" is <b class="say">celui, celle</b>, and something must follow it: <b class="say">celui de Paul</b>.</div>
+<h3>Mine, yours, his</h3>
 <table>
-<tr><th></th><th>the one(s)</th><th>mine</th><th>yours (tu)</th><th>ours</th></tr>
-<tr><td>m</td><td><b class="say">celui</b></td><td><b class="say">le mien</b></td><td><b class="say">le tien</b></td><td><b class="say">le nôtre</b></td></tr>
-<tr><td>f</td><td><b class="say">celle</b></td><td><b class="say">la mienne</b></td><td><b class="say">la tienne</b></td><td><b class="say">la nôtre</b></td></tr>
-<tr><td>pl</td><td><b class="say">ceux</b> / <b class="say">celles</b></td><td><b class="say">les miens</b> / <b class="say">les miennes</b></td><td>les tiens / les tiennes</td><td><b class="say">les nôtres</b></td></tr>
+<tr><th></th><th>masculine</th><th>feminine</th><th>plural</th></tr>
+<tr><td>mine</td><td><b class="say quiet">le mien</b></td><td><b class="say quiet">la mienne</b></td><td><b class="say">les miens, les miennes</b></td></tr>
+<tr><td>yours (tu)</td><td><b class="say quiet">le tien</b></td><td><b class="say quiet">la tienne</b></td><td><b class="say">les tiens, les tiennes</b></td></tr>
+<tr><td>his, hers</td><td><b class="say quiet">le sien</b></td><td><b class="say quiet">la sienne</b></td><td><b class="say">les siens, les siennes</b></td></tr>
+<tr><td>ours</td><td><b class="say quiet">le nôtre</b></td><td><b class="say quiet">la nôtre</b></td><td><b class="say quiet">les nôtres</b></td></tr>
+<tr><td>yours (vous)</td><td><b class="say quiet">le vôtre</b></td><td><b class="say quiet">la vôtre</b></td><td><b class="say quiet">les vôtres</b></td></tr>
+<tr><td>theirs</td><td><b class="say quiet">le leur</b></td><td><b class="say quiet">la leur</b></td><td><b class="say quiet">les leurs</b></td></tr>
 </table>
-<p>Also <b>le sien</b> (his / hers), <b>le vôtre</b>, <b>le leur</b>. <b>celui</b> needs something after it: <b class="say">celui-ci</b>, <b class="say">celle de Paul</b>, <b class="say">ceux qui veulent</b>.</p>
-<p><b class="say">Ce n'est pas mon sac, c'est le tien.</b> · <b class="say">Votre maison est plus grande que la nôtre.</b></p>
-<div class="callout pl">🇵🇱 The form follows the thing owned, not the owner — as in Polish: <i>jego walizka</i> → <b>la sienne</b>. Just watch the gender, which can differ from Polish: <i>moja książka</i> but <b>le mien</b> (le livre). <i>Ten Pawła</i> = <b class="say">celui de Paul</b>; <i>ten, który…</i> = <b class="say">celui qui…</b></div>`,
+<ul>
+<li><b class="say">Ce n'est pas mon sac, c'est le tien.</b> — <i>It's not my bag, it's yours.</i></li>
+<li><b class="say">Votre maison est plus grande que la nôtre.</b> — <i>Your house is bigger than ours.</i></li>
+</ul>
+<div class="callout pl">🇵🇱 <i>Mój</i> is two words in French. Before a noun it is <b class="say">mon</b> (<i>mój rower</i>, <b class="say">mon vélo</b>), on its own it is <b class="say">le mien</b> (<i>ten rower jest mój</i>, <b class="say">c'est le mien</b>). The gender comes from the French noun: <i>moja książka</i>, but <b class="say">le mien</b>, because <b class="say">le livre</b>.</div>
+<h3>The one, the ones</h3>
+<table>
+<tr><th></th><th>one</th><th>several</th></tr>
+<tr><td>masculine</td><td><b class="say quiet">celui</b></td><td><b class="say quiet">ceux</b></td></tr>
+<tr><td>feminine</td><td><b class="say quiet">celle</b></td><td><b class="say quiet">celles</b></td></tr>
+</table>
+<p>It can never stand alone. Three things may follow:</p>
+<table>
+<tr><td><b>-ci, -là</b></td><td><b class="say">Quelle robe&nbsp;? Celle-ci.</b> — <i>Which dress? This one.</i></td></tr>
+<tr><td><b class="say">de</b> + owner</td><td><b class="say">C'est la voiture de Luc&nbsp;? Non, c'est celle de Marie.</b> — <i>Is it Luc's car? No, it's Marie's.</i></td></tr>
+<tr><td><b class="say">qui, que, dont</b></td><td><b class="say">Celui qui parle est mon frère.</b> — <i>The one who is speaking is my brother.</i></td></tr>
+</table>
+<div class="callout pl">🇵🇱 <i>Ten Pawła</i> is <b class="say">celui de Paul</b>, and <i>ten, który…</i> is <b class="say">celui qui…</b>. Polish builds both in the same way, word for word.</div>`,
     how: [
       { en: 'Find the noun that is being replaced and its gender in French, not in Polish.', pl: 'Znajdź rzeczownik, który zastępujesz, i jego rodzaj po francusku, a nie po polsku.' },
       { en: '“Mine, yours”: article + form: *le mien, la mienne, les miens, les miennes*. Neither part can stand alone.', pl: '„Mój, twój” bez rzeczownika: rodzajnik + forma: *le mien, la mienne, les miens, les miennes*. Żadna część nie stoi sama.' },
@@ -1868,16 +2405,27 @@ The difference: Polish <i>się</i> never changes, French changes it with the per
     after: 'u47',
     title: { en: 'More negatives: ne… que, ni… ni, aucun', pl: 'Więcej przeczeń: ne… que, ni… ni, aucun' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> Keep <b class="say">ne</b> before the verb and change the second word to say <b>what</b> is missing: <b class="say">ne… aucun</b> (not one), <b class="say">ne… nulle part</b> (nowhere), <b class="say">ne… ni… ni</b> (neither… nor). <b class="say">Ne… que</b> is different: it means "only".</div>
 <table>
-<tr><td><b>ne… que</b></td><td>only</td><td><b class="say">Je n'ai que dix euros.</b></td></tr>
-<tr><td><b>ne… ni… ni</b></td><td>neither… nor</td><td><b class="say">Je ne bois ni thé ni café.</b></td></tr>
-<tr><td><b>ne… aucun(e)</b></td><td>not a single</td><td><b class="say">Je n'ai aucune idée.</b></td></tr>
-<tr><td><b>ne… nulle part</b></td><td>nowhere</td><td><b class="say">Je ne le trouve nulle part.</b></td></tr>
-<tr><td><b>ne… toujours pas</b></td><td>still not</td><td><b class="say">Il n'est toujours pas là.</b></td></tr>
+<tr><td><b>ne… aucun(e)</b></td><td>not a single</td><td><b class="say">Je n'ai aucune idée.</b> — <i>I have no idea.</i></td></tr>
+<tr><td><b>ne… nulle part</b></td><td>nowhere</td><td><b class="say">Je ne le trouve nulle part.</b> — <i>I can't find it anywhere.</i></td></tr>
+<tr><td><b>ne… ni… ni</b></td><td>neither… nor</td><td><b class="say">Je ne bois ni thé ni café.</b> — <i>I drink neither tea nor coffee.</i></td></tr>
+<tr><td><b>ne… toujours pas</b></td><td>still not</td><td><b class="say">Il n'est toujours pas là.</b> — <i>He still isn't here.</i></td></tr>
+<tr><td><b>ne… que</b></td><td>only</td><td><b class="say">Je n'ai que dix euros.</b> — <i>I only have ten euros.</i></td></tr>
 </table>
-<p>As the subject: <b class="say">Personne n'est venu.</b> <b class="say">Rien n'a changé.</b></p>
-<p>In the passé composé, <i>pas, jamais, rien</i> come before the participle, but <i>personne, nulle part, que</i> after it: <b class="say">Je n'ai rien vu.</b> but <b class="say">Je n'ai vu personne.</b></p>
-<div class="callout pl">🇵🇱 Stacking negatives is natural to you: <i>Nikt nigdy nic nie powiedział</i> = <b class="say">Personne n'a jamais rien dit.</b> But <b>ne… que</b> isn't negative at all — it means <i>tylko</i>. Never add <i>pas</i> to it.</div>`,
+<p><b class="say">Aucun</b> agrees with its noun and is always singular: <b class="say">aucun problème, aucune idée</b>.</p>
+<h3>Only: ne… que</h3>
+<p>There is no negative in it at all, although it starts with <b class="say">ne</b>. <b class="say">Que</b> stands right before the thing you limit: <b class="say">Je ne bois que de l'eau.</b> — <i>I drink only water.</i> Never add <b class="say">pas</b>.</p>
+<div class="callout pl">🇵🇱 <i>Mam <b>tylko</b> dziesięć euro</i> = <b class="say">je n'ai que dix euros</b>. Think of <i>nie mam <b>nic oprócz</b></i>, "I have nothing but", and the <b class="say">ne</b> makes sense.</div>
+<h3>As the first word</h3>
+<p><b class="say">Personne</b> and <b class="say">rien</b> can be the subject. <b class="say">Ne</b> still follows, <b class="say">pas</b> still stays away: <b class="say">Personne n'est venu.</b> — <i>Nobody came.</i> <b class="say">Rien n'a changé.</b> — <i>Nothing has changed.</i></p>
+<h3>In the past: before or after the participle?</h3>
+<table>
+<tr><th>before: rien, jamais, plus, pas</th><th>after: personne, nulle part, aucun</th></tr>
+<tr><td><b class="say">Je n'ai rien vu.</b><br>I saw nothing.</td><td><b class="say">Je n'ai vu personne.</b><br>I saw nobody.</td></tr>
+<tr><td><b class="say">Il n'a jamais dormi ici.</b><br>He has never slept here.</td><td><b class="say">Je ne l'ai vu nulle part.</b><br>I haven't seen it anywhere.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Stacking negatives is natural to you: <i>nikt nigdy nic nie powiedział</i> = <b class="say">personne n'a jamais rien dit</b>.</div>`,
     how: [
       { en: 'Keep *ne* before the verb and choose the second half by meaning: *rien* nothing, *personne* nobody, *aucun* not one, *nulle part* nowhere, *que* only.', pl: 'Zostaw *ne* przed czasownikiem i wybierz drugą połowę według znaczenia: *rien* nic, *personne* nikt, *aucun* żaden, *nulle part* nigdzie, *que* tylko.' },
       { en: 'Never add *pas* to any of them.', pl: 'Do żadnego z nich nie dodawaj *pas*.' },

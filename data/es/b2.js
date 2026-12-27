@@ -358,21 +358,28 @@ export const LESSONS = [
     after: 'u48',
     title: { en: 'The imperfect subjunctive: hablara, tuviera', pl: 'Subjuntivo przeszłe: hablara, tuviera' },
     body: `
-<p>Take <b>ellos</b> in the indefinido, drop <b>-ron</b>, add <b>-ra, -ras, -ra, -ramos, -rais, -ran</b>:</p>
+<div class="callout tip">📌 <b>In short:</b> When the first verb is <b>past</b> or has a "would" in it, the second one takes <b>-ra</b>: <b class="say">Quiero que vengas</b>, but <b class="say">quería que <u>vinieras</u></b>.</div>
 <table>
-<tr><td>hablaron</td><td><b class="say">hablara</b></td></tr>
-<tr><td>tuvieron</td><td><b class="say">tuviera</b></td></tr>
-<tr><td>fueron</td><td><b class="say">fuera</b> (ser and ir)</td></tr>
-<tr><td>dijeron</td><td><b class="say">dijera</b></td></tr>
+<tr><th>now: present subjunctive</th><th>past or "would": imperfect subjunctive</th></tr>
+<tr><td><b class="say">Quiero que vengas.</b><br>I want you to come.</td><td><b class="say">Quería que vinieras.</b><br>I wanted you to come.</td></tr>
+<tr><td><b class="say">Me pide que cierre la puerta.</b><br>She asks me to close the door.</td><td><b class="say">Me pidió que cerrara la puerta.</b><br>She asked me to close the door.</td></tr>
+<tr><td><b class="say">No creo que sea verdad.</b><br>I don't think it's true.</td><td><b class="say">No creía que fuera verdad.</b><br>I didn't think it was true.</td></tr>
+<tr><td></td><td><b class="say">Me gustaría que me ayudaras.</b><br>I'd like you to help me.</td></tr>
 </table>
-<p>It has no exceptions. Use it where the present subjunctive would stand, when the main verb is <b>past or conditional</b>:</p>
-<ul>
-<li><b class="say">Quiero que vengas.</b> → <b class="say">Quería que vinieras.</b></li>
-<li><b class="say">Me gustaría que me ayudaras.</b></li>
-<li><b class="say">No creía que fuera verdad.</b></li>
-</ul>
-<p>There is a twin form in <b>-se</b> (<i>hablase, tuviese</i>): same meaning, more common in writing.</p>
-<div class="callout pl">🇵🇱 Polish already does this: after <i>żeby</i> the verb takes the past form: <i>Chcę, żebyś <b>przyszła</b></i>. Spanish uses it only when the wish itself is past or conditional: <b>Quería que vinieras.</b></div>`,
+<h3>One recipe, no exceptions</h3>
+<p>Take "they" from the indefinido, drop <b>-ron</b>, add <b>-ra, -ras, -ra, -ramos, -rais, -ran</b>. If you know <b class="say">dijeron, pudieron, fueron</b>, you know the rest.</p>
+<table>
+<tr><th></th><th>hablar (hablaron)</th><th>tener (tuvieron)</th><th>decir (dijeron)</th></tr>
+<tr><td>yo</td><td><b class="say quiet">hablara</b></td><td><b class="say quiet">tuviera</b></td><td><b class="say quiet">dijera</b></td></tr>
+<tr><td>tú</td><td><b class="say quiet">hablaras</b></td><td><b class="say quiet">tuvieras</b></td><td><b class="say quiet">dijeras</b></td></tr>
+<tr><td>él / ella / usted</td><td><b class="say quiet">hablara</b></td><td><b class="say quiet">tuviera</b></td><td><b class="say quiet">dijera</b></td></tr>
+<tr><td>nosotros</td><td><b class="say quiet">habláramos</b></td><td><b class="say quiet">tuviéramos</b></td><td><b class="say quiet">dijéramos</b></td></tr>
+<tr><td>vosotros</td><td><b class="say quiet">hablarais</b></td><td><b class="say quiet">tuvierais</b></td><td><b class="say quiet">dijerais</b></td></tr>
+<tr><td>ellos / ustedes</td><td><b class="say quiet">hablaran</b></td><td><b class="say quiet">tuvieran</b></td><td><b class="say quiet">dijeran</b></td></tr>
+</table>
+<div class="callout pl">🇵🇱 Polish has a past form after <i>żeby</i> <b>every</b> time: <i>chcę, żebyś <b>przyszła</b></i>, <i>chciałam, żebyś <b>przyszła</b></i>. Spanish makes you look at the first verb: <b class="say">quiero</b> → <b class="say">vengas</b>, <b class="say">quería</b> → <b class="say">vinieras</b>.</div>
+<div class="callout tip">⚠️ <b class="say">Me gustaría</b> counts as "would", so it always pulls <b>-ra</b>: <s>me gustaría que vengas</s> → <b class="say">me gustaría que vinieras</b>.</div>
+<div class="callout tip">💡 There is a twin in <b>-se</b>: <b class="say">hablase, tuviese, dijese</b>. Same meaning, more at home in writing. Recognise it, say the one in <b>-ra</b>.</div>`,
     exercises: [
       { type: 'cloze', es: 'Quería que {vinieras} conmigo.', en: 'I wanted you to come with me.', pl: 'Chciałam, żebyś przyszła ze mną.', hint: 'venir, tú' },
       { type: 'cloze', es: 'Me gustaría que me {ayudaras}.', en: "I'd like you to help me.", pl: 'Chciałabym, żebyś mi pomogła.', hint: 'ayudar, tú' },
@@ -390,16 +397,26 @@ export const LESSONS = [
     after: 'u50',
     title: { en: 'Guessing with the future: serán las ocho', pl: 'Domysły w czasie przyszłym: serán las ocho' },
     body: `
-<p>The future is Spanish's way of saying "probably":</p>
+<div class="callout tip">📌 <b>In short:</b> The future tense also means <b>"probably"</b>: <b class="say">Serán las ocho</b> — it must be about eight. You are guessing about <b>now</b>, not talking about tomorrow.</div>
 <table>
-<tr><th>about</th><th>tense</th><th>example</th></tr>
-<tr><td>now</td><td>futuro</td><td><b class="say">Serán las ocho.</b> — It must be about eight.</td></tr>
-<tr><td>something just done</td><td>habrá + participle</td><td><b class="say">Habrá perdido el tren.</b> — She must have missed the train.</td></tr>
-<tr><td>then</td><td>condicional</td><td><b class="say">Serían las ocho cuando llegó.</b> — It must have been about eight…</td></tr>
+<tr><th>I know</th><th>I'm guessing</th></tr>
+<tr><td><b class="say">Son las ocho.</b><br>It's eight.</td><td><b class="say">Serán las ocho.</b><br>It must be about eight.</td></tr>
+<tr><td><b class="say">Está en casa.</b><br>She's at home.</td><td><b class="say">Estará en casa.</b><br>She's probably at home.</td></tr>
+<tr><td><b class="say">Ha perdido el tren.</b><br>She has missed the train.</td><td><b class="say">Habrá perdido el tren.</b><br>She must have missed the train.</td></tr>
+<tr><td><b class="say">Eran las ocho.</b><br>It was eight.</td><td><b class="say">Serían las ocho.</b><br>It must have been about eight.</td></tr>
 </table>
-<p>As a question, it wonders: <b class="say">¿Dónde estará Ana?</b> — I wonder where Ana is. <b class="say">¿Quién será?</b> — Who can that be?</p>
-<p><b>deber de</b> + infinitive does the same: <b class="say">Debe de estar en casa.</b></p>
-<div class="callout pl">🇵🇱 You know it from <i>Będzie z ósma</i> or <i>To będzie jej brat</i>. Spanish does it all day long, wherever Polish says <i>pewnie</i>: <b>Estará cansada</b> = <i>Pewnie jest zmęczona.</i></div>`,
+<h3>Which form for which time</h3>
+<ul>
+<li>about now: the future, <b class="say">estará</b></li>
+<li>about something that has just happened: <b class="say">habrá</b> + participle</li>
+<li>about back then: the conditional, <b class="say">serían, estaría</b></li>
+</ul>
+<p>Each guess is one step away from the plain fact: <b class="say">está</b> → <b class="say">estará</b>, <b class="say">ha</b> → <b class="say">habrá</b>, <b class="say">eran</b> → <b class="say">serían</b>.</p>
+<div class="callout pl">🇵🇱 You do this too: <i><b>będzie</b> z ósma</i>, <i>to <b>będzie</b> jej brat</i>. Polish keeps it for a few phrases and otherwise says <i>pewnie</i>. Spanish does it all day long: <b class="say">Estará cansada.</b> — <i>Pewnie jest zmęczona.</i></div>
+<h3>As a question: I wonder</h3>
+<p><b class="say">¿Dónde estará Ana?</b> — <i>I wonder where Ana is.</i> <b class="say">¿Quién será?</b> — <i>Who can that be?</i> You don't expect an answer, you're thinking aloud.</p>
+<div class="callout tip">💡 Two other ways to guess: <b class="say">deber de</b> + infinitive, <b class="say">Debe de estar en casa</b> (<i>musi być w domu</i>), and <b class="say">a lo mejor</b>: <b class="say">A lo mejor está en casa.</b></div>
+<div class="callout tip">⚠️ Only the situation tells you whether it's a guess or the real future. <b class="say">Estará en casa a las ocho</b> is most likely a plan, <b class="say">No contesta, estará en casa de Ana</b> is a guess.</div>`,
     exercises: [
       { type: 'mc', q: '« Estará en casa. » can mean…', options: ["She's probably at home.", 'She was at home.', 'She should go home.'], answer: "She's probably at home." },
       { type: 'mc', q: 'No contesta. ___ el móvil. (must have lost)', options: ['Habrá perdido', 'Perderá', 'Perdía'], answer: 'Habrá perdido' },
@@ -416,17 +433,30 @@ export const LESSONS = [
     after: 'u52',
     title: { en: 'It wasn’t me: se me ha caído', pl: 'To nie ja: se me ha caído' },
     body: `
-<p>Accidents happen <i>to</i> you in Spanish. The thing is the subject, you are only affected:</p>
-<p><b>se + me / te / le / nos / os / les + verb</b></p>
+<div class="callout tip">📌 <b>In short:</b> Accidents happen <b>to you</b>. The thing is the subject, and you are only the one affected: <b class="say">Se me ha caído el vaso</b> — the glass fell "on me", I dropped it.</div>
+<h3>How it is put together</h3>
+<table>
+<tr><th>se</th><th>to whom?</th><th>verb (agrees with the thing)</th><th>the thing</th></tr>
+<tr><td><b class="say quiet">se</b></td><td><b class="say quiet">me</b></td><td><b class="say quiet">ha caído</b></td><td><b class="say quiet">el vaso</b></td></tr>
+<tr><td><b class="say quiet">se</b></td><td><b class="say quiet">le</b></td><td><b class="say quiet">rompieron</b></td><td><b class="say quiet">las gafas</b></td></tr>
+<tr><td><b class="say quiet">se</b></td><td><b class="say quiet">nos</b></td><td><b class="say quiet">ha acabado</b></td><td><b class="say quiet">el pan</b></td></tr>
+</table>
+<p>The middle word is <b class="say">me, te, le, nos, os, les</b>. One thing → singular, several → plural: <b class="say">Se me perdió la llave</b>, <b class="say">Se me perdieron las llaves</b>.</p>
+<div class="callout pl">🇵🇱 A perfect match: <i>stłukł <b>mi się</b> talerz</i> = <b class="say">se me rompió un plato</b>, <i>skończył <b>nam się</b> chleb</i> = <b class="say">se nos acabó el pan</b>. The same three pieces: <i>się</i> + <i>mi</i> + verb. English speakers suffer here, you can translate straight across.</div>
+<h3>Your fault or not?</h3>
+<table>
+<tr><th>on purpose, or you admit it</th><th>it just happened</th></tr>
+<tr><td><b class="say">Rompí el plato.</b><br>I broke the plate.</td><td><b class="say">Se me rompió el plato.</b><br>The plate broke (on me).</td></tr>
+<tr><td><b class="say">Olvidé tu cumpleaños.</b><br>I forgot your birthday.</td><td><b class="say">Se me olvidó tu cumpleaños.</b><br>Your birthday slipped my mind.</td></tr>
+</table>
+<h3>Useful every day</h3>
 <ul>
-<li><b class="say">Se me ha caído el vaso.</b> — I've dropped the glass.</li>
-<li><b class="say">Se me olvidó tu cumpleaños.</b> — I forgot your birthday.</li>
-<li><b class="say">Se le rompieron las gafas.</b> — His glasses broke.</li>
-<li><b class="say">Se nos ha acabado el pan.</b> — We've run out of bread.</li>
+<li><b class="say">Se me ha olvidado.</b> — <i>I forgot.</i></li>
+<li><b class="say">Se me ha hecho tarde.</b> — <i>It got late, I lost track of time.</i></li>
+<li><b class="say">Se me ocurre una cosa.</b> — <i>I've got an idea. (przychodzi mi coś do głowy)</i></li>
+<li><b class="say">Se le ha acabado la batería.</b> — <i>His battery has run out.</i></li>
 </ul>
-<p>The verb agrees with the thing: one glass <i>se cayó</i>, two glasses <i>se cayeron</i>.</p>
-<p>Also ideas: <b class="say">Se me ocurre una cosa.</b> — Something occurs to me.</p>
-<div class="callout pl">🇵🇱 A perfect match: <i>Stłukł <b>mi się</b> talerz</i> = <b class="say">Se me ha roto un plato.</b> <i>Skończył <b>nam się</b> chleb</i> = <b>Se nos ha acabado el pan.</b> Same idea, same innocence. English speakers suffer; you don't have to.</div>`,
+<div class="callout tip">⚠️ When you name the person, <b class="say">le</b> stays: <b class="say">A Luis se le rompió el brazo.</b> — <i>Luis broke his arm.</i></div>`,
     exercises: [
       { type: 'cloze', es: 'Se {me} ha caído el móvil.', en: "I've dropped my phone.", pl: 'Upadł mi telefon.', hint: 'to me' },
       { type: 'cloze', es: '¿Se {te} ha olvidado mi nombre?', en: 'Have you forgotten my name?', pl: 'Zapomniałaś mojego imienia?', hint: 'to you' },
@@ -443,16 +473,27 @@ export const LESSONS = [
     after: 'u54',
     title: { en: 'Becoming: ponerse, hacerse, volverse, quedarse', pl: 'Stawać się: ponerse, hacerse, volverse, quedarse' },
     body: `
-<p>Spanish has no single "to become". Ask what kind of change it is:</p>
+<div class="callout tip">📌 <b>In short:</b> There is no single word for "become". Ask <b>what kind</b> of change it is: a mood (<b class="say">ponerse</b>), a choice (<b class="say">hacerse</b>), a new character (<b class="say">volverse</b>), a state left behind (<b class="say">quedarse</b>).</div>
 <table>
-<tr><td><b>ponerse</b></td><td>a passing state: mood, colour, health</td><td><b class="say">Se puso roja.</b></td></tr>
-<tr><td><b>volverse</b></td><td>a lasting change of character</td><td><b class="say">Se ha vuelto muy raro.</b></td></tr>
-<tr><td><b>hacerse</b></td><td>chosen or gradual: job, beliefs, age</td><td><b class="say">Se hizo médica.</b></td></tr>
-<tr><td><b>quedarse</b></td><td>the state left after an event</td><td><b class="say">Se quedó sola.</b></td></tr>
-<tr><td><b>llegar a ser</b></td><td>after long effort</td><td><b class="say">Llegó a ser ministra.</b></td></tr>
-<tr><td><b>convertirse en</b></td><td>one thing turns into another</td><td><b class="say">El príncipe se convirtió en rana.</b></td></tr>
+<tr><td><b class="say quiet">ponerse</b></td><td>mood, colour, health, for a while</td><td><b class="say">Se puso roja.</b> — <i>She went red.</i></td></tr>
+<tr><td><b class="say quiet">volverse</b></td><td>character, usually for good</td><td><b class="say">Se ha vuelto muy raro.</b> — <i>He has become very strange.</i></td></tr>
+<tr><td><b class="say quiet">hacerse</b></td><td>job, beliefs, age: chosen or gradual</td><td><b class="say">Se hizo médica.</b> — <i>She became a doctor.</i></td></tr>
+<tr><td><b class="say quiet">quedarse</b></td><td>what is left after an event</td><td><b class="say">Se quedó sola.</b> — <i>She was left alone.</i></td></tr>
+<tr><td><b class="say quiet">llegar a ser</b></td><td>after long effort</td><td><b class="say">Llegó a ser ministra.</b> — <i>She rose to be a minister.</i></td></tr>
+<tr><td><b class="say quiet">convertirse en</b></td><td>one thing turns into another</td><td><b class="say">El príncipe se convirtió en rana.</b> — <i>The prince turned into a frog.</i></td></tr>
 </table>
-<div class="callout pl">🇵🇱 Polish often packs the change into the verb: <i>zaczerwieniła się</i> = <b>se puso roja</b>, <i>zdziwaczał</i> = <b>se volvió raro</b>, <i>owdowiał</i> = <b>se quedó viudo</b>. <i>Został lekarzem</i> = <b>se hizo médico</b>.</div>`,
+<h3>Three questions that decide</h3>
+<ul>
+<li>Will it pass by tomorrow? → <b class="say">ponerse</b>: <b class="say">No te pongas triste.</b> — <i>Don't be sad.</i></li>
+<li>Did the person want it, or work for it? → <b class="say">hacerse, llegar a ser</b></li>
+<li>Did something happen, and this is the result? → <b class="say">quedarse</b>: <b class="say">Se quedó ciego.</b> — <i>He went blind.</i></li>
+</ul>
+<table>
+<tr><th>for a while</th><th>for good</th></tr>
+<tr><td><b class="say">Se puso nerviosa.</b><br>She got nervous.</td><td><b class="say">Se volvió muy nerviosa.</b><br>She turned into a nervous person.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Polish usually packs the change into one verb with a prefix: <i><b>za</b>czerwieniła się</i> = <b class="say">se puso roja</b>, <i><b>z</b>dziwaczał</i> = <b class="say">se volvió raro</b>, <i><b>o</b>wdowiał</i> = <b class="say">se quedó viudo</b>. And <i>został lekarzem</i> = <b class="say">se hizo médico</b>. When you meet such a prefix, look for one of these verbs + adjective.</div>
+<div class="callout tip">⚠️ <b class="say">Ponerse</b> takes an adjective, never a noun. Jobs need <b class="say">hacerse</b>: <s>se puso médica</s> → <b class="say">se hizo médica</b>.</div>`,
     exercises: [
       { type: 'mc', q: 'Cuando lo vio, ___ nerviosa.', options: ['se puso', 'se hizo', 'se convirtió'], answer: 'se puso' },
       { type: 'mc', q: 'Después del accidente ___ ciego.', options: ['se quedó', 'se puso', 'se hizo'], answer: 'se quedó' },
@@ -469,17 +510,27 @@ export const LESSONS = [
     after: 'u56',
     title: { en: 'Verb pairs: volver a, dejar de, ponerse a', pl: 'Peryfrazy: volver a, dejar de, ponerse a' },
     body: `
-<p>A short verb in front changes how the action goes:</p>
+<div class="callout tip">📌 <b>In short:</b> A short verb in front tells you <b>how</b> the action goes: again, still, no longer, suddenly. <b class="say">Volver a leer</b> — read again, <b class="say">dejar de fumar</b> — stop smoking.</div>
 <table>
-<tr><td><b>volver a</b> + inf.</td><td>again</td><td><b class="say">He vuelto a leerlo.</b></td></tr>
-<tr><td><b>dejar de</b> + inf.</td><td>stop</td><td><b class="say">Dejé de fumar.</b></td></tr>
-<tr><td><b>ponerse a</b> + inf.</td><td>start suddenly</td><td><b class="say">Se puso a llorar.</b></td></tr>
-<tr><td><b>seguir</b> + -ndo</td><td>still, go on</td><td><b class="say">Sigo viviendo aquí.</b></td></tr>
-<tr><td><b>llevar</b> + time + -ndo</td><td>have been …ing</td><td><b class="say">Llevo dos años estudiando.</b></td></tr>
-<tr><td><b>acabar</b> + -ndo</td><td>end up</td><td><b class="say">Acabé aceptando.</b></td></tr>
-<tr><td><b>estar a punto de</b> + inf.</td><td>be about to</td><td><b class="say">Estaba a punto de salir.</b></td></tr>
+<tr><td><b class="say">volver a</b> + infinitive</td><td>again</td><td><b class="say">He vuelto a leerlo.</b> — <i>I've read it again.</i></td></tr>
+<tr><td><b class="say">dejar de</b> + infinitive</td><td>stop</td><td><b class="say">Dejé de fumar.</b> — <i>I stopped smoking.</i></td></tr>
+<tr><td><b class="say">ponerse a</b> + infinitive</td><td>start suddenly</td><td><b class="say">Se puso a llorar.</b> — <i>She burst into tears.</i></td></tr>
+<tr><td><b class="say">estar a punto de</b> + infinitive</td><td>be about to</td><td><b class="say">Estaba a punto de salir.</b> — <i>I was about to go out.</i></td></tr>
+<tr><td><b class="say">seguir</b> + -ndo</td><td>still</td><td><b class="say">Sigo viviendo aquí.</b> — <i>I still live here.</i></td></tr>
+<tr><td><b class="say">llevar</b> + time + -ndo</td><td>for (so far)</td><td><b class="say">Llevo dos años estudiando.</b> — <i>I've been studying for two years.</i></td></tr>
+<tr><td><b class="say">acabar</b> + -ndo</td><td>end up</td><td><b class="say">Acabé aceptando.</b> — <i>I ended up accepting.</i></td></tr>
 </table>
-<div class="callout pl">🇵🇱 What Polish does with prefixes, Spanish does with verb pairs: <i>rozpłakała się</i> = <b>se puso a llorar</b>, <i>przeczytałam ponownie</i> = <b>volví a leer</b>, <i>nadal mieszkam</i> = <b>sigo viviendo</b>. For "still" and "again", Spaniards reach for the verb before the adverb.</div>`,
+<p>Conjugate the first verb in any tense you need: <b class="say">vuelvo a, volví a, volveré a</b>. The second one stays as it is.</p>
+<h3>Infinitive or -ndo?</h3>
+<p>The pattern helps: if there is a little word (<b class="say">a, de</b>), the infinitive follows. If there isn't, it's <b>-ndo</b>.</p>
+<div class="callout pl">🇵🇱 What Polish does with prefixes and adverbs, Spanish does with verb pairs: <i><b>roz</b>płakała się</i> = <b class="say">se puso a llorar</b>, <i>przeczytałam <b>ponownie</b></i> = <b class="say">volví a leer</b>, <i><b>nadal</b> mieszkam</i> = <b class="say">sigo viviendo</b>. So for "still" and "again" think of a <b>verb</b> first.</div>
+<table>
+<tr><th>possible, but bookish</th><th>what people say</th></tr>
+<tr><td><b class="say">Leí el libro otra vez.</b></td><td><b class="say">Volví a leer el libro.</b><br>I read the book again.</td></tr>
+<tr><td><b class="say">Todavía vivo aquí.</b></td><td><b class="say">Sigo viviendo aquí.</b><br>I still live here.</td></tr>
+</table>
+<div class="callout tip">⚠️ Negatives with <b class="say">llevar</b> use <b class="say">sin</b> + infinitive: <b class="say">Llevo dos días sin dormir.</b> — <i>I haven't slept for two days.</i></div>
+<div class="callout tip">💡 <b class="say">Dejar de</b> in the negative is a warm piece of advice: <b class="say">No dejes de verlo.</b> — <i>Don't miss it.</i></div>`,
     exercises: [
       { type: 'mc', q: '___ dos horas esperando.', options: ['Llevo', 'Sigo', 'Estoy'], answer: 'Llevo' },
       { type: 'mc', q: 'De repente ___ a llover.', options: ['se puso', 'dejó', 'siguió'], answer: 'se puso' },
@@ -496,16 +547,29 @@ export const LESSONS = [
     after: 'u57',
     title: { en: 'With which, whose: con el que, cuyo', pl: 'Z którym, którego: con el que, cuyo' },
     body: `
-<p>After a preposition, "which / whom" is <b>el que, la que, los que, las que</b>:</p>
+<div class="callout tip">📌 <b>In short:</b> After a preposition, "which" is <b class="say">el que, la que, los que, las que</b>: <b class="say">la chica <u>con la que</u> vivo</b>. "Whose" is <b class="say">cuyo</b>, and it agrees with the thing that follows.</div>
+<table>
+<tr><th>no preposition: que</th><th>with a preposition: el que, la que…</th></tr>
+<tr><td><b class="say">la chica que vive aquí</b><br>the girl who lives here</td><td><b class="say">la chica con la que vivo</b><br>the girl I live with</td></tr>
+<tr><td><b class="say">la casa que compré</b><br>the house I bought</td><td><b class="say">la casa en la que nací</b><br>the house I was born in</td></tr>
+<tr><td><b class="say">el motivo que me dio</b><br>the reason he gave me</td><td><b class="say">el motivo por el que te llamo</b><br>the reason I'm calling you</td></tr>
+</table>
+<p>The article comes from the noun in front: <b class="say">la chica</b> → <b class="say">la que</b>, <b class="say">los amigos</b> → <b class="say">los que</b>.</p>
+<div class="callout pl">🇵🇱 The order is Polish: preposition first, then <i>który</i> in the right form: <i>dziewczyna, <b>z którą</b> mieszkam</i>. English can end with the preposition, "the girl I live <b>with</b>". Spanish never can.</div>
+<h3>Other ways to say it</h3>
 <ul>
-<li><b class="say">La chica con la que vivo es italiana.</b></li>
-<li><b class="say">El motivo por el que te llamo…</b></li>
-<li><b class="say">La casa en la que nací ya no existe.</b> (or <b>donde</b>)</li>
+<li>a place: <b class="say">la casa donde nací</b></li>
+<li>a person: <b class="say">el hombre con quien hablé</b> (only people)</li>
+<li>formal writing: <b class="say">el cual, la cual</b>: <b class="say">la razón por la cual le escribo</b></li>
 </ul>
-<p>In formal writing: <b>el cual, la cual</b>. For people also <b>quien</b>: <b class="say">El hombre con quien hablé.</b></p>
-<h3>cuyo = whose</h3>
-<p>It agrees with the thing owned: <b class="say">Un escritor cuyas novelas adoro.</b> — A writer whose novels I love. In speech, people avoid it: <i>que tiene unas novelas…</i></p>
-<div class="callout pl">🇵🇱 Same order as in Polish: preposition first, then <i>który</i>: <i>dziewczyna, <b>z którą</b> mieszkam</i>. But <b>cuyo</b> goes the other way from <i>którego</i>: it copies the gender of the next word, like <i>czyj</i>.</div>`,
+<h3>Cuyo: whose</h3>
+<table>
+<tr><th>the thing that belongs</th><th>cuyo copies it</th></tr>
+<tr><td><b>el nombre</b></td><td><b class="say">un pueblo cuyo nombre no recuerdo</b><br>a village whose name I don't remember</td></tr>
+<tr><td><b>las novelas</b></td><td><b class="say">un escritor cuyas novelas adoro</b><br>a writer whose novels I love</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Polish <i>którego, której</i> looks <b>back</b> at the owner. <b class="say">Cuyo</b> looks <b>forward</b> at the next word, like <i>czyj, czyja, czyje</i>. And there is no article after it: <b class="say">cuyo nombre</b>, not "cuyo el nombre".</div>
+<div class="callout tip">💡 In conversation people avoid <b class="say">cuyo</b>: <b class="say">un escritor que tiene unas novelas muy buenas</b>.</div>`,
     exercises: [
       { type: 'mc', q: 'El amigo con ___ viajo…', options: ['el que', 'que', 'cuyo'], answer: 'el que' },
       { type: 'mc', q: 'Una autora ___ libros me encantan…', options: ['cuyos', 'cuya', 'cuyas'], answer: 'cuyos' },
@@ -522,20 +586,34 @@ export const LESSONS = [
     after: 'u58',
     title: { en: "If I had known: si hubiera sabido", pl: 'Gdybym wtedy wiedziała: si hubiera sabido' },
     body: `
-<p>What didn't happen, and what would have followed:</p>
-<p><b>si + hubiera + participle</b>, then <b>habría + participle</b> (or <i>hubiera</i> again):</p>
-<ul>
-<li><b class="say">Si hubiera sabido, habría venido antes.</b></li>
-<li><b class="say">Si me lo hubieras dicho, te habría ayudado.</b></li>
-</ul>
-<p>With a result now: <b class="say">Si hubiera dormido, no estaría tan cansada.</b></p>
-<h3>On its own</h3>
-<ul>
-<li><b class="say">Habría preferido quedarme.</b> — I'd have preferred to stay.</li>
-<li><b class="say">Tendrías que haberme avisado.</b> — You should have told me.</li>
-<li><b class="say">Podríamos haber ganado.</b> — We could have won.</li>
-</ul>
-<div class="callout pl">🇵🇱 <i>Przyszłabym</i> means both "I would come" and "I would have come". Spanish keeps them apart: <b>vendría</b> (still possible) and <b>habría venido</b> (too late). And never <i>si habría</i>: after <b>si</b>, only <b>hubiera</b>.</div>`,
+<div class="callout tip">📌 <b>In short:</b> It's too late, it didn't happen: <b class="say">si hubiera sabido, habría venido</b> — if I had known, I would have come. Both halves are two words long.</div>
+<h3>Three kinds of "if" side by side</h3>
+<table>
+<tr><td>possible</td><td><b class="say">Si tengo tiempo, iré.</b><br>If I have time, I'll go.</td></tr>
+<tr><td>imagined, now</td><td><b class="say">Si tuviera tiempo, iría.</b><br>If I had time, I'd go.</td></tr>
+<tr><td>too late</td><td><b class="say">Si hubiera tenido tiempo, habría ido.</b><br>If I'd had time, I would have gone.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Polish says <i>gdybym miała czas, poszłabym</i> for the last <b>two</b> rows, and only the situation tells which. In Spanish you have to choose: <b class="say">iría</b> (still possible) or <b class="say">habría ido</b> (too late).</div>
+<h3>How to build it</h3>
+<table>
+<tr><th></th><th>after si</th><th>the result</th></tr>
+<tr><td>yo</td><td><b class="say quiet">hubiera sabido</b></td><td><b class="say quiet">habría venido</b></td></tr>
+<tr><td>tú</td><td><b class="say quiet">hubieras sabido</b></td><td><b class="say quiet">habrías venido</b></td></tr>
+<tr><td>él / ella / usted</td><td><b class="say quiet">hubiera sabido</b></td><td><b class="say quiet">habría venido</b></td></tr>
+<tr><td>nosotros</td><td><b class="say quiet">hubiéramos sabido</b></td><td><b class="say quiet">habríamos venido</b></td></tr>
+<tr><td>vosotros</td><td><b class="say quiet">hubierais sabido</b></td><td><b class="say quiet">habríais venido</b></td></tr>
+<tr><td>ellos / ustedes</td><td><b class="say quiet">hubieran sabido</b></td><td><b class="say quiet">habrían venido</b></td></tr>
+</table>
+<p>In the result you'll also hear <b class="say">hubiera venido</b>. After <b class="say">si</b> there is only <b class="say">hubiera</b>, never "habría".</p>
+<p>The result can also be about today: <b class="say">Si hubiera dormido, no estaría tan cansada.</b> — <i>If I had slept, I wouldn't be so tired.</i></p>
+<h3>"Should have, could have"</h3>
+<table>
+<tr><td><b class="say">Habría preferido quedarme.</b></td><td>I would have preferred to stay.</td></tr>
+<tr><td><b class="say">Tendrías que haberme avisado.</b></td><td>You should have told me.</td></tr>
+<tr><td><b class="say">Podríamos haber ganado.</b></td><td>We could have won.</td></tr>
+</table>
+<p>The pattern: conditional + <b class="say">haber</b> + participle.</p>
+<div class="callout tip">⚠️ <s>Si habría sabido</s> is heard even in Spain, but it's a mistake.</div>`,
     exercises: [
       { type: 'cloze', es: 'Si {hubiera} sabido, habría venido.', en: "If I'd known, I would have come.", pl: 'Gdybym wiedziała, przyszłabym.', hint: 'haber, yo' },
       { type: 'cloze', es: 'Si me lo hubieras {dicho}, te habría ayudado.', en: "If you'd told me, I would have helped you.", pl: 'Gdybyś mi powiedziała, pomogłabym ci.', hint: 'decir' },
@@ -552,19 +630,26 @@ export const LESSONS = [
     after: 'u59',
     title: { en: 'Even though: aunque, por mucho que', pl: 'Choć, choćby: aunque, por mucho que' },
     body: `
-<p><b>aunque</b> changes meaning with the mood:</p>
-<ul>
-<li>indicative, a fact: <b class="say">Aunque llueve, salgo.</b> — Although it's raining…</li>
-<li>subjunctive, no matter: <b class="say">Aunque llueva, saldré.</b> — Even if it rains…</li>
-<li>imperfect subjunctive, unlikely: <b class="say">Aunque me pagaran, no iría.</b> — Even if they paid me…</li>
-</ul>
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Aunque</b> means two things. With the normal form it's "although" (a fact): <b class="say">aunque llueve</b>. With the subjunctive it's "even if" (no matter): <b class="say">aunque llueva</b>.</div>
 <table>
-<tr><td><b>por mucho que</b> + subj.</td><td>however much</td><td><b class="say">Por mucho que insistas, no iré.</b></td></tr>
-<tr><td><b>por más que</b> + ind.</td><td>however much (fact)</td><td><b class="say">Por más que lo intento, no puedo.</b></td></tr>
-<tr><td><b>pese a / a pesar de</b></td><td>despite</td><td><b class="say">Pese a todo, estoy contenta.</b></td></tr>
-<tr><td><b>y eso que</b></td><td>and that's even though</td><td><b class="say">Suspendió, y eso que estudió.</b></td></tr>
+<tr><th>a fact: although</th><th>no matter: even if</th></tr>
+<tr><td><b class="say">Aunque llueve, salgo.</b><br>Although it's raining, I'm going out.</td><td><b class="say">Aunque llueva, saldré.</b><br>Even if it rains, I'll go out.</td></tr>
+<tr><td><b class="say">Aunque es caro, lo compro.</b><br>It's expensive, but I'm buying it.</td><td><b class="say">Aunque sea caro, lo compraré.</b><br>Even if it's expensive, I'll buy it.</td></tr>
 </table>
-<div class="callout pl">🇵🇱 Polish makes the same split with two words: <i><b>chociaż</b> pada</i> = <b>aunque llueve</b>; <i><b>choćby</b> padało</i> = <b>aunque llueva</b>. If you'd say <i>choćby</i> or <i>nawet jeśli</i>, use the subjunctive.</div>`,
+<p>One step further away from reality, for things you don't expect at all, comes <b>-ra</b>: <b class="say">Aunque me pagaran, no iría.</b> — <i>Even if they paid me, I wouldn't go.</i></p>
+<div class="callout pl">🇵🇱 Polish uses two words for it: <i><b>chociaż</b> pada</i> = <b class="say">aunque llueve</b>, <i><b>choćby</b> (nawet jeśli) padało</i> = <b class="say">aunque llueva</b>. Hear <i>choćby</i> in your head? Then the subjunctive.</div>
+<h3>However much…</h3>
+<table>
+<tr><td><b class="say">por mucho que</b> + subjunctive</td><td><b class="say">Por mucho que insistas, no iré.</b> — <i>However much you insist, I won't go.</i></td></tr>
+<tr><td><b class="say">por más que</b> + indicative (a fact)</td><td><b class="say">Por más que lo intento, no puedo.</b> — <i>However much I try, I can't.</i></td></tr>
+</table>
+<p>The mood follows the same logic: "I really do try" is a fact, "you may insist" is not.</p>
+<h3>Before a noun, and at the end</h3>
+<ul>
+<li><b class="say">a pesar de, pese a</b> + noun: <b class="say">Pese a la lluvia, salimos.</b> — <i>Despite the rain, we went out.</i></li>
+<li><b class="say">y eso que</b>: <b class="say">Suspendió, y eso que estudió.</b> — <i>He failed, even though he had studied.</i> It adds surprise and always comes second, like <i>a przecież</i>.</li>
+</ul>
+<div class="callout tip">⚠️ <b class="say">A pesar de</b> before a verb needs <b class="say">que</b>: <b class="say">a pesar de que llueve</b>.</div>`,
     exercises: [
       { type: 'mc', q: 'Even if it rains tomorrow, we’ll go.', options: ['Aunque llueva mañana, iremos.', 'Aunque llueve mañana, iremos.', 'Aunque llovió mañana, iremos.'], answer: 'Aunque llueva mañana, iremos.' },
       { type: 'mc', q: 'Aunque me ___ un millón, no lo haría.', options: ['dieran', 'dan', 'darían'], answer: 'dieran' },

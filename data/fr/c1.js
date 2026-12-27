@@ -358,20 +358,32 @@ export const LESSONS = [
     after: 'u60',
     title: { en: 'Reading the passé simple', pl: 'Czytanie passé simple' },
     body: `
-<p>Novels, fairy tales and history books tell events in the <b>passé simple</b>. It means the same as the passé composé; you need to recognise it, not say it.</p>
+<div class="callout tip">📌 <b>In short:</b> It is the tense of novels, fairy tales and history books, and it means the same as the passé composé: <b class="say">il fut</b> = <b class="say">il a été</b>. You only need to <b>recognise</b> it.</div>
+<h3>Regular: look at the ending</h3>
 <table>
-<tr><th></th><th>-er</th><th>-ir / -re</th><th>-oir and others</th></tr>
-<tr><td>il / elle</td><td><b class="say">parla</b></td><td><b class="say">finit</b></td><td><b class="say">voulut</b></td></tr>
-<tr><td>ils / elles</td><td><b class="say">parlèrent</b></td><td><b class="say">finirent</b></td><td><b class="say">voulurent</b></td></tr>
+<tr><th></th><th>-er</th><th>-ir, -re</th><th>-oir and others</th></tr>
+<tr><td>il / elle</td><td><b class="say quiet">parla</b></td><td><b class="say quiet">finit</b></td><td><b class="say quiet">voulut</b></td></tr>
+<tr><td>ils / elles</td><td><b class="say quiet">parlèrent</b></td><td><b class="say quiet">finirent</b></td><td><b class="say quiet">voulurent</b></td></tr>
 </table>
-<p>The ones that hide their verb:</p>
-<ul>
-<li><b class="say">il fut</b> (être) · <b class="say">il eut</b> (avoir) · <b class="say">il fit</b> (faire)</li>
-<li><b class="say">il vit</b> (voir) · <b class="say">il vint</b> (venir) · <b class="say">il mit</b> (mettre)</li>
-<li><b class="say">il naquit</b> (naître) · <b class="say">il mourut</b> (mourir) · <b class="say">il vécut</b> (vivre)</li>
-</ul>
-<p><b class="say">Ils se marièrent et eurent beaucoup d'enfants.</b> — the French "happily ever after".</p>
-<div class="callout pl">🇵🇱 The background stays in the imparfait, as ever: <b class="say">Il dormait quand elle entra.</b> = <i>Spał (niedokonany), kiedy weszła (dokonany).</i> Your sense of aspect works in literature too.</div>`,
+<p>"They" always ends in <b>-rent</b>. "He" ends in <b>-a</b>, <b>-it</b> or <b>-ut</b>.</p>
+<h3>Irregular: translate it into the tense you know</h3>
+<table>
+<tr><th>in a book</th><th>in conversation</th><th>meaning</th></tr>
+<tr><td><b class="say quiet">il fut</b></td><td><b class="say quiet">il a été</b></td><td>was</td></tr>
+<tr><td><b class="say quiet">il eut</b></td><td><b class="say quiet">il a eu</b></td><td>had, got</td></tr>
+<tr><td><b class="say quiet">il fit</b></td><td><b class="say quiet">il a fait</b></td><td>did, made</td></tr>
+<tr><td><b class="say quiet">il dit</b></td><td><b class="say quiet">il a dit</b></td><td>said</td></tr>
+<tr><td><b class="say quiet">il vit</b></td><td><b class="say quiet">il a vu</b></td><td>saw</td></tr>
+<tr><td><b class="say quiet">il prit</b></td><td><b class="say quiet">il a pris</b></td><td>took</td></tr>
+<tr><td><b class="say quiet">il mit</b></td><td><b class="say quiet">il a mis</b></td><td>put</td></tr>
+<tr><td><b class="say quiet">il vint</b></td><td><b class="say quiet">il est venu</b></td><td>came</td></tr>
+<tr><td><b class="say quiet">il naquit</b></td><td><b class="say quiet">il est né</b></td><td>was born</td></tr>
+<tr><td><b class="say quiet">il vécut</b></td><td><b class="say quiet">il a vécu</b></td><td>lived</td></tr>
+<tr><td><b class="say quiet">il mourut</b></td><td><b class="say quiet">il est mort</b></td><td>died</td></tr>
+</table>
+<p>The participle often helps: <b class="say">mis</b> → <b class="say">il mit</b>, <b class="say">voulu</b> → <b class="say">il voulut</b>, <b class="say">vécu</b> → <b class="say">il vécut</b>. But three are traps: <b class="say">il fut</b> is from <b class="say">être</b>, <b class="say">il fit</b> from <b class="say">faire</b>, and <b class="say">il vit</b> from <b class="say">voir</b> (or simply "he lives").</p>
+<div class="callout pl">🇵🇱 The background stays in the imparfait, as ever: <b class="say">Il dormait quand elle entra.</b> — <i>Spał (niedokonany), kiedy weszła (dokonany).</i> Your sense of aspect works in literature too.</div>
+<div class="callout tip">💡 The French "happily ever after": <b class="say">Ils se marièrent et eurent beaucoup d'enfants.</b> — <i>They got married and had many children.</i></div>`,
     how: [
       { en: 'Recognise the ending. *-a, -èrent*: an -er verb. *-it, -irent, -ut, -urent*: the others. *-int, -inrent*: *venir* and *tenir*.', pl: 'Rozpoznaj końcówkę. *-a, -èrent*: czasownik na -er. *-it, -irent, -ut, -urent*: pozostałe. *-int, -inrent*: *venir* i *tenir*.' },
       { en: 'Compare the stem with the participle. It often helps: *voulu, il voulut*; *mis, il mit*; *vécu, il vécut*.', pl: 'Porównaj temat z imiesłowem. Często pomaga: *voulu, il voulut*; *mis, il mit*; *vécu, il vécut*.' },
@@ -406,17 +418,25 @@ export const LESSONS = [
     after: 'u61',
     title: { en: 'Agreement of the past participle', pl: 'Uzgadnianie imiesłowu: les fleurs que j’ai achetées' },
     body: `
-<p>With <b>avoir</b>, the participle agrees with the direct object, but only if the object comes <b>before</b> it:</p>
-<ul>
-<li>after: <b class="say">J'ai acheté des fleurs.</b> (no agreement)</li>
-<li>before: <b class="say">Les fleurs que j'ai achetées sont belles.</b></li>
-<li>before: <b class="say">Ces lettres, je les ai écrites hier.</b></li>
-<li>before: <b class="say">Quelle robe as-tu mise ?</b></li>
-</ul>
-<p>You can hear it with some verbs: <i>mis → mise, écrit → écrite, fait → faite, ouvert → ouverte</i>.</p>
-<p><b>Never</b> with <i>en</i>, nor with an indirect object: <b class="say">Des fleurs, j'en ai acheté.</b> · <b class="say">Elle nous a parlé.</b></p>
-<p>Reflexives follow the same logic: <b class="say">Elle s'est lavée.</b> but <b class="say">Elle s'est lavé les mains.</b> (the hands come after) and <b class="say">Elles se sont téléphoné.</b> (téléphoner <i>à</i>).</p>
-<div class="callout pl">🇵🇱 In Polish the past agrees with the <i>doer</i> (<i>kupiłam</i>). With avoir, French looks at the thing <i>bought</i>, and only if you've already heard it. Many French people get this wrong in writing, so take your time.</div>`,
+<div class="callout tip">📌 <b>In short:</b> After <b class="say">avoir</b> the participle normally doesn't change. It agrees only when the thing (the answer to "what?") stands <b>before</b> it: <b class="say">les fleurs que j'ai achetées</b>.</div>
+<table>
+<tr><th>thing comes after: no change</th><th>thing came before: agree</th></tr>
+<tr><td><b class="say">J'ai acheté des fleurs.</b><br>I bought flowers.</td><td><b class="say">Les fleurs que j'ai achetées sont belles.</b><br>The flowers I bought are beautiful.</td></tr>
+<tr><td><b class="say">J'ai écrit ces lettres.</b><br>I wrote these letters.</td><td><b class="say">Ces lettres, je les ai écrites.</b><br>These letters, I wrote them.</td></tr>
+<tr><td><b class="say">Tu as mis une robe.</b><br>You put on a dress.</td><td><b class="say">Quelle robe as-tu mise&nbsp;?</b><br>Which dress did you put on?</td></tr>
+</table>
+<p>The idea: when you write <b class="say">acheté</b>, do you already know <b>what</b> was bought? On the right, yes. On the left it is still to come. In practice "before" is one of three things: <b class="say">que</b>, a pronoun (<b class="say">la, les</b>), or a question with <b class="say">quel</b>.</p>
+<p>You can hear it in some verbs: <b class="say">mis</b> → <b class="say">mise</b>, <b class="say">écrit</b> → <b class="say">écrite</b>, <b class="say">fait</b> → <b class="say">faite</b>, <b class="say">ouvert</b> → <b class="say">ouverte</b>.</p>
+<div class="callout pl">🇵🇱 In Polish the past agrees with the one who <b>did</b> it: <i>kupił<b>am</b> kwiaty</i>. After <b class="say">avoir</b> French doesn't care who bought them. It looks at the flowers.</div>
+<h3>Never with en</h3>
+<p><b class="say">Des pommes&nbsp;? J'en ai mangé trois.</b> — <i>Apples? I've eaten three.</i> <b class="say">En</b> has no gender, so there is nothing to agree with.</p>
+<h3>Reflexive verbs: the same question</h3>
+<table>
+<tr><td><b class="say">Elle s'est lavée.</b><br>She washed (whom? herself, before)</td><td>agrees</td></tr>
+<tr><td><b class="say">Elle s'est lavé les mains.</b><br>She washed (what?) her hands, after</td><td>no change</td></tr>
+<tr><td><b class="say">Elles se sont parlé.</b><br>They talked <b>to</b> each other</td><td>no change, because <b class="say">parler <u>à</u></b></td></tr>
+</table>
+<div class="callout tip">💡 Many French people get this wrong in writing, so take your time. In conversation you can hardly ever hear the difference.</div>`,
     how: [
       { en: '*Être*, not reflexive? Agree with the subject: *elles sont parties*.', pl: '*Être*, bez zwrotności? Uzgodnij z podmiotem: *elles sont parties*.' },
       { en: '*Avoir*? Ask “what?” after the verb. If the answer already stands before it, agree with that word. If it comes later, or there is none, add nothing.', pl: '*Avoir*? Zapytaj „co?” po czasowniku. Jeśli odpowiedź stoi już przed nim, uzgodnij z tym słowem. Jeśli stoi dalej albo jej nie ma, nic nie dodawaj.' },
@@ -453,17 +473,28 @@ export const LESSONS = [
     after: 'u62',
     title: { en: 'A "ne" that means nothing, and one without "pas"', pl: '„Ne”, które nic nie znaczy, i „ne” bez „pas”' },
     body: `
-<h3>The empty ne (ne explétif)</h3>
-<p>In careful French, a <b>ne</b> may appear with no negative meaning:</p>
+<div class="callout tip">📌 <b>In short:</b> In careful French you may meet a <b class="say">ne</b> that means <b>nothing</b>: <b class="say">Je crains qu'il ne soit tard</b> — I'm afraid it <b>is</b> late. With a few verbs the opposite happens, and <b class="say">ne</b> alone means "not".</div>
+<h3>The empty ne</h3>
+<p>It appears in three places, and you can always leave it out:</p>
+<table>
+<tr><td>after fear</td><td><b class="say">Je crains qu'il ne soit trop tard.</b> — <i>I'm afraid it's too late.</i></td></tr>
+<tr><td><b class="say">avant que, à moins que</b></td><td><b class="say">Pars avant qu'il ne pleuve.</b> — <i>Leave before it rains.</i></td></tr>
+<tr><td>in comparisons</td><td><b class="say">C'est plus dur que je ne le pensais.</b> — <i>It's harder than I thought.</i></td></tr>
+</table>
+<h3>Empty or real? Look for pas</h3>
+<table>
+<tr><th>only ne: no meaning</th><th>ne… pas: real negative</th></tr>
+<tr><td><b class="say">Je crains qu'il ne vienne.</b><br>I'm afraid he'll come.</td><td><b class="say">Je crains qu'il ne vienne pas.</b><br>I'm afraid he won't come.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Polish has the empty <i>nie</i> too: <i>boję się, żeby <b>nie</b> padało</i>, <i>zaczekaj, dopóki <b>nie</b> wrócę</i>. Nobody hears a real negative there. <b class="say">Je crains qu'il ne pleuve</b> is that very sentence, <i>boję się, żeby nie padało</i>.</div>
+<h3>Ne alone = not</h3>
+<p>Four verbs may drop <b class="say">pas</b> in elegant style: <b class="say">pouvoir, savoir, oser, cesser</b>.</p>
 <ul>
-<li>after fear: <b class="say">Je crains qu'il ne soit trop tard.</b> — I'm afraid it <i>is</i> too late.</li>
-<li>after <b>avant que, à moins que</b>: <b class="say">Pars avant qu'il ne pleuve.</b></li>
-<li>in comparisons: <b class="say">C'est plus dur que je ne le pensais.</b></li>
+<li><b class="say">Je ne peux vous répondre.</b> — <i>I can't answer you.</i></li>
+<li><b class="say">Il ne cesse de parler.</b> — <i>He never stops talking.</i></li>
+<li><b class="say">Je ne saurais dire.</b> — <i>I couldn't say.</i></li>
 </ul>
-<p>You can always leave it out. A real negative needs <i>pas</i>: <b class="say">Je crains qu'il ne vienne pas.</b> — I'm afraid he <i>won't</i> come.</p>
-<h3>ne alone = not</h3>
-<p>With <b>pouvoir, savoir, oser, cesser</b>, elegant French drops <i>pas</i>: <b class="say">Je ne peux vous répondre.</b> · <b class="say">Il ne cesse de parler.</b> · <b class="say">Je ne saurais dire.</b></p>
-<div class="callout pl">🇵🇱 Polish has the empty negative too: <i>Zaczekaj, dopóki <b>nie</b> wrócę</i>, <i>Boję się, żeby <b>nie</b> padało</i>. So <b>Je crains qu'il ne pleuve</b> = <i>Boję się, żeby nie padało.</i> Exactly the same trick.</div>`,
+<div class="callout tip">💡 You don't have to use any of this. Recognising it is enough, so that a letter or a novel doesn't mislead you.</div>`,
     how: [
       { en: 'See *ne*? Look for *pas, rien, jamais, plus, que* after the verb. If one is there, it is an ordinary *ne*.', pl: 'Widzisz *ne*? Poszukaj po czasowniku *pas, rien, jamais, plus, que*. Jeśli jest, to zwykłe *ne*.' },
       { en: 'None there? After fear, *avant que, à moins que* or a comparison, the *ne* is empty: leave it out in translation.', pl: 'Nie ma? Po strachu, *avant que, à moins que* i w porównaniach *ne* jest puste: w tłumaczeniu je pomiń.' },
@@ -496,18 +527,29 @@ export const LESSONS = [
     after: 'u64',
     title: { en: 'Turning it round: peut-être viendra-t-il', pl: 'Inwersja: peut-être viendra-t-il' },
     body: `
-<p>In careful French, some words at the start of a sentence turn subject and verb round:</p>
+<div class="callout tip">📌 <b>In short:</b> In careful French a few words at the start of the sentence turn verb and pronoun round: <b class="say">Peut-être viendra-t-il</b> — perhaps he'll come. In conversation you avoid it.</div>
+<table>
+<tr><td><b class="say">Peut-être viendra-t-il demain.</b></td><td>Perhaps he'll come tomorrow.</td></tr>
+<tr><td><b class="say">Sans doute a-t-elle oublié.</b></td><td>She has probably forgotten.</td></tr>
+<tr><td><b class="say">À peine étions-nous sortis qu'il se mit à pleuvoir.</b></td><td>We had hardly gone out when it began to rain.</td></tr>
+<tr><td><b class="say">Aussi a-t-il refusé.</b></td><td>And so he refused.</td></tr>
+<tr><td><b class="say">Ainsi se termine l'histoire.</b></td><td>This is how the story ends.</td></tr>
+</table>
+<h3>How to turn it round</h3>
 <ul>
-<li><b class="say">Peut-être viendra-t-il demain.</b></li>
-<li><b class="say">Sans doute a-t-elle oublié.</b></li>
-<li><b class="say">À peine étions-nous sortis qu'il se mit à pleuvoir.</b> — We had hardly gone out when…</li>
-<li><b class="say">Ainsi se termine l'histoire.</b></li>
-<li><b class="say">Aussi a-t-il refusé.</b> — And so he refused.</li>
+<li>Join them with a hyphen: <b class="say">viendrez-vous</b>.</li>
+<li>If the verb ends in a vowel and <b class="say">il, elle, on</b> follows, put <b>-t-</b> in between: <b class="say">a-t-il, viendra-t-elle</b>. It is only for the sound and has no meaning.</li>
+<li>If the subject is a noun, it stays in front and a pronoun repeats it: <b class="say">Peut-être Paul viendra-t-il.</b></li>
 </ul>
-<p>Two vowels meet? Put <b>-t-</b> between them: <i>a-t-il, viendra-t-elle</i>. A noun stays in front and is picked up: <b class="say">Peut-être Paul viendra-t-il.</b></p>
-<p>In conversation, avoid it: <b class="say">Peut-être qu'il viendra.</b> or <b class="say">Il viendra peut-être.</b></p>
-<p>After quoted speech it is compulsory in writing: <b class="say">« Entrez », dit-elle.</b></p>
-<div class="callout pl">🇵🇱 Polish does this freely: <i>„Proszę wejść” — powiedziała Anna</i>. The French quotation works just the same: <b class="say">« Entrez », dit Anne.</b> And remember that <b>sans doute</b> is weaker than <i>bez wątpienia</i>: it means <i>pewnie</i>. For certainty: <b>sans aucun doute</b>.</div>`,
+<h3>Written or spoken?</h3>
+<table>
+<tr><th>written</th><th>spoken</th></tr>
+<tr><td><b class="say">Peut-être viendra-t-il.</b></td><td><b class="say">Peut-être qu'il viendra.</b><br>Perhaps he'll come.</td></tr>
+<tr><td><b class="say">Sans doute a-t-elle raison.</b></td><td><b class="say">Elle a sans doute raison.</b><br>She's probably right.</td></tr>
+</table>
+<p>The trick for speech: add <b class="say">que</b>, or move the word into the sentence. Then nothing has to turn.</p>
+<div class="callout pl">🇵🇱 One case you know well. After quoted words Polish turns round too: <i>„Proszę wejść” — <b>powiedziała Anna</b></i> = <b class="say">«&nbsp;Entrez&nbsp;», dit Anne.</b> In French writing this is compulsory.</div>
+<div class="callout tip">⚠️ Two false friends. <b class="say">Sans doute</b> is weaker than <i>bez wątpienia</i>: it means <i>pewnie</i>. For certainty say <b class="say">sans aucun doute</b>. And <b class="say">aussi</b> at the start of a sentence means "therefore", not "also".</div>`,
     how: [
       { en: 'Is the first word *peut-être, sans doute, à peine, ainsi* or *aussi* (= therefore)? In careful writing, turn verb and pronoun round.', pl: 'Pierwsze słowo to *peut-être, sans doute, à peine, ainsi* lub *aussi* (= więc)? W starannym piśmie odwróć czasownik i zaimek.' },
       { en: 'Join them with a hyphen. If the verb ends in a vowel and *il, elle, on* follows, add *-t-*: *viendra-t-elle*.', pl: 'Połącz je łącznikiem. Jeśli czasownik kończy się samogłoską, a dalej jest *il, elle, on*, dodaj *-t-*: *viendra-t-elle*.' },
@@ -542,22 +584,28 @@ export const LESSONS = [
     after: 'u66',
     title: { en: 'Turning verbs into nouns', pl: 'Nominalizacja: z czasownika rzeczownik' },
     body: `
-<p>Written French loves nouns. A headline or an essay packs a whole sentence into one:</p>
-<ul>
-<li><i>Les prix ont augmenté.</i> → <b class="say">l'augmentation des prix</b></li>
-<li><i>Le président est arrivé.</i> → <b class="say">l'arrivée du président</b></li>
-<li><i>On a fermé l'usine.</i> → <b class="say">la fermeture de l'usine</b></li>
-</ul>
+<div class="callout tip">📌 <b>In short:</b> Written French likes nouns. A whole sentence fits into one: <b class="say">les prix ont augmenté</b> → <b class="say">l'augmentation des prix</b> — the rise in prices.</div>
+<table>
+<tr><th>sentence</th><th>headline</th></tr>
+<tr><td><b class="say">Le président est arrivé.</b><br>The president has arrived.</td><td><b class="say">l'arrivée du président</b><br>the president's arrival</td></tr>
+<tr><td><b class="say">On a fermé l'usine.</b><br>They closed the factory.</td><td><b class="say">la fermeture de l'usine</b><br>the closing of the factory</td></tr>
+<tr><td><b class="say">On construit un pont.</b><br>They're building a bridge.</td><td><b class="say">la construction d'un pont</b><br>the building of a bridge</td></tr>
+</table>
+<p>The person or thing that was the subject or the object follows with <b class="say">de</b>. The article melts as usual: <b>de + le</b> → <b class="say">du</b>, <b>de + les</b> → <b class="say">des</b>.</p>
+<div class="callout pl">🇵🇱 You know this style from Polish newspapers: <i>wzrost cen, zamknięcie fabryki, podpisanie umowy</i>. Where Polish has a genitive, French has <b class="say">de</b>.</div>
+<h3>The ending gives you the gender</h3>
 <table>
 <tr><th>ending</th><th>gender</th><th>examples</th></tr>
-<tr><td>-tion, -sion</td><td>f</td><td><b class="say">la construction</b>, <b class="say">la décision</b></td></tr>
-<tr><td>-ment</td><td>m</td><td><b class="say">le changement</b>, <b class="say">le développement</b></td></tr>
-<tr><td>-age</td><td>m</td><td><b class="say">le nettoyage</b>, <b class="say">l'apprentissage</b></td></tr>
-<tr><td>-ure</td><td>f</td><td><b class="say">la fermeture</b>, <b class="say">la signature</b></td></tr>
-<tr><td>-ée</td><td>f</td><td><b class="say">l'arrivée</b>, <b class="say">la montée</b></td></tr>
+<tr><td>-tion, -sion</td><td>feminine</td><td><b class="say">la construction</b>, <b class="say">la décision</b></td></tr>
+<tr><td>-ure</td><td>feminine</td><td><b class="say">la fermeture</b>, <b class="say">la signature</b></td></tr>
+<tr><td>-ée</td><td>feminine</td><td><b class="say">l'arrivée</b>, <b class="say">la montée</b></td></tr>
+<tr><td>-ment</td><td>masculine</td><td><b class="say">le changement</b>, <b class="say">le développement</b></td></tr>
+<tr><td>-age</td><td>masculine</td><td><b class="say">le nettoyage</b>, <b class="say">l'apprentissage</b></td></tr>
 </table>
-<p>Adjectives too: <i>beau → la beauté, libre → la liberté, lent → la lenteur</i>.</p>
-<div class="callout pl">🇵🇱 You know the style from Polish newspapers: <i>wzrost cen, zamknięcie fabryki, podpisanie umowy</i>. The endings even match in part: <b>-tion = -cja</b>. And the ending tells you the gender for free.</div>`,
+<p>Which ending a verb takes can't be guessed, so learn the pair: <b class="say">nettoyer, le nettoyage</b> · <b class="say">signer, la signature</b> · <b class="say">changer, le changement</b>.</p>
+<div class="callout pl">🇵🇱 <b>-tion</b> is your <i>-cja</i>: <b class="say">situation, information, tradition</b>. Such words cost you nothing, only the gender has to be right, and in both languages it is feminine.</div>
+<h3>From adjectives</h3>
+<p><b class="say">beau</b> → <b class="say">la beauté</b> (beauty) · <b class="say">libre</b> → <b class="say">la liberté</b> (freedom) · <b class="say">lent</b> → <b class="say">la lenteur</b> (slowness). These are feminine too.</p>`,
     how: [
       { en: 'Find the verb hidden in the sentence and look for its noun. There is no rule for which ending a verb takes, so learn the pair: *fermer, la fermeture*.', pl: 'Znajdź czasownik ukryty w zdaniu i poszukaj jego rzeczownika. Nie ma reguły, którą końcówkę wybiera czasownik, więc ucz się pary: *fermer, la fermeture*.' },
       { en: 'The ending gives you the gender: *-tion, -sion, -ure, -ée* feminine, *-ment, -age* masculine.', pl: 'Końcówka zdradza rodzaj: *-tion, -sion, -ure, -ée* żeński, *-ment, -age* męski.' },
@@ -591,19 +639,26 @@ export const LESSONS = [
     after: 'u67',
     title: { en: 'Unconfirmed: the conditional of the press', pl: 'Rzekomo: tryb przypuszczający w prasie' },
     body: `
-<p>A journalist who can't vouch for something puts it in the <b>conditional</b>:</p>
-<ul>
-<li><b class="say">Le ministre serait malade.</b> — The minister is <i>reportedly</i> ill.</li>
-<li><b class="say">L'accident aurait fait trois blessés.</b> — Three people are <i>said to have been</i> injured.</li>
-</ul>
-<p>Present conditional: now. Conditionnel passé: already happened. Translate it as "reportedly, allegedly", never as "would".</p>
+<div class="callout tip">📌 <b>In short:</b> In the news the conditional means <b>"reportedly"</b>: <b class="say">Le ministre serait malade.</b> The journalist passes it on, but doesn't vouch for it. Never translate it as "would".</div>
+<table>
+<tr><th>confirmed</th><th>unconfirmed</th></tr>
+<tr><td><b class="say">Le ministre est malade.</b><br>The minister is ill.</td><td><b class="say">Le ministre serait malade.</b><br>The minister is reportedly ill.</td></tr>
+<tr><td><b class="say">L'accident a fait trois blessés.</b><br>The accident injured three people.</td><td><b class="say">L'accident aurait fait trois blessés.</b><br>The accident is said to have injured three people.</td></tr>
+</table>
+<p>For something true now, one word is enough: <b class="say">serait</b>. For something that already happened, use <b class="say">aurait</b> or <b class="say">serait</b> + participle.</p>
+<div class="callout pl">🇵🇱 This is <i>podobno, rzekomo</i> or <i>ma być</i>: <b class="say">Il serait à Paris</b> — <i>podobno jest w Paryżu</i>. In Polish it's a separate word. In French it hides in the verb ending, so it's easy to miss when you read.</div>
+<h3>Is it "would" or "reportedly"?</h3>
+<table>
+<tr><td>there is <b class="say">si</b>, a wish or a request</td><td><b class="say">Je serais contente si tu venais.</b> — <i>I'd be happy if you came.</i></td></tr>
+<tr><td>news, gossip, a source is named</td><td><b class="say">Selon la presse, il serait en Espagne.</b> — <i>According to the press, he's in Spain.</i></td></tr>
+</table>
 <h3>Other ways to keep your distance</h3>
 <ul>
-<li><b class="say">d'après la police</b> · <b class="say">selon nos sources</b> · <b class="say">à en croire les voisins</b></li>
-<li><b class="say">Il semblerait que…</b> · <b class="say">Il se peut qu'il ait menti.</b> (+ subjunctive)</li>
-<li><b class="say">le soi-disant expert</b> — the so-called expert</li>
-</ul>
-<div class="callout pl">🇵🇱 This is Polish <i>podobno, rzekomo, ma być</i>: <b>Il serait à Paris</b> = <i>Ma być (podobno jest) w Paryżu.</i> One verb form carries the whole word <i>podobno</i>, so it's easy to miss when reading.</div>`,
+<li>naming the source: <b class="say">d'après la police, selon nos sources, à en croire les voisins</b> (if the neighbours are to be believed)</li>
+<li><b class="say">Il paraît que…</b> + indicative: <b class="say">Il paraît qu'il est parti.</b> — <i>Apparently he has left.</i></li>
+<li><b class="say">Il semblerait que, il se peut que</b> + subjunctive: <b class="say">Il se peut qu'il ait menti.</b> — <i>He may have lied.</i></li>
+<li><b class="say">le soi-disant expert</b> — <i>the so-called expert</i></li>
+</ul>`,
     how: [
       { en: 'Is there a *si*, a wish or a polite request nearby? Then it is an ordinary “would”.', pl: 'Czy obok jest *si*, życzenie albo uprzejma prośba? Wtedy to zwykłe _by_.' },
       { en: 'If not, and it is news or gossip, read it as _podobno_.', pl: 'Jeśli nie, a to wiadomość lub plotka, czytaj to jako _podobno_.' },
@@ -636,18 +691,26 @@ export const LESSONS = [
     after: 'u69',
     title: { en: 'Whatever, whoever: quoi que, quel que, où que', pl: 'Cokolwiek, ktokolwiek: quoi que, quel que, où que' },
     body: `
-<p>All with the <b>subjunctive</b>:</p>
+<div class="callout tip">📌 <b>In short:</b> For Polish <i>-kolwiek</i> French uses question word + <b class="say">que</b> + <b>subjunctive</b>: <b class="say">quoi que tu fasses</b> — cokolwiek zrobisz.</div>
 <table>
-<tr><td><b>quoi que</b></td><td>whatever</td><td><b class="say">Quoi que tu fasses, je t'aime.</b></td></tr>
-<tr><td><b>qui que</b></td><td>whoever</td><td><b class="say">Qui que vous soyez, entrez.</b></td></tr>
-<tr><td><b>où que</b></td><td>wherever</td><td><b class="say">Où que tu ailles, écris-moi.</b></td></tr>
-<tr><td><b>quel(le)(s) que</b> + être</td><td>whatever</td><td><b class="say">Quelle que soit la raison, c'est non.</b></td></tr>
-<tr><td><b>si</b> + adj + <b>que</b></td><td>however</td><td><b class="say">Si riche qu'il soit, il est seul.</b></td></tr>
+<tr><td><b class="say quiet">quoi que</b></td><td>whatever</td><td><b class="say">Quoi que tu fasses, je t'aime.</b> — <i>Whatever you do, I love you.</i></td></tr>
+<tr><td><b class="say quiet">qui que</b></td><td>whoever</td><td><b class="say">Qui que vous soyez, entrez.</b> — <i>Whoever you are, come in.</i></td></tr>
+<tr><td><b class="say quiet">où que</b></td><td>wherever</td><td><b class="say">Où que tu ailles, écris-moi.</b> — <i>Wherever you go, write to me.</i></td></tr>
+<tr><td><b class="say">quel que</b> + être</td><td>whatever (+ noun)</td><td><b class="say">Quelle que soit la raison, c'est non.</b> — <i>Whatever the reason, it's no.</i></td></tr>
+<tr><td><b class="say">si</b> + adjective + <b class="say">que</b></td><td>however</td><td><b class="say">Si riche qu'il soit, il est seul.</b> — <i>However rich he is, he's alone.</i></td></tr>
 </table>
-<p><b>quel que</b> is two words and agrees with the noun after <i>être</i>: <i>quels que soient les risques</i>.</p>
-<p>Don't mix up <b>quoi que</b> (whatever) and <b>quoique</b> (although): <b class="say">Quoi qu'il dise, on ne l'écoute pas.</b> / <b class="say">Quoiqu'il dise la vérité, on ne le croit pas.</b></p>
-<p>Fixed: <b class="say">quoi qu'il en soit</b> (be that as it may), <b class="say">qui que ce soit</b> (anyone at all).</p>
-<div class="callout pl">🇵🇱 Polish <i>-kolwiek</i>: <i>cokolwiek zrobisz, kimkolwiek pan jest, dokądkolwiek pójdziesz</i>. French has no such ending; it uses <b>question word + que + subjunctive</b> instead.</div>`,
+<p>You don't know who, what or where, so nothing is a fact yet. That is why the subjunctive always follows.</p>
+<h3>Quel que: two words, and it agrees</h3>
+<p>The noun comes after <b class="say">être</b>, and <b class="say">quel</b> copies it: <b class="say">quel que soit <u>le prix</u></b>, <b class="say">quelle que soit <u>l'heure</u></b>, <b class="say">quels que soient <u>les risques</u></b>.</p>
+<h3>Quoi que or quoique?</h3>
+<p>They sound the same.</p>
+<table>
+<tr><th>quoi que = whatever</th><th>quoique = although</th></tr>
+<tr><td><b class="say">Quoi qu'il dise, on ne l'écoute pas.</b><br>Whatever he says, nobody listens.</td><td><b class="say">Quoiqu'il soit tard, je reste.</b><br>Although it's late, I'm staying.</td></tr>
+</table>
+<p>Test it: can you put <b class="say">bien que</b> there? Then it's one word.</p>
+<div class="callout pl">🇵🇱 Your Polish gives the answer: if you'd say <i>cokolwiek</i>, write two words. If you'd say <i>chociaż</i>, write one.</div>
+<div class="callout tip">💡 Fixed phrases: <b class="say">quoi qu'il arrive</b> (whatever happens), <b class="say">quoi qu'il en soit</b> (be that as it may), <b class="say">qui que ce soit</b> (anyone at all).</div>`,
     how: [
       { en: 'Choose the question word: a thing *quoi que*, a person *qui que*, a place *où que*.', pl: 'Wybierz słowo pytające: rzecz *quoi que*, osoba *qui que*, miejsce *où que*.' },
       { en: "Does *être* + noun follow? Then *quel que*, in two words, agreeing with the noun: *quelle que soit l'heure*.", pl: "Dalej stoi *être* + rzeczownik? Wtedy *quel que*, w dwóch słowach, zgodne z rzeczownikiem: *quelle que soit l'heure*." },
@@ -684,23 +747,27 @@ export const LESSONS = [
     after: 'u71',
     title: { en: 'Three registers of the same sentence', pl: 'Trzy rejestry tego samego zdania' },
     body: `
-<p>At C1 the question is no longer "is it correct?" but "does it fit here?"</p>
+<div class="callout tip">📌 <b>In short:</b> At this level the question is no longer "is it correct?" but "does it <b>fit</b> here?" The same thing can be said in three registers, and you keep to one.</div>
 <table>
 <tr><th>familiar</th><th>standard</th><th>formal</th></tr>
-<tr><td><b class="say">Chais pas.</b></td><td><b class="say">Je ne sais pas.</b></td><td><b class="say">Je l'ignore.</b></td></tr>
-<tr><td><b class="say">T'as pas vu mon bouquin ?</b></td><td><b class="say">Tu n'as pas vu mon livre ?</b></td><td><b class="say">N'auriez-vous pas vu mon livre ?</b></td></tr>
-<tr><td><b class="say">Y a un truc qui cloche.</b></td><td><b class="say">Il y a un problème.</b></td><td><b class="say">Une difficulté se présente.</b></td></tr>
+<tr><td><b class="say">Chais pas.</b></td><td><b class="say">Je ne sais pas.</b><br>I don't know.</td><td><b class="say">Je l'ignore.</b></td></tr>
+<tr><td><b class="say">T'as pas vu mon bouquin&nbsp;?</b></td><td><b class="say">Tu n'as pas vu mon livre&nbsp;?</b><br>Have you seen my book?</td><td><b class="say">N'auriez-vous pas vu mon livre&nbsp;?</b></td></tr>
+<tr><td><b class="say">Y a un truc qui cloche.</b></td><td><b class="say">Il y a un problème.</b><br>There's a problem.</td><td><b class="say">Une difficulté se présente.</b></td></tr>
+<tr><td><b class="say quiet">mon boulot</b></td><td><b class="say">mon travail</b><br>my job</td><td><b class="say quiet">ma profession</b></td></tr>
 </table>
-<h3>What speech does to the language</h3>
-<ul>
-<li><b>ne</b> disappears: <b class="say">Je veux pas.</b></li>
-<li><b>tu</b> before a vowel → <b>t'</b>: <b class="say">T'es où ?</b></li>
-<li><b>il y a → y a</b>, <b>je suis → chuis</b>, <b>je sais → chais</b></li>
-<li><b>on</b> replaces <i>nous</i>; <b>ça</b> replaces <i>cela</i></li>
-<li>the topic comes twice: <b class="say">Moi, mon frère, il habite à Lille.</b></li>
-</ul>
-<p>And what writing does: inversion, nouns instead of verbs, <b>cela</b>, <b>néanmoins</b>, <b>afin de</b>.</p>
-<div class="callout tip">💡 Mixing is the real mistake: <i>N'auriez-vous pas vu mon bouquin ?</i> makes French people smile. They do it on purpose for a joke, and now you can too.</div>`,
+<h3>How to recognise each one</h3>
+<table>
+<tr><th>conversation</th><th>writing, formal speech</th></tr>
+<tr><td><b class="say">ne</b> drops out: <b class="say">je veux pas</b></td><td>full <b class="say">ne… pas</b></td></tr>
+<tr><td><b class="say">tu</b> shrinks: <b class="say">t'es où&nbsp;?</b></td><td><b class="say">vous</b>, inversion: <b class="say">où êtes-vous&nbsp;?</b></td></tr>
+<tr><td><b class="say">il y a</b> → <b class="say">y a</b>, <b class="say">je suis</b> → <b class="say">chuis</b></td><td>every syllable in place</td></tr>
+<tr><td><b class="say">on, ça</b></td><td><b class="say">nous, cela</b></td></tr>
+<tr><td><b class="say">mais, du coup</b></td><td><b class="say">néanmoins</b> (however), <b class="say">par conséquent</b> (as a result)</td></tr>
+<tr><td>verbs: <b class="say">les prix ont augmenté</b></td><td>nouns: <b class="say">l'augmentation des prix</b></td></tr>
+</table>
+<p>Speech also likes to name the topic twice: <b class="say">Moi, mon frère, il habite à Lille.</b> — <i>My brother lives in Lille.</i> It isn't a mistake, just spoken style.</p>
+<div class="callout pl">🇵🇱 You switch like this in Polish without noticing: <i>nie wiem</i>, <i>nie mam pojęcia</i>, <i>nie jest mi to wiadome</i>. What takes time is hearing the difference in a foreign language, so when you learn a new word, ask where people say it.</div>
+<div class="callout tip">💡 The real mistake is <b>mixing</b>. <b class="say">N'auriez-vous pas vu mon bouquin&nbsp;?</b> makes French people smile, because the grammar wears a suit and the noun wears slippers. When you're not sure, the middle column is always safe.</div>`,
     how: [
       { en: 'Ask who you are talking to and how: a friend, a stranger, or a written text.', pl: 'Zapytaj, do kogo mówisz i jak: do znajomej, do obcej osoby czy w tekście pisanym.' },
       { en: "Friends: *ne* drops out, *tu* shrinks to *t'*, *on* for “we”, *ça*, words such as *truc, boulot, bouquin*.", pl: "Znajomi: *ne* wypada, *tu* skraca się do *t'*, *on* zamiast „my”, *ça*, słowa takie jak *truc, boulot, bouquin*." },

@@ -358,20 +358,26 @@ export const LESSONS = [
     after: 'u60',
     title: { en: 'As if: como si, ni que, ojalá', pl: 'Jakby, oby: como si, ni que, ojalá' },
     body: `
-<p><b>como si</b> is always followed by a past subjunctive:</p>
-<ul>
-<li>same time: <b class="say">Habla como si lo supiera todo.</b> — …as if he knew everything.</li>
-<li>earlier: <b class="say">Me miró como si hubiera visto un fantasma.</b> — …as if she had seen a ghost.</li>
-</ul>
-<p><b>¡Ni que…!</b> mocks the idea: <b class="say">¡Ni que fuera rica!</b> — Anyone would think I was rich!</p>
-<h3>ojalá: three distances</h3>
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Como si</b> (as if) is always followed by the past subjunctive, because it's never true: <b class="say">Habla como si lo supiera todo</b> — he talks as if he knew everything.</div>
 <table>
-<tr><td>may happen</td><td><b class="say">Ojalá venga.</b></td><td>I hope he comes.</td></tr>
-<tr><td>unlikely</td><td><b class="say">Ojalá viniera.</b></td><td>If only he would come.</td></tr>
+<tr><th>at the same time: -ra</th><th>earlier: hubiera + participle</th></tr>
+<tr><td><b class="say">Gasta como si fuera rico.</b><br>He spends as if he were rich.</td><td><b class="say">Gasta como si hubiera ganado la lotería.</b><br>He spends as if he had won the lottery.</td></tr>
+<tr><td><b class="say">Me trata como si fuera una niña.</b><br>She treats me as if I were a child.</td><td><b class="say">Me miró como si no me hubiera visto nunca.</b><br>She looked at me as if she had never seen me.</td></tr>
+</table>
+<p>The first verb changes nothing: <b class="say">gasta</b> or <b class="say">gastaba</b>, it's still <b class="say">como si fuera</b>.</p>
+<h3>Ojalá: three distances</h3>
+<table>
+<tr><td>it may happen</td><td><b class="say">Ojalá venga.</b></td><td>I hope he comes.</td></tr>
+<tr><td>not likely</td><td><b class="say">Ojalá viniera.</b></td><td>If only he would come.</td></tr>
 <tr><td>too late</td><td><b class="say">Ojalá hubiera venido.</b></td><td>If only he had come.</td></tr>
 </table>
-<p>Elegant twin: <b class="say">¡Quién supiera cantar!</b> — If only I could sing!</p>
-<div class="callout pl">🇵🇱 <i>Mówi, <b>jakby</b> wszystko wiedział</i> uses the past form, just like Spanish <b>supiera</b>. <i>Oby przyszedł</i> = <b>ojalá venga</b>; <i>Szkoda, że nie przyszedł</i> = <b>ojalá hubiera venido</b>.</div>`,
+<div class="callout pl">🇵🇱 <i>Mówi, <b>jakby</b> wszystko wiedzi<b>ał</b></i>: Polish has a past form there too, so <b class="say">supiera</b> will feel natural. <b class="say">Ojalá venga</b> is <i><b>oby</b> przyszedł</i>, <b class="say">ojalá hubiera venido</b> is <i><b>szkoda, że</b> nie przyszedł</i>.</div>
+<h3>Two with a sting</h3>
+<ul>
+<li><b class="say">¡Ni que fuera rica!</b> — <i>Anyone would think I was rich! (przecież nie jestem bogata!)</i></li>
+<li><b class="say">¡Quién supiera cantar!</b> — <i>If only I could sing!</i> <b class="say">Quién</b> here isn't a question, it means <i>ach, gdybym</i>.</li>
+</ul>
+<div class="callout tip">⚠️ <s>Como si sería</s>, <s>como si es</s> → <b class="say">como si fuera</b>. Neither the conditional nor the normal form can stand there.</div>`,
     exercises: [
       { type: 'mc', q: 'Gasta como si ___ millonario.', options: ['fuera', 'es', 'sea'], answer: 'fuera' },
       { type: 'mc', q: 'Me saludó como si no ___ nada.', options: ['hubiera pasado', 'ha pasado', 'haya pasado'], answer: 'hubiera pasado' },
@@ -388,20 +394,26 @@ export const LESSONS = [
     after: 'u62',
     title: { en: 'How beautiful it is: lo bonito que es', pl: 'Jakie to ładne: lo bonito que es' },
     body: `
-<p><b>lo + adjective / adverb + que</b> means "how…". The adjective agrees, but <b>lo</b> never changes:</p>
-<ul>
-<li><b class="say">No sabes lo cansada que estoy.</b> — You don't know how tired I am.</li>
-<li><b class="say">Me sorprende lo bien que hablas.</b> — I'm surprised how well you speak.</li>
-<li><b class="say">Mira lo caros que son.</b> — Look how expensive they are.</li>
-</ul>
-<p>With a verb: <b class="say">No te imaginas lo que me reí.</b> — You can't imagine how much I laughed.</p>
-<h3>More than I thought: de lo que</h3>
-<ul>
-<li><b class="say">Es más difícil de lo que parece.</b></li>
-<li><b class="say">Gastó más de lo previsto.</b></li>
-<li>with a noun: <b class="say">Hay más gente de la que esperaba.</b></li>
-</ul>
-<div class="callout pl">🇵🇱 Polish <i>jaka, jak, jakie</i>: <i>Nie wiesz, <b>jaka</b> jestem zmęczona</i> = <b>lo cansada que estoy</b>. And <i>trudniejsze, <b>niż</b> się wydaje</i> = <b>más difícil de lo que parece</b>: before a whole clause, <i>than</i> is <b>de lo que</b>, not <i>que</i>.</div>`,
+<div class="callout tip">📌 <b>In short:</b> "How tired I am" is <b class="say">lo cansada <u>que</u> estoy</b>: <b class="say">lo</b> + adjective + <b class="say">que</b>. And "more than I thought" is <b class="say">más <u>de lo que</u> pensaba</b>.</div>
+<h3>Lo… que: how</h3>
+<table>
+<tr><th>statement</th><th>how…!</th></tr>
+<tr><td><b class="say">Estoy cansada.</b><br>I'm tired.</td><td><b class="say">No sabes lo cansada que estoy.</b><br>You don't know how tired I am.</td></tr>
+<tr><td><b class="say">Son caros.</b><br>They're expensive.</td><td><b class="say">Mira lo caros que son.</b><br>Look how expensive they are.</td></tr>
+<tr><td><b class="say">Hablas bien.</b><br>You speak well.</td><td><b class="say">Me sorprende lo bien que hablas.</b><br>I'm surprised how well you speak.</td></tr>
+</table>
+<p><b class="say">Lo</b> never changes. The adjective agrees with the person or thing: <b class="say">lo cansad<u>as</u> que estamos</b>.</p>
+<p>With a verb alone: <b class="say">No te imaginas lo que me reí.</b> — <i>You can't imagine how much I laughed.</i></p>
+<div class="callout pl">🇵🇱 <b class="say">Lo cansada que estoy</b> is <i><b>jaka</b> jestem zmęczona</i>, <b class="say">lo bien que hablas</b> is <i><b>jak</b> dobrze mówisz</i>. Polish uses <i>jaki, jaka, jak</i>, Spanish always starts with <b class="say">lo</b>.</div>
+<h3>More than…: que, de or de lo que?</h3>
+<table>
+<tr><td>before a person or thing</td><td><b class="say quiet">que</b></td><td><b class="say">Es más alto que yo.</b> — <i>He's taller than me.</i></td></tr>
+<tr><td>before a number</td><td><b class="say quiet">de</b></td><td><b class="say">más de cien euros</b> — <i>more than a hundred euros</i></td></tr>
+<tr><td>before a whole clause</td><td><b class="say quiet">de lo que</b></td><td><b class="say">Es más difícil de lo que parece.</b> — <i>It's harder than it seems.</i></td></tr>
+</table>
+<p>When you compare amounts of a noun, the article copies it: <b class="say">Hay más gente <u>de la que</u> esperaba.</b> — <i>There are more people than I expected.</i> <b class="say">Compré más libros <u>de los que</u> necesito.</b> — <i>I bought more books than I need.</i></p>
+<div class="callout pl">🇵🇱 Polish has one <i>niż</i> for all of this. So check what follows: if there is a <b>verb</b> after <i>niż</i> (<i>trudniejsze, niż się <b>wydaje</b></i>), Spanish needs <b class="say">de lo que</b>.</div>
+<div class="callout tip">⚠️ <s>Más difícil que parece</s> → <b class="say">más difícil de lo que parece</b>.</div>`,
     exercises: [
       { type: 'mc', q: 'No sabes ___ cansadas que estamos.', options: ['lo', 'las', 'qué'], answer: 'lo' },
       { type: 'mc', q: 'Es más tarde ___ pensaba.', options: ['de lo que', 'que', 'del que'], answer: 'de lo que' },
@@ -418,17 +430,26 @@ export const LESSONS = [
     after: 'u63',
     title: { en: 'Shorter and smarter: de haberlo sabido, al salir', pl: 'Krócej i zgrabniej: de haberlo sabido, al salir' },
     body: `
-<p>Good written Spanish replaces whole clauses with an infinitive, gerund or participle:</p>
+<div class="callout tip">📌 <b>In short:</b> Good written Spanish squeezes a whole clause into two words: <b class="say">al salir</b> — when you leave, <b class="say">de haberlo sabido</b> — if I had known.</div>
 <table>
-<tr><td><b>al</b> + inf.</td><td>when, on</td><td><b class="say">Al salir, apaga la luz.</b></td></tr>
-<tr><td><b>de</b> + inf.</td><td>if</td><td><b class="say">De haberlo sabido, no habría venido.</b></td></tr>
-<tr><td><b>con</b> + inf.</td><td>just by</td><td><b class="say">Con llorar no ganas nada.</b></td></tr>
-<tr><td><b>por</b> + inf.</td><td>for, because</td><td><b class="say">Lo multaron por aparcar mal.</b></td></tr>
-<tr><td>-ndo</td><td>by, since</td><td><b class="say">Siendo tan tarde, mejor nos vamos.</b></td></tr>
-<tr><td>participle first</td><td>once</td><td><b class="say">Terminada la cena, salieron.</b></td></tr>
+<tr><th>long</th><th>short</th></tr>
+<tr><td><b class="say">Cuando salgas, apaga la luz.</b></td><td><b class="say">Al salir, apaga la luz.</b><br>Turn off the light when you leave.</td></tr>
+<tr><td><b class="say">Si lo hubiera sabido, no habría venido.</b></td><td><b class="say">De haberlo sabido, no habría venido.</b><br>Had I known, I wouldn't have come.</td></tr>
+<tr><td><b class="say">Como es tan tarde, nos vamos.</b></td><td><b class="say">Siendo tan tarde, nos vamos.</b><br>As it's so late, we're going.</td></tr>
+<tr><td><b class="say">Cuando terminó la cena, salieron.</b></td><td><b class="say">Terminada la cena, salieron.</b><br>Once dinner was over, they went out.</td></tr>
 </table>
-<p>The participle agrees with its noun: <i>terminad<b>a</b> la cen<b>a</b>, abiert<b>as</b> las puert<b>as</b></i>.</p>
-<div class="callout pl">🇵🇱 <b>Siendo</b> = <i>będąc</i>, <b>sabiendo</b> = <i>wiedząc</i>. Polish requires the same subject in both halves (<i>wracając do domu, zgubiłam…</i>). Spanish is looser: <b>Terminada la cena, salieron</b> has two subjects and is perfect style.</div>`,
+<h3>What each little word means</h3>
+<table>
+<tr><td><b class="say">al</b> + infinitive</td><td>when, on</td><td><b class="say">Al llegar a casa, me quité los zapatos.</b> — <i>When I got home, I took off my shoes.</i></td></tr>
+<tr><td><b class="say">de</b> + infinitive</td><td>if</td><td><b class="say">De haber llovido, nos habríamos quedado.</b> — <i>If it had rained, we'd have stayed.</i></td></tr>
+<tr><td><b class="say">con</b> + infinitive</td><td>just by</td><td><b class="say">Con llorar no ganas nada.</b> — <i>Crying won't get you anywhere.</i></td></tr>
+<tr><td><b class="say">por</b> + infinitive</td><td>for, because</td><td><b class="say">Lo multaron por aparcar mal.</b> — <i>He was fined for bad parking.</i></td></tr>
+<tr><td>-ndo</td><td>since, by</td><td><b class="say">Siendo extranjera, no puedo votar.</b> — <i>As I'm a foreigner, I can't vote.</i></td></tr>
+</table>
+<h3>The participle in front</h3>
+<p>It agrees with its noun, and the noun comes after it: <b class="say">terminad<u>a</u> la cen<u>a</u></b>, <b class="say">hech<u>as</u> las malet<u>as</u></b>, <b class="say">abiert<u>as</u> las puert<u>as</u></b>.</p>
+<div class="callout pl">🇵🇱 <b class="say">Siendo</b> is <i>będąc</i>, <b class="say">sabiendo</b> is <i>wiedząc</i>, <b class="say">terminada la cena</b> is <i>po skończonej kolacji</i>. In Polish both halves must have the same subject. Spanish is looser: in <b class="say">terminada la cena, salieron</b> the dinner ended and <b>they</b> went out, and it's perfect style.</div>
+<div class="callout tip">💡 <b class="say">Al</b> + infinitive is not only for writing. You'll hear <b class="say">al salir, al llegar, al final</b> every day, so start with that one.</div>`,
     exercises: [
       { type: 'mc', q: '« De haberlo sabido… » =', options: ['Si lo hubiera sabido…', 'Cuando lo supe…', 'Aunque lo sabía…'], answer: 'Si lo hubiera sabido…' },
       { type: 'mc', q: '___ las maletas, llamamos un taxi.', options: ['Hechas', 'Hecho', 'Haciendo'], answer: 'Hechas' },
@@ -445,24 +466,34 @@ export const LESSONS = [
     after: 'u64',
     title: { en: 'Ser and estar for connoisseurs', pl: 'Ser i estar dla koneserów' },
     body: `
-<p>Some adjectives change meaning altogether:</p>
+<div class="callout tip">📌 <b>In short:</b> With some adjectives, <b class="say">ser</b> and <b class="say">estar</b> give two <b>different words</b>: <b class="say">es listo</b> — he's clever, <b class="say">está listo</b> — he's ready.</div>
 <table>
-<tr><th></th><th>ser</th><th>estar</th></tr>
-<tr><td>listo</td><td>clever</td><td>ready</td></tr>
-<tr><td>rico</td><td>rich</td><td>delicious</td></tr>
-<tr><td>malo</td><td>bad</td><td>ill; off (food)</td></tr>
-<tr><td>verde</td><td>green</td><td>unripe; inexperienced</td></tr>
-<tr><td>atento</td><td>considerate</td><td>paying attention</td></tr>
-<tr><td>aburrido</td><td>boring</td><td>bored</td></tr>
+<tr><th></th><th>with ser: what he's like</th><th>with estar: how he is now</th></tr>
+<tr><td><b class="say quiet">listo</b></td><td>clever</td><td>ready</td></tr>
+<tr><td><b class="say quiet">rico</b></td><td>rich</td><td>delicious</td></tr>
+<tr><td><b class="say quiet">malo</b></td><td>bad</td><td>ill; gone off (food)</td></tr>
+<tr><td><b class="say quiet">verde</b></td><td>green</td><td>unripe</td></tr>
+<tr><td><b class="say quiet">atento</b></td><td>considerate</td><td>paying attention</td></tr>
+<tr><td><b class="say quiet">aburrido</b></td><td>boring</td><td>bored</td></tr>
+<tr><td><b class="say quiet">orgulloso</b></td><td>arrogant</td><td>proud (of something)</td></tr>
 </table>
-<p>With a word that normally takes <i>ser</i>, <b>estar</b> adds surprise or "just now": <b class="say">¡Qué guapa estás!</b> · <b class="say">Estás muy simpático hoy.</b></p>
+<h3>Estar for surprise</h3>
+<p>An adjective that normally goes with <b class="say">ser</b> can take <b class="say">estar</b>. Then it means "now, more than usual, look at you":</p>
+<table>
+<tr><th>always</th><th>today, to my surprise</th></tr>
+<tr><td><b class="say">Eres guapa.</b><br>You're pretty.</td><td><b class="say">¡Qué guapa estás!</b><br>You look lovely!</td></tr>
+<tr><td><b class="say">Es simpático.</b><br>He's nice.</td><td><b class="say">Está muy simpático hoy.</b><br>He's being very nice today.</td></tr>
+</table>
 <h3>Action or result?</h3>
-<ul>
-<li>action: <b class="say">La puerta fue cerrada por el portero.</b></li>
-<li>result: <b class="say">La puerta está cerrada.</b></li>
-</ul>
-<p>Events take <b>ser</b>, even for place: <b class="say">La fiesta es en mi casa.</b></p>
-<div class="callout pl">🇵🇱 <i>Drzwi <b>zostały</b> zamknięte</i> = <b>fueron cerradas</b>; <i>Drzwi <b>są</b> zamknięte</i> = <b>están cerradas</b>. Polish <i>zostać / być</i> gives you the right answer every time.</div>`,
+<table>
+<tr><th>somebody did it: ser + participle</th><th>this is how it is now: estar + participle</th></tr>
+<tr><td><b class="say">La puerta fue cerrada por el portero.</b><br>The door was closed by the caretaker.</td><td><b class="say">La puerta está cerrada.</b><br>The door is closed.</td></tr>
+<tr><td><b class="say">El puente fue construido en 1920.</b><br>The bridge was built in 1920.</td><td><b class="say">El puente está construido en piedra.</b><br>The bridge is built of stone.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Polish has two verbs here as well: <i>drzwi <b>zostały</b> zamknięte</i> (someone did it) → <b class="say">fueron</b>, <i>drzwi <b>są</b> zamknięte</i> (the state) → <b class="say">están</b>. Try <i>zostać</i> in your sentence: if it fits, use <b class="say">ser</b>.</div>
+<h3>Events</h3>
+<p>Places take <b class="say">estar</b>, events take <b class="say">ser</b>: <b class="say">La sala está en el segundo piso</b>, but <b class="say">La reunión es en el segundo piso.</b> — <i>The meeting is on the second floor.</i></p>
+<div class="callout pl">🇵🇱 If you can say <i>odbywa się</i>, it's <b class="say">ser</b>.</div>`,
     exercises: [
       { type: 'mc', q: 'La sopa ___ muy rica.', options: ['está', 'es', 'hay'], answer: 'está' },
       { type: 'mc', q: 'La reunión ___ en el segundo piso.', options: ['es', 'está', 'hay'], answer: 'es' },
@@ -479,17 +510,33 @@ export const LESSONS = [
     after: 'u66',
     title: { en: 'He asked me to…: reported commands and tenses', pl: 'Kazał mi…: mowa zależna w czasie przeszłym' },
     body: `
-<p>After <b>dijo, pidió, preguntó</b>, everything steps back:</p>
+<div class="callout tip">📌 <b>In short:</b> After <b class="say">dijo, pidió, preguntó</b> everything moves one step back. And an <b>order</b> becomes <b class="say">que</b> + <b>-ra</b>: <b class="say">«Ven»</b> → <b class="say">me dijo que <u>viniera</u></b>.</div>
 <table>
-<tr><td>presente → imperfecto</td><td><b class="say">Dijo que estaba cansada.</b></td></tr>
-<tr><td>futuro → condicional</td><td><b class="say">Prometió que vendría.</b></td></tr>
-<tr><td>indefinido / perfecto → pluscuamperfecto</td><td><b class="say">Contó que había perdido el tren.</b></td></tr>
-<tr><td>command → imperfect subjunctive</td><td><b class="say">Me pidió que lo ayudara.</b></td></tr>
-<tr><td>present subj. → imperfect subj.</td><td><b class="say">Dijo que me llamaría cuando llegara.</b></td></tr>
+<tr><th>her words</th><th>how you report them</th></tr>
+<tr><td>present: <b class="say">«Estoy cansada.»</b></td><td>imperfecto: <b class="say">Dijo que estaba cansada.</b></td></tr>
+<tr><td>past: <b class="say">«He perdido el tren.»</b></td><td>había + participle: <b class="say">Contó que había perdido el tren.</b></td></tr>
+<tr><td>future: <b class="say">«Vendré.»</b></td><td>conditional: <b class="say">Prometió que vendría.</b></td></tr>
+<tr><td>order: <b class="say">«Ayúdame.»</b></td><td>-ra: <b class="say">Me pidió que lo ayudara.</b></td></tr>
+<tr><td><b class="say">cuando</b> + subjunctive: <b class="say">«Cuando llegue, te llamo.»</b></td><td>-ra: <b class="say">Dijo que me llamaría cuando llegara.</b></td></tr>
 </table>
-<p>The little words move too: <i>hoy → ese día, mañana → al día siguiente, ayer → el día anterior, aquí → allí, venir → ir</i>.</p>
-<p>The same verb can report or order: <b class="say">Dijo que venía.</b> (said he was coming) / <b class="say">Dijo que viniera.</b> (told me to come).</p>
-<div class="callout pl">🇵🇱 Polish keeps the tense (<i>Powiedział, że <b>przyjdzie</b></i>) but marks the order: <i>Powiedział, <b>żebym przyszła</b></i>. So <i>że</i> → indicative, <i>żeby</i> → subjunctive: <b>dijo que vendría</b> / <b>dijo que viniera</b>.</div>`,
+<h3>Information or an order?</h3>
+<p>The same <b class="say">decir</b> can do both, and only the mood shows which:</p>
+<table>
+<tr><th>information: indicative</th><th>order: subjunctive</th></tr>
+<tr><td><b class="say">Dijo que venía.</b><br>He said he was coming.</td><td><b class="say">Dijo que viniera.</b><br>He told me to come.</td></tr>
+<tr><td><b class="say">Me dijo que tenía cuidado.</b><br>He told me he was careful.</td><td><b class="say">Me dijo que tuviera cuidado.</b><br>He told me to be careful.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Polish keeps the tense but marks the order with another word: <i>powiedział, <b>że</b> przyjdzie</i> → <b class="say">dijo que vendría</b>, <i>powiedział, <b>żebym</b> przyszła</i> → <b class="say">dijo que viniera</b>. So <i>że</i> → indicative, <i>żeby</i> → subjunctive.</div>
+<h3>The little words move too</h3>
+<table>
+<tr><td><b class="say">hoy</b> → <b class="say">ese día</b></td><td>today → that day</td></tr>
+<tr><td><b class="say">mañana</b> → <b class="say">al día siguiente</b></td><td>tomorrow → the next day</td></tr>
+<tr><td><b class="say">ayer</b> → <b class="say">el día anterior</b></td><td>yesterday → the day before</td></tr>
+<tr><td><b class="say">aquí</b> → <b class="say">allí</b></td><td>here → there</td></tr>
+<tr><td><b class="say">este</b> → <b class="say">ese, aquel</b></td><td>this → that</td></tr>
+<tr><td><b class="say">venir</b> → <b class="say">ir</b></td><td>come → go</td></tr>
+</table>
+<div class="callout en">🇬🇧 English "he told me <b>to</b> come" tempts you to an infinitive. <b class="say">Me dijo venir</b> isn't Spanish, there must be <b class="say">que</b> + a verb form.</div>`,
     exercises: [
       { type: 'mc', q: '«Cierra la puerta.» → Me dijo que ___ la puerta.', options: ['cerrara', 'cerraba', 'cierre'], answer: 'cerrara' },
       { type: 'mc', q: '«Vendré mañana.» → Dijo que ___ al día siguiente.', options: ['vendría', 'viniera', 'venga'], answer: 'vendría' },
@@ -506,21 +553,31 @@ export const LESSONS = [
     after: 'u67',
     title: { en: 'Subjunctive or not: the finer points', pl: 'Subjuntivo dla zaawansowanych' },
     body: `
-<p>Think of it as pointing versus not pointing. Known and declared → indicative. Not identified, or not the news → subjunctive.</p>
+<div class="callout tip">📌 <b>In short:</b> The indicative <b>points</b> at something: it exists, I'm telling you about it. The subjunctive doesn't point: I don't know it, or it isn't the news.</div>
+<table>
+<tr><th>I know which one</th><th>I don't know if there is one</th></tr>
+<tr><td><b class="say">Busco a la chica que habla polaco.</b><br>I'm looking for the girl who speaks Polish.</td><td><b class="say">Busco a alguien que hable polaco.</b><br>I'm looking for someone who speaks Polish.</td></tr>
+<tr><td><b class="say">Haz lo que quieres.</b><br>Do the thing you want (we both know it).</td><td><b class="say">Haz lo que quieras.</b><br>Do whatever you like.</td></tr>
+<tr><td><b class="say">Hay alguien que lo sabe.</b><br>There's someone who knows.</td><td><b class="say">No hay nadie que lo sepa.</b><br>There's nobody who knows.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Polish <i>by</i> does this job: <i>szukam kogoś, kto <b>by mówił</b> po polsku</i>. And <i>rób, co chcesz</i> versus <i>rób, co<b>kolwiek</b> chcesz</i> is <b class="say">quieres</b> versus <b class="say">quieras</b>.</div>
+<h3>It isn't the news</h3>
+<p>Sometimes the thing is true, but both of us know it already, and you only comment on it. That's a subjunctive too:</p>
 <ul>
-<li><b class="say">Busco a la chica que habla polaco.</b> (I know there is one) / <b class="say">Busco a alguien que hable polaco.</b> (does she exist?)</li>
-<li><b class="say">Haz lo que quieras.</b> — Do whatever you like.</li>
-<li><b class="say">No hay nadie que lo sepa.</b></li>
+<li><b class="say">El hecho de que seas joven no importa.</b> — <i>The fact that you're young doesn't matter.</i></li>
+<li><b class="say">Que sea caro no significa que sea bueno.</b> — <i>Being expensive doesn't mean it's good.</i></li>
 </ul>
-<h3>Not the news: the listener already knows it</h3>
-<ul>
-<li><b class="say">El hecho de que seas joven no importa.</b></li>
-<li><b class="say">Que sea caro no significa que sea bueno.</b></li>
-<li><b class="say">No es que no quiera, es que no puedo.</b></li>
-</ul>
+<h3>Not because…, but because…</h3>
+<p><b class="say">No es que</b> + subjunctive pushes a reason away, <b class="say">es que</b> + indicative gives the real one: <b class="say">No es que no quiera, es que no puedo.</b> — <i>It's not that I don't want to, it's that I can't.</i></p>
+<div class="callout pl">🇵🇱 <i><b>Nie żebym</b> nie chciała, <b>tylko</b> nie mogę.</i> The Polish <i>żeby</i> gives the mood away again.</div>
 <h3>Set pairs</h3>
-<p><b class="say">sea como sea</b> (be that as it may), <b class="say">pase lo que pase</b> (whatever happens), <b class="say">digan lo que digan</b> (whatever they say)</p>
-<div class="callout pl">🇵🇱 <i>Szukam kogoś, kto <b>by mówił</b> po polsku</i>: that Polish <i>by</i> is the Spanish subjunctive. And <b>No es que no quiera, es que…</b> = <i>Nie żebym nie chciała, tylko…</i></div>`,
+<table>
+<tr><td><b class="say">pase lo que pase</b></td><td>whatever happens</td></tr>
+<tr><td><b class="say">digan lo que digan</b></td><td>whatever they say</td></tr>
+<tr><td><b class="say">sea como sea</b></td><td>be that as it may</td></tr>
+<tr><td><b class="say">cueste lo que cueste</b></td><td>whatever it costs</td></tr>
+</table>
+<p>The pattern: subjunctive + <b class="say">lo que</b> + the same subjunctive.</p>`,
     exercises: [
       { type: 'mc', q: 'No conozco a nadie que ___ tanto.', options: ['coma', 'come', 'comerá'], answer: 'coma' },
       { type: 'mc', q: 'Tengo un amigo que ___ en Lima.', options: ['vive', 'viva', 'viviera'], answer: 'vive' },
@@ -537,20 +594,33 @@ export const LESSONS = [
     after: 'u70',
     title: { en: 'Keeping your distance: al parecer, habría', pl: 'Z dystansem: al parecer, habría' },
     body: `
-<p>Newspapers and careful speakers show that they can't vouch for something:</p>
-<ul>
-<li>conditional of rumour: <b class="say">El ministro habría dimitido.</b> — The minister has reportedly resigned.</li>
-<li><b class="say">Al parecer, no hubo heridos.</b> · <b class="say">Por lo visto, se han separado.</b></li>
-<li><b class="say">Según fuentes policiales…</b> · <b class="say">el presunto ladrón</b> — the alleged thief</li>
-<li><b class="say">Dicen que…</b> · <b class="say">Se rumorea que…</b> · <b class="say">Que yo sepa, no.</b> — Not as far as I know.</li>
-</ul>
+<div class="callout tip">📌 <b>In short:</b> Careful speakers show that they <b>can't vouch</b> for something: <b class="say">habría dimitido</b> — has reportedly resigned, <b class="say">al parecer</b> — apparently, <b class="say">que yo sepa</b> — as far as I know.</div>
+<h3>Rumour in the news</h3>
+<table>
+<tr><th>confirmed</th><th>reported</th></tr>
+<tr><td><b class="say">El ministro ha dimitido.</b><br>The minister has resigned.</td><td><b class="say">El ministro habría dimitido.</b><br>The minister has reportedly resigned.</td></tr>
+<tr><td><b class="say">Hay dos heridos.</b><br>Two people are injured.</td><td><b class="say">Habría dos heridos.</b><br>Two people are reportedly injured.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 <b class="say">El ministro habría dimitido</b> is <i>minister <b>miał</b> podać się do dymisji</i>. Don't translate it with <i>by</i>. Style guides prefer <b class="say">al parecer</b>, but you'll read both.</div>
+<h3>Words that say "so I hear"</h3>
+<table>
+<tr><td><b class="say quiet">al parecer</b></td><td>podobno</td><td><b class="say">Al parecer, no hubo heridos.</b> — <i>Apparently nobody was hurt.</i></td></tr>
+<tr><td><b class="say quiet">por lo visto</b></td><td>najwidoczniej</td><td><b class="say">Por lo visto, se han separado.</b> — <i>It seems they've split up.</i></td></tr>
+<tr><td><b class="say quiet">según</b></td><td>według</td><td><b class="say">según fuentes policiales</b> — <i>according to police sources</i></td></tr>
+<tr><td><b class="say quiet">se rumorea que</b></td><td>krąży plotka, że</td><td><b class="say">Se rumorea que se casan.</b> — <i>Rumour has it they're getting married.</i></td></tr>
+<tr><td><b class="say quiet">presunto</b></td><td>domniemany</td><td><b class="say">el presunto ladrón</b> — <i>the alleged thief</i></td></tr>
+<tr><td><b class="say quiet">que yo sepa</b></td><td>o ile wiem</td><td><b class="say">Que yo sepa, no.</b> — <i>Not as far as I know.</i></td></tr>
+</table>
 <h3>Softening your own words</h3>
-<ul>
-<li><b class="say">Quería preguntarle una cosa.</b> · <b class="say">Quisiera hablar con usted.</b></li>
-<li><b class="say">Yo diría que no.</b> · <b class="say">No estaría mal descansar.</b></li>
-<li><b class="say">Uno se cansa de esperar.</b> — "one", meaning <i>I</i></li>
-</ul>
-<div class="callout pl">🇵🇱 <b>Por lo visto</b> = <i>najwidoczniej</i>, <b>al parecer</b> = <i>podobno</i>, <b>que yo sepa</b> = <i>o ile mi wiadomo</i>. <b>El ministro habría dimitido</b> = <i>Minister <b>miał</b> podać się do dymisji.</i> Style guides prefer <i>al parecer</i> to the conditional, but you'll read both.</div>`,
+<table>
+<tr><th>direct</th><th>careful</th></tr>
+<tr><td><b class="say">Quiero preguntarle una cosa.</b></td><td><b class="say">Quería preguntarle una cosa.</b><br>I wanted to ask you something.</td></tr>
+<tr><td><b class="say">Quiero hablar con usted.</b></td><td><b class="say">Quisiera hablar con usted.</b><br>I would like to speak to you.</td></tr>
+<tr><td><b class="say">No.</b></td><td><b class="say">Yo diría que no.</b><br>I'd say no.</td></tr>
+<tr><td><b class="say">Estoy cansada de esperar.</b></td><td><b class="say">Uno se cansa de esperar.</b><br>One gets tired of waiting.</td></tr>
+</table>
+<p>The further the verb is from the plain present, the softer it sounds: <b class="say">quiero</b> → <b class="say">quería</b> → <b class="say">quisiera</b>.</p>
+<div class="callout pl">🇵🇱 Polish does the same with <i>chciałam zapytać</i>: a past form for something you want now.</div>`,
     exercises: [
       { type: 'mc', q: '« El ladrón habría huido en moto. »', options: ['The thief reportedly fled on a motorbike.', 'The thief would like to flee.', 'The thief will flee by motorbike.'], answer: 'The thief reportedly fled on a motorbike.' },
       { type: 'mc', q: 'Not as far as I know.', options: ['Que yo sepa, no.', 'No sé que.', 'Yo no supe.'], answer: 'Que yo sepa, no.' },
@@ -567,23 +637,37 @@ export const LESSONS = [
     after: 'u71',
     title: { en: 'One language, twenty countries', pl: 'Jeden język, dwadzieścia krajów' },
     body: `
-<p>You speak the Spanish of Spain. At C1 you should understand the rest:</p>
-<ul>
-<li><b>ustedes</b> replaces <i>vosotros</i> all over Latin America: <b class="say">¿Ustedes quieren café?</b></li>
-<li><b>vos</b> in Argentina, Uruguay and much of Central America: <b class="say">Vos sabés.</b> <b class="say">¿De dónde sos?</b> <b class="say">Vení.</b></li>
-<li>the simple past where Spain says <i>he comido</i>: <b class="say">Hoy comí tarde.</b></li>
-<li><b>c / z</b> sound like <b>s</b>: <i>casa = caza</i></li>
-</ul>
+<div class="callout tip">📌 <b>In short:</b> You speak the Spanish of Spain, and everybody will understand you. To understand <b>them</b>, know four things: <b class="say">ustedes</b>, <b class="say">vos</b>, the simple past, and some everyday words.</div>
+<h3>Grammar</h3>
+<table>
+<tr><th>Spain</th><th>Latin America</th></tr>
+<tr><td><b class="say">¿Vosotros queréis café?</b></td><td><b class="say">¿Ustedes quieren café?</b><br>Would you all like coffee?</td></tr>
+<tr><td><b class="say">Tú tienes razón.</b></td><td><b class="say">Vos tenés razón.</b><br>You're right. (Argentina)</td></tr>
+<tr><td><b class="say">Hoy he comido tarde.</b></td><td><b class="say">Hoy comí tarde.</b><br>I had lunch late today.</td></tr>
+</table>
+<p><b class="say">Ustedes</b> replaces <b class="say">vosotros</b> in the whole of Latin America, for friends and strangers alike.</p>
+<p><b class="say">Vos</b> replaces <b class="say">tú</b> in Argentina, Uruguay and much of Central America. Its forms are easy to spot, because the stress falls on the last syllable and the boot disappears:</p>
+<table>
+<tr><td><b class="say">tú sabes</b> → <b class="say">vos sabés</b></td><td>you know</td></tr>
+<tr><td><b class="say">tú tienes</b> → <b class="say">vos tenés</b></td><td>you have</td></tr>
+<tr><td><b class="say">tú puedes</b> → <b class="say">vos podés</b></td><td>you can</td></tr>
+<tr><td><b class="say">tú eres</b> → <b class="say">vos sos</b></td><td>you are</td></tr>
+<tr><td><b class="say">¡ven!</b> → <b class="say">¡vení!</b></td><td>come!</td></tr>
+</table>
+<h3>Sound</h3>
+<p>Outside Spain <b>c</b> (before e, i) and <b>z</b> sound like <b>s</b>, so <b class="say">casa</b> and <b class="say">caza</b> are the same word to the ear. You don't have to copy it, just expect it.</p>
+<h3>Words</h3>
 <table>
 <tr><th></th><th>Spain</th><th>Latin America</th></tr>
-<tr><td>car</td><td>el coche</td><td>el carro, el auto</td></tr>
-<tr><td>computer</td><td>el ordenador</td><td>la computadora</td></tr>
-<tr><td>mobile</td><td>el móvil</td><td>el celular</td></tr>
-<tr><td>juice</td><td>el zumo</td><td>el jugo</td></tr>
-<tr><td>to drive</td><td>conducir</td><td>manejar</td></tr>
-<tr><td>to take (a bus)</td><td>coger</td><td>tomar, agarrar</td></tr>
+<tr><td>car</td><td><b class="say quiet">el coche</b></td><td><b class="say quiet">el carro, el auto</b></td></tr>
+<tr><td>computer</td><td><b class="say quiet">el ordenador</b></td><td><b class="say quiet">la computadora</b></td></tr>
+<tr><td>mobile phone</td><td><b class="say quiet">el móvil</b></td><td><b class="say quiet">el celular</b></td></tr>
+<tr><td>juice</td><td><b class="say quiet">el zumo</b></td><td><b class="say quiet">el jugo</b></td></tr>
+<tr><td>to drive</td><td><b class="say quiet">conducir</b></td><td><b class="say quiet">manejar</b></td></tr>
+<tr><td>to take (a bus)</td><td><b class="say quiet">coger</b></td><td><b class="say quiet">tomar</b></td></tr>
 </table>
-<div class="callout tip">💡 The famous one: <b>coger</b> is innocent in Spain and vulgar in Mexico and Argentina. Over there, <b class="say">tomar el autobús</b>.</div>`,
+<div class="callout tip">⚠️ <b class="say">Coger</b> is innocent in Spain and vulgar in Mexico and Argentina. Over there say <b class="say">tomar el autobús</b>, and in Buenos Aires <b class="say">tomar el colectivo</b>.</div>
+<div class="callout pl">🇵🇱 Think of Polish regions: <i>na dwór</i> and <i>na pole</i>, <i>ziemniaki</i> and <i>pyry</i>. Nobody is wrong, and everybody understands each other. The difference in Spanish is only that it stretches over twenty countries.</div>`,
     exercises: [
       { type: 'mc', q: '« ¿De dónde sos? » is…', options: ['Argentinian', 'from Madrid', 'a mistake'], answer: 'Argentinian' },
       { type: 'mc', q: 'In Mexico, "you all" is…', options: ['ustedes', 'vosotros', 'vos'], answer: 'ustedes' },

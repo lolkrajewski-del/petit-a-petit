@@ -358,18 +358,29 @@ export const LESSONS = [
     after: 'u48',
     title: { en: 'Would have done: the conditionnel passé', pl: 'Zrobiłabym (wtedy): conditionnel passé' },
     body: `
-<p><b>avoir / être in the conditional + past participle</b>: something that could have happened, but didn't.</p>
-<ul>
-<li><b class="say">J'aurais préféré rester.</b> — I would have preferred to stay.</li>
-<li><b class="say">Tu aurais dû me le dire.</b> — You should have told me.</li>
-<li><b class="say">On aurait pu y aller ensemble.</b> — We could have gone together.</li>
-<li><b class="say">Elle serait venue.</b> — She would have come.</li>
-</ul>
-<h3>If only I had known…</h3>
-<p><b>si + plus-que-parfait</b>, then <b>conditionnel passé</b>:</p>
-<p><b class="say">Si j'avais su, je serais venue plus tôt.</b> — If I'd known, I would have come earlier.</p>
-<p>The result can also be about now: <b class="say">Si j'avais dormi, je serais moins fatiguée.</b></p>
-<div class="callout pl">🇵🇱 Polish <i>przyszłabym</i> covers both tomorrow and last year. French separates them: <b class="say">je viendrais</b> (still possible) and <b class="say">je serais venue</b> (too late). Never put the conditional right after <b>si</b>, however much <i>gdybym</i> suggests it.</div>`,
+<div class="callout tip">📌 <b>In short:</b> What <b>could have happened, but didn't</b>: <b class="say">avoir</b> or <b class="say">être</b> in the conditional + participle. <b class="say">J'aurais aimé venir</b> — I would have liked to come.</div>
+<table>
+<tr><th>still possible</th><th>too late</th></tr>
+<tr><td><b class="say">Je viendrais.</b><br>I would come. (tomorrow)</td><td><b class="say">Je serais venue.</b><br>I would have come. (back then)</td></tr>
+<tr><td><b class="say">Tu devrais me le dire.</b><br>You should tell me.</td><td><b class="say">Tu aurais dû me le dire.</b><br>You should have told me.</td></tr>
+<tr><td><b class="say">On pourrait y aller.</b><br>We could go.</td><td><b class="say">On aurait pu y aller.</b><br>We could have gone.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Polish <i>przyszłabym</i> covers both tomorrow and last year, so you have to stop and ask: is it too late? The old Polish form <i>byłabym przyszła</i> says exactly what the right column says.</div>
+<h3>How to build it</h3>
+<p>Where the passé composé has <b class="say">ai</b>, put <b class="say">aurais</b>. Where it has <b class="say">suis</b>, put <b class="say">serais</b>:</p>
+<table>
+<tr><td><b class="say">j'ai préféré</b> → <b class="say">j'aurais préféré</b></td><td>I would have preferred</td></tr>
+<tr><td><b class="say">je suis venue</b> → <b class="say">je serais venue</b></td><td>I would have come</td></tr>
+</table>
+<p>"Should have" and "could have" are <b class="say">j'aurais dû</b> and <b class="say">j'aurais pu</b> + infinitive: <b class="say">On aurait pu attendre.</b> — <i>We could have waited.</i></p>
+<h3>Three kinds of "if" side by side</h3>
+<table>
+<tr><td>possible</td><td><b class="say">Si j'ai le temps, je viendrai.</b><br>If I have time, I'll come.</td></tr>
+<tr><td>imagined, now</td><td><b class="say">Si j'avais le temps, je viendrais.</b><br>If I had time, I'd come.</td></tr>
+<tr><td>too late</td><td><b class="say">Si j'avais eu le temps, je serais venue.</b><br>If I'd had time, I would have come.</td></tr>
+</table>
+<p>In the third row both halves are two words long: <b class="say">avais eu</b> after <b class="say">si</b>, <b class="say">serais venue</b> in the result. The conditional never stands right after <b class="say">si</b>, however much <i>gdybym</i> suggests it.</p>
+<div class="callout tip">💡 The result can also be about today: <b class="say">Si j'avais dormi, je serais moins fatiguée.</b> — <i>If I had slept, I'd be less tired (now).</i></div>`,
     how: [
       { en: 'Check that it is too late: the thing did not happen and can no longer change. _Mogłam była, trzeba było_.', pl: 'Sprawdź, czy jest już za późno: coś się nie stało i nie da się tego zmienić. _Mogłam była, trzeba było_.' },
       { en: "Take *avoir* or *être* in the conditional (*j'aurais, je serais*) and add the participle: *j'aurais aimé, je serais venue*.", pl: "Weź *avoir* lub *être* w conditionnel (*j'aurais, je serais*) i dodaj imiesłów: *j'aurais aimé, je serais venue*." },
@@ -404,15 +415,21 @@ export const LESSONS = [
     after: 'u49',
     title: { en: 'Will have done: the futur antérieur', pl: 'Kiedy już to zrobię: futur antérieur' },
     body: `
-<p><b>avoir / être in the future + past participle</b>: something finished before another moment in the future.</p>
-<ul>
-<li><b class="say">Demain, j'aurai fini.</b> — By tomorrow I'll have finished.</li>
-<li><b class="say">Quand tu auras mangé, on partira.</b> — When you've eaten, we'll go.</li>
-<li><b class="say">Dès qu'elle sera arrivée, je t'appellerai.</b> — As soon as she's here, I'll call you.</li>
-</ul>
-<p>After <b>quand, dès que, une fois que, aussitôt que</b>, French uses a future where English has a present or perfect.</p>
-<p>It also makes a guess about the past: <b class="say">Il aura oublié.</b> — He must have forgotten.</p>
-<div class="callout pl">🇵🇱 Your perfective future already does this: <i>Kiedy <b>zjesz</b>, pójdziemy</i> = <b class="say">Quand tu auras mangé, on partira.</b> Perfective verb in the first part → futur antérieur.</div>`,
+<div class="callout tip">📌 <b>In short:</b> Two things are still ahead, and one will be finished <b>before</b> the other. The first gets <b class="say">avoir</b> or <b class="say">être</b> in the future + participle: <b class="say">Quand j'aurai fini, je t'appellerai.</b></div>
+<table>
+<tr><th>finished first: futur antérieur</th><th>then: futur simple</th></tr>
+<tr><td><b class="say">Quand tu auras mangé,</b><br>When you've eaten,</td><td><b class="say">on partira.</b><br>we'll go.</td></tr>
+<tr><td><b class="say">Dès qu'elle sera arrivée,</b><br>As soon as she's here,</td><td><b class="say">je t'appellerai.</b><br>I'll call you.</td></tr>
+</table>
+<h3>How to build it</h3>
+<p>From the passé composé: <b class="say">j'ai</b> → <b class="say">j'aurai</b>, <b class="say">je suis</b> → <b class="say">je serai</b>. The participle stays: <b class="say">j'aurai fini, elle sera arrivée</b>.</p>
+<p>It likes the company of <b class="say">quand, dès que</b> (as soon as), <b class="say">une fois que</b> (once), and of a date: <b class="say">Demain, j'aurai fini.</b> — <i>By tomorrow I'll have finished.</i></p>
+<div class="callout pl">🇵🇱 Your perfective future does this without any extra word: <i>kiedy <b>zjesz</b>, pójdziemy</i> = <b class="say">quand tu auras mangé, on partira</b>. A perfective verb in the <i>kiedy</i> part is your signal.</div>
+<div class="callout en">🇬🇧 English hides the future here: "when you <b>have eaten</b>". French doesn't: <b class="say">quand tu <u>auras</u> mangé</b>.</div>
+<h3>A guess about the past</h3>
+<p>The same form can mean "he must have…": <b class="say">Il n'est pas là. Il aura raté son train.</b> — <i>He isn't here. He must have missed his train.</i></p>
+<div class="callout pl">🇵🇱 Like <i>pewnie</i>: <i>pewnie spóźnił się na pociąg</i>.</div>
+<div class="callout tip">⚠️ After <b class="say">si</b> there is no future of any kind: <b class="say">Si j'ai fini à temps, je viendrai.</b> — <i>If I've finished in time, I'll come.</i></div>`,
     how: [
       { en: 'Look for two future actions. The one that must be finished first gets the futur antérieur.', pl: 'Znajdź dwie czynności w przyszłości. Ta, która musi się skończyć pierwsza, dostaje futur antérieur.' },
       { en: "Take *avoir* or *être* in the future (*j'aurai, je serai*) and add the participle: *j'aurai fini, je serai rentrée*.", pl: "Weź *avoir* lub *être* w czasie przyszłym (*j'aurai, je serai*) i dodaj imiesłów: *j'aurai fini, je serai rentrée*." },
@@ -446,21 +463,25 @@ export const LESSONS = [
     after: 'u51',
     title: { en: 'lequel, auquel, duquel: which after a preposition', pl: 'lequel, auquel, duquel: „który” po przyimku' },
     body: `
-<p>After a preposition, "which" is <b>lequel</b>, agreeing with the noun:</p>
+<div class="callout tip">📌 <b>In short:</b> After a preposition, "which" is <b class="say">lequel</b>, and it agrees with its noun: <b class="say">la table <u>sur laquelle</u>…</b>. For people <b class="say">qui</b> is enough: <b class="say">l'ami <u>avec qui</u>…</b></div>
 <table>
 <tr><th></th><th>alone</th><th>with à</th><th>with de</th></tr>
-<tr><td>m</td><td><b class="say">lequel</b></td><td><b class="say">auquel</b></td><td><b class="say">duquel</b></td></tr>
-<tr><td>f</td><td><b class="say">laquelle</b></td><td><b class="say">à laquelle</b></td><td><b class="say">de laquelle</b></td></tr>
-<tr><td>mpl</td><td><b class="say">lesquels</b></td><td><b class="say">auxquels</b></td><td><b class="say">desquels</b></td></tr>
-<tr><td>fpl</td><td><b class="say">lesquelles</b></td><td><b class="say">auxquelles</b></td><td><b class="say">desquelles</b></td></tr>
+<tr><td>masculine</td><td><b class="say quiet">lequel</b></td><td><b class="say quiet">auquel</b></td><td><b class="say quiet">duquel</b></td></tr>
+<tr><td>feminine</td><td><b class="say quiet">laquelle</b></td><td><b class="say quiet">à laquelle</b></td><td><b class="say quiet">de laquelle</b></td></tr>
+<tr><td>masculine, several</td><td><b class="say quiet">lesquels</b></td><td><b class="say quiet">auxquels</b></td><td><b class="say quiet">desquels</b></td></tr>
+<tr><td>feminine, several</td><td><b class="say quiet">lesquelles</b></td><td><b class="say quiet">auxquelles</b></td><td><b class="say quiet">desquelles</b></td></tr>
 </table>
-<ul>
-<li><b class="say">La chaise sur laquelle tu es assise est cassée.</b></li>
-<li><b class="say">C'est un projet auquel je tiens.</b> (tenir à)</li>
-<li>For people, <b>qui</b> is simpler: <b class="say">l'ami avec qui je voyage</b>.</li>
-</ul>
-<p>Plain <i>de</i> → <b>dont</b>. <b>duquel</b> only after longer phrases: <b class="say">le parc à côté duquel j'habite</b>.</p>
-<div class="callout pl">🇵🇱 Exactly like Polish: preposition first, then <i>który</i> in the right form. <i>Krzesło, na <b>którym</b> siedzisz</i> = <b>la chaise sur laquelle…</b> Unlike English, the preposition can never go to the end.</div>`,
+<p>It is nothing but the article (<b class="say">le, la, les</b>) + <b class="say">quel</b>. That's why it melts with <b class="say">à</b> and <b class="say">de</b> just as the article does: <b class="say">au</b> → <b class="say">auquel</b>, <b class="say">aux</b> → <b class="say">auxquels</b>.</p>
+<h3>How to choose</h3>
+<table>
+<tr><td>no preposition</td><td><b class="say quiet">qui, que</b></td><td><b class="say">le stylo que j'utilise</b> — <i>the pen I use</i></td></tr>
+<tr><td>preposition + person</td><td><b class="say quiet">qui</b></td><td><b class="say">l'amie avec qui je pars</b> — <i>the friend I'm leaving with</i></td></tr>
+<tr><td>preposition + thing</td><td><b class="say quiet">lequel</b></td><td><b class="say">le stylo avec lequel j'écris</b> — <i>the pen I write with</i></td></tr>
+<tr><td>plain <b class="say">de</b></td><td><b class="say quiet">dont</b></td><td><b class="say">le livre dont je parle</b> — <i>the book I'm talking about</i></td></tr>
+</table>
+<p>Use <b class="say">duquel</b> only after a longer phrase that ends in <b class="say">de</b>: <b class="say">le parc à côté duquel j'habite</b> — <i>the park I live next to</i>.</p>
+<div class="callout pl">🇵🇱 Exactly as in Polish: first the preposition, then <i>który</i> in the right form. <i>Krzesło, <b>na którym</b> siedzisz</i> = <b class="say">la chaise sur laquelle tu es assise</b>. Only the preposition may differ, because the French verb picks it: <i>myśleć <b>o</b></i> is <b class="say">penser <u>à</u></b>, so <b class="say">un problème auquel je pense</b>.</div>
+<div class="callout en">🇬🇧 English can leave the preposition at the end, "the chair you're sitting <b>on</b>". French never can.</div>`,
     how: [
       { en: 'Find the preposition the verb needs and put it before the link: *compter sur, la personne sur laquelle je compte*.', pl: 'Znajdź przyimek, którego wymaga czasownik, i postaw go przed zaimkiem: *compter sur, la personne sur laquelle je compte*.' },
       { en: 'Is it about a person? *Qui* is enough: *avec qui, pour qui*.', pl: 'Chodzi o osobę? Wystarczy *qui*: *avec qui, pour qui*.' },
@@ -497,17 +518,26 @@ export const LESSONS = [
     after: 'u52',
     title: { en: 'Having things done: faire faire', pl: 'Zlecać i pozwalać: faire faire, laisser faire' },
     body: `
-<p><b>faire + infinitive</b>: you don't do it yourself, you make it happen.</p>
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Faire</b> + infinitive: you don't do it yourself, you make it happen. <b class="say">J'ai fait réparer ma voiture</b> — I had my car repaired.</div>
+<table>
+<tr><th>I do it myself</th><th>someone does it for me</th></tr>
+<tr><td><b class="say">Je répare ma voiture.</b><br>I repair my car.</td><td><b class="say">Je fais réparer ma voiture.</b><br>I have my car repaired.</td></tr>
+<tr><td><b class="say">J'ai peint la maison.</b><br>I painted the house.</td><td><b class="say">J'ai fait peindre la maison.</b><br>I had the house painted.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Polish hides who does the work: <i>obcięłam włosy</i> (at the hairdresser's), <i>naprawiłam samochód</i> (at the garage). Say <b class="say">j'ai réparé ma voiture</b> and a French person pictures you under the bonnet.</div>
+<h3>To make somebody do or feel something</h3>
 <ul>
-<li><b class="say">J'ai fait réparer ma voiture.</b> — I had my car repaired.</li>
-<li><b class="say">Ce film m'a fait pleurer.</b> — This film made me cry.</li>
-<li><b class="say">Je me suis fait couper les cheveux.</b> — I had my hair cut.</li>
-<li><b class="say">Il s'est fait voler son sac.</b> — He had his bag stolen.</li>
+<li><b class="say">Ce film m'a fait pleurer.</b> — <i>This film made me cry.</i></li>
+<li><b class="say">Tu me fais rire.</b> — <i>You make me laugh.</i> (<i>rozśmieszasz mnie</i>)</li>
+<li><b class="say">Il nous a fait attendre.</b> — <i>He made us wait.</i></li>
 </ul>
-<p>Nothing comes between <i>faire</i> and the infinitive, and pronouns go in front: <b class="say">Je le fais réparer.</b> The participle <i>fait</i> never agrees here.</p>
-<h3>Letting: laisser + infinitive</h3>
-<p><b class="say">Laisse-moi parler !</b> · <b class="say">J'ai laissé tomber le verre.</b> · <b class="say">Laisse tomber !</b> (Forget it!)</p>
-<div class="callout pl">🇵🇱 Polish often hides who does the work: <i>Obcięłam włosy</i>, <i>Naprawiłam samochód</i> (at the garage). In French, <b>j'ai réparé ma voiture</b> means you had your own hands under the bonnet. Someone else did it? <b class="say">Je l'ai fait réparer.</b></div>`,
+<p>With an adjective the verb is <b class="say">rendre</b>, not <b class="say">faire</b>: <b class="say">Tu me rends heureuse.</b> — <i>You make me happy.</i></p>
+<h3>To yourself: se faire</h3>
+<p><b class="say">Je me suis fait couper les cheveux.</b> — <i>I had my hair cut.</i> It also covers bad luck: <b class="say">Il s'est fait voler son sac.</b> — <i>He had his bag stolen.</i></p>
+<h3>Word order</h3>
+<p><b class="say">Faire</b> and the infinitive stick together, so the noun comes after both and a pronoun before both: <b class="say">Je fais réparer la voiture.</b> → <b class="say">Je la fais réparer.</b> In this pattern the participle <b class="say">fait</b> never agrees.</p>
+<h3>To let: laisser</h3>
+<p>Built the same way: <b class="say">Laisse-moi dormir&nbsp;!</b> — <i>Let me sleep!</i> <b class="say">Laisse tomber&nbsp;!</b> — <i>Forget it!</i> (literally "let it fall")</p>`,
     how: [
       { en: "Ask who does the work. If you only order or cause it, start with *faire*, in any tense: *je fais, j'ai fait, je vais faire*.", pl: "Zapytaj, kto wykonuje pracę. Jeśli tylko ją zlecasz albo powodujesz, zacznij od *faire* w dowolnym czasie: *je fais, j'ai fait, je vais faire*." },
       { en: 'Put the infinitive right behind it, then the noun: *je fais réparer la voiture*.', pl: 'Tuż za nim postaw bezokolicznik, a potem rzeczownik: *je fais réparer la voiture*.' },
@@ -544,17 +574,25 @@ export const LESSONS = [
     after: 'u54',
     title: { en: 'Subjunctive or not? And its past', pl: 'Subjonctif czy nie? I jego czas przeszły' },
     body: `
-<p>The same verb can take either mood. Sure → indicative; doubt, denial, a wish → subjunctive.</p>
+<div class="callout tip">📌 <b>In short:</b> Ask how sure the speaker is. Sure → normal form (<b>indicative</b>). Doubt, denial, wish → <b>subjunctive</b>. The same verb can go both ways.</div>
 <table>
-<tr><th>indicative</th><th>subjunctive</th></tr>
-<tr><td><b class="say">Je pense qu'il vient.</b></td><td><b class="say">Je ne pense pas qu'il vienne.</b></td></tr>
-<tr><td><b class="say">Je suis sûre que c'est vrai.</b></td><td><b class="say">Je doute que ce soit vrai.</b></td></tr>
-<tr><td><b class="say">J'espère qu'il viendra.</b></td><td><b class="say">Je souhaite qu'il vienne.</b></td></tr>
+<tr><th>sure: indicative</th><th>not sure: subjunctive</th></tr>
+<tr><td><b class="say">Je pense qu'il vient.</b><br>I think he's coming.</td><td><b class="say">Je ne pense pas qu'il vienne.</b><br>I don't think he's coming.</td></tr>
+<tr><td><b class="say">Je suis sûre que c'est vrai.</b><br>I'm sure it's true.</td><td><b class="say">Je doute que ce soit vrai.</b><br>I doubt that it's true.</td></tr>
+<tr><td><b class="say">J'espère qu'il viendra.</b><br>I hope he'll come.</td><td><b class="say">Je souhaite qu'il vienne.</b><br>I'd like him to come.</td></tr>
+<tr><td><b class="say">Je connais un hôtel qui est calme.</b><br>I know a hotel that is quiet.</td><td><b class="say">Je cherche un hôtel qui soit calme.</b><br>I'm looking for a hotel that is quiet (if there is one).</td></tr>
 </table>
-<p>Looking for something that may not exist: <b class="say">Je cherche un hôtel qui soit calme.</b> After a superlative: <b class="say">C'est le plus beau film que j'aie vu.</b></p>
-<h3>Subjonctif passé: aie / sois + participle</h3>
-<p>For something that has already happened: <b class="say">Je suis contente que tu sois venue.</b> · <b class="say">Dommage qu'il ait plu.</b></p>
-<div class="callout pl">🇵🇱 <i>Myślę, że…</i> but <i>Nie sądzę, <b>żeby</b>…</i>: where Polish switches from <b>że</b> to <b>żeby</b>, French switches to the subjunctive. The great exception is <b>espérer</b>: normally the indicative.</div>`,
+<div class="callout pl">🇵🇱 Look at the first row: <i>myślę, <b>że</b> przyjdzie</i>, but <i>nie sądzę, <b>żeby</b> przyszedł</i>. Where Polish changes <i>że</i> into <i>żeby</i>, French changes the mood. In the last row Polish can say <i>który <b>byłby</b> spokojny</i>, and that <i>by</i> is the subjunctive.</div>
+<p>After "the most, the best, the only" the subjunctive is common too: <b class="say">C'est le plus beau film que j'aie vu.</b> — <i>It's the most beautiful film I've seen.</i></p>
+<h3>Its past: aie or sois + participle</h3>
+<p>For something that had already happened before the feeling:</p>
+<table>
+<tr><th>now or later</th><th>already happened</th></tr>
+<tr><td><b class="say">Je suis contente que tu viennes.</b><br>I'm glad you're coming.</td><td><b class="say">Je suis contente que tu sois venue.</b><br>I'm glad you came.</td></tr>
+<tr><td><b class="say">Dommage qu'il pleuve.</b><br>A pity it's raining.</td><td><b class="say">Dommage qu'il ait plu.</b><br>A pity it rained.</td></tr>
+</table>
+<p>It is the passé composé with the first word in the subjunctive: <b class="say">a</b> → <b class="say">ait</b>, <b class="say">est</b> → <b class="say">soit</b>.</p>
+<div class="callout tip">⚠️ <b class="say">Après que</b> takes the indicative, because the thing really happened: <b class="say">après que tu es parti</b>. <b class="say">Avant que</b> takes the subjunctive: <b class="say">avant que tu partes</b>.</div>`,
     how: [
       { en: 'Ask how sure the speaker is. Sure, thinking, hoping: indicative. Doubting, denying, wishing, judging: subjunctive.', pl: 'Zapytaj, jak pewna jest osoba mówiąca. Wie, myśli, ma nadzieję: tryb oznajmujący. Wątpi, zaprzecza, życzy sobie, ocenia: subjonctif.' },
       { en: 'After *qui* or *que*, ask if the thing exists for certain. *Je connais un hôtel qui est calme*, but *je cherche un hôtel qui soit calme*.', pl: 'Po *qui* lub *que* zapytaj, czy rzecz na pewno istnieje. *Je connais un hôtel qui est calme*, ale *je cherche un hôtel qui soit calme*.' },
@@ -590,15 +628,27 @@ export const LESSONS = [
     after: 'u56',
     title: { en: 'Participles: sachant que, ayant fini', pl: 'Imiesłowy: sachant que, ayant fini' },
     body: `
-<p>You know <b>en + -ant</b> (while doing). Without <i>en</i>, the <b>participe présent</b> gives a reason or describes, mostly in writing:</p>
-<ul>
-<li><b class="say">Sachant qu'il pleuvrait, j'ai pris un parapluie.</b> — Knowing it would rain…</li>
-<li><b class="say">Les personnes ayant un billet peuvent entrer.</b> — People with a ticket…</li>
-<li><b class="say">Étant malade, elle est restée chez elle.</b> — Being ill…</li>
-</ul>
-<p>Something finished first: <b class="say">Ayant fini, il est parti.</b> — Having finished, he left.</p>
-<p>Irregular: <b>étant</b> (être), <b>ayant</b> (avoir), <b>sachant</b> (savoir). It never agrees, but the adjective does: <b class="say">une histoire intéressante</b>.</p>
-<div class="callout pl">🇵🇱 A gift for Polish speakers: <b>sachant</b> = <i>wiedząc</i>, <b>étant</b> = <i>będąc</i>, <b>ayant fini</b> = <i>skończywszy</i>, <b>ayant un billet</b> = <i>mający bilet</i>. It sounds just as bookish as in Polish; in conversation say <b>comme</b> or <b>qui a</b>.</div>`,
+<div class="callout tip">📌 <b>In short:</b> The <b>-ant</b> form without <b class="say">en</b> gives a reason or describes someone: <b class="say">Étant malade, elle est restée</b> — being ill, she stayed. It is written French.</div>
+<h3>Three uses</h3>
+<table>
+<tr><td>a reason</td><td><b class="say">Sachant qu'il pleuvrait, j'ai pris un parapluie.</b><br>Knowing it would rain, I took an umbrella.</td></tr>
+<tr><td>instead of "who has, who does"</td><td><b class="say">Les voyageurs ayant un billet peuvent monter.</b><br>Passengers who have a ticket may get on.</td></tr>
+<tr><td>finished first</td><td><b class="say">Ayant fini, il est parti.</b><br>Having finished, he left.</td></tr>
+</table>
+<p>Irregular as before: <b class="say">étant, ayant, sachant</b>. For "finished first" choose <b class="say">ayant</b> or <b class="say">étant</b> exactly as you choose <b class="say">j'ai</b> or <b class="say">je suis</b>: <b class="say">ayant mangé</b>, but <b class="say">étant arrivée</b>.</p>
+<div class="callout pl">🇵🇱 A gift for Polish speakers, because you have a separate form for each: <b class="say">sachant</b> is <i>wiedząc</i>, <b class="say">ayant fini</b> is <i>skończywszy</i>, and <b class="say">ayant un billet</b> is <i>mający bilet</i>. It sounds as bookish in French as it does in Polish.</div>
+<h3>With en or without?</h3>
+<table>
+<tr><th>en + -ant: at the same time, by doing</th><th>-ant alone: because, who</th></tr>
+<tr><td><b class="say">Elle chante en cuisinant.</b><br>She sings while cooking.</td><td><b class="say">Étant fatiguée, elle dort.</b><br>As she's tired, she's asleep.</td></tr>
+</table>
+<h3>Does it agree?</h3>
+<table>
+<tr><th>verb: never agrees</th><th>adjective: agrees</th></tr>
+<tr><td><b class="say">une femme parlant trois langues</b><br>a woman speaking three languages</td><td><b class="say">une histoire intéressante</b><br>an interesting story</td></tr>
+</table>
+<p>Try putting <b class="say">très</b> in front. <b class="say">Très intéressante</b> works, so it's an adjective. "Très parlant trois langues" doesn't, so it's a verb.</p>
+<div class="callout tip">💡 In conversation, say it with ordinary words: <b class="say">Comme elle était malade…</b>, <b class="say">les gens qui ont un billet</b>.</div>`,
     how: [
       { en: 'Without *en*, the form in *-ant* gives a reason (_wiedząc_) or describes a noun (_mający_).', pl: 'Bez *en* forma na *-ant* podaje powód (_wiedząc_) albo opisuje rzeczownik (_mający_).' },
       { en: 'Is one action finished before the other? *Ayant* or *étant* + participle: *ayant fini, étant arrivée*.', pl: 'Jedna czynność skończyła się przed drugą? *Ayant* lub *étant* + imiesłów: *ayant fini, étant arrivée*.' },
@@ -633,17 +683,26 @@ export const LESSONS = [
     after: 'u57',
     title: { en: "Emphasis: c'est… qui, ce que… c'est", pl: "Podkreślanie: c'est… qui, ce que… c'est" },
     body: `
-<p>French can't just say a word louder. To stress it, build a frame around it:</p>
+<div class="callout tip">📌 <b>In short:</b> French can't stress a word just by saying it louder. It puts the word in a frame: <b class="say">c'est… qui</b> for the person who does it, <b class="say">c'est… que</b> for everything else.</div>
+<table>
+<tr><th>neutral</th><th>stressed</th></tr>
+<tr><td><b class="say">Je paie.</b><br>I'm paying.</td><td><b class="say">C'est moi qui paie.</b><br><b>I</b>'m paying.</td></tr>
+<tr><td><b class="say">Il arrive demain.</b><br>He's coming tomorrow.</td><td><b class="say">C'est demain qu'il arrive.</b><br>It's <b>tomorrow</b> he's coming.</td></tr>
+<tr><td><b class="say">Je te parle.</b><br>I'm talking to you.</td><td><b class="say">C'est à toi que je parle.</b><br>I'm talking to <b>you</b>.</td></tr>
+</table>
+<p>Two things to watch:</p>
 <ul>
-<li>subject: <b class="say">C'est moi qui paie.</b> — <i>I'm</i> paying.</li>
-<li>anything else: <b class="say">C'est demain qu'il arrive.</b> — It's <i>tomorrow</i> that he arrives.</li>
-<li>with a preposition: <b class="say">C'est à toi que je parle.</b> — I'm talking to <i>you</i>.</li>
+<li>The verb after <b class="say">qui</b> follows the real person: <b class="say">c'est moi qui <u>ai</u> raison</b>, <b class="say">c'est vous qui <u>êtes</u> en retard</b>.</li>
+<li>A preposition moves into the frame together with its word, and <b class="say">que</b> follows: <b class="say">C'est <u>à Paris</u> que je l'ai vu.</b> Not "où".</li>
 </ul>
-<p>The verb after <i>qui</i> agrees with the real person: <b class="say">C'est moi qui ai raison.</b> <b class="say">C'est vous qui êtes en retard.</b></p>
-<h3>What I like is…</h3>
-<p><b class="say">Ce que j'aime, c'est le calme.</b> · <b class="say">Ce qui me gêne, c'est le bruit.</b> · <b class="say">Ce dont j'ai besoin, c'est de vacances.</b></p>
-<p>In speech, name it first and pick it up with a pronoun: <b class="say">Ton frère, je l'adore.</b></p>
-<div class="callout pl">🇵🇱 Polish plays with word order and <i>to</i>: <i>To ja płacę</i>, <i>Jutro przyjeżdża</i>. French word order is fixed, so <b>c'est… qui / que</b> does that job. Think of Polish <i>To ja…</i> and you're almost there.</div>`,
+<div class="callout pl">🇵🇱 Polish does it with word order and <i>to</i>: <i><b>to ja</b> płacę, <b>jutro</b> przyjeżdża</i>. French word order is fixed, so the frame does the job. When you'd start with <i>to ja, to jutro</i>, start with <b class="say">c'est</b>.</div>
+<h3>A whole idea: what I like is…</h3>
+<table>
+<tr><td>subject</td><td><b class="say">Ce qui me gêne, c'est le bruit.</b> — <i>What bothers me is the noise.</i></td></tr>
+<tr><td>object</td><td><b class="say">Ce que j'aime, c'est le calme.</b> — <i>What I like is the quiet.</i></td></tr>
+<tr><td>verb with <b class="say">de</b></td><td><b class="say">Ce dont j'ai besoin, c'est de vacances.</b> — <i>What I need is a holiday.</i></td></tr>
+</table>
+<div class="callout tip">💡 In everyday speech the simplest way is to name the thing first and pick it up with a pronoun: <b class="say">Ton frère, je l'adore.</b> — <i>Your brother, I adore him.</i></div>`,
     how: [
       { en: "Decide which part you want to stress and lift it into the frame *c'est…*", pl: "Wybierz część, którą chcesz podkreślić, i włóż ją w ramkę *c'est…*" },
       { en: "Is it the subject? *C'est… qui*, and the verb agrees with the real person: *c'est moi qui suis, c'est nous qui sommes*.", pl: "To podmiot? *C'est… qui*, a czasownik zgadza się z prawdziwą osobą: *c'est moi qui suis, c'est nous qui sommes*." },
@@ -680,16 +739,27 @@ export const LESSONS = [
     after: 'u59',
     title: { en: 'Even though: avoir beau, même si, quoique', pl: 'Mimo wszystko: avoir beau, même si, quoique' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> All of these mean "although". What changes is what they take: <b class="say">malgré</b> + noun, <b class="say">même si</b> + normal verb, <b class="say">bien que</b> and <b class="say">quoique</b> + subjunctive.</div>
 <table>
-<tr><td><b>même si</b> + indicative</td><td><b class="say">Même si je suis fatiguée, je viens.</b></td></tr>
-<tr><td><b>bien que / quoique</b> + subjunctive</td><td><b class="say">Quoiqu'il soit riche, il est radin.</b></td></tr>
-<tr><td><b>malgré</b> + noun</td><td><b class="say">Malgré la pluie, on est sortis.</b></td></tr>
-<tr><td><b>avoir beau</b> + infinitive</td><td><b class="say">J'ai beau essayer, je n'y arrive pas.</b></td></tr>
-<tr><td><b>quitte à</b> + infinitive</td><td><b class="say">J'attends, quitte à rater le bus.</b></td></tr>
+<tr><td><b class="say">malgré</b> + noun</td><td>despite</td><td><b class="say">Malgré la pluie, on est sortis.</b> — <i>Despite the rain, we went out.</i></td></tr>
+<tr><td><b class="say">même si</b> + indicative</td><td>even if, even though</td><td><b class="say">Même si je suis fatiguée, je viens.</b> — <i>Even though I'm tired, I'm coming.</i></td></tr>
+<tr><td><b class="say">bien que, quoique</b> + subjunctive</td><td>although</td><td><b class="say">Quoiqu'il soit riche, il est radin.</b> — <i>Although he's rich, he's stingy.</i></td></tr>
 </table>
-<p><b>avoir beau</b> is very French: "however much I try…". It always comes first, and the disappointing result follows without <i>mais</i>.</p>
-<p>In conversation, <b>quand même</b> at the end does the job: <b class="say">Il pleut, mais je sors quand même.</b></p>
-<div class="callout pl">🇵🇱 <b class="say">J'ai beau crier, il n'entend pas</b> = <i>Choćbym nie wiem jak krzyczała, on nie słyszy.</i> <b>quitte à</b> = <i>choćby miało…</i> And <b>même si</b> is <i>nawet jeśli</i>, with the same everyday tone.</div>`,
+<p><b class="say">Même si</b> is the easy, everyday one. <b class="say">Bien que</b> and <b class="say">quoique</b> sound more careful. All of them say the same thing.</p>
+<h3>Avoir beau: however much I try</h3>
+<p>A very French way to say that something is no use. You conjugate only <b class="say">avoir</b>, and the disappointing result follows <b>without</b> <b class="say">mais</b>:</p>
+<ul>
+<li><b class="say">J'ai beau chercher, je ne trouve rien.</b> — <i>However much I look, I find nothing.</i></li>
+<li><b class="say">Il a beau dormir, il est toujours fatigué.</b> — <i>No matter how much he sleeps, he's always tired.</i></li>
+</ul>
+<div class="callout pl">🇵🇱 <i><b>Choćbym nie wiem jak</b> szukała, nic nie znajduję.</i> Don't look for "beautiful" in it. Learn <b class="say">j'ai beau</b> as one piece.</div>
+<h3>Two more</h3>
+<table>
+<tr><td><b class="say">quitte à</b> + infinitive</td><td>even if it means</td><td><b class="say">Je dirai la vérité, quitte à le fâcher.</b> — <i>I'll tell the truth, even if it makes him angry.</i></td></tr>
+<tr><td><b class="say quiet">quand même</b></td><td>anyway, all the same</td><td><b class="say">Il pleut, mais je sors quand même.</b> — <i>It's raining, but I'm going out anyway.</i></td></tr>
+</table>
+<div class="callout pl">🇵🇱 <b class="say">Quitte à</b> is <i>choćby miało</i>: <i>powiem prawdę, <b>choćby miał</b> się obrazić</i>. <b class="say">Quand même</b> is <i>i tak</i> or <i>mimo to</i>.</div>
+<div class="callout tip">💡 Avoid "malgré que". You will hear it, but careful French doesn't accept it.</div>`,
     how: [
       { en: 'Check what follows: a noun takes *malgré*, a clause takes *même si, bien que* or *quoique*.', pl: 'Sprawdź, co stoi dalej: rzeczownik ma *malgré*, a zdanie *même si, bien que* lub *quoique*.' },
       { en: 'For a clause, choose the mood: *même si* + indicative, *bien que* and *quoique* + subjunctive.', pl: 'Przy zdaniu dobierz tryb: *même si* + tryb oznajmujący, *bien que* i *quoique* + subjonctif.' },

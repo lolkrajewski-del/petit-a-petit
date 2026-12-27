@@ -93,6 +93,46 @@ for (const [id, c] of Object.entries(courses)) {
     }
   });
 
+  test(`${id}: every lesson opens with its rule in short, and its tables and tappable words are sound`, () => {
+    const bare = (s) => s.replace(/<[^>]+>/g, '').replaceAll('&nbsp;', ' ').trim();
+    const plain = (s) => bare(s).replaceAll('’', "'").toLowerCase();
+    const sayable = /<b class="say(?: quiet)?">(.*?)<\/b>/g;
+    // "lui / lei" and "lui, lei" are the same row of a conjugation table.
+    const first = (s) => plain(s).split(/ \/ |, /)[0];
+    const persons = c.PERSONS.map(first);
+    let forms = 0;
+    for (const l of c.LESSONS) {
+      const short = l.body.trim().match(/^<div class="callout tip">📌 <b>(?:In short|Najkrócej):<\/b> (.+)<\/div>/)?.[1];
+      assert.ok(short && bare(short).length <= 300, `${l.id}: the rule in short comes first`);
+      assert.ok(l.body.includes('<h3>') && l.body.includes('class="callout pl"'), `${l.id}: sections, and a comparison with a language the learner knows`);
+      for (const [, x] of l.body.matchAll(sayable)) assert.ok(bare(x) && !/[→+=]|(^|\s)-\p{L}|\p{L}-(\s|$)/u.test(bare(x)), `${l.id}: "${x}" is read aloud`);
+      for (const table of l.body.match(/<table>[\s\S]*?<\/table>/g) ?? []) {
+        const rows = table.match(/<tr>.*?<\/tr>/g).map((r) => [...r.matchAll(/<t[dh]>(.*?)<\/t[dh]>/g)].map((m) => m[1]));
+        assert.equal(new Set(rows.map((r) => r.length)).size, 1, `${l.id}: columns of ${bare(table).slice(0, 60)}`);
+        // Where the heading names a verb of the course, its forms are those of the conjugation drills.
+        rows[0].forEach((title, col) => {
+          const verb = c.VERBS.find((v) => plain(v.inf) === plain(title).split(/[,(]/)[0].trim());
+          if (!verb) return;
+          for (const r of rows) {
+            const person = persons.indexOf(first(r[0]));
+            const form = r[col].match(/<b class="say(?: quiet)?">(.*?)<\/b>/)?.[1];
+            if (person < 0 || !form || bare(form).endsWith('!')) continue; // commands are not in the drills
+            const known = c.TENSES.flatMap((tense) => {
+              try {
+                return c.conj(verb, tense.id, person).accept.map(plain);
+              } catch {
+                return []; // a verb without this tense
+              }
+            });
+            assert.ok(known.includes(plain(form)), `${l.id}: ${verb.inf}, ${bare(r[0])}: ${form}`);
+            forms++;
+          }
+        });
+      }
+    }
+    assert.ok(forms >= 60, `${forms} verb forms compared`);
+  });
+
   test(`${id}: pronunciation lessons`, () => {
     unique(c.SOUNDS.map((s) => s.id), 'sound id');
     for (const s of c.SOUNDS) {

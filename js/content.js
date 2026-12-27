@@ -25,6 +25,9 @@ export let BEYOND = { works: [], guides: [] };
 let ITEMS = new Map();
 let lookupIndex = null; // built the first time a word is looked up
 
+/** Endings (-ette, -ować) never break after their hyphen at the end of a line: a word joiner holds them. */
+const tied = (html) => html.replace(/(^|[\s„“"(*>])-(?=\p{L})/gu, '$1-\u2060');
+
 export function initContent(course) {
   COURSE = course;
   LANG = course.lang;
@@ -37,7 +40,7 @@ export function initContent(course) {
       .map((l, i) => [unitIndex.get(l.after) ?? 1e9, i, l])
       .sort((a, b) => a[0] - b[0] || a[1] - b[1])
       .map(([, , l]) => l);
-  LESSONS = inCourseOrder(course.LESSONS);
+  LESSONS = inCourseOrder(course.LESSONS).map((l) => ({ ...l, body: tied(l.body) }));
   VERBS = course.VERBS;
   TENSES = course.TENSES;
   PERSONS = course.PERSONS;

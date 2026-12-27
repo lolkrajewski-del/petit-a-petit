@@ -358,19 +358,25 @@ export const LESSONS = [
     after: 'u48',
     title: { en: 'Will have done: θα έχω γράψει', pl: 'Będę mieć zrobione: θα έχω γράψει' },
     body: `
-<p><b>θα + έχω + the perfect form</b> says something will be finished before a point in the future:</p>
-<ul>
-<li><b class="say">Ως τις οκτώ θα έχω τελειώσει.</b> — I'll have finished by eight.</li>
-<li><b class="say">Μέχρι το καλοκαίρι θα έχεις μάθει πολλά.</b> — By summer you'll have learned a lot.</li>
-</ul>
-<h3>Guessing about the past</h3>
-<p>The same form is how Greeks guess what has probably happened:</p>
-<ul>
-<li><b class="say">Θα έχει φύγει.</b> — She must have left.</li>
-<li><b class="say">Θα έχουν χαθεί.</b> — They've probably got lost.</li>
-</ul>
-<p>For a guess about <b>now</b>, plain θα is enough: <b class="say">Θα είναι στη δουλειά.</b> — He'll be at work. <b class="say">Θα είναι καμιά δεκαριά.</b> — There must be about ten of them.</p>
-<div class="callout pl">🇵🇱 Polish guesses with the future too: <i>To <b>będzie</b> pewnie listonosz</i> = <b class="say">Θα είναι ο ταχυδρόμος.</b> For the past, Polish needs <i>pewnie</i>: <i>pewnie wyszła</i> = <b class="say">θα έχει φύγει</b>.</div>`,
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Θα έχω</b> + the form in <b>-ει</b>: something will be <b>finished by then</b>. <b class="say">Ως τις οκτώ θα έχω τελειώσει</b> — I'll have finished by eight.</div>
+<table>
+<tr><th>will do</th><th>will have done</th></tr>
+<tr><td><b class="say">Θα τελειώσω στις οκτώ.</b><br>I'll finish at eight.</td><td><b class="say">Ως τις οκτώ θα έχω τελειώσει.</b><br>By eight I'll have finished.</td></tr>
+<tr><td><b class="say">Θα μάθεις πολλά.</b><br>You'll learn a lot.</td><td><b class="say">Μέχρι το καλοκαίρι θα έχεις μάθει πολλά.</b><br>By summer you'll have learnt a lot.</td></tr>
+</table>
+<p>It's built from pieces you know: <b class="say">έχω τελειώσει</b> (I have finished) with <b class="say">θα</b> in front. The time is given with <b class="say">ως</b> or <b class="say">μέχρι</b> (by, until).</p>
+<div class="callout pl">🇵🇱 Polish has no such tense. It uses a perfective verb and <i>już</i>: <i>do ósmej <b>już skończę</b></i>.</div>
+<h3>The same form as a guess</h3>
+<p>Greeks use it to guess about something past:</p>
+<table>
+<tr><th>I know</th><th>I'm guessing</th></tr>
+<tr><td><b class="say">Έχει φύγει.</b><br>She has left.</td><td><b class="say">Θα έχει φύγει.</b><br>She must have left.<br>Pewnie wyszła.</td></tr>
+<tr><td><b class="say">Έχουν χαθεί.</b><br>They've got lost.</td><td><b class="say">Θα έχουν χαθεί.</b><br>They must have got lost.</td></tr>
+<tr><td><b class="say">Είναι στη δουλειά.</b><br>He's at work.</td><td><b class="say">Θα είναι στη δουλειά.</b><br>He'll be at work.<br>Pewnie jest w pracy.</td></tr>
+</table>
+<p>For a guess about <b>now</b>, plain <b class="say">θα</b> is enough, as in the last row. For a guess about the <b>past</b> you need <b class="say">θα έχει</b>.</p>
+<div class="callout pl">🇵🇱 Your future can guess too: <i>to <b>będzie</b> pewnie listonosz</i> = <b class="say">θα είναι ο ταχυδρόμος</b>. For the past Polish only has <i>pewnie</i>: <i><b>pewnie</b> wyszła</i>.</div>
+<div class="callout tip">💡 How to tell the two apart: with a deadline (<b class="say">ως, μέχρι</b>) it's the real future. Without one, next to <b class="say">δεν απαντάει, δεν τον βλέπω</b>, it's a guess.</div>`,
     exercises: [
       { type: 'cloze', el: 'Ως αύριο θα {έχω} τελειώσει.', en: "I'll have finished by tomorrow.", pl: 'Do jutra skończę.', hint: 'have (I)' },
       { type: 'cloze', el: 'Δεν απαντάει· θα έχει {κοιμηθεί}.', en: "He isn't answering; he must have fallen asleep.", pl: 'Nie odbiera, pewnie zasnął.', hint: 'κοιμάμαι' },
@@ -387,23 +393,28 @@ export const LESSONS = [
     after: 'u50',
     title: { en: 'If I had known: αν το ήξερα, θα είχα έρθει', pl: 'Gdybym wiedziała: αν το ήξερα, θα είχα έρθει' },
     body: `
-<p>To talk about a past that <b>didn't happen</b>, use <b>θα είχα + perfect form</b>:</p>
+<div class="callout tip">📌 <b>In short:</b> The thing <b>didn't happen</b> and it's too late: <b class="say">Αν το είχα μάθει, θα είχα έρθει</b> — if I had found out, I would have come. Both halves have <b class="say">είχα</b> + -ει.</div>
+<h3>Three kinds of "if" side by side</h3>
 <table>
-<tr><th>if</th><th>then</th></tr>
-<tr><td><b class="say">Αν το είχα μάθει,</b></td><td><b class="say">θα είχα έρθει.</b></td></tr>
-<tr><td>If I had found out,</td><td>I would have come.</td></tr>
+<tr><td>possible</td><td><b class="say">Αν έχω χρόνο, θα έρθω.</b><br>If I have time, I'll come.</td></tr>
+<tr><td>imagined, now</td><td><b class="say">Αν είχα χρόνο, θα ερχόμουν.</b><br>If I had time, I'd come.</td></tr>
+<tr><td>too late</td><td><b class="say">Αν είχα βρει χρόνο, θα είχα έρθει.</b><br>If I had found time, I would have come.</td></tr>
 </table>
-<p>In everyday speech both halves can use the simple <b>-α</b> past instead, and context does the rest:</p>
-<ul>
-<li><b class="say">Αν το ήξερα, θα ερχόμουν.</b> — If I'd known, I would have come. (or: If I knew, I'd come.)</li>
-</ul>
+<div class="callout pl">🇵🇱 <i>Gdybym miała czas, przyszłabym</i> can mean the second row or the third. Greek lets you be exact: <b class="say">θα ερχόμουν</b> leaves the door open, <b class="say">θα είχα έρθει</b> closes it.</div>
+<h3>In everyday speech</h3>
+<p>Greeks often use the ongoing past for "too late" as well, and the situation makes it clear: <b class="say">Αν το ήξερα, θα ερχόμουν.</b> — <i>If I'd known, I would have come.</i> With verbs like <b class="say">ξέρω</b> and <b class="say">είμαι</b> there is no other way, because they have no form in -ει.</p>
 <h3>Regrets and reproaches</h3>
-<ul>
-<li><b class="say">Έπρεπε να μου το είχες πει.</b> — You should have told me.</li>
-<li><b class="say">Μακάρι να είχα έρθει!</b> — If only I had come!</li>
-<li><b class="say">Λίγο έλειψε να πέσω.</b> — I nearly fell. (<i>Mało brakowało</i>)</li>
-</ul>
-<div class="callout pl">🇵🇱 Polish <i>gdybym wiedziała, przyszłabym</i> covers both "now" and "then". Greek lets you be exact: <b class="say">θα ερχόμουν</b> is open, <b class="say">θα είχα έρθει</b> is definitely too late.</div>`,
+<table>
+<tr><td><b class="say">Έπρεπε να μου το είχες πει.</b></td><td>You should have told me.</td></tr>
+<tr><td><b class="say">Μακάρι να είχα έρθει!</b></td><td>If only I had come!</td></tr>
+<tr><td><b class="say">Λίγο έλειψε να πέσω.</b></td><td>I nearly fell. (<i>mało brakowało</i>)</td></tr>
+</table>
+<p><b class="say">Μακάρι να</b> is <i>oby, żeby tak</i>, and the verb shows how far away the wish is:</p>
+<table>
+<tr><th>may come true</th><th>not now</th><th>too late</th></tr>
+<tr><td><b class="say">Μακάρι να έρθει!</b><br>I hope he comes!</td><td><b class="say">Μακάρι να ήταν εδώ!</b><br>I wish he were here!</td><td><b class="say">Μακάρι να είχε έρθει!</b><br>I wish he had come!</td></tr>
+</table>
+<div class="callout tip">⚠️ After <b class="say">αν</b> there's still no <b class="say">θα</b>. It belongs only in the second half: <s>αν θα είχα</s>.</div>`,
     exercises: [
       { type: 'cloze', el: 'Αν μου το είχες πει, θα {είχα} βοηθήσει.', en: 'If you had told me, I would have helped.', pl: 'Gdybyś mi powiedziała, pomogłabym.', hint: 'had (I)' },
       { type: 'cloze', el: 'Αν είχε {διαβάσει}, θα είχε περάσει.', en: 'If he had studied, he would have passed.', pl: 'Gdyby się uczył, zdałby.', hint: 'διαβάζω' },
@@ -420,20 +431,28 @@ export const LESSONS = [
     after: 'u51',
     title: { en: 'The coffee, I want it: τον καφέ τον θέλω', pl: 'Kawę to ja chcę: τον καφέ τον θέλω' },
     body: `
-<p>Greeks love to put the topic first. When the <b>object</b> comes before the verb, repeat it with a short pronoun:</p>
+<div class="callout tip">📌 <b>In short:</b> Greeks start with what they're talking <b>about</b>. If it's the object, a small pronoun repeats it: <b class="say">Τον καφέ <u>τον</u> θέλω σκέτο</b> — The coffee, I want it black.</div>
+<table>
+<tr><th>neutral</th><th>the object first</th></tr>
+<tr><td><b class="say">Θέλω τον καφέ σκέτο.</b><br>I want the coffee without sugar.</td><td><b class="say">Τον καφέ τον θέλω σκέτο.</b><br>As for the coffee, I want it without sugar.</td></tr>
+<tr><td><b class="say">Ξέρω τη Μαρία χρόνια.</b><br>I've known Maria for years.</td><td><b class="say">Τη Μαρία την ξέρω χρόνια.</b><br>Maria I've known for years.</td></tr>
+<tr><td><b class="say">Είπα στον Νίκο την αλήθεια.</b><br>I told Nikos the truth.</td><td><b class="say">Του Νίκου του είπα την αλήθεια.</b><br>Nikos I told the truth.</td></tr>
+</table>
+<p>The pronoun copies the gender and number: <b class="say">τον καφέ… τον</b>, <b class="say">τη σαλάτα… την</b>, <b class="say">τα κλειδιά… τα</b>.</p>
+<div class="callout pl">🇵🇱 The word order is exactly yours: <i>kawę piję bez cukru, Marię znam od lat</i>. Only the little echo is new. Saying <i>kawę <b>ją</b> piję</i> would be wrong in Polish, and leaving <b class="say">τον</b> out sounds wrong in Greek.</div>
+<h3>When there's no echo</h3>
+<table>
+<tr><th>known thing: with the pronoun</th><th>new thing, or the answer itself: without</th></tr>
+<tr><td><b class="say">Τον καφέ τον ήπια.</b><br>The coffee, I drank it.</td><td><b class="say">Καφέ θέλω, όχι τσάι!</b><br>It's <b>coffee</b> I want, not tea!</td></tr>
+</table>
+<p>A clue: with an article (<b class="say">τον καφέ</b>) you usually need the echo, without one (<b class="say">καφέ</b>) you don't.</p>
+<h3>The important person goes last</h3>
 <ul>
-<li><b class="say">Τον καφέ τον θέλω σκέτο.</b> — The coffee, I want it without sugar.</li>
-<li><b class="say">Τη Μαρία την ξέρω χρόνια.</b> — Maria, I've known her for years.</li>
-<li><b class="say">Αυτά τα έχουμε ξανακούσει.</b> — We've heard all that before.</li>
-<li><b class="say">Του Νίκου του είπα την αλήθεια.</b> — Nikos I told the truth.</li>
+<li><b class="say">Πληρώνω εγώ!</b> — <i><b>I</b>'m paying!</i> (<i>ja płacę</i>)</li>
+<li><b class="say">Ήρθε η Ελένη!</b> — <i>Eleni's here!</i></li>
+<li><b class="say">Τη σαλάτα την έφτιαξα εγώ.</b> — <i><b>I</b> made the salad.</i></li>
 </ul>
-<p>No pronoun after <b>new or indefinite</b> things, or when you stress the object as the answer:</p>
-<ul>
-<li><b class="say">Καφέ θέλω, όχι τσάι!</b> — It's <i>coffee</i> I want, not tea!</li>
-</ul>
-<h3>Subjects at the end</h3>
-<p>The new, important person goes last: <b class="say">Πληρώνω εγώ.</b> — <i>I'm</i> paying. <b class="say">Ήρθε η Ελένη!</b> — Eleni's here!</p>
-<div class="callout pl">🇵🇱 The word order is exactly yours: <i>Kawę piję bez cukru</i>. Just add the little <b class="say">τον, την, το</b> that Polish doesn't need.</div>`,
+<div class="callout pl">🇵🇱 Again as in Polish: <i>płacę <b>ja</b>, przyszła <b>Helena</b></i>. What's new or important stands at the end.</div>`,
     exercises: [
       { type: 'cloze', el: 'Τη σαλάτα {την} έφτιαξα εγώ.', en: 'The salad, I made it.', pl: 'Sałatkę zrobiłam ja.', hint: 'it (f)' },
       { type: 'cloze', el: 'Τα κλειδιά {τα} βρήκες;', en: 'The keys, did you find them?', pl: 'Klucze znalazłaś?', hint: 'them (n)' },
@@ -450,16 +469,28 @@ export const LESSONS = [
     after: 'u53',
     title: { en: 'It gets done: the passive in real life', pl: 'Robi się: strona bierna na co dzień' },
     body: `
-<p>You met the passive past (γράφτηκε). Here's the present and how it's really used. Endings are those of έρχομαι: <b>-ομαι, -εσαι, -εται</b>; verbs in -άω often take <b>-ιέμαι</b> or <b>-ούμαι</b>.</p>
-<ul>
-<li>signs: <b class="say">Πωλείται.</b> For sale · <b class="say">Ενοικιάζεται.</b> To let · <b class="say">Απαγορεύεται.</b> Forbidden</li>
-<li>how things are done: <b class="say">Πώς γράφεται;</b> — How is it spelled? <b class="say">Τρώγεται;</b> — Is it edible?</li>
-<li>it's possible: <b class="say">Δεν γίνεται!</b> — It can't be done! <b class="say">Δεν πίνεται.</b> — It's undrinkable.</li>
-</ul>
-<p>The doer is added with <b>από</b>: <b class="say">Το σπίτι χτίστηκε από τον παππού μου.</b> — The house was built by my grandfather.</p>
-<h3>Often active is nicer</h3>
-<p>Greeks prefer a nameless "they": <b class="say">Μου έκλεψαν το πορτοφόλι.</b> — My wallet was stolen.</p>
-<div class="callout pl">🇵🇱 This is the Polish <i>się</i>: <i>Jak to <b>się</b> pisze?</i> = <b class="say">Πώς γράφεται;</b> <i>Nie da <b>się</b></i> = <b class="say">Δεν γίνεται.</b> And <i>ukradli mi portfel</i> is word for word <b class="say">μου έκλεψαν το πορτοφόλι</b>.</div>`,
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Πώς γράφεται;</b> — jak to <b>się</b> pisze? The passive in <b>-εται</b> says how something is done, without saying who does it. The doer, if you need one, comes with <b class="say">από</b>.</div>
+<table>
+<tr><td>on signs</td><td><b class="say">Πωλείται.</b> — <i>For sale.</i> · <b class="say">Ενοικιάζεται.</b> — <i>To let.</i> · <b class="say">Απαγορεύεται.</b> — <i>Forbidden.</i></td></tr>
+<tr><td>how it's done</td><td><b class="say">Πώς γράφεται;</b> — <i>How do you spell it?</i> · <b class="say">Πώς λέγεται;</b> — <i>What's it called?</i></td></tr>
+<tr><td>can it be done?</td><td><b class="say">Δεν γίνεται!</b> — <i>It can't be done!</i> · <b class="say">Δεν πίνεται.</b> — <i>You can't drink this.</i></td></tr>
+</table>
+<div class="callout pl">🇵🇱 You can translate word for word: <i>jak się pisze, tak się mówi, nie da się, tego się nie pije</i>. The endings are the ones from <b class="say">έρχομαι</b>: <b class="say">γράφεται</b> (one thing), <b class="say">γράφονται</b> (several).</div>
+<h3>Active and passive</h3>
+<table>
+<tr><th>somebody does it</th><th>it is done</th></tr>
+<tr><td><b class="say">Ο παππούς μου έχτισε το σπίτι.</b><br>My grandfather built the house.</td><td><b class="say">Το σπίτι χτίστηκε από τον παππού μου.</b><br>The house was built by my grandfather.</td></tr>
+<tr><td><b class="say">Γράφουν το όνομα με ένα λ.</b><br>They write the name with one λ.</td><td><b class="say">Το όνομα γράφεται με ένα λ.</b><br>The name is written with one λ.</td></tr>
+</table>
+<p>Verbs in -άω and -ώ have <b>-ιέται</b> or <b>-είται</b>: <b class="say">αγαπιέται</b> (is loved), <b class="say">πωλείται</b> (is sold).</p>
+<h3>What people really say</h3>
+<p>In conversation Greeks prefer a nameless "they":</p>
+<table>
+<tr><th>like a report</th><th>natural</th></tr>
+<tr><td><b class="say">Το πορτοφόλι μου κλάπηκε.</b></td><td><b class="say">Μου έκλεψαν το πορτοφόλι.</b><br>My wallet was stolen.</td></tr>
+</table>
+<div class="callout pl">🇵🇱 <i><b>Ukradli mi</b> portfel</i> is word for word <b class="say">μου έκλεψαν το πορτοφόλι</b>. When Polish says "they did", do the same in Greek.</div>
+<div class="callout tip">⚠️ Don't build passives with <b class="say">είμαι</b> as in English. "Is written" is <b class="say">γράφεται</b>. <b class="say">Είναι γραμμένο</b> means that it's there on the paper already, a result.</div>`,
     exercises: [
       { type: 'cloze', el: 'Πώς {γράφεται} το όνομά σας;', en: 'How is your name spelled?', pl: 'Jak się pisze pani imię?', hint: 'γράφω, passive' },
       { type: 'cloze', el: '{Απαγορεύεται} το κάπνισμα.', en: 'Smoking is forbidden.', pl: 'Palenie zabronione.', hint: 'απαγορεύω, passive' },
@@ -476,26 +507,27 @@ export const LESSONS = [
     after: 'u55',
     title: { en: 'Whoever, whatever: όποιος, ό,τι, ο οποίος', pl: 'Ktokolwiek, cokolwiek: όποιος, ό,τι, ο οποίος' },
     body: `
-<h3>The "-ever" words</h3>
+<div class="callout tip">📌 <b>In short:</b> Take a question word, put <b>ό-</b> in front, and you get "-ever": <b class="say">ποιος;</b> → <b class="say">όποιος</b> (whoever), <b class="say">τι;</b> → <b class="say">ό,τι</b> (whatever), <b class="say">πού;</b> → <b class="say">όπου</b> (wherever).</div>
 <table>
-<tr><td><b class="say">όποιος / όποια / όποιο</b></td><td>whoever, whichever</td><td><i>ktokolwiek, kto</i></td></tr>
-<tr><td><b class="say">ό,τι</b></td><td>whatever</td><td><i>cokolwiek, co</i></td></tr>
-<tr><td><b class="say">όπου</b></td><td>wherever</td><td><i>gdziekolwiek</i></td></tr>
-<tr><td><b class="say">όποτε</b></td><td>whenever</td><td><i>kiedykolwiek</i></td></tr>
-<tr><td><b class="say">όσος / όση / όσο</b></td><td>as much as</td><td><i>ile tylko</i></td></tr>
+<tr><th>question</th><th>-ever</th><th>example</th></tr>
+<tr><td><b class="say quiet">ποιος;</b></td><td><b class="say quiet">όποιος</b></td><td><b class="say">Όποιος θέλει, έρχεται.</b> — <i>Whoever wants to, comes.</i></td></tr>
+<tr><td><b class="say quiet">τι;</b></td><td><b class="say quiet">ό,τι</b></td><td><b class="say">Κάνε ό,τι θέλεις.</b> — <i>Do whatever you want.</i></td></tr>
+<tr><td><b class="say quiet">πού;</b></td><td><b class="say quiet">όπου</b></td><td><b class="say">Πάμε όπου θέλεις.</b> — <i>We'll go wherever you like.</i></td></tr>
+<tr><td><b class="say quiet">πότε;</b></td><td><b class="say quiet">όποτε</b></td><td><b class="say">Έλα όποτε μπορείς.</b> — <i>Come whenever you can.</i></td></tr>
+<tr><td><b class="say quiet">πόσο;</b></td><td><b class="say quiet">όσο</b></td><td><b class="say">Φάε όσο θέλεις.</b> — <i>Eat as much as you like.</i></td></tr>
 </table>
-<ul>
-<li><b class="say">Όποιος θέλει, έρχεται.</b> — Whoever wants to can come.</li>
-<li><b class="say">Κάνε ό,τι θέλεις.</b> — Do whatever you want.</li>
-<li><b class="say">Πάμε όπου θέλεις.</b> — We'll go wherever you like.</li>
-</ul>
-<h3>ο οποίος: the dressed-up που</h3>
-<p>It changes like an adjective, so it works after prepositions and for "whose":</p>
-<ul>
-<li><b class="say">Η φίλη με την οποία μένω.</b> — The friend I live with.</li>
-<li><b class="say">Ένας συγγραφέας του οποίου τα βιβλία αγαπώ.</b> — A writer whose books I love.</li>
-</ul>
-<div class="callout pl">🇵🇱 The comma in <b>ό,τι</b> matters: <b class="say">ό,τι</b> = <i>cokolwiek</i>, <b>ότι</b> = <i>że</i>. And <b class="say">ο οποίος</b> is <i>który</i>: same job, same agreement, same slightly formal air.</div>`,
+<div class="callout pl">🇵🇱 They are <i>kto, co, gdzie, kiedy, ile</i> inside a sentence, or <i>ktokolwiek, cokolwiek</i>: <i>rób, <b>co</b> chcesz</i> = <b class="say">κάνε ό,τι θέλεις</b>. Polish uses the question word for this, Greek needs the ό-.</div>
+<div class="callout tip">⚠️ The comma matters. <b class="say">Ό,τι</b> is "whatever", <b class="say">ότι</b> is "that" (<i>że</i>). <b class="say">Λέει ό,τι θέλει</b> — <i>he says what he likes</i>. <b class="say">Λέει ότι θέλει</b> — <i>he says that he wants to</i>.</div>
+<h3>Ο οποίος: who, which, in its Sunday best</h3>
+<p>Usually <b class="say">που</b> is enough. But it can't follow a preposition and it can't say "whose". There you need <b class="say">ο οποίος, η οποία, το οποίο</b>:</p>
+<table>
+<tr><th>που is enough</th><th>ο οποίος is needed</th></tr>
+<tr><td><b class="say">η φίλη που μένει εδώ</b><br>the friend who lives here</td><td><b class="say">η φίλη με την οποία μένω</b><br>the friend I live with</td></tr>
+<tr><td><b class="say">το βιβλίο που διάβασα</b><br>the book I read</td><td><b class="say">η εταιρεία για την οποία δουλεύω</b><br>the company I work for</td></tr>
+<tr><td></td><td><b class="say">ένας συγγραφέας του οποίου τα βιβλία αγαπώ</b><br>a writer whose books I love</td></tr>
+</table>
+<div class="callout pl">🇵🇱 It's <i>który</i> with all its forms: <i>z <b>którą</b> mieszkam, dla <b>której</b> pracuję, <b>którego</b> książki kocham</i>. The article in front changes, so the case is easy to see: <b class="say">με <u>την</u> οποία, <u>του</u> οποίου</b>.</div>
+<div class="callout tip">💡 In conversation people avoid it: <b class="say">η φίλη που μένω μαζί της</b> — literally "the friend that I live with her".</div>`,
     exercises: [
       { type: 'cloze', el: 'Πάρε {ό,τι} θέλεις.', en: 'Take whatever you want.', pl: 'Weź, co chcesz.', hint: 'whatever (with a comma)' },
       { type: 'cloze', el: '{Όποιος} τελειώσει πρώτος, κερδίζει.', en: 'Whoever finishes first wins.', pl: 'Kto skończy pierwszy, wygrywa.', hint: 'whoever (m)' },
@@ -512,24 +544,31 @@ export const LESSONS = [
     after: 'u56',
     title: { en: "Don't go! Don't keep going!: μη φύγεις, μην τρέχεις", pl: 'Nie idź! Nie biegaj!: μη φύγεις, μην τρέχεις' },
     body: `
-<p>Commands also choose between <b>once</b> and <b>keep on</b>:</p>
+<div class="callout tip">📌 <b>In short:</b> Commands choose between <b>once</b> and <b>keep on</b> as well: <b class="say">Γράψε το!</b> — napisz to! <b class="say">Γράφε!</b> — pisz (dalej)! The same goes for "don't".</div>
 <table>
-<tr><th></th><th>once</th><th>keep on, in general</th></tr>
-<tr><td>do it</td><td><b class="say">Γράψε το!</b> Write it down!</td><td><b class="say">Γράφε!</b> Keep writing!</td></tr>
-<tr><td>don't</td><td><b class="say">Μη φύγεις!</b> Don't leave!</td><td><b class="say">Μην τρέχεις!</b> Don't run!</td></tr>
+<tr><th></th><th>once</th><th>in general, keep on</th></tr>
+<tr><td>do it</td><td><b class="say">Γράψε το!</b><br>Napisz to!</td><td><b class="say">Γράφε!</b><br>Pisz!</td></tr>
+<tr><td>do it</td><td><b class="say">Μίλησε!</b><br>Odezwij się!</td><td><b class="say">Μίλα πιο αργά!</b><br>Mów wolniej!</td></tr>
+<tr><td>don't</td><td><b class="say">Μη φύγεις!</b><br>Nie odchodź!</td><td><b class="say">Μην τρέχεις!</b><br>Nie biegaj!</td></tr>
+<tr><td>don't</td><td><b class="say">Μην το ανοίξεις!</b><br>Nie otwieraj tego!</td><td><b class="say">Μην ανησυχείς!</b><br>Nie martw się!</td></tr>
 </table>
-<p>Little pronouns stand <b>after</b> a positive command but <b>before</b> the verb in a negative one:</p>
+<div class="callout pl">🇵🇱 In "do it!" Polish works the same way, <i>napisz</i> or <i>pisz</i>. In "don't!" it switches to the imperfective nearly always (<i>nie odchodź, nie otwieraj</i>), so Polish can't help you there. Ask yourself: this one moment → <b class="say">μη φύγεις</b>. A habit or a state → <b class="say">μην τρέχεις</b>.</div>
+<h3>Where the little words stand</h3>
+<table>
+<tr><th>do it: after</th><th>don't: before</th></tr>
+<tr><td><b class="say">Πες μου το!</b><br>Tell me!</td><td><b class="say">Μη μου το πεις!</b><br>Don't tell me!</td></tr>
+<tr><td><b class="say">Δώσ' του το!</b><br>Give it to him!</td><td><b class="say">Μην του το δώσεις!</b><br>Don't give it to him!</td></tr>
+<tr><td><b class="say">Πάρε με!</b><br>Call me!</td><td><b class="say">Μη με πάρεις!</b><br>Don't call me!</td></tr>
+</table>
+<h3>Ας: let's, let him</h3>
+<p><b class="say">Ας</b> + verb is <i>niech</i> or "let's":</p>
 <ul>
-<li><b class="say">Πες μου το!</b> → <b class="say">Μη μου το πεις!</b> — Tell me! → Don't tell me!</li>
-<li><b class="say">Δώσ' του το!</b> → <b class="say">Μην του το δώσεις!</b></li>
+<li><b class="say">Ας φύγουμε.</b> — <i>Let's go. (chodźmy)</i></li>
+<li><b class="say">Ας έρθει κι αυτός.</b> — <i>Let him come too. (niech też przyjdzie)</i></li>
+<li><b class="say">Ας μου το έλεγες!</b> — <i>You could have told me! (trzeba było powiedzieć)</i></li>
 </ul>
-<h3>Let's, let him: ας</h3>
-<ul>
-<li><b class="say">Ας φύγουμε.</b> — Let's leave.</li>
-<li><b class="say">Ας έρθει κι αυτός.</b> — Let him come too. (<i>Niech przyjdzie.</i>)</li>
-<li><b class="say">Ας μου το έλεγες!</b> — You could have told me!</li>
-</ul>
-<div class="callout pl">🇵🇱 Aspect again, as in <i>napisz! / pisz!</i> One difference: after "don't", Polish normally switches to imperfective (<i>nie wychodź!</i>), while Greek keeps the one-off form for a single moment: <b class="say">Μη φύγεις!</b></div>`,
+<p>Without a word for it, plain "we" works as well: <b class="say">Πάμε!</b> — <i>Let's go!</i></p>
+<div class="callout tip">💡 <b class="say">Μην</b> keeps its ν before a vowel and before κ, π, τ and the like: <b class="say">μην ανησυχείς, μην τρέχεις</b>, but <b class="say">μη φύγεις</b>. When in doubt, say <b class="say">μην</b>.</div>`,
     exercises: [
       { type: 'cloze', el: 'Μη {φύγεις} ακόμα!', en: "Don't leave yet!", pl: 'Nie wychodź jeszcze!', hint: 'φεύγω, once' },
       { type: 'cloze', el: 'Μην {τρέχεις} στις σκάλες!', en: "Don't run on the stairs!", pl: 'Nie biegaj po schodach!', hint: 'τρέχω, in general' },
@@ -546,21 +585,29 @@ export const LESSONS = [
     after: 'u57',
     title: { en: 'The more, the better: όσο πιο… τόσο πιο…', pl: 'Im więcej, tym lepiej: όσο πιο… τόσο πιο…' },
     body: `
-<p>Comparisons that carry a whole argument:</p>
+<div class="callout tip">📌 <b>In short:</b> "The more…, the more…" is <b class="say">όσο… τόσο…</b>, Polish <i>im…, tym…</i>: <b class="say">Όσο πιο νωρίς, τόσο το καλύτερο</b> — the earlier, the better.</div>
+<table>
+<tr><td><b class="say">όσο… τόσο…</b></td><td>im…, tym…</td><td><b class="say">Όσο περισσότερο διαβάζω, τόσο λιγότερα ξέρω.</b> — <i>The more I read, the less I know.</i></td></tr>
+<tr><td><b class="say quiet">όλο και πιο</b></td><td>coraz</td><td><b class="say">Όλα είναι όλο και πιο ακριβά.</b> — <i>Everything is more and more expensive.</i></td></tr>
+<tr><td><b class="say">τόσο… που</b></td><td>tak… że</td><td><b class="say">Είναι τόσο κουρασμένη που δεν μιλάει.</b> — <i>She's so tired that she isn't talking.</i></td></tr>
+<tr><td><b class="say">πολύ… για να</b></td><td>za… żeby</td><td><b class="say">Είναι πολύ ακριβό για να το αγοράσω.</b> — <i>It's too expensive for me to buy.</i></td></tr>
+</table>
+<p>Greek has no separate word for "too". <b class="say">Πολύ ακριβό</b> is "very expensive", and <b class="say">για να</b> turns it into "too expensive to".</p>
+<h3>Like or as? Σαν or ως</h3>
+<table>
+<tr><th>σαν: looks like, but isn't</th><th>ως: really is, in that role</th></tr>
+<tr><td><b class="say">Τρώει σαν πουλάκι.</b><br>She eats like a little bird.</td><td><b class="say">Δουλεύει ως μάγειρας.</b><br>He works as a cook.</td></tr>
+<tr><td><b class="say">Μιλάει σαν δασκάλα.</b><br>She talks like a teacher (she isn't one).</td><td><b class="say">Μιλάει ως δασκάλα.</b><br>She's speaking as a teacher (she is one).</td></tr>
+</table>
+<div class="callout pl">🇵🇱 Exactly <i>jak</i> and <i>jako</i>: <i>pracuje <b>jak</b> kucharz</i> isn't the same as <i>pracuje <b>jako</b> kucharz</i>. English mixes them up, you don't.</div>
+<h3>As if</h3>
+<p><b class="say">Σαν να</b> and <b class="say">λες και</b> are <i>jakby</i>:</p>
 <ul>
-<li><b class="say">Όσο πιο νωρίς, τόσο το καλύτερο.</b> — The earlier, the better.</li>
-<li><b class="say">Όσο περισσότερο διαβάζω, τόσο λιγότερα ξέρω.</b> — The more I read, the less I know.</li>
-<li><b class="say">Όλο και πιο ακριβά.</b> — More and more expensive.</li>
-<li><b class="say">Είναι τόσο κουρασμένη που δεν μιλάει.</b> — She's so tired she isn't talking.</li>
-<li><b class="say">Είναι πολύ ακριβό για να το αγοράσω.</b> — It's too expensive for me to buy.</li>
+<li><b class="say">Με κοιτάει σαν να μη με ξέρει.</b> — <i>He looks at me as if he didn't know me.</i></li>
+<li><b class="say">Μιλάει λες και ξέρει τα πάντα.</b> — <i>He talks as if he knew everything.</i></li>
 </ul>
-<h3>Like, as if</h3>
-<ul>
-<li><b class="say">σαν</b> + noun: <b class="say">Κοιμάται σαν μωρό.</b> — He sleeps like a baby.</li>
-<li><b class="say">ως</b> = in the role of: <b class="say">Δουλεύει ως μάγειρας.</b> — He works as a cook.</li>
-<li><b class="say">σαν να</b> / <b class="say">λες και</b> = as if: <b class="say">Με κοιτάει λες και είμαι τρελή.</b> — He looks at me as if I were crazy.</li>
-</ul>
-<div class="callout pl">🇵🇱 <i>Im…, tym…</i> = <b class="say">όσο…, τόσο…</b>; <i>coraz</i> = <b class="say">όλο και πιο</b>. And <b>σαν / ως</b> is <i>jak / jako</i>: <i>pracuje <b>jak</b> kucharz</i> is not the same as <i>pracuje <b>jako</b> kucharz</i>!</div>`,
+<p><b class="say">Λες και</b> is more colourful and always a little ironic, literally "you'd say".</p>
+<div class="callout tip">⚠️ After <b class="say">τόσο</b> the link is <b class="say">που</b>, not <b class="say">ότι</b>: <b class="say">τόσο ζεστό <u>που</u> δεν πίνεται</b> — <i>so hot that you can't drink it</i>.</div>`,
     exercises: [
       { type: 'cloze', el: 'Όσο πιο πολλοί, {τόσο} το καλύτερο.', en: 'The more, the merrier.', pl: 'Im więcej, tym lepiej.', hint: 'the second half' },
       { type: 'cloze', el: 'Τα ενοίκια είναι {όλο} και πιο ψηλά.', en: 'Rents are higher and higher.', pl: 'Czynsze są coraz wyższe.', hint: 'more and more' },
@@ -577,22 +624,28 @@ export const LESSONS = [
     after: 'u59',
     title: { en: 'Little coffee, big fun: -άκι, -ούλα, -άρα', pl: 'Kawusia i kocisko: -άκι, -ούλα, -άρα' },
     body: `
-<p>Greeks shrink and stretch words to show feeling:</p>
+<div class="callout tip">📌 <b>In short:</b> Endings that show feeling: <b>-άκι</b> makes things small, dear or casual (<b class="say">καφεδάκι</b> — kawka), <b>-άρα</b> makes them huge or great (<b class="say">ομαδάρα</b>). You have all this in Polish.</div>
 <table>
 <tr><th>ending</th><th>feeling</th><th>example</th></tr>
-<tr><td>-άκι</td><td>small, dear, casual (always neuter)</td><td><b class="say">το καφεδάκι</b>, <b class="say">το σπιτάκι</b></td></tr>
-<tr><td>-ούλα, -ούλης</td><td>sweet</td><td><b class="say">η μανούλα</b>, <b class="say">ο μικρούλης</b></td></tr>
-<tr><td>-ίτσα</td><td>small, sweet (f)</td><td><b class="say">η ωρίτσα</b>, <b class="say">η γατίτσα</b></td></tr>
-<tr><td>-άρα</td><td>huge, great</td><td><b class="say">η ομαδάρα</b> — what a team!</td></tr>
-<tr><td>-άκης, -άκι in names</td><td>affection, or Crete</td><td><b class="say">ο Γιωργάκης</b></td></tr>
+<tr><td><b>-άκι</b></td><td>small, dear, casual</td><td><b class="say">ο καφές</b> → <b class="say">το καφεδάκι</b><br>kawka</td></tr>
+<tr><td><b>-ούλα, -ούλης</b></td><td>sweet, tender</td><td><b class="say">η μάνα</b> → <b class="say">η μανούλα</b><br>mamusia</td></tr>
+<tr><td><b>-ίτσα</b></td><td>small, sweet</td><td><b class="say">η γάτα</b> → <b class="say">η γατίτσα</b><br>koteczka</td></tr>
+<tr><td><b>-άρα</b></td><td>huge, great</td><td><b class="say">η ομάδα</b> → <b class="say">η ομαδάρα</b><br>what a team!</td></tr>
+<tr><td><b>-άκης</b></td><td>in names: dear</td><td><b class="say">ο Γιώργος</b> → <b class="say">ο Γιωργάκης</b><br>Jureczek</td></tr>
 </table>
-<p>In a taverna, <b class="say">ένα καραφάκι</b> isn't necessarily small. <b class="say">Πάμε για καφεδάκι;</b> just sounds friendlier than <b>για καφέ</b>.</p>
-<h3>When it has become a new word</h3>
-<ul>
-<li><b class="say">το σουβλάκι</b> — small σούβλα (spit) · <b class="say">το χαρτάκι</b> — a slip of paper</li>
-<li><b class="say">λιγάκι</b> — a tiny bit · <b class="say">το πορτάκι</b> — a little door, a hatch</li>
-</ul>
-<div class="callout pl">🇵🇱 No English speaker feels this the way you do: <i>kawa, kawka, kawusia</i>; <i>kot, kotek, kocisko</i>. <b class="say">Ένα λεπτάκι!</b> is precisely <i>Minutkę!</i></div>`,
+<div class="callout pl">🇵🇱 No English speaker feels it as you do: <i>kawa, kawka, kawusia</i>. <b class="say">Ένα λεπτάκι!</b> is exactly <i>minutkę!</i>, and it isn't a shorter minute, only a friendlier one.</div>
+<h3>The gender may change</h3>
+<p>Everything in <b>-άκι</b> is neuter, whatever it was before: <b class="say">ο καφές</b>, but <b class="say">το καφεδάκι</b>; <b class="say">η βόλτα</b>, but <b class="say">το βολτάκι</b>. The plural is regular: <b class="say">τα καφεδάκια</b>.</p>
+<div class="callout pl">🇵🇱 Polish keeps the gender (<i>ta kawa, ta kawka</i>), so this is a trap: <b class="say">ένα καφεδάκι</b>, never "μια".</div>
+<h3>What it does in a sentence</h3>
+<table>
+<tr><th>neutral</th><th>warmer</th></tr>
+<tr><td><b class="say">Πάμε για καφέ;</b><br>Shall we go for a coffee?</td><td><b class="say">Πάμε για καφεδάκι;</b><br>Fancy a nice little coffee?</td></tr>
+<tr><td><b class="say">Περίμενε λίγο.</b><br>Wait a bit.</td><td><b class="say">Περίμενε λιγάκι.</b><br>Wait a tiny bit.</td></tr>
+</table>
+<h3>Words that have grown up</h3>
+<p>Some are no longer small, they simply mean something else: <b class="say">το σουβλάκι</b> (from <b class="say">η σούβλα</b>, a spit), <b class="say">το χαρτάκι</b> (a slip of paper), <b class="say">το πορτάκι</b> (a hatch, a small gate). And <b class="say">ένα καραφάκι</b> in a taverna is just the usual small carafe.</p>
+<div class="callout tip">💡 You can add <b>-άκι</b> to almost any noun, and people will be charmed. In an office letter, leave it out.</div>`,
     exercises: [
       { type: 'cloze', el: 'Πάμε για ένα {καφεδάκι};', en: 'Shall we go for a (little) coffee?', pl: 'Idziemy na kawkę?', hint: 'καφές + -άκι' },
       { type: 'cloze', el: 'Ένα {λεπτάκι}, έρχομαι!', en: 'Just a minute, coming!', pl: 'Minutkę, już idę!', hint: 'λεπτό + -άκι' },

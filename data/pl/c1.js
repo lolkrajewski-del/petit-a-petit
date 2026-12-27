@@ -358,20 +358,38 @@ export const LESSONS = [
     after: 'u60',
     title: { en: 'Having done: zrobiwszy, wróciwszy', el: 'Αφού έκανε: zrobiwszy, wróciwszy' },
     body: `
-<p>You know <b>-ąc</b> for "while doing": <b class="say">czytając</b>. For "having done", written Polish has <b>-wszy</b> (after a vowel) or <b>-łszy</b> (after a consonant), only from <b>perfective</b> verbs:</p>
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Zrobiwszy</b> — having done. The form in <b>-wszy</b> says that one thing was finished before the next. It's bookish, and it comes only from <b>perfective</b> verbs.</div>
 <table>
-<tr><td>zrobić → zrobił</td><td><b class="say">zrobiwszy</b></td><td>having done</td></tr>
-<tr><td>wrócić → wrócił</td><td><b class="say">wróciwszy</b></td><td>having returned</td></tr>
-<tr><td>zjeść → zjadł</td><td><b class="say">zjadłszy</b></td><td>having eaten</td></tr>
-<tr><td>wyjść → wyszedł</td><td><b class="say">wyszedłszy</b></td><td>having gone out</td></tr>
+<tr><th>-ąc: at the same time</th><th>-wszy: finished before</th></tr>
+<tr><td><b class="say">Czytając list, płakała.</b><br>As she read the letter, she cried.</td><td><b class="say">Przeczytawszy list, wyszła.</b><br>Having read the letter, she left.</td></tr>
+<tr><td>from imperfective verbs</td><td>from perfective verbs</td></tr>
 </table>
-<ul>
-<li><b class="say">Wróciwszy do domu, zapalił światło.</b> — Having returned home, he turned on the light.</li>
-</ul>
+<h3>How to make it</h3>
+<p>Take "he" in the past. If there's a vowel before <b>-ł</b>, change <b>-ł</b> to <b>-wszy</b>. If there's a consonant, add <b>-szy</b> and keep the ł. Verbs in <b>-szedł</b> keep it too:</p>
+<table>
+<tr><td><b class="say">zrobił</b> → <b class="say">zrobiwszy</b></td><td>having done</td></tr>
+<tr><td><b class="say">wrócił</b> → <b class="say">wróciwszy</b></td><td>having returned</td></tr>
+<tr><td><b class="say">przeczytał</b> → <b class="say">przeczytawszy</b></td><td>having read</td></tr>
+<tr><td><b class="say">zjadł</b> → <b class="say">zjadłszy</b></td><td>having eaten</td></tr>
+<tr><td><b class="say">wyszedł</b> → <b class="say">wyszedłszy</b></td><td>having gone out</td></tr>
+</table>
+<p>It never changes, whoever it's about.</p>
+<div class="callout pl">🇬🇷 <b>-ąc</b> is <i>-οντας</i>, and for <b>-wszy</b> Greek has <i>έχοντας κάνει</i>, or the learned <i>γυρίσας</i>. It has the same place in both languages: in books, not at the kitchen table.</div>
 <h3>The golden rule</h3>
-<p>Both halves must have the <b>same person</b>. <s>Wracając do domu, padał deszcz</s> means the rain was walking home! Say <b class="say">Kiedy wracałem do domu, padał deszcz.</b></p>
-<p>In speech nobody says <i>zrobiwszy</i>; they say <b class="say">jak zrobił</b> or <b class="say">po zrobieniu</b>.</p>
-<div class="callout pl">🇬🇷 <b>-ąc</b> = <i>-οντας</i>. For <b>-wszy</b> Greek has <i>έχοντας γυρίσει</i> or the ancient <i>γυρίσας</i>. And both languages share the rule of one person, and the same mistake.</div>`,
+<p>Both halves must have the <b>same person</b>:</p>
+<table>
+<tr><th>right</th><th>wrong</th></tr>
+<tr><td><b class="say">Wracając do domu, spotkałem Anię.</b><br>On my way home I met Ania.</td><td><s>Wracając do domu, padał deszcz.</s><br>(the rain was going home)</td></tr>
+<tr><td><b class="say">Wróciwszy do domu, zapalił światło.</b><br>Having come home, he turned on the light.</td><td><s>Wróciwszy do domu, było ciemno.</s></td></tr>
+</table>
+<p>If there are two persons, say it with <b class="say">kiedy</b> or <b class="say">gdy</b>: <b class="say">Kiedy wracałem do domu, padał deszcz.</b></p>
+<h3>What people say instead</h3>
+<table>
+<tr><th>in a novel</th><th>in conversation</th></tr>
+<tr><td><b class="say">Wróciwszy z pracy, zrobił kolację.</b></td><td><b class="say">Jak wrócił z pracy, zrobił kolację.</b></td></tr>
+<tr><td><b class="say">Zjadłszy obiad, zasnął.</b></td><td><b class="say">Po obiedzie zasnął.</b></td></tr>
+</table>
+<div class="callout tip">💡 You need to recognise <b>-wszy</b> when you read. For speaking, <b class="say">po</b> + noun does everything: <b class="say">po obiedzie, po powrocie, po przeczytaniu listu</b>.</div>`,
     exercises: [
       { type: 'cloze', fr: '{Wróciwszy} z pracy, zrobił kolację.', en: 'Having returned from work, he made dinner.', el: 'Αφού γύρισε από τη δουλειά, έφτιαξε βραδινό.', hint: 'wrócić' },
       { type: 'cloze', fr: '{Przeczytawszy} list, zbladła.', en: 'Having read the letter, she turned pale.', el: 'Αφού διάβασε το γράμμα, χλόμιασε.', hint: 'przeczytać' },
@@ -388,18 +406,35 @@ export const LESSONS = [
     after: 'u61',
     title: { en: 'Word families: -ość, -nik, -nia, -stwo', el: 'Οικογένειες λέξεων: -ość, -nik, -nia, -stwo' },
     body: `
-<p>With a handful of endings you can unlock thousands of words you've never seen:</p>
+<div class="callout tip">📌 <b>In short:</b> One root, many words. The ending tells you <b>what kind</b> of word it is, and its <b>gender</b>: <b class="say">młody</b> → <b class="say">młodość</b> (f), <b class="say">praca</b> → <b class="say">pracownik</b> (m), <b class="say">piekarz</b> → <b class="say">piekarnia</b> (f).</div>
 <table>
-<tr><th>ending</th><th>makes</th><th>examples</th></tr>
-<tr><td><b>-ość</b> (f)</td><td>a quality</td><td>młody → <b class="say">młodość</b>, szczery → <b class="say">szczerość</b></td></tr>
-<tr><td><b>-stwo</b> (n)</td><td>a state, a group</td><td>sąsiad → <b class="say">sąsiedztwo</b>, bogaty → <b class="say">bogactwo</b></td></tr>
-<tr><td><b>-nik, -ca, -arz</b> (m)</td><td>the person</td><td>praca → <b class="say">pracownik</b>, kłamać → <b class="say">kłamca</b>, piłka → <b class="say">piłkarz</b></td></tr>
-<tr><td><b>-nia</b> (f)</td><td>the place</td><td>piekarz → <b class="say">piekarnia</b>, księgarz → <b class="say">księgarnia</b></td></tr>
-<tr><td><b>-anie, -enie</b> (n)</td><td>the action</td><td>pytać → <b class="say">pytanie</b></td></tr>
-<tr><td><b>-alny, -liwy</b></td><td>-able, -ful</td><td><b class="say">jadalny</b> edible, <b class="say">cierpliwy</b> patient</td></tr>
+<tr><th>ending</th><th>what it makes</th><th>examples</th><th>Greek</th></tr>
+<tr><td><b>-ość</b> (f)</td><td>a quality</td><td><b class="say">młody</b> → <b class="say">młodość</b><br>youth</td><td>-ότητα</td></tr>
+<tr><td></td><td></td><td><b class="say">szczery</b> → <b class="say">szczerość</b><br>sincerity</td><td></td></tr>
+<tr><td><b>-stwo</b> (n)</td><td>a state, a group</td><td><b class="say">bogaty</b> → <b class="say">bogactwo</b><br>wealth</td><td></td></tr>
+<tr><td></td><td></td><td><b class="say">sąsiad</b> → <b class="say">sąsiedztwo</b><br>neighbourhood</td><td></td></tr>
+<tr><td><b>-nik, -arz, -ca</b> (m)</td><td>the person</td><td><b class="say">praca</b> → <b class="say">pracownik</b><br>employee</td><td>-της, -άρης</td></tr>
+<tr><td></td><td></td><td><b class="say">piłka</b> → <b class="say">piłkarz</b><br>footballer</td><td></td></tr>
+<tr><td></td><td></td><td><b class="say">kłamać</b> → <b class="say">kłamca</b><br>liar</td><td></td></tr>
+<tr><td><b>-nia</b> (f)</td><td>the place</td><td><b class="say">piekarz</b> → <b class="say">piekarnia</b><br>bakery</td><td>-είο</td></tr>
+<tr><td></td><td></td><td><b class="say">kwiat</b> → <b class="say">kwiaciarnia</b><br>flower shop</td><td></td></tr>
+<tr><td><b>-anie, -enie</b> (n)</td><td>the action</td><td><b class="say">pytać</b> → <b class="say">pytanie</b><br>question</td><td>-ση, -μα</td></tr>
+<tr><td><b>-alny, -liwy</b></td><td>what it's like</td><td><b class="say">jeść</b> → <b class="say">jadalny</b><br>edible</td><td>-ιμος</td></tr>
 </table>
-<p>The gender comes free with the ending: everything in <b>-ość</b> is feminine, everything in <b>-stwo</b> and <b>-anie</b> is neuter.</p>
-<div class="callout pl">🇬🇷 <b>-ość</b> = <i>-ότητα</i>, <b>-nik, -arz</b> = <i>-της, -άρης</i>, <b>-nia</b> = <i>-είο</i> (<i>αρτοποιείο</i> = <b class="say">piekarnia</b>), <b>-anie</b> = <i>-ση, -μα</i>. Same factory, different labels.</div>`,
+<div class="callout pl">🇬🇷 Greek has the same factory with other labels: <i>νέος, νε<b>ότητα</b></i> and <b class="say">młody, młod<u>ość</u></b>; <i>άρτος, αρτοποι<b>είο</b></i> and <b class="say">piekarz, piekar<u>nia</u></b>. When you see a long Polish word, cut off the ending first, as you would in Greek.</div>
+<h3>The gender comes for free</h3>
+<p>Everything in <b>-ość</b> is feminine, although it ends in a consonant: <b class="say">ta miłość, ta radość, ta wiadomość</b>. Everything in <b>-stwo, -anie, -enie</b> is neuter. Everything in <b>-nia</b> is feminine.</p>
+<p>Men in <b>-ca</b> look feminine but aren't: <b class="say">ten kłamca, ten kierowca</b>. As objects they change like <b class="say">kawa</b>: <b class="say">znam tego kierowcę</b>.</p>
+<h3>Women's words</h3>
+<table>
+<tr><td><b class="say">nauczyciel</b> → <b class="say">nauczycielka</b></td><td>teacher</td></tr>
+<tr><td><b class="say">piłkarz</b> → <b class="say">piłkarka</b></td><td>footballer</td></tr>
+<tr><td><b class="say">pracownik</b> → <b class="say">pracownica</b></td><td>employee</td></tr>
+<tr><td><b class="say">lekarz</b> → <b class="say">lekarka</b></td><td>doctor</td></tr>
+</table>
+<h3>Take one apart</h3>
+<p><b class="say">niecierpliwość</b> = nie + cierpliw + ość: "not", "patient", "-ness" → impatience. <b class="say">sprzedawczyni</b> = sprzedaw + czyni: "sell" + "she who" → shop assistant.</p>
+<div class="callout tip">💡 In a long text, look for the root in the middle of the word. If you know <b class="say">pisać</b>, you can read <b class="say">podpis</b> (signature), <b class="say">przepis</b> (recipe), <b class="say">opis</b> (description) and <b class="say">pisarz</b> (writer).</div>`,
     exercises: [
       { type: 'cloze', fr: 'Cenię jej {szczerość}.', en: 'I value her sincerity.', el: 'Εκτιμώ την ειλικρίνειά της.', hint: 'szczery → quality' },
       { type: 'cloze', fr: 'Kup chleb w {piekarni}.', en: 'Buy some bread at the bakery.', el: 'Αγόρασε ψωμί από τον φούρνο.', hint: 'piekarz → place, after w' },
@@ -416,26 +451,35 @@ export const LESSONS = [
     after: 'u62',
     title: { en: 'Whoever, anyhow, just anything: ktokolwiek, byle co', el: 'Οποιοσδήποτε, ό,τι να ΄ναι: ktokolwiek, byle co' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> <b class="say">Ktoś</b> — someone (I don't know who). <b class="say">Ktokolwiek</b> — anyone at all (it doesn't matter). <b class="say">Byle kto</b> — any old person (I don't think much of it).</div>
 <table>
-<tr><th></th><th>-ś (some)</th><th>-kolwiek (any at all)</th><th>byle (any old)</th></tr>
-<tr><td>who</td><td><b class="say">ktoś</b></td><td><b class="say">ktokolwiek</b></td><td><b class="say">byle kto</b></td></tr>
-<tr><td>what</td><td><b class="say">coś</b></td><td><b class="say">cokolwiek</b></td><td><b class="say">byle co</b></td></tr>
-<tr><td>where</td><td><b class="say">gdzieś</b></td><td><b class="say">gdziekolwiek</b></td><td><b class="say">byle gdzie</b></td></tr>
-<tr><td>what kind</td><td><b class="say">jakiś</b></td><td><b class="say">jakikolwiek</b></td><td><b class="say">byle jaki</b></td></tr>
+<tr><th></th><th>some-</th><th>any at all</th><th>any old</th></tr>
+<tr><td>who</td><td><b class="say quiet">ktoś</b></td><td><b class="say quiet">ktokolwiek</b></td><td><b class="say quiet">byle kto</b></td></tr>
+<tr><td>what</td><td><b class="say quiet">coś</b></td><td><b class="say quiet">cokolwiek</b></td><td><b class="say quiet">byle co</b></td></tr>
+<tr><td>where</td><td><b class="say quiet">gdzieś</b></td><td><b class="say quiet">gdziekolwiek</b></td><td><b class="say quiet">byle gdzie</b></td></tr>
+<tr><td>when</td><td><b class="say quiet">kiedyś</b></td><td><b class="say quiet">kiedykolwiek</b></td><td><b class="say quiet">byle kiedy</b></td></tr>
+<tr><td>what kind</td><td><b class="say quiet">jakiś</b></td><td><b class="say quiet">jakikolwiek</b></td><td><b class="say quiet">byle jaki</b></td></tr>
+<tr><td>how</td><td><b class="say quiet">jakoś</b></td><td><b class="say quiet">jakkolwiek</b></td><td><b class="say quiet">byle jak</b></td></tr>
 </table>
-<ul>
-<li><b class="say">Czy ktokolwiek mnie słyszy?</b> — Can anyone hear me?</li>
-<li><b class="say">On nie je byle czego.</b> — He doesn't eat just anything.</li>
-</ul>
-<h3>No matter: by or nie by?</h3>
-<ul>
-<li><b class="say">Cokolwiek się stanie, zadzwoń.</b> — Whatever happens, call.</li>
-<li><b class="say">Gdziekolwiek pojedziesz, pisz.</b> — Wherever you go, write.</li>
-<li><b class="say">Co by nie mówić, dobrze gotuje.</b> — Say what you like, he cooks well.</li>
-<li><b class="say">Choćby padało, idziemy.</b> — Even if it rains, we're going.</li>
-</ul>
-<p>The first part declines, the tail doesn't: kto<b>go</b>kolwiek, <b>czym</b>kolwiek.</p>
-<div class="callout pl">🇬🇷 <b>ktokolwiek</b> = <i>οποιοσδήποτε</i> (the same trick: <i>-δήποτε</i> doesn't decline either), <b>byle co</b> = <i>ό,τι να 'ναι</i>, <b>cokolwiek się stanie</b> = <i>ό,τι κι αν γίνει</i>.</div>`,
+<h3>The three moods</h3>
+<table>
+<tr><th>neutral</th><th>open choice</th><th>with a shrug</th></tr>
+<tr><td><b class="say">Zjedzmy coś.</b><br>Let's eat something.</td><td><b class="say">Zjedz cokolwiek.</b><br>Eat anything, just eat.</td><td><b class="say">On nie je byle czego.</b><br>He doesn't eat just anything.</td></tr>
+<tr><td><b class="say">Ktoś dzwonił.</b><br>Someone called.</td><td><b class="say">Czy ktokolwiek mnie słyszy?</b><br>Can anyone hear me?</td><td><b class="say">Nie rozmawiam z byle kim.</b><br>I don't talk to just anybody.</td></tr>
+</table>
+<div class="callout pl">🇬🇷 <b>-kolwiek</b> is <i>-δήποτε</i>: <i>οποιοσ<b>δήποτε</b></i>, <b class="say">kto<u>kolwiek</u></b>. And <b class="say">byle co</b> is <i>ό,τι να 'ναι</i>, with the same shrug.</div>
+<h3>What changes and what doesn't</h3>
+<p>The front part has cases, the tail stays: <b class="say"><u>kogo</u>kolwiek, <u>komu</u>kolwiek, z <u>kim</u>kolwiek</b> · <b class="say">kogoś, komuś, z kimś</b>. In Greek too, <i>οποι<b>ον</b>δήποτε</i> changes only at the front. <b class="say">Byle</b> never changes: <b class="say">byle kogo, byle czym</b>.</p>
+<h3>No matter what</h3>
+<table>
+<tr><td><b class="say">Cokolwiek się stanie, zadzwoń.</b></td><td>Whatever happens, call.</td></tr>
+<tr><td><b class="say">Gdziekolwiek pojedziesz, pisz.</b></td><td>Wherever you go, write.</td></tr>
+<tr><td><b class="say">Ktokolwiek zadzwoni, nie ma mnie.</b></td><td>Whoever calls, I'm not in.</td></tr>
+<tr><td><b class="say">Choćby padało, idziemy.</b></td><td>Even if it rains, we're going.</td></tr>
+<tr><td><b class="say">Co by nie mówić, dobrze gotuje.</b></td><td>Say what you like, he's a good cook.</td></tr>
+</table>
+<p>The verb is an ordinary future (<b class="say">stanie się, pojedziesz</b>). Only <b class="say">choćby</b> has a past form after it, because of its <b>by</b>.</p>
+<div class="callout tip">⚠️ In a question or after "if", use <b class="say">ktoś, coś</b>: <b class="say">Czy ktoś dzwonił?</b> <b class="say">Ktokolwiek</b> there sounds desperate, as if you had given up hope.</div>`,
     exercises: [
       { type: 'cloze', fr: '{Cokolwiek} powiesz, nie zmienię zdania.', en: "Whatever you say, I won't change my mind.", el: "Ό,τι κι αν πεις, δεν αλλάζω γνώμη.", hint: 'whatever' },
       { type: 'cloze', fr: 'Usiądź {gdziekolwiek}.', en: 'Sit anywhere.', el: 'Κάθισε όπου θέλεις.', hint: 'anywhere at all' },
@@ -452,22 +496,28 @@ export const LESSONS = [
     after: 'u64',
     title: { en: 'Where the stress falls: word order', el: 'Πού πέφτει το βάρος: η σειρά των λέξεων' },
     body: `
-<p>Polish endings tell you who does what, so word order is free to tell you <b>what matters</b>. Known things first, news <b>last</b>:</p>
-<ul>
-<li><b class="say">Ania kupiła samochód.</b> — What did Ania buy? A car.</li>
-<li><b class="say">Samochód kupiła Ania.</b> — Who bought the car? Ania.</li>
-<li><b class="say">Ania samochód kupiła.</b> — She didn't steal it, she bought it.</li>
-</ul>
-<h3>to: the spotlight</h3>
-<ul>
-<li><b class="say">To Ania kupiła samochód.</b> — It was Ania who bought the car.</li>
-<li><b class="say">Kawę to ja lubię.</b> — Coffee, that I do like.</li>
-</ul>
-<h3>Where does się go?</h3>
-<p>Never first, and preferably not last. It likes the <b>second place</b>: <b class="say">Bardzo się cieszę.</b> <b class="say">Jak się pan czuje?</b> The same for <b>mi, ci, go, mu</b>: <b class="say">Dawno go nie widziałem.</b></p>
-<h3>Endings that wander</h3>
-<p>In relaxed speech, past endings leave the verb: <b class="say">Gdzieś ty był?</b> = Gdzie ty byłeś? <b class="say">Długośmy czekali.</b> = Długo czekaliśmy.</p>
-<div class="callout pl">🇬🇷 Greek plays the same game: <i>Το αυτοκίνητο το αγόρασε η Άννα.</i> = <b class="say">Samochód kupiła Ania.</b> Just leave out the extra <i>το</i>: Polish never doubles the object.</div>`,
+<div class="callout tip">📌 <b>In short:</b> Endings show who does what, so word order is free to show <b>what matters</b>. Start with what is known, and put the news at the <b>end</b>.</div>
+<table>
+<tr><th>sentence</th><th>which question does it answer?</th></tr>
+<tr><td><b class="say">Ania kupiła samochód.</b></td><td>What did Ania buy? A <b>car</b>.</td></tr>
+<tr><td><b class="say">Samochód kupiła Ania.</b></td><td>Who bought the car? <b>Ania</b>.</td></tr>
+<tr><td><b class="say">Ania samochód kupiła.</b></td><td>Did she rent it? No, she <b>bought</b> it.</td></tr>
+</table>
+<p>All three say the same fact. The last word is the answer.</p>
+<div class="callout pl">🇬🇷 Greek plays the same game: <i>Το αυτοκίνητο <b>το</b> αγόρασε η Άννα</i> = <b class="say">Samochód kupiła Ania</b>. One thing to leave out: the extra <i>το</i>. Polish never repeats the object with a pronoun, so <s>Samochód go kupiła Ania</s> is wrong.</div>
+<h3>To: the spotlight</h3>
+<p><b class="say">To</b> in front of a word says "this one and no other": <b class="say">To Ania kupiła samochód.</b> — <i>It was Ania who bought the car.</i> <b class="say">To ja dzwoniłem / dzwoniłam.</b> — <i>It was me who called.</i> After the topic it stresses the feeling: <b class="say">Kawę to ja lubię!</b> — <i>Now coffee, that I do like!</i></p>
+<h3>Little words: second place</h3>
+<p><b class="say">Się, mi, ci, go, mu, by</b> have no stress of their own. They lean on the first stressed word and never open a sentence:</p>
+<table>
+<tr><th>sounds foreign</th><th>sounds Polish</th></tr>
+<tr><td><s>Się bardzo cieszę.</s></td><td><b class="say">Bardzo się cieszę.</b><br>I'm very glad.</td></tr>
+<tr><td><s>Dawno nie widziałem go.</s></td><td><b class="say">Dawno go nie widziałem.</b><br>I haven't seen him for ages.</td></tr>
+<tr><td><s>Jak pan czuje się?</s></td><td><b class="say">Jak się pan czuje?</b><br>How do you feel?</td></tr>
+</table>
+<p>The spoken language goes one step further: the past endings can leave the verb and join them. <b class="say">Gdzieś ty był?</b> = <b class="say">Gdzie ty byłeś?</b> <b class="say">Długośmy czekali.</b> = <b class="say">Długo czekaliśmy.</b> Recognise it, you don't need to say it.</p>
+<div class="callout en">🇬🇧 English shows what matters with the voice, "<b>Ania</b> bought the car". In Polish you move the word instead.</div>
+<div class="callout tip">💡 If you're not sure, use the plain order: subject, verb, object. It is always correct, only a little flat.</div>`,
     exercises: [
       { type: 'mc', q: 'Who made the soup? (natural answer)', options: ['Zupę zrobił Tomek.', 'Tomek zrobił zupę.', 'Tomek zupę zrobił.'], answer: 'Zupę zrobił Tomek.' },
       { type: 'mc', q: 'Which one sounds natural?', options: ['Bardzo się cieszę.', 'Się bardzo cieszę.', 'Bardzo cieszę mi się.'], answer: 'Bardzo się cieszę.' },
@@ -484,23 +534,40 @@ export const LESSONS = [
     after: 'u66',
     title: { en: 'The great irregulars: ręce, oczy, bracia, księża', el: 'Τα μεγάλα ανώμαλα: ręce, oczy, bracia, księża' },
     body: `
-<p>The oldest words keep the oldest forms. Body parts that come in pairs remember the <b>dual</b>, a number for exactly two:</p>
+<div class="callout tip">📌 <b>In short:</b> The oldest and most common words have the strangest plurals: <b class="say">ręka, ręce, rąk</b> · <b class="say">oko, oczy, oczu</b> · <b class="say">brat, bracia, braci</b>. They are few, so learn them as they are.</div>
 <table>
-<tr><th>one</th><th>two or more</th><th>of them</th><th>with them</th></tr>
-<tr><td>ręka</td><td><b class="say">ręce</b></td><td><b class="say">rąk</b></td><td><b class="say">rękami, rękoma</b></td></tr>
-<tr><td>oko</td><td><b class="say">oczy</b></td><td><b class="say">oczu</b></td><td><b class="say">oczami</b></td></tr>
-<tr><td>ucho</td><td><b class="say">uszy</b></td><td><b class="say">uszu</b></td><td><b class="say">uszami</b></td></tr>
+<tr><th></th><th>several</th><th>of them</th><th>with them</th></tr>
+<tr><td><b class="say">ręka</b><br>hand</td><td><b class="say quiet">ręce</b></td><td><b class="say quiet">rąk</b></td><td><b class="say quiet">rękami, rękoma</b></td></tr>
+<tr><td><b class="say">oko</b><br>eye</td><td><b class="say quiet">oczy</b></td><td><b class="say quiet">oczu</b></td><td><b class="say quiet">oczami</b></td></tr>
+<tr><td><b class="say">ucho</b><br>ear</td><td><b class="say quiet">uszy</b></td><td><b class="say quiet">uszu</b></td><td><b class="say quiet">uszami</b></td></tr>
+<tr><td><b class="say">brat</b><br>brother</td><td><b class="say quiet">bracia</b></td><td><b class="say quiet">braci</b></td><td><b class="say quiet">braćmi</b></td></tr>
+<tr><td><b class="say">człowiek</b><br>person</td><td><b class="say quiet">ludzie</b></td><td><b class="say quiet">ludzi</b></td><td><b class="say quiet">ludźmi</b></td></tr>
+<tr><td><b class="say">dziecko</b><br>child</td><td><b class="say quiet">dzieci</b></td><td><b class="say quiet">dzieci</b></td><td><b class="say quiet">dziećmi</b></td></tr>
+<tr><td><b class="say">ksiądz</b><br>priest</td><td><b class="say quiet">księża</b></td><td><b class="say quiet">księży</b></td><td><b class="say quiet">księżmi</b></td></tr>
+<tr><td><b class="say">pieniądz</b><br>coin</td><td><b class="say">pieniądze</b><br>money</td><td><b class="say quiet">pieniędzy</b></td><td><b class="say quiet">pieniędzmi</b></td></tr>
 </table>
-<p>People:</p>
+<p>And one that is too long for a table, <b class="say">przyjaciel</b> (friend): <b class="say">przyjaciele, przyjaciół, z przyjaciółmi</b>.</p>
+<h3>Why are they so odd?</h3>
+<p>Hands, eyes and ears come in twos, and Polish once had a special number for exactly two, the <b>dual</b>. <b class="say">Ręce</b> and <b class="say">oczy</b> are what is left of it.</p>
+<div class="callout pl">🇬🇷 Homer had it too: <i>τὼ χεῖρε</i>, "the two hands". Greek lost it completely. Polish still says it every day without knowing.</div>
+<p>When the eyes and ears aren't on a head, the regular plural comes back: <b class="say">oka w sieci</b> (the meshes of a net), <b class="say">ucha garnka</b> (the handles of a pot).</p>
+<h3>Time words</h3>
 <table>
-<tr><td>brat</td><td><b class="say">bracia</b></td><td><b class="say">braci</b></td><td><b class="say">braćmi</b></td></tr>
-<tr><td>ksiądz (priest)</td><td><b class="say">księża</b></td><td><b class="say">księży</b></td><td><b class="say">księżmi</b></td></tr>
-<tr><td>przyjaciel</td><td><b class="say">przyjaciele</b></td><td><b class="say">przyjaciół</b></td><td><b class="say">przyjaciółmi</b></td></tr>
-<tr><td>człowiek</td><td><b class="say">ludzie</b></td><td><b class="say">ludzi</b></td><td><b class="say">ludźmi</b></td></tr>
+<tr><th>one</th><th>two, three, four</th><th>five and more</th></tr>
+<tr><td><b class="say quiet">rok</b></td><td><b class="say quiet">dwa lata</b></td><td><b class="say quiet">pięć lat</b></td></tr>
+<tr><td><b class="say quiet">tydzień</b></td><td><b class="say quiet">dwa tygodnie</b></td><td><b class="say quiet">pięć tygodni</b></td></tr>
+<tr><td><b class="say quiet">dzień</b></td><td><b class="say quiet">dwa dni</b></td><td><b class="say quiet">pięć dni</b></td></tr>
+<tr><td><b class="say quiet">miesiąc</b></td><td><b class="say quiet">dwa miesiące</b></td><td><b class="say quiet">pięć miesięcy</b></td></tr>
 </table>
-<p>Time: <b class="say">rok → lata → pięć lat</b>, <b class="say">tydzień → tygodnie → pięć tygodni</b>, <b class="say">dzień → dni</b>.</p>
-<p><b>oka</b> and <b>ucha</b> exist too, for things: <b class="say">oka w sieci</b> (meshes of a net), <b class="say">ucha garnka</b> (handles of a pot).</p>
-<div class="callout pl">🇬🇷 Homer had the dual as well: <i>τὼ χεῖρε</i>, "the two hands". Greek dropped it; Polish still says <b class="say">ręce</b> and <b class="say">oczy</b> with it.</div>`,
+<p><b class="say">Rok</b> changes to a completely different word, like Greek <i>χρόνος, χρόνια</i> and <i>έτος, έτη</i>.</p>
+<h3>In a sentence</h3>
+<ul>
+<li><b class="say">Umyj ręce!</b> — <i>Wash your hands!</i></li>
+<li><b class="say">Jadę na wakacje z przyjaciółmi.</b> — <i>I'm going on holiday with friends.</i></li>
+<li><b class="say">Nie mam pieniędzy.</b> — <i>I have no money.</i></li>
+<li><b class="say">Ma piękne oczy.</b> — <i>She has beautiful eyes.</i></li>
+</ul>
+<div class="callout tip">💡 The short instrumental in <b>-mi</b> (<b class="say">ludźmi, dziećmi, braćmi, przyjaciółmi, pieniędzmi</b>) is worth learning as one rhyme. There are hardly any others.</div>`,
     exercises: [
       { type: 'cloze', fr: 'Umyj {ręce}!', en: 'Wash your hands!', el: 'Πλύνε τα χέρια σου!', hint: 'ręka, plural' },
       { type: 'cloze', fr: 'Ma piękne {oczy}.', en: 'She has beautiful eyes.', el: 'Έχει όμορφα μάτια.', hint: 'oko, plural' },
@@ -517,24 +584,46 @@ export const LESSONS = [
     after: 'u67',
     title: { en: 'Officialese decoded: należy, uległ, w przypadku', el: 'Η γλώσσα της υπηρεσίας: należy, uległ, w przypadku' },
     body: `
-<p>Official Polish avoids people and loves nouns. Three habits explain most of it:</p>
-<h3>1. Impersonal orders</h3>
-<ul>
-<li><b class="say">Należy wypełnić formularz.</b> — The form must be filled in.</li>
-<li><b class="say">Uprasza się o ciszę.</b> — Silence is requested.</li>
-<li><b class="say">Prosi się o niedeptanie trawy.</b> — Please keep off the grass.</li>
-</ul>
+<div class="callout tip">📌 <b>In short:</b> Official Polish avoids people and loves nouns. Three habits explain most of it: orders without a person, <b>noun + empty verb</b>, and long chains of genitives.</div>
+<h3>1. Orders without a person</h3>
+<table>
+<tr><td><b class="say">Należy wypełnić formularz.</b></td><td>You must fill in the form.</td></tr>
+<tr><td><b class="say">Uprasza się o ciszę.</b></td><td>Silence, please.</td></tr>
+<tr><td><b class="say">Zabrania się palenia.</b></td><td>No smoking.</td></tr>
+<tr><td><b class="say">Prosi się o niedeptanie trawy.</b></td><td>Keep off the grass.</td></tr>
+</table>
+<p><b class="say">Należy</b> + infinitive is simply <b class="say">trzeba</b> in a suit.</p>
 <h3>2. Noun + empty verb</h3>
 <table>
 <tr><th>office</th><th>human</th></tr>
-<tr><td><b class="say">dokonać zakupu</b></td><td><b class="say">kupić</b></td></tr>
-<tr><td><b class="say">ulec zniszczeniu</b></td><td><b class="say">zniszczyć się</b></td></tr>
-<tr><td><b class="say">udzielić odpowiedzi</b></td><td><b class="say">odpowiedzieć</b></td></tr>
-<tr><td><b class="say">posiadać</b></td><td><b class="say">mieć</b></td></tr>
+<tr><td><b class="say">dokonać zakupu</b></td><td><b class="say">kupić</b><br>buy</td></tr>
+<tr><td><b class="say">udzielić odpowiedzi</b></td><td><b class="say">odpowiedzieć</b><br>answer</td></tr>
+<tr><td><b class="say">ulec zniszczeniu</b></td><td><b class="say">zniszczyć się</b><br>get destroyed</td></tr>
+<tr><td><b class="say">podjąć decyzję</b></td><td><b class="say">zdecydować</b><br>decide</td></tr>
+<tr><td><b class="say">posiadać</b></td><td><b class="say">mieć</b><br>have</td></tr>
+<tr><td><b class="say">celem uzyskania</b></td><td><b class="say">żeby dostać</b><br>in order to get</td></tr>
 </table>
+<p>The real meaning is in the noun. The verb in front (<b class="say">dokonać, udzielić, ulec</b>) says almost nothing, so translate the noun.</p>
+<div class="callout pl">🇬🇷 Greek offices do the same: <i><b>πραγματοποιώ</b> αγορά</i> for <i>αγοράζω</i>, <i><b>προβαίνω</b> σε ενέργειες</i>, <i>σε περίπτωση αδυναμίας επίδοσης</i>. So you know the trick for reading it, too.</div>
 <h3>3. Chains of genitives</h3>
-<p><b class="say">w przypadku braku możliwości dostarczenia przesyłki</b> — "in case of lack of possibility of delivery of a parcel" = <b class="say">jeśli nie możemy dostarczyć paczki</b>. Read from the end!</p>
-<div class="callout pl">🇬🇷 Greek offices do just the same: <i>πραγματοποιώ αγορά</i> for <i>αγοράζω</i>, <i>σε περίπτωση αδυναμίας επίδοσης</i>. <b>Należy</b> = <i>οφείλετε να, πρέπει</i>.</div>`,
+<p><b class="say">w przypadku braku możliwości dostarczenia przesyłki</b>. Don't panic, take it apart:</p>
+<table>
+<tr><td><b class="say">w przypadku</b></td><td>in case</td></tr>
+<tr><td><b class="say">braku</b></td><td>of lack</td></tr>
+<tr><td><b class="say">możliwości</b></td><td>of possibility</td></tr>
+<tr><td><b class="say">dostarczenia</b></td><td>of delivery</td></tr>
+<tr><td><b class="say">przesyłki</b></td><td>of the parcel</td></tr>
+</table>
+<p>Now read it from the end: "parcel, deliver, can't, if". In human Polish: <b class="say">jeśli nie możemy dostarczyć paczki</b>.</p>
+<h3>Words that look worse than they are</h3>
+<table>
+<tr><td><b class="say">niniejszy</b></td><td>this (document)</td></tr>
+<tr><td><b class="say">w/w (wyżej wymieniony)</b></td><td>mentioned above</td></tr>
+<tr><td><b class="say">niezwłocznie</b></td><td>at once</td></tr>
+<tr><td><b class="say">do wglądu</b></td><td>to be shown, not handed in</td></tr>
+<tr><td><b class="say">załącznik</b></td><td>attachment</td></tr>
+</table>
+<div class="callout tip">💡 Never write like this to a human being. A letter with <b class="say">trzeba, żeby, kupić</b> is not only easier, it's better Polish. Even offices are now told to write that way.</div>`,
     exercises: [
       { type: 'mc', q: '„dokonać zakupu” in human Polish:', options: ['kupić', 'zakończyć', 'zapłacić karą'], answer: 'kupić' },
       { type: 'mc', q: '„Należy zachować paragon.”', options: ['You must keep the receipt.', 'The receipt belongs to you.', 'You may throw away the receipt.'], answer: 'You must keep the receipt.' },
@@ -551,22 +640,35 @@ export const LESSONS = [
     after: 'u68',
     title: { en: 'Little words, big attitude: no, że, przecież, niech', el: 'Μικρές λέξεις με άποψη: no, że, przecież, niech' },
     body: `
-<p>These add nothing to the facts and everything to the tone:</p>
+<div class="callout tip">📌 <b>In short:</b> These little words add no facts, only <b>attitude</b>: <b class="say">no</b> (go on, well), <b class="say">przecież</b> (but you know that), <b class="say">akurat</b> (yeah, right), <b class="say">niech</b> (let him, may he).</div>
+<table>
+<tr><td><b class="say quiet">no</b></td><td>άντε, έλα, ναι</td><td><b class="say">No chodź!</b> — <i>Come on!</i> · <b class="say">No właśnie!</b> — <i>Exactly!</i></td></tr>
+<tr><td><b class="say quiet">przecież</b></td><td>μα αφού</td><td><b class="say">Przecież ci mówiłem / mówiłam!</b> — <i>But I told you!</i></td></tr>
+<tr><td><b class="say quiet">ależ</b></td><td>μα</td><td><b class="say">Ależ oczywiście!</b> — <i>But of course!</i></td></tr>
+<tr><td><b class="say quiet">akurat</b></td><td>σιγά μη</td><td><b class="say">Akurat!</b> — <i>As if!</i></td></tr>
+<tr><td><b class="say quiet">w końcu</b></td><td>στο κάτω κάτω</td><td><b class="say">W końcu to twój dom.</b> — <i>After all, it's your house.</i></td></tr>
+<tr><td><b class="say quiet">jakoś</b></td><td>κάπως</td><td><b class="say">Jakoś nie mam ochoty.</b> — <i>Somehow I don't feel like it.</i></td></tr>
+<tr><td><b>-że, -ż</b></td><td>επιτέλους</td><td><b class="say">Chodźże!</b> — <i>Do come on!</i> · <b class="say">Któż to wie?</b> — <i>Who on earth knows?</i></td></tr>
+</table>
+<h3>What the tone changes</h3>
+<table>
+<tr><th>plain</th><th>with a little word</th></tr>
+<tr><td><b class="say">Chodź.</b><br>Come.</td><td><b class="say">No chodź!</b><br>Oh, come on!</td></tr>
+<tr><td><b class="say">Mówiłem ci.</b><br>I told you.</td><td><b class="say">Przecież ci mówiłem!</b><br>But I told you! (why don't you listen?)</td></tr>
+<tr><td><b class="say">Odda pieniądze.</b><br>He'll pay it back.</td><td><b class="say">Akurat odda!</b><br>Like hell he will!</td></tr>
+</table>
+<div class="callout tip">⚠️ <b class="say">No</b> is <b>not</b> "no". On the phone a Pole says <b class="say">no… no… no…</b> and means "yes, yes, go on". It's casual, so to your boss say <b class="say">tak</b>.</div>
+<p><b class="say">Akurat</b> has a harmless side as well: <b class="say">Akurat wychodzę.</b> — <i>I'm just going out.</i> Alone and with a falling voice it's ironic.</p>
+<h3>Niech: let, may</h3>
+<p><b class="say">Niech</b> + "he, she, they" is a command to someone who isn't "you":</p>
 <ul>
-<li><b class="say">no</b> — well, yeah, go on: <b class="say">No chodź!</b> Come on! <b class="say">No właśnie!</b> Exactly! <b class="say">No i co?</b> So what?</li>
-<li><b class="say">przecież</b> — but you know that!: <b class="say">Przecież ci mówiłem!</b> But I told you!</li>
-<li><b class="say">-że, -ż</b> — impatience: <b class="say">Chodźże!</b> Do come on! <b class="say">Cóż to jest?</b> Whatever is that? <b class="say">Któż to wie?</b> Who knows?</li>
-<li><b class="say">akurat</b> — just now; yeah, right: <b class="say">Akurat wychodzę.</b> · <b class="say">Akurat!</b> As if!</li>
-<li><b class="say">w końcu</b> — after all: <b class="say">W końcu to twój dom.</b></li>
-<li><b class="say">ależ</b> — oh but: <b class="say">Ależ oczywiście!</b> But of course!</li>
-<li><b class="say">jakoś, jakiś</b> — somehow, some sort of: <b class="say">Jakoś nie mam ochoty.</b> I just don't feel like it.</li>
+<li><b class="say">Niech wejdzie.</b> — <i>Let him come in.</i> (<i>ας μπει</i>)</li>
+<li><b class="say">Niech pani usiądzie.</b> — <i>Do sit down.</i> (politely, to a woman)</li>
+<li><b class="say">Niech żyje!</b> — <i>Long live…!</i> (<i>ζήτω!</i>)</li>
+<li><b class="say">Niech ci będzie.</b> — <i>Have it your way.</i></li>
 </ul>
-<h3>niech: let, may</h3>
-<ul>
-<li><b class="say">Niech wejdzie.</b> — Let him come in. · <b class="say">Niech pan siada.</b> — Do sit down, sir.</li>
-<li><b class="say">Niech żyje bal!</b> — Long live the ball!</li>
-</ul>
-<div class="callout pl">🇬🇷 <b>przecież</b> = <i>μα αφού</i>; <b>no chodź</b> = <i>άντε, έλα</i>; <b>niech</b> = <i>ας</i>; <b>akurat!</b> = <i>σιγά μη!</i>; <b>ależ oczywiście</b> = <i>μα φυσικά</i>.</div>`,
+<div class="callout pl">🇬🇷 <b class="say">Niech</b> is your <i>ας</i>, and also the polite <i>καθίστε</i>. All the others you can feel in Greek at once: <i>μα, αφού, άντε, σιγά</i>. So translate the <b>feeling</b>, not the word.</div>
+<div class="callout tip">💡 Start with <b class="say">przecież</b> and <b class="say">no właśnie</b>. Used at the right moment, they make people think you've lived in Poland for years.</div>`,
     exercises: [
       { type: 'cloze', fr: '{Przecież} ci mówiłem!', en: 'But I told you!', el: 'Μα αφού σου το είπα!', hint: 'but you know that!' },
       { type: 'cloze', fr: '{Niech} pan siada.', en: 'Do sit down, sir.', el: 'Καθίστε, παρακαλώ.', hint: 'let' },
@@ -583,20 +685,35 @@ export const LESSONS = [
     after: 'u71',
     title: { en: 'Three registers, and switching to ty', el: 'Τρία ύφη, και πώς περνάμε στον ενικό' },
     body: `
+<div class="callout tip">📌 <b>In short:</b> Street, home, office: the same thought in three outfits. Speak the middle one. And remember that moving from <b class="say">pan, pani</b> to <b class="say">ty</b> is an <b>event</b> in Poland.</div>
 <table>
 <tr><th>street</th><th>home</th><th>office</th></tr>
-<tr><td><b class="say">Spoko.</b></td><td><b class="say">Dobrze.</b></td><td><b class="say">Wyrażam zgodę.</b></td></tr>
-<tr><td><b class="say">Dawaj!</b></td><td><b class="say">Daj mi, proszę.</b></td><td><b class="say">Uprzejmie proszę o przekazanie…</b></td></tr>
-<tr><td><b class="say">kasa</b></td><td><b class="say">pieniądze</b></td><td><b class="say">środki finansowe</b></td></tr>
-<tr><td><b class="say">Padam z nóg.</b></td><td><b class="say">Jestem zmęczona.</b></td><td><b class="say">Odczuwam zmęczenie.</b></td></tr>
-<tr><td><b class="say">robota</b></td><td><b class="say">praca</b></td><td><b class="say">zatrudnienie</b></td></tr>
+<tr><td><b class="say">Spoko.</b></td><td><b class="say">Dobrze.</b><br>OK.</td><td><b class="say">Wyrażam zgodę.</b></td></tr>
+<tr><td><b class="say quiet">Dawaj!</b></td><td><b class="say">Daj mi, proszę.</b><br>Give me…, please.</td><td><b class="say">Uprzejmie proszę o przekazanie…</b></td></tr>
+<tr><td><b class="say quiet">kasa</b></td><td><b class="say">pieniądze</b><br>money</td><td><b class="say quiet">środki finansowe</b></td></tr>
+<tr><td><b class="say">Padam z nóg.</b></td><td><b class="say">Jestem zmęczony / zmęczona.</b><br>I'm tired.</td><td><b class="say">Odczuwam zmęczenie.</b></td></tr>
+<tr><td><b class="say quiet">robota</b></td><td><b class="say">praca</b><br>work</td><td><b class="say quiet">zatrudnienie</b></td></tr>
+<tr><td><b class="say quiet">Nara!</b></td><td><b class="say">Na razie! Cześć!</b><br>Bye!</td><td><b class="say">Do widzenia.</b></td></tr>
 </table>
-<h3>From pan / pani to ty</h3>
-<p>It's an event. The older person, or the woman, proposes it: <b class="say">Może przejdziemy na ty?</b> You shake hands and say your first names. At parties there may be a drink with linked arms: <b class="say">bruderszaft</b>.</p>
-<p>There's a half-way house: <b class="say">Pani Aniu, Panie Tomku</b>, first name but still polite. Offices live on it.</p>
-<h3>Written shortcuts</h3>
-<p><b class="say">np.</b> (na przykład), <b class="say">itd.</b> (i tak dalej), <b class="say">m.in.</b> (między innymi), <b class="say">tzn.</b> (to znaczy), <b class="say">ul.</b> (ulica), <b class="say">ws.</b> (w sprawie).</p>
-<div class="callout pl">🇬🇷 <i>Να μιλάμε στον ενικό;</i> = <b class="say">Może przejdziemy na ty?</b> Greeks do it after five minutes, Poles after five months. And polite Polish is third person: <i>τι κάνετε;</i> = <b class="say">jak się pan ma?</b></div>`,
+<h3>From pan, pani to ty</h3>
+<table>
+<tr><td>1</td><td><b class="say">Czy pani ma chwilę?</b></td><td>strangers, offices, older people</td></tr>
+<tr><td>2</td><td><b class="say">Pani Aniu, ma pani chwilę?</b></td><td>half-way: first name, still polite. Most offices live here</td></tr>
+<tr><td>3</td><td><b class="say">Aniu, masz chwilę?</b></td><td>friends, after someone has proposed it</td></tr>
+</table>
+<p>Who proposes it? The older person, the boss, or the woman, never the other way round: <b class="say">Może przejdziemy na ty?</b> You say your first names, shake hands, and from then on there's no way back. At a party there may be a drink with linked arms, <b class="say">bruderszaft</b>.</p>
+<div class="callout pl">🇬🇷 <i>Να μιλάμε στον ενικό;</i> In Greece it takes five minutes, in Poland it can take five years. Don't be hurt if someone stays with <b class="say">pani Eleno</b> or <b class="say">panie Nikosie</b>. It isn't cold, it's respect.</div>
+<p>Polite Polish is third person, where Greek has the plural: <i>τι κάνετε;</i> is <b class="say">jak się pan ma?</b> or <b class="say">co u pani słychać?</b></p>
+<h3>Abbreviations in letters and signs</h3>
+<table>
+<tr><td><b class="say">np.</b></td><td>na przykład</td><td>for example</td></tr>
+<tr><td><b class="say">itd.</b></td><td>i tak dalej</td><td>and so on</td></tr>
+<tr><td><b class="say">m.in.</b></td><td>między innymi</td><td>among others</td></tr>
+<tr><td><b class="say">tzn.</b></td><td>to znaczy</td><td>that is</td></tr>
+<tr><td><b class="say">ul.</b></td><td>ulica</td><td>street</td></tr>
+<tr><td><b class="say">godz.</b></td><td>godzina</td><td>hour, o'clock</td></tr>
+</table>
+<div class="callout tip">⚠️ Keep to one register in one sentence. <b class="say">Szanowna Pani, spoko, dzięki</b> is funnier than you'd want in a letter to your landlady.</div>`,
     exercises: [
       { type: 'mc', q: 'Who should suggest „przejdźmy na ty”?', options: ['the older person or the woman', 'the younger person', 'the waiter'], answer: 'the older person or the woman' },
       { type: 'mc', q: '„środki finansowe” in the street:', options: ['kasa', 'robota', 'spoko'], answer: 'kasa' },

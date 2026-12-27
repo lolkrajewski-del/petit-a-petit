@@ -47,37 +47,6 @@ test('every lesson has its rule explained again, and a reason for each exercise'
   }
 });
 
-test('every lesson opens with its rule in short, and its tables and tappable words are sound', () => {
-  const bare = (s) => s.replace(/<[^>]+>/g, '').trim();
-  const PERSON = { io: 0, tu: 1, 'lui / lei': 2, 'lui, lei': 2, noi: 3, voi: 4, loro: 5 };
-  let forms = 0;
-  for (const l of LESSONS) {
-    const short = l.body.trim().match(/^<div class="callout tip">📌 <b>Najkrócej:<\/b> (.+)<\/div>/)?.[1];
-    assert.ok(short && bare(short).length <= 260, `${l.id}: the rule in short comes first`);
-    assert.ok((l.body.match(/<h3>/g) ?? []).length >= 1 && l.body.includes('class="callout pl"'), `${l.id}: sections, and a comparison with Polish`);
-    for (const [, x] of l.body.matchAll(/<b class="say(?: quiet)?">(.*?)<\/b>/g)) {
-      assert.ok(bare(x) && !/[ąćęłńśźż→+=(]|(^|\s)-|-(\s|$)/i.test(bare(x)), `${l.id}: "${x}" is read aloud`);
-    }
-    for (const table of l.body.match(/<table>[\s\S]*?<\/table>/g) ?? []) {
-      const rows = table.match(/<tr>.*?<\/tr>/g).map((r) => [...r.matchAll(/<t[dh]>(.*?)<\/t[dh]>/g)].map((m) => m[1]));
-      assert.equal(new Set(rows.map((r) => r.length)).size, 1, `${l.id}: columns of ${bare(table).slice(0, 60)}`);
-      // Where the heading names a verb of the course, its forms are those of the conjugation drills.
-      rows[0].forEach((title, col) => {
-        const verb = VERBS.find((v) => v.inf === bare(title).split(',')[0]);
-        if (!verb) return;
-        for (const r of rows) {
-          const person = PERSON[bare(r[0])];
-          const form = r[col].match(/<b class="say(?: quiet)?">(.*?)<\/b>/)?.[1];
-          if (person === undefined || !form) continue;
-          assert.ok(TENSES.some((tense) => conj(verb, tense.id, person).accept.includes(form.replace(/’/g, "'"))), `${l.id}: ${verb.inf}, ${bare(r[0])}: ${form}`);
-          forms++;
-        }
-      });
-    }
-  }
-  assert.ok(forms > 120, `${forms} verb forms compared`);
-});
-
 test('every additional exercise has a reason and a rule that exists', () => {
   assert.deepEqual(Object.keys(SET_NOTES).sort(), sets.map((s) => s.id).sort());
   for (const s of sets) {
