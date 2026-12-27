@@ -57,6 +57,7 @@ export function renderSession(root, params = {}) {
   let lessonRun = null; // the lesson being practised in this session: { id, answered, correct, seen }
   const quick = settings().quick;
   let micOff = !settings().speaking || !canListen(); // also set when the microphone turns out not to work
+  let micFails = 0; // errors in a row that may pass, such as a lost connection
   let spoken = Promise.resolve(); // what is being read aloud right now
   const say = (text) => (spoken = speak(text));
   let lastType = null; // previous exercise type, so the next one differs
@@ -557,13 +558,15 @@ export function renderSession(root, params = {}) {
         // Recognisers write numbers as digits ("2 caffè"): spell them out before comparing.
         heard = (await listen()).map((x) => (COURSE.numberWords ? x.replace(/\d+/g, (n) => COURSE.numberWords(Number(n))) : x));
       } catch (e) {
-        // Blocked or unsupported (e.g. in some installed apps): don't offer it again. Anything else may pass.
-        blocked = ['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.message);
+        // Blocked or unsupported (e.g. in some installed apps): don't offer it again. Anything else may pass,
+        // but not when it comes twice in a row (offline, or a browser without a recognition service).
+        blocked = ['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.message) || ++micFails >= 2;
         if (blocked) micOff = true;
       }
       if (over || !stage.isConnected || !mic.isConnected) return;
       mic.disabled = false;
       mic.classList.remove('on');
+      if (heard) micFails = 0;
       if (heard && matches(heard)) {
         over = true;
         mic.disabled = reveal.disabled = true;
