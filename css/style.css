@@ -2682,6 +2682,38 @@ output {
   min-width: 3.2em; /* bars of one length */
   text-align: right;
 }
+/* The words to tap: filled in once tapped, with a tick so that colour isn't the only sign */
+.word-check {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0 var(--bleed);
+}
+.word-check-word {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 58px;
+  padding: 6px 14px;
+  border: 0;
+  background: var(--strip);
+  color: var(--ink);
+  text-align: left;
+  font: 900 1.55rem/1 var(--display);
+  overflow-wrap: anywhere;
+}
+.word-check-word:nth-child(odd) {
+  padding-left: var(--side);
+}
+.word-check-word[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.word-check-word[aria-pressed='true']::after {
+  content: '✓' / '';
+  flex: none;
+}
 .plc-choose {
   margin: 0;
 }

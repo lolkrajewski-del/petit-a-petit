@@ -1,13 +1,17 @@
-// Placement test: short, adaptive, nothing to type. Ends with a suggested starting unit that the
-// learner can change before anything is saved.
+// Placement test: short, adaptive, nothing to type. First tap the words one knows, then answer
+// questions. Ends with a suggested starting unit that the learner can change before anything is saved.
 import { h, clear, shuffle, progressBar, speakBtn, meaningEl, meaning, meaningParts, exampleTranslation, pageHeader, toast, fit } from '../ui.js';
 import { icon } from '../icons.js';
 import { t, tr } from '../i18n.js';
 import { UNIT_LIST, LESSONS, LANG, getItem } from '../content.js';
 import { speak, canSpeak, targetVoices, voicesReady, stopSpeaking } from '../speech.js';
 import { settings, updateSettings, getState } from '../store.js';
-import { nearby, distractors, gapOptions } from '../quiz.js';
-import { createTest, nextUnit, answer, estimate, isDone, pickQuestion, applyPlacement, assumedByUnit, stepBack, isCognate, MAX_QUESTIONS } from '../placement.js';
+import { gapOptions } from '../quiz.js';
+import { displayAlternatives } from '../check.js';
+import {
+  createTest, pickWords, answerWords, wordsDone, nextQuestion, answer, isDone, estimate, range, likelyLevels, knownByUnit, wrongOptions,
+  applyPlacement, assumedByUnit, stepBack, isCognate, WORD_SCREENS, MAX_QUESTIONS,
+} from '../placement.js';
 import { LEVEL_INFO } from '../levels.js';
 import { levelBadge } from './levels.js';
 import { setKeyHandler, navigate } from '../router.js';
@@ -33,10 +37,7 @@ export function renderPlacement(root) {
 
 function runTest(root) {
   const test = createTest(UNIT_LIST.length);
-  const used = new Set();
-  const answers = []; // { id, u, ok }
   const audio = canSpeak() && targetVoices().length > 0;
-  let last = null;
 
   const bar = progressBar(0, 'stairs');
   const stage = h('div', { class: 'stage' });
@@ -44,31 +45,58 @@ function runTest(root) {
     h('div', { class: 'session' }, h('div', { class: 'session-header' }, h('a', { class: 'icon-btn quit', href: '#/', 'aria-label': t('s.quit') }, icon('close')), bar), stage),
   );
 
+  const WORD_PART = 0.25; // of the progress bar
+  const progress = (part) => (bar.firstChild.style.width = `${Math.round(part * 100)}%`);
+
   function next() {
     stopSpeaking();
-    if (isDone(test)) return finish();
-    let u = nextUnit(test);
-    let q = pickQuestion(u, { used, last, audio });
-    // A unit can run out of questions: take the closest one that still has some.
-    for (let d = 1; !q && d < test.n; d++) {
-      for (const v of [u - d, u + d]) if (!q && v >= 0 && v < test.n && (q = pickQuestion(v, { used, last, audio }))) u = v;
+    if (!wordsDone(test)) {
+      progress((test.screens / WORD_SCREENS) * WORD_PART);
+      return askWords(pickWords(test));
     }
+    const q = isDone(test) ? null : nextQuestion(test, { audio });
     if (!q) return finish();
-    used.add(q.id);
-    last = q.type;
-    bar.firstChild.style.width = `${Math.round((test.count / MAX_QUESTIONS) * 100)}%`;
-    ask(q, u);
+    progress(WORD_PART + (test.answers.length / MAX_QUESTIONS) * (1 - WORD_PART));
+    ask(q);
   }
 
-  function ask({ id, type }, u) {
-    const item = getItem(id);
-    const { head, options, correct, play } = question(item, type);
+  /** A screen of words: tap the ones you know. */
+  function askWords(words) {
+    const tapped = new Set();
+    const go = h('button', { class: 'btn primary main', type: 'button', onclick: done });
+    const label = () => (go.textContent = tapped.size ? t('s.continue') : t('plc.noneOfThese'));
+    function done() {
+      setKeyHandler(null);
+      answerWords(test, words.map((w) => ({ ...w, tapped: tapped.has(w.id) })));
+      next();
+    }
+    const buttons = words.map(({ id }) => {
+      const button = h('button', { class: 'word-check-word', type: 'button', 'aria-pressed': 'false', lang: LANG, onclick: toggle }, displayAlternatives(getItem(id).fr)[0]);
+      function toggle() {
+        if (!tapped.delete(id)) tapped.add(id);
+        button.setAttribute('aria-pressed', String(tapped.has(id)));
+        label();
+      }
+      return button;
+    });
+    label();
+    clear(stage);
+    window.scrollTo(0, 0);
+    stage.append(
+      h('div', { class: 'prompt' }, h('div', { class: 'label' }, t('plc.whichKnown')), h('p', { class: 'sublabel' }, t('plc.whichKnownHint'))),
+      h('div', { class: 'word-check' }, buttons),
+      h('div', { class: 'action-bar' }, go),
+    );
+    // Enter on a word taps that word; anywhere else it goes on.
+    setKeyHandler((e) => e.key === 'Enter' && !stage.contains(document.activeElement) && done());
+  }
+
+  function ask(q) {
+    const { head, options, correct, play } = question(getItem(q.id), q.type);
     const pick = (i) => {
       if (stage.dataset.busy) return;
       stage.dataset.busy = '1';
-      const ok = i === correct;
-      answers.push({ id, u, ok });
-      answer(test, u, ok);
+      answer(test, { ...q, result: i === correct ? 'ok' : i < 0 ? 'idk' : 'wrong' });
       buttons[i]?.classList.add('selected'); // no right or wrong yet: results come at the end
       setTimeout(() => stage.isConnected && next(), 220);
     };
@@ -103,7 +131,7 @@ function runTest(root) {
   function finish() {
     stopSpeaking();
     setKeyHandler(null);
-    renderResult(root, { k: estimate(test), answers });
+    renderResult(root, test);
   }
 
   next();
@@ -146,14 +174,11 @@ function question(item, type) {
       ...strings(gapOptions(item), item.ex.target),
     };
   }
-  if (type === 'hear') {
-    const others = shuffle(nearby(item, (v) => v.ex?.plain && meaning(v.ex) !== meaning(item.ex))).slice(0, 3);
-    const list = shuffle([item, ...others]);
-    return { head: [label(t('s.hear')), listenTo(item.ex.plain)], options: list.map((v) => meaningParts(v.ex)), correct: list.indexOf(item), play: item.ex.plain };
-  }
-  const list = shuffle([item, ...distractors(item)]);
-  if (type === 'listen') return { head: [label(t('s.listenChoose')), listenTo(item.fr)], options: list.map((v) => meaningParts(v)), correct: list.indexOf(item), play: item.fr };
-  return { head: [label(t('s.chooseFr')), meaningEl(item, 'large')], options: list.map((v) => ({ main: v.fr, fr: true })), correct: list.indexOf(item) };
+  const list = shuffle([item, ...wrongOptions(item)]);
+  const correct = list.indexOf(item);
+  if (type === 'listen') return { head: [label(t('s.listenChoose')), listenTo(item.fr)], options: list.map((v) => meaningParts(v)), correct, play: item.fr };
+  if (type === 'means') return { head: [label(t('s.whatMeans')), h('div', { class: 'sentence big', lang: LANG }, item.fr)], options: list.map((v) => meaningParts(v)), correct };
+  return { head: [label(t('s.chooseFr')), meaningEl(item, 'large')], options: list.map((v) => ({ main: v.fr, fr: true })), correct };
 }
 
 const unitName = (i) => `${i + 1}. ${tr(UNIT_LIST[i].title)}`;
@@ -227,14 +252,20 @@ export function renderStepBack(root) {
   root.append(h('div', { class: 'stack' }, h('p', {}, t('plc.backIntro')), h('div', { class: 'card' }, picker, effect), apply, h('p', { class: 'muted small' }, t('plc.backNote'))));
 }
 
-function renderResult(root, { k, answers }) {
+function renderResult(root, test) {
   clear(root);
   window.scrollTo(0, 0);
   const n = UNIT_LIST.length;
-  const correct = answers.filter((a) => a.ok).length;
-  const missed = answers.filter((a) => !a.ok);
+  const k = estimate(test);
+  const [from, to] = range(test).map((i) => Math.min(i + 1, n));
+  const { answers, words } = test;
+  const correct = answers.filter((a) => a.result === 'ok').length;
+  // Words not tapped count as missed too: those below the start come first in the next sessions.
+  const missed = [...answers.filter((a) => a.result !== 'ok'), ...words.filter((w) => !w.tapped)];
+  const toBrushUp = missed.filter((a) => a.u < k || a.result);
   const levelAt = (i) => UNIT_LIST[Math.min(i, n - 1)].level;
   const level = levelAt(k);
+  const [lower, upper] = likelyLevels(test);
   const returning = Object.keys(getState().cards).length > 0;
 
   let start = k;
@@ -265,27 +296,28 @@ function renderResult(root, { k, answers }) {
     },
   });
 
+  const known = knownByUnit(test);
   const rows = levels.map((lvl) => {
-    const of = answers.filter((a) => levelAt(a.u) === lvl);
-    if (!of.length) return null;
-    const ok = of.filter((a) => a.ok).length;
-    return h('div', { class: 'plc-row' }, levelBadge(lvl, 'small'), h('div', { class: 'grow' }, progressBar(ok / of.length, 'thin')), h('small', { class: 'muted' }, `${ok} / ${of.length}`));
+    const of = known.filter((_, i) => levelAt(i) === lvl);
+    const part = of.reduce((a, b) => a + b, 0) / of.length;
+    return h('div', { class: 'plc-row' }, levelBadge(lvl, 'small'), h('div', { class: 'grow' }, progressBar(part, 'thin')), h('small', { class: 'muted' }, `${Math.round(part * 100)}%`));
   });
+  const heading = k >= n ? t('plc.resultTop', { lvl: level }) : upper ? t('plc.between', { a: lower, b: upper }) : t('plc.result', { lvl: level });
 
   root.append(
     h(
       'div',
       { class: 'onboarding' },
       levelBadge(level, 'big'),
-      h('h1', {}, k >= n ? t('plc.resultTop', { lvl: level }) : t('plc.result', { lvl: level })),
-      h('p', { class: 'muted plc-score' }, t('plc.score', { ok: correct, n: answers.length })),
-      h('div', { class: 'card plc-levels' }, rows),
+      h('h1', {}, heading),
+      h('div', { class: 'card plc-levels' }, h('p', { class: 'muted' }, t('plc.known')), rows),
       advice,
-      k > 0 ? h('p', { class: 'muted' }, t('plc.kind')) : null,
       picker,
+      from < to && k < n ? h('p', { class: 'muted' }, t('plc.range', { a: from, b: to })) : null,
+      k > 0 ? h('p', { class: 'muted' }, t('plc.kind')) : null,
       apply,
       h('p', { class: 'muted small' }, t(returning ? 'plc.keepNote' : 'plc.checkNote')),
-      missed.length ? h('details', { class: 'plc-missed' }, h('summary', {}, t('plc.missed', { n: missed.length })), missed.map((a) => missedRow(getItem(a.id)))) : null,
+      toBrushUp.length ? h('details', { class: 'plc-missed' }, h('summary', {}, t('plc.missed', { n: toBrushUp.length })), toBrushUp.map((a) => missedRow(getItem(a.id)))) : null,
       h('div', { class: 'row gap wrap center-row' }, h('button', { class: 'btn ghost small', type: 'button', onclick: () => renderPlacement(root) }, t('plc.again')), h('a', { class: 'btn ghost small', href: '#/' }, t('plc.dontApply'))),
     ),
   );

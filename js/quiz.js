@@ -41,6 +41,14 @@ export function sameMeaning(a, b) {
   return shared(x.pl, y.pl) || shared(x.en, y.en);
 }
 
+const wordsOf = remember((v) => normalize(v.fr).split(' '));
+
+/** One is a longer version of the other ("se plaindre" / "se plaindre de"): both could be right. */
+export function samePhrase(a, b) {
+  const [x, y] = [wordsOf(a), wordsOf(b)].sort((p, q) => p.length - q.length);
+  return x.every((w) => y.includes(w));
+}
+
 /** 0 (nothing alike) … 1 (the same), by spelling. */
 export function similarity(a, b) {
   const len = Math.max(a.length, b.length);
@@ -49,11 +57,11 @@ export function similarity(a, b) {
 
 /**
  * Wrong options for a word. `hard`: words that look or sound like it, from the whole course,
- * instead of just any word of the same kind from nearby units.
+ * instead of just any word of the same kind from nearby units. `skip`: words that won't do.
  */
-export function distractors(item, n = 3, { hard = false, rand = Math.random } = {}) {
+export function distractors(item, n = 3, { hard = false, skip = () => false, rand = Math.random } = {}) {
   const cat = category(item.type);
-  const keep = (v) => v.fr !== item.fr && category(v.type) === cat && !sameMeaning(v, item);
+  const keep = (v) => v.fr !== item.fr && category(v.type) === cat && !sameMeaning(v, item) && !skip(v);
   if (!hard) return shuffled(nearby(item, keep), rand).slice(0, n);
   const word = bare(item);
   const alike = VOCAB.filter((v) => v.id !== item.id && keep(v))
