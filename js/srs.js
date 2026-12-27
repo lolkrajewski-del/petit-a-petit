@@ -54,6 +54,15 @@ export function currentUnitIndex() {
 
 const unitIndex = (id) => UNIT_LIST.findIndex((u) => u.id === id);
 
+/**
+ * Every word of the unit has been met. Not the same as coming before the current unit: a later unit
+ * can be studied first, and words missed in the placement test come back from much earlier ones.
+ */
+function unitFinished(id) {
+  const { cards } = getState();
+  return UNIT_LIST[unitIndex(id)]?.items.every((v) => cards[v.id]) ?? true;
+}
+
 /** Next grammar lesson to read: the first not done that belongs to the current or next unit. */
 export function suggestedLesson() {
   const cur = currentUnitIndex();
@@ -63,9 +72,8 @@ export function suggestedLesson() {
 
 /** A grammar lesson the daily session can bring in: its unit is finished and some exercises were never practised. */
 export function lessonForSession() {
-  const cur = currentUnitIndex();
   const st = getState();
-  return LESSONS.find((l) => !st.lessons[l.id]?.done && unitIndex(l.after) < cur && lessonExerciseIds(l.id).some((id) => !st.cards[id])) ?? null;
+  return LESSONS.find((l) => !st.lessons[l.id]?.done && unitFinished(l.after) && lessonExerciseIds(l.id).some((id) => !st.cards[id])) ?? null;
 }
 
 /**
@@ -80,7 +88,7 @@ function nearLevel(open) {
 export function suggestedStory() {
   const cur = currentUnitIndex();
   const read = getState().stories;
-  const open = STORIES.filter((s) => !read[s.id]?.read && unitIndex(s.after) <= cur);
+  const open = STORIES.filter((s) => !read[s.id]?.read && (unitIndex(s.after) === cur || unitFinished(s.after)));
   const story = nearLevel(open);
   // A serial is read from its first episode.
   return story?.episode ? open.find((s) => s.episode) : story;
@@ -88,9 +96,8 @@ export function suggestedStory() {
 
 /** Additional exercises to do next: a set not done yet whose unit is finished. */
 export function suggestedSet() {
-  const cur = currentUnitIndex();
   const { extra } = getState();
-  return nearLevel(EXTRA.filter((s) => !extra[s.id] && unitIndex(s.after) < cur));
+  return nearLevel(EXTRA.filter((s) => !extra[s.id] && unitFinished(s.after)));
 }
 
 export function newQuotaLeft() {
@@ -231,7 +238,9 @@ export function forecast(days = 14, now = Date.now()) {
   const out = Array(days).fill(0);
   for (const c of Object.values(getState().cards)) {
     if (c.state === State.New) continue;
-    const idx = Math.max(0, Math.floor((c.due - start) / DAY));
+    // Reviews fall due at the start of a day, give or take the hour of a clock change; learning steps at any time.
+    const ahead = (c.due - start) / DAY;
+    const idx = Math.max(0, c.state === State.Review ? Math.round(ahead) : Math.floor(ahead));
     if (idx < days) out[idx]++;
   }
   return out;

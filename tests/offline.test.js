@@ -48,3 +48,21 @@ test('the deploy copies every cached file and can stamp the cache version', () =
   // The deploy replaces exactly this line with the commit id.
   assert.match(sw, /^const VERSION = 'v1';$/m);
 });
+
+test('a file opened in a tab is never kept as the page of the app', async () => {
+  const origin = 'https://example.test';
+  const listeners = {};
+  const kept = [];
+  const caches = { open: async () => ({ match: async () => undefined, put: async (key) => kept.push(key) }) };
+  const scope = { addEventListener: (type, fn) => (listeners[type] = fn) };
+  new Function('self', 'caches', 'fetch', 'location', sw)(scope, caches, async () => new Response('x'), new URL(`${origin}/app/sw.js`));
+  const open = async (url, mode) => {
+    let response;
+    listeners.fetch({ request: { method: 'GET', url: origin + url, mode }, respondWith: (p) => (response = p), waitUntil: () => {} });
+    await response;
+    return kept.pop();
+  };
+  assert.equal(await open('/app/?course=it', 'navigate'), './');
+  assert.equal(await open('/app/icons/fr-512.png', 'navigate'), `${origin}/app/icons/fr-512.png`);
+  assert.equal(await open('/app/icons/fr-512.png', 'no-cors'), `${origin}/app/icons/fr-512.png`);
+});

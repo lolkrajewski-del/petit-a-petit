@@ -123,6 +123,7 @@ export function renderNumberDrill(root, { level }) {
       } else if (mc && Number(e.key) >= 1) mc.choose(Number(e.key) - 1);
     });
     setTimeout(() => {
+      if (!fb.isConnected) return; // left already
       if (!quick) input.focus({ preventScroll: true });
       play();
     }, 250);

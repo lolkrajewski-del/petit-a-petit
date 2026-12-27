@@ -6,7 +6,7 @@ import { parseVocab } from '../js/parse.js';
 import { State } from '../js/fsrs.js';
 import { initContent, LESSONS, UNIT_LIST, lessonExerciseIds } from '../js/content.js';
 import { load, getState } from '../js/store.js';
-import { markKnown, lessonForSession } from '../js/srs.js';
+import { markKnown, lessonForSession, prioritize } from '../js/srs.js';
 import { sentenceTiles, genderQuiz, pickExercise, stageOf, buildQueue, breakIndex, answersIn, WEIGHTS, QUICK_WEIGHTS } from '../js/exercises.js';
 
 const courses = Object.fromEntries(await Promise.all(COURSE_IDS.map(async (id) => [id, await loadCourse(id)])));
@@ -188,4 +188,12 @@ test('the session brings in a grammar lesson once the unit it follows is finishe
   assert.notEqual(lessonForSession()?.id, first.id);
   getState().lessons[first.id] = { done: true };
   assert.notEqual(lessonForSession()?.id, first.id);
+});
+
+test('a later unit studied first does not bring in the lessons of units skipped over', async () => {
+  const it = await loadCourse('it');
+  initContent(it);
+  load({ storageKey: 'test.jump' });
+  prioritize(UNIT_LIST[9].items.map((v) => v.id));
+  assert.equal(lessonForSession(), null);
 });

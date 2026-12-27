@@ -145,7 +145,7 @@ function runDrill(root, lesson) {
         play();
       } else if (/^[1-9]$/.test(e.key)) mc.choose(Number(e.key) - 1);
     });
-    setTimeout(() => play(), 250);
+    setTimeout(() => verdict.isConnected && play(), 250);
   };
 
   const showResult = () => {

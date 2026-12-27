@@ -95,7 +95,7 @@ export function renderShadow(root) {
       result,
       h('button', { class: 'btn block', type: 'button', onclick: draw }, t('sh.next'), ' →'),
     );
-    setTimeout(() => speak(s.fr), 300);
+    setTimeout(() => sentence.isConnected && speak(s.fr), 300);
   };
   draw();
 }

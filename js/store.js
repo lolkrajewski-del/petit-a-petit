@@ -68,19 +68,37 @@ export function settings() {
   return state.settings;
 }
 
-let saveTimer = null;
-export function save(immediate = false) {
+let saveTimer = null; // set while something waits to be written
+function write() {
   clearTimeout(saveTimer);
-  const write = () => {
-    try {
-      if (state.log.length > 20000) state.log = state.log.slice(-15000);
-      localStorage.setItem(KEY, JSON.stringify(state));
-    } catch (e) {
-      console.error('Could not save progress', e);
-    }
-  };
-  if (immediate) write();
-  else saveTimer = setTimeout(write, 150);
+  saveTimer = null;
+  try {
+    if (state.log.length > 20000) state.log = state.log.slice(-15000);
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch (e) {
+    console.error('Could not save progress', e);
+  }
+}
+
+export function save(immediate = false) {
+  if (immediate) return write();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(write, 150);
+}
+
+/** Write what is still waiting: the page is about to be closed, reloaded or put to sleep. */
+export function flush() {
+  if (saveTimer !== null) write();
+}
+
+/**
+ * Another window of the app saved this course: take its progress over, or the next answer here would
+ * write the old one back. Returns whether anything changed. An answer still waiting here wins.
+ */
+export function syncFrom(key) {
+  if (key !== KEY || saveTimer !== null) return false;
+  load();
+  return true;
 }
 
 export function updateSettings(patch) {
@@ -107,7 +125,7 @@ export function bumpDay(patch, key = dayKey()) {
 /** Consecutive study days ending today (or yesterday, if today isn't done yet). */
 export function streak(now = Date.now()) {
   let n = 0;
-  let t = dayStart(now);
+  let t = dayStart(now) + 43_200_000; // the middle of the day, so a clock change can't skip one
   const active = (ts) => (state.days[dayKey(ts)]?.rev ?? 0) > 0;
   if (!active(t)) t -= 86_400_000;
   while (active(t)) {

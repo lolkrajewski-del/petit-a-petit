@@ -146,10 +146,18 @@ const Recognition = typeof window !== 'undefined' ? window.SpeechRecognition || 
 
 export const canListen = () => !!Recognition;
 
+let stopCurrent = null; // ends the recognition that is running
+
+/** Turn the microphone off. Whoever was listening gets no transcripts, not an error. */
+export function stopListening() {
+  stopCurrent?.();
+}
+
 /** Listen once in the course language. Resolves with an array of possible transcripts. */
 export function listen({ timeout = 8000 } = {}) {
   if (!Recognition) return Promise.reject(new Error('Speech recognition is not supported in this browser'));
   stopSpeaking();
+  stopListening();
   return new Promise((resolve, reject) => {
     const rec = new Recognition();
     rec.lang = bcp47;
@@ -157,22 +165,32 @@ export function listen({ timeout = 8000 } = {}) {
     rec.maxAlternatives = 5;
     let results = [];
     const timer = setTimeout(() => rec.stop(), timeout);
+    const stop = () => {
+      ended();
+      resolve([]);
+      rec.abort();
+    };
+    const ended = () => {
+      clearTimeout(timer);
+      if (stopCurrent === stop) stopCurrent = null;
+    };
+    stopCurrent = stop;
     rec.onresult = (e) => {
       for (const res of e.results) for (const alt of res) results.push(alt.transcript);
     };
     rec.onerror = (e) => {
-      clearTimeout(timer);
+      ended();
       if (e.error === 'no-speech') resolve([]);
       else reject(new Error(e.error));
     };
     rec.onend = () => {
-      clearTimeout(timer);
+      ended();
       resolve(results);
     };
     try {
       rec.start();
     } catch (e) {
-      clearTimeout(timer);
+      ended();
       reject(e);
     }
   });
