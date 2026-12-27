@@ -1224,6 +1224,14 @@ select optgroup {
   background: var(--field);
   clip-path: var(--stairs);
 }
+.skill.exam {
+  grid-column: 1 / -1;
+  background: var(--deep);
+}
+:root[data-theme='dark'] .skill.exam {
+  background: #f6f6fb;
+  color: var(--night);
+}
 @media (hover: hover) {
   .skill:hover .emoji {
     transform: translateY(-8px);
@@ -2988,4 +2996,380 @@ output {
   .home-rest .link-card {
     padding-inline: var(--side);
   }
+}
+
+/* ---------- Practice exams ---------- */
+/* The levels, one step higher each: the letters are the picture */
+.exam-levels {
+  display: grid;
+  gap: var(--gap);
+  margin: 22px var(--bleed);
+}
+.exam-level {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 104px;
+  padding: 12px var(--side);
+  background: var(--strip);
+  color: var(--ink);
+  text-decoration: none;
+}
+.exam-level.now {
+  --strip-2: rgba(0, 0, 0, 0.3);
+  --mark: var(--pop);
+  background: var(--field);
+  color: #fff;
+}
+.exam-level.done {
+  --strip-2: rgba(0, 0, 0, 0.25);
+  --mark: #fff;
+  background: var(--ok);
+  color: #fff;
+}
+.exam-letter {
+  flex: none;
+  width: 1.02em;
+  font: 900 5.2rem/0.8 var(--display);
+}
+.exam-level .grow b {
+  display: block;
+  font: 900 1.9rem/1 var(--display);
+}
+.exam-level small {
+  display: block;
+  margin: 4px 0 8px;
+}
+.exam-level .chev {
+  font: 900 2rem/1 var(--display);
+}
+/* A step for each part of the exam, filled when it is passed */
+.exam-steps {
+  display: flex;
+  gap: var(--gap);
+}
+.exam-steps span {
+  flex: 1;
+  height: 10px;
+  background: var(--strip-2);
+}
+.exam-steps .on {
+  background: var(--mark);
+}
+.exam-line {
+  display: grid;
+  grid-template-columns: auto minmax(60px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+.exam-line.due {
+  margin: 6px 0;
+  padding: 10px 12px;
+  background: var(--pop);
+  color: var(--deep);
+  --strip-2: rgba(0, 0, 0, 0.2);
+  --mark: var(--deep);
+}
+
+/* One level: its parts are posters, with the best result in place of a count */
+.exam-parts {
+  margin-top: 22px;
+}
+.page-header + p + .exam-parts {
+  margin-top: 18px;
+}
+.exam-parts .skill {
+  background: var(--field);
+}
+.exam-parts .skill:nth-child(4n + 2),
+.exam-parts .skill:nth-child(4n + 3) {
+  background: var(--pop);
+  color: var(--deep);
+}
+.exam-parts .skill:nth-child(5) {
+  grid-column: 1 / -1;
+  background: var(--deep);
+}
+.exam-parts .skill.passed {
+  background: var(--ok);
+  color: #fff;
+}
+.exam-parts .count {
+  font-size: 2.4rem;
+}
+.exam-times {
+  width: 100%;
+  border-collapse: collapse;
+}
+.exam-times th,
+.exam-times td {
+  padding: 9px 0;
+  border-bottom: var(--gap) solid var(--strip);
+  text-align: left;
+  font-weight: 600;
+}
+.exam-times td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sitting a part */
+.exam-name {
+  font-weight: 700;
+}
+.session-header .late {
+  color: var(--bad-t);
+}
+.exam-stage > .big-emoji {
+  margin-top: auto;
+}
+.exam-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.exam-facts li {
+  padding: 10px 0;
+  border-top: var(--gap) solid var(--strip);
+}
+.exam-stage > .action-bar {
+  margin-top: auto;
+}
+.exam-task {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 26px;
+}
+.exam-text {
+  margin: 0 var(--bleed);
+  padding: 16px var(--side);
+  background: var(--strip);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+.exam-text h3 {
+  font-size: 1.9rem;
+}
+.exam-text p:first-child,
+.exam-text h3 + p {
+  margin-top: 0;
+}
+.exam-text.mine {
+  background: none;
+  border-block: var(--gap) solid var(--strip-2);
+}
+.exam-docs {
+  display: grid;
+  gap: var(--gap);
+}
+.exam-prompt {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.exam-help summary,
+.transcript summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.exam-q .q,
+.review .q {
+  margin: 0 0 10px;
+  font: 900 1.6rem/1.05 var(--display);
+}
+.exam-stage .option.selected {
+  background: var(--mark);
+  color: #fff;
+}
+:root[data-theme='dark'] .exam-stage .option.selected {
+  color: var(--night);
+}
+.exam-stage .option {
+  min-height: 52px;
+  font-size: 1.1rem;
+}
+.exam-player {
+  position: sticky;
+  top: calc(56px + env(safe-area-inset-top));
+  z-index: 2;
+  margin: 0 var(--bleed);
+  background: var(--paper);
+}
+.exam-player .btn {
+  width: 100%;
+}
+.exam-player .progress {
+  margin: 0;
+}
+
+/* A text with gaps: the numbers in it, the choices under it */
+.gapped {
+  line-height: 1.9;
+}
+.hole {
+  display: inline-block;
+  min-width: 2.6em;
+  padding: 0 0.4em;
+  background: var(--paper);
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.hole.filled {
+  background: var(--mark);
+  color: #fff;
+}
+:root[data-theme='dark'] .hole.filled {
+  color: var(--night);
+}
+.gap-list {
+  display: grid;
+  gap: var(--gap);
+  margin: 0 var(--bleed);
+}
+.gap-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--gap);
+  padding-left: var(--side);
+}
+.gap-row > b {
+  flex: none;
+  align-self: center;
+  width: 1.5em;
+  font: 900 1.5rem/1 var(--display);
+}
+.gap-options {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.gap-options .option {
+  justify-content: center;
+  padding: 8px 6px;
+  text-align: center;
+  font-size: 1.02rem;
+  overflow-wrap: anywhere;
+}
+
+/* Writing and speaking */
+.exam-area {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: var(--gap) solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 1.15rem/1.5 var(--text);
+  resize: vertical;
+}
+.exam-area:focus {
+  outline: var(--gap) solid var(--mark);
+  outline-offset: 0;
+}
+.word-count {
+  font-weight: 700;
+}
+.word-count.ok {
+  color: var(--ok-t);
+}
+.examiner {
+  margin: 0 var(--bleed);
+  padding: 20px var(--side);
+  background: var(--strip);
+}
+.examiner .exam-prompt {
+  margin: 0 0 14px;
+  font: 900 2.2rem/1 var(--display);
+}
+.exam-stage audio {
+  width: 100%;
+}
+
+/* Marking oneself */
+.mark-row {
+  margin: 0 var(--bleed);
+  padding: 12px var(--side);
+  background: var(--strip);
+}
+.mark-row p {
+  margin: 0 0 10px;
+}
+.mark-row small {
+  display: block;
+  margin-top: 2px;
+}
+.mark-row + .mark-row {
+  margin-top: -13px;
+}
+.mark-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.mark-buttons button {
+  min-height: 48px;
+  border: 0;
+  background: var(--strip-2);
+  color: var(--ink);
+  font: 700 1.05rem/1 var(--text);
+}
+.mark-buttons .ok.on {
+  background: var(--ok);
+  color: #fff;
+}
+.mark-buttons .almost.on {
+  background: var(--almost);
+  color: #2b1a00;
+}
+.mark-buttons .bad.on {
+  background: var(--bad);
+  color: #fff;
+}
+
+/* The result: a poster of its own */
+.exam-result {
+  margin: 0 var(--bleed);
+  padding: 26px var(--side) 24px;
+  background: var(--bad);
+  color: #fff;
+  --strip: rgba(0, 0, 0, 0.3);
+  --mark: #fff;
+}
+.exam-result.ok {
+  background: var(--ok);
+}
+.exam-score {
+  display: block;
+  font: 900 min(9rem, 34cqw) / 0.8 var(--display);
+}
+.exam-result h2 {
+  margin: 18px 0 4px;
+}
+.review {
+  margin: 0 var(--bleed);
+  padding: 14px var(--side);
+  border-left: 10px solid var(--ok);
+  background: var(--strip);
+}
+.review.bad {
+  border-color: var(--bad);
+}
+.review p {
+  margin: 4px 0;
+}
+.review .quote {
+  font-style: italic;
+}
+.transcript p {
+  margin: 8px 0;
 }

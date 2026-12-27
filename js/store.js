@@ -34,8 +34,10 @@ function defaults() {
     stories: {}, // story id -> { read, at, score }
     extra: {}, // set of additional exercises -> { at, score }
     priority: [], // vocab ids to introduce first
-    placement: null, // last placement test: { at, unit, asked, correct }
+    placement: null, // last placement test: { at, unit, uid, asked, correct } (unit: its number, uid: its id)
+    units: null, // ids of the course's units when it was last opened, to notice new ones
     levels: {}, // CEFR level id -> when it was reached (and celebrated)
+    exams: {}, // CEFR level id -> part of the exam -> { best, passed, tries: [{ paper, at, score, counts }] }
   };
 }
 

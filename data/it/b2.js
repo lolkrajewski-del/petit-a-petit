@@ -47,7 +47,6 @@ il Comune | gmina; urząd miasta | m | 🏢 | Devo andare in {Comune}. | Muszę 
 il sindacato | związek zawodowy | m | ✊ | Il {sindacato} organizza uno sciopero. | Związek organizuje strajk. | Fałszywy przyjaciel: to nie syndykat.
 la misura | środek; miara; rozmiar | f | 📏 | Servono {misure} urgenti. | Potrzebne są pilne środki. | -
 realizzare | zrealizować; urzeczywistnić | v | ⚙️ | Hanno {realizzato} il progetto. | Zrealizowali projekt. | -
-impegnarsi (a) | zobowiązać się; przykładać się | v | 🤲 | Il Comune {si impegna} ad aiutare. | Gmina zobowiązuje się pomóc. | „L'impegno” = zobowiązanie, zaangażowanie.
 il portavoce | rzecznik | m | 🎤 | Il {portavoce} non ha confermato. | Rzecznik nie potwierdził. | „Porta voce”, czyli „niesie głos”.
 la democrazia | demokracja | f | 🗳️ | La {democrazia} va difesa. | Demokracji trzeba bronić. | „Va difesa” = trzeba jej bronić.
 l'uguaglianza | równość | f | 🟰 | Lottano per l'{uguaglianza}. | Walczą o równość. | -
@@ -73,7 +72,6 @@ il testimone | świadek | m | 👁️ | Sono stata {testimone} dell'incidente. |
 colpevole | winny | adj | 🫵 | Mi sento {colpevole}. | Czuję się winna. | „La colpa” = wina: „Non è colpa mia”.
 innocente | niewinny | adj | 😇 | Dice di essere {innocente}. | Mówi, że jest niewinny. | -
 il furto | kradzież | m | 💍 | C'è stato un {furto} al museo. | W muzeum doszło do kradzieży. | „È un furto!” powiesz też o zbyt wysokiej cenie.
-la multa | mandat | f | 💸 | Ho preso una {multa}. | Dostałam mandat. | -
 la prigione | więzienie | f | ⛓️ | È rimasto due anni in {prigione}. | Spędził dwa lata w więzieniu. | Też: il carcere.
 condannare | skazać; potępić | v | 🔒 | L'hanno {condannato} a due anni. | Skazali go na dwa lata. | -
 il reato | przestępstwo | m | 🚨 | Rubare è un {reato}. | Kradzież to przestępstwo. | -
@@ -163,7 +161,6 @@ la fonte | źródło | f | ⛲ | Qual è la {fonte} della notizia? | Jakie jest 
 la bufala | bujda; fake news | f | 🐃 | Non crederci, è una {bufala}! | Nie wierz w to, to bujda! | Dosłownie „bawolica”. Mozzarella di bufala jest za to prawdziwa.
 il pettegolezzo | plotka | m | 🤫 | Adoro i {pettegolezzi}. | Uwielbiam plotki. | -
 diffondere | rozpowszechniać | v | 📶 | Non {diffondere} notizie false. | Nie rozpowszechniaj fałszywych wiadomości. | -
-pubblicare | publikować | v | 🖨️ | Ha {pubblicato} una foto del nipotino. | Opublikowała zdjęcie wnuczka. | -
 il lettore / la lettrice | czytelnik; czytelniczka | m | 👓 | Sono una {lettrice} curiosa. | Jestem ciekawską czytelniczką. | -
 il commento | komentarz | m | 💬 | Non leggere i {commenti}. | Nie czytaj komentarzy. | -
 la privacy | prywatność | f | 🔐 | Ci tengo alla mia {privacy}. | Zależy mi na prywatności. | Włosi wymawiają: [prajwasi].
@@ -242,13 +239,9 @@ volere bene a | kochać (bliskich) | phr | ❤️ | Ti {voglio bene}, mamma. | K
     items: `
 farcela | dawać radę | v | 🏆 | Dai, {ce la fai}! | No dalej, dasz radę! | „Ce la faccio, ce la fai, ce la fa…”.
 cavarsela | radzić sobie | v | 🧗‍♀️ | In italiano {me la cavo}. | Po włosku jakoś sobie radzę. | Skromna odpowiedź na „Parli italiano?”.
-ottenere | uzyskać | v | 🎓 | Ha {ottenuto} una borsa di studio. | Dostała stypendium. | Odmienia się jak „tenere”.
-aggiungere | dodawać | v | ➕ | {Aggiungi} un po' di sale. | Dodaj trochę soli. | -
-togliere | zdejmować; usuwać | v | 🧥 | {Togliti} il cappotto. | Zdejmij płaszcz. | Tolgo, togli, toglie…
 sostituire | zastępować | v | 🔁 | Chi ti {sostituisce} ad agosto? | Kto cię zastępuje w sierpniu? | -
 fornire | dostarczać; zapewniać | v | 📦 | L'albergo {fornisce} gli asciugamani. | Hotel zapewnia ręczniki. | -
 adattarsi (a) | przystosować się (do) | v | 🦎 | {Mi adatto} facilmente. | Łatwo się przystosowuję. | -
-abituarsi (a) | przyzwyczaić się (do) | v | 🥾 | Ci {si abitua} a tutto. | Do wszystkiego można się przyzwyczaić. | „Ci si” = bezosobowe „się” przy czasowniku zwrotnym.
 osare | odważyć się; śmieć | v | 🦁 | Non {oso} dirglielo. | Nie mam odwagi mu powiedzieć. | -
 pentirsi (di) | żałować | v | 😞 | Non {mi pento} di niente. | Niczego nie żałuję. | -
 occuparsi di | zajmować się | v | 🌷 | {Mi occupo del} giardino. | Zajmuję się ogrodem. | -
@@ -260,7 +253,6 @@ tendere a | mieć skłonność do | v | 🧭 | {Tendo a} preoccuparmi. | Mam sk�
 fare a meno di | obywać się bez | phr | ☕ | Non posso {fare a meno del} caffè. | Nie mogę się obyć bez kawy. | -
 metterci | potrzebować (czasu) | v | 🕰️ | Quanto {ci metti} ad arrivare? | Ile czasu zajmie ci dojazd? | „Ci metto un'ora” (ja), ale „ci vuole un'ora” (tyle trzeba).
 rompere | psuć; tłuc; łamać | v | 🏺 | Ho {rotto} il vaso della nonna. | Stłukłam wazon babci. | -
-accorgersi (di) | zauważyć | v | 👀 | Non {me ne sono accorta}. | Nie zauważyłam tego. | -
 `,
   },
   {
@@ -301,7 +293,6 @@ eppure | a jednak | conj | 🌍 | Sembra facile, {eppure} non lo è. | Wydaje si
 la povertà | bieda; ubóstwo | f | 🥣 | La {povertà} è ancora un problema. | Bieda to wciąż problem. | -
 la ricchezza | bogactwo | f | 💎 | La salute è la vera {ricchezza}. | Zdrowie to prawdziwe bogactwo. | -
 il senzatetto / la senzatetto | osoba bezdomna | m | 🌃 | Aiutano i {senzatetto}. | Pomagają bezdomnym. | „Senza tetto” = bez dachu.
-l'associazione | stowarzyszenie | f | 🫱 | Sono socia di un'{associazione}. | Jestem członkinią stowarzyszenia. | -
 l'immigrazione | imigracja | f | 🧳 | Si parla spesso di {immigrazione}. | Często mówi się o imigracji. | -
 il rifugiato / la rifugiata | uchodźca; uchodźczyni | m | ⛺ | La città accoglie i {rifugiati}. | Miasto przyjmuje uchodźców. | -
 accogliere | przyjmować (gości) | v | 🚪 | Ci hanno {accolto} a braccia aperte. | Przyjęli nas z otwartymi ramionami. | „L'accoglienza” = gościnność.

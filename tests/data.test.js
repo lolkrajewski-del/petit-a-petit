@@ -60,8 +60,9 @@ for (const [id, c] of Object.entries(courses)) {
   // Polish has no articles: its nouns are practised with ten / ta / to instead.
   if (!c.articles.demo) test(`${id}: nouns carry an article of the right gender`, () => {
     const nouns = vocab.filter((x) => ['m', 'f', 'n', 'mpl', 'fpl', 'npl'].includes(x.type));
-    // A few nouns are rightly learned bare (French "lundi", "monsieur").
-    const bare = nouns.filter((v) => !c.articles.re.test(v.fr));
+    // A few nouns are rightly learned bare (French "monsieur", "midi", "Noël", the days and the months).
+    const calendar = /^(lun|mar|mercre|jeu|vendre|same)di$|^dimanche$|^(janvier|février|mars|avril|mai|juin|juillet|août|(septem|octo|novem|décem)bre|(genn|febbr)aio|marzo|aprile|maggio|giugno|luglio|agosto|(settem|otto|novem|dicem)bre)$/;
+    const bare = nouns.filter((v) => !c.articles.re.test(v.fr) && !calendar.test(v.fr));
     assert.ok(bare.length <= 10, `${id}: nouns without article: ${bare.map((v) => v.fr)}`);
     for (const v of nouns) {
       const m = v.fr.match(c.articles.re);

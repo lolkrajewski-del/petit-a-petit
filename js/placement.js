@@ -11,7 +11,7 @@
 // the unit where half is known (k), how gradually it fades (spread), and how the learner taps words.
 // Every answer is weighed against all combinations at once (Bayesian estimation; van der Linden &
 // Glas, 2010), with lucky guesses and slips expected. Pure functions apart from applyPlacement().
-import { VOCAB, UNIT_LIST, LESSONS, getItem, lessonExerciseIds } from './content.js';
+import { COURSE, VOCAB, UNIT_LIST, LESSONS, getItem, lessonExerciseIds } from './content.js';
 import { getState, save } from './store.js';
 import { markKnown, assumedKnown, unmarkKnown, prioritize } from './srs.js';
 import { levelProgress } from './levels.js';
@@ -120,6 +120,7 @@ function summary(test) {
 function startOdds(test) {
   const ps = belief(test);
   const odds = Array(test.n + 1).fill(0);
+  if (test.answers.length && test.answers.every((a) => a.result !== 'ok')) return odds.fill(1, 0, 1); // not one right answer: from the beginning
   test.cells.forEach((c, i) => (odds[Math.round(c.start)] += ps[i]));
   return odds;
 }
@@ -307,7 +308,10 @@ export function unmark(ids, now = Date.now()) {
 export function stepBack(k, now = Date.now()) {
   const st = getState();
   const n = unmark(UNIT_LIST.slice(k).flatMap(unitIds), now);
-  if (st.placement) Object.assign(st.placement, { unit: Math.min(st.placement.unit, k), adjusted: now });
+  if (st.placement) {
+    const unit = Math.min(st.placement.unit, k);
+    Object.assign(st.placement, { unit, uid: UNIT_LIST[unit]?.id ?? null, adjusted: now });
+  }
   save(true);
   return n;
 }
@@ -343,8 +347,34 @@ export function applyPlacement(k, { missed = [], now = Date.now(), asked = 0, co
   }
   // The result screen has just said what the level is: no "You've reached A2!" on top of it.
   for (const l of levelProgress()) if (l.reached) st.levels[l.id] ??= now;
-  st.placement = { at: now, unit: k, asked, correct };
+  st.placement = { at: now, unit: k, uid: UNIT_LIST[k]?.id ?? null, asked, correct };
   const words = missed.filter((id) => VOCAB.some((v) => v.id === id && index.get(v.unit) < k));
   if (words.length) prioritize(words);
   save(true);
+}
+
+/**
+ * After loading: bring saved progress in line with a course that has grown since. The starting unit is
+ * found again by its id, and what was added before it counts as known like the rest there (to be checked
+ * in the reviews). Units added anywhere else simply come next, as new words.
+ */
+export function syncWithCourse(now = Date.now()) {
+  const st = getState();
+  const old = !st.units && (Object.keys(st.cards).length > 0 || !!st.placement);
+  const p = st.placement;
+  if (p) {
+    // Before ids were saved, unit number k was always the one called u(k + 1).
+    if (p.uid === undefined) p.uid = UNIT_LIST.find((u) => u.id === `u${String(p.unit + 1).padStart(2, '0')}`)?.id ?? null;
+    const at = UNIT_LIST.findIndex((u) => u.id === p.uid);
+    p.unit = at < 0 ? UNIT_LIST.length : at;
+    const known = st.units ? new Set(st.units) : null;
+    const added = UNIT_LIST.slice(0, p.unit).filter((u) => (known ? !known.has(u.id) : !/^u\d+$/.test(u.id)));
+    if (added.length) markKnown(added.flatMap((u) => u.items.map((v) => v.id)), now, { spread: true });
+  }
+  if (old && COURSE.exam) st.stricter ??= 'new'; // the home screen explains, once
+  const units = UNIT_LIST.map((u) => u.id);
+  if (st.units?.join() !== units.join()) {
+    st.units = units;
+    if (old || p) save(true);
+  }
 }

@@ -47,7 +47,8 @@ for (const id of COURSE_IDS) test(`${id}: covers A1 to C1 with words, grammar an
 });
 
 test('levels are reached in order and celebrated once', async () => {
-  const c = await loadCourse('fr');
+  // A course without practice exams: there a level is its words and its grammar (with exams: exam.test.js).
+  const c = await loadCourse('es');
   initContent(c);
   load(c);
 
@@ -61,7 +62,10 @@ test('levels are reached in order and celebrated once', async () => {
     ...UNIT_LIST.filter((u) => u.level === 'A1').flatMap((u) => u.items.map((v) => v.id)),
     ...LESSONS.filter((l) => lessonLevel(l) === 'A1').flatMap((l) => lessonExerciseIds(l.id)),
   ];
-  const almost = Math.ceil(a1.length * DONE_AT) - 1;
+  // Words and grammar each have to reach the threshold: all the grammar, and one word too few.
+  const words = a1.filter((id) => id.startsWith('v:'));
+  a1.sort((a, b) => a.startsWith('v:') - b.startsWith('v:'));
+  const almost = a1.length - words.length + Math.ceil(words.length * DONE_AT) - 1;
   markKnown(a1.slice(0, almost));
   s = levelStatus();
   assert.equal(s.current.id, 'A1');

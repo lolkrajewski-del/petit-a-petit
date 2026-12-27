@@ -58,12 +58,13 @@ test('there is something to read from the second unit on', () => {
 test('texts are suggested near the learner’s unit, and a serial from its first episode', () => {
   knowUnits(16); // unit 17 is next
   assert.ok(UNIT_LIST.findIndex((u) => u.id === suggestedStory().after) >= 6, suggestedStory().id);
-  knowUnits(40);
+  const upTo = UNIT_LIST.findIndex((u) => u.id === 'u41'); // where the last episode of the serial is behind
+  knowUnits(upTo);
   const seen = [];
   for (let s; (s = suggestedStory()); ) {
     seen.push(s);
     getState().stories[s.id] = { read: true };
   }
-  assert.equal(seen.length, STORIES.filter((s) => UNIT_LIST.findIndex((u) => u.id === s.after) <= 40).length, 'every text comes up in the end');
+  assert.equal(seen.length, STORIES.filter((s) => UNIT_LIST.findIndex((u) => u.id === s.after) <= upTo).length, 'every text comes up in the end');
   assert.deepEqual(seen.filter((s) => s.episode).map((s) => s.episode), [1, 2, 3, 4, 5, 6]);
 });

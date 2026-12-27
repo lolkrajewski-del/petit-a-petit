@@ -100,6 +100,13 @@ export function speakable(text) {
     .trim();
 }
 
+/** `n` people talking: a voice of their own for each as far as the device has them, else another pitch. */
+export function cast(n) {
+  if (!voices.length) loadVoices();
+  const pool = varyPool(voices, bcp47);
+  return Array.from({ length: n }, (_, i) => ({ voice: pool[i % pool.length]?.name, pitch: [1, 0.8, 1.25, 0.9][Math.floor(i / Math.max(1, pool.length)) % 4] }));
+}
+
 let warnedNoVoice = false;
 
 /** Speak text in the course language. Resolves when finished (or immediately if speech is unavailable). */
@@ -122,6 +129,7 @@ export function speak(text, opts = {}) {
     u.lang = voice.lang;
   }
   u.rate = opts.rate ?? (opts.slow ? Math.min(0.65, st.rate) : st.rate);
+  if (opts.pitch) u.pitch = opts.pitch;
   return new Promise((resolve) => {
     let done = false;
     const finish = () => {

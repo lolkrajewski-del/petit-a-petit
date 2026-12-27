@@ -113,18 +113,24 @@ test('a wrong verb form is recognised', () => {
   assert.ok(!fr.otherForm('maisson', 'maison') && !fr.otherForm('parlles', 'parles'));
 });
 
+// Every word of the course; in parts that can run side by side.
+for (const part of [1, 2, 3]) {
+  test(`words, part ${part} of 3: each can be explained`, () => {
+    for (const v of VOCAB.filter((_, i) => i % 3 === part - 1)) {
+      if (isNoun(v)) check([genderOf(v)], v.id);
+      for (const info of [{ ok: false, chosen: VOCAB[(v.order + 1) % VOCAB.length] }, { ok: false, verdict: 'wrong', given: 'xyz', expected: v.ex.target }]) {
+        const blocks = fr.explain(v, info);
+        if (blocks.length) check(blocks, v.id);
+      }
+    }
+  });
+}
+
 test('words: gender, accents, the form in the sentence', () => {
   const word = (s) => VOCAB.find((v) => v.fr === s);
   assert.match(genderOf(word('le fromage')).text.en, /masculine, like most nouns in \*-age\*/);
   assert.match(genderOf(word('la plage')).text.en, /\*la plage\* is an exception/);
   assert.match(genderOf(word("l'eau")).text.en, /\*une eau\*/);
-  for (const v of VOCAB) {
-    if (isNoun(v)) check([genderOf(v)], v.id);
-    for (const info of [{ ok: false, chosen: VOCAB[(v.order + 1) % VOCAB.length] }, { ok: false, verdict: 'wrong', given: 'xyz', expected: v.ex.target }]) {
-      const blocks = fr.explain(v, info);
-      if (blocks.length) check(blocks, v.id);
-    }
-  }
   const cafe = fr.explain(word('le café'), { ok: false, verdict: 'accent', given: 'le cafe' });
   assert.match(cafe[0].text.en, /closed e/);
 });

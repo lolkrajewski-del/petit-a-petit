@@ -145,7 +145,7 @@ export const STORIES = [
     id: 'st05',
     emoji: '🗼',
     level: 'A2',
-    after: 'u16',
+    after: 'u27',
     title: 'Perdue à Paris',
     sentences: [
       ['Anna est à Paris pour la première fois.', 'Anna is in Paris for the first time.', 'Anna jest w Paryżu po raz pierwszy.'],
@@ -181,7 +181,7 @@ export const STORIES = [
     id: 'st06',
     emoji: '🏖️',
     level: 'A2',
-    after: 'u19',
+    after: 'u31',
     title: 'Le week-end dernier',
     sentences: [
       ['Le week-end dernier, je suis allée à la mer avec mes amis.', 'Last weekend, I went to the seaside with my friends.', 'W zeszły weekend pojechałam nad morze z przyjaciółmi.'],
@@ -219,7 +219,7 @@ export const STORIES = [
     id: 'st07',
     emoji: '🧸',
     level: 'A2',
-    after: 'u19',
+    after: 'u32',
     title: 'Quand j’étais petite',
     sentences: [
       ['Quand j’étais petite, j’habitais dans un petit village en Pologne.', 'When I was little, I lived in a small village in Poland.', 'Kiedy byłam mała, mieszkałam w małej wsi w Polsce.'],
@@ -259,7 +259,7 @@ export const STORIES = [
     id: 'st08',
     emoji: '💌',
     level: 'A2',
-    after: 'u21',
+    after: 'u33',
     title: 'Un rendez-vous',
     sentences: [
       ['Samedi, Marc a un rendez-vous avec Chloé.', 'On Saturday, Marc has a date with Chloé.', 'W sobotę Marc ma randkę z Chloé.'],
@@ -298,7 +298,7 @@ export const STORIES = [
     id: 'st09',
     emoji: '🏢',
     level: 'A2',
-    after: 'u24',
+    after: 'n13',
     title: 'Le nouvel appartement',
     sentences: [
       ['Le mois dernier, Léa a déménagé dans un nouvel appartement.', 'Last month, Léa moved into a new flat.', 'W zeszłym miesiącu Léa przeprowadziła się do nowego mieszkania.'],
@@ -340,7 +340,7 @@ export const STORIES = [
     id: 'st10',
     emoji: '🩺',
     level: 'A2',
-    after: 'u29',
+    after: 'n18',
     title: 'Chez le médecin',
     sentences: [
       ['Depuis trois jours, Paul tousse et il a mal à la gorge.', 'Paul has been coughing for three days and has a sore throat.', 'Od trzech dni Paul kaszle i boli go gardło.'],

@@ -164,7 +164,7 @@ export const EXTRA = [
   {
     id: 'ex09',
     emoji: '🎞️',
-    after: 'u16',
+    after: 'u27',
     lessons: ['g12', 'g15'],
     title: { en: 'Imparfait or passé composé? And where to?', pl: 'Imparfait czy passé composé? I dokąd?' },
     exercises: [
@@ -184,7 +184,7 @@ export const EXTRA = [
   {
     id: 'ex10',
     emoji: '🎯',
-    after: 'u17',
+    after: 'u28',
     lessons: ['g14'],
     title: { en: 'Him, her, to them: small pronouns', pl: 'Go, jej, im: małe zaimki' },
     exercises: [
@@ -203,7 +203,7 @@ export const EXTRA = [
   {
     id: 'ex11',
     emoji: '🔮',
-    after: 'u22',
+    after: 'u31',
     lessons: ['g20', 'g21'],
     title: { en: 'I will, I must, I can', pl: 'Będę, muszę, mogę' },
     exercises: [
@@ -223,7 +223,7 @@ export const EXTRA = [
   {
     id: 'ex12',
     emoji: '⚖️',
-    after: 'u25',
+    after: 'n12',
     lessons: ['g22', 'g23'],
     title: { en: 'More, better, some of it, there', pl: 'Bardziej, lepiej, tego, tam' },
     exercises: [
@@ -243,7 +243,7 @@ export const EXTRA = [
   {
     id: 'ex13',
     emoji: '📣',
-    after: 'u27',
+    after: 'n13',
     lessons: ['g24', 'g25'],
     title: { en: 'Do it! And: the one who…', pl: 'Zrób to! Oraz: ten, który…' },
     exercises: [
@@ -263,7 +263,7 @@ export const EXTRA = [
   {
     id: 'ex14',
     emoji: '⏳',
-    after: 'u33',
+    after: 'n18',
     lessons: ['g26', 'g27', 'g28'],
     title: { en: 'Since, ago, slowly, everyone', pl: 'Od, temu, powoli, wszyscy' },
     exercises: [

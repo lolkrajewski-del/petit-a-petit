@@ -701,7 +701,7 @@ export const LESSONS = [
   {
     id: 'g12',
     emoji: '🎞️',
-    after: 'u16',
+    after: 'u27',
     title: { en: 'Imparfait vs passé composé — your Polish superpower', pl: 'Imparfait a passé composé — twoja polska supermoc' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> Say it in Polish. <i>Robiłam</i> (imperfective) → <b>imparfait</b>: <b class="say">je faisais</b>. <i>Zrobiłam</i> (perfective) → <b>passé composé</b>: <b class="say">j'ai fait</b>.</div>
@@ -822,7 +822,7 @@ export const LESSONS = [
   {
     id: 'g14',
     emoji: '🎯',
-    after: 'u17',
+    after: 'u28',
     title: { en: 'Object pronouns: le, la, lui, leur', pl: 'Zaimki dopełnienia: le, la, lui, leur' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> Don't repeat the noun: put a small pronoun <b>before the verb</b>. "Whom? what?" is <b class="say">le, la, les</b>; "to whom?" is <b class="say">lui, leur</b>: <b class="say">je le vois</b>, <b class="say">je lui parle</b>.</div>
@@ -888,7 +888,7 @@ export const LESSONS = [
   {
     id: 'g15',
     emoji: '🗺️',
-    after: 'u16',
+    after: 'n01',
     title: { en: 'In / to places: à, en, au, aux', pl: 'W / do: à, en, au, aux' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> For towns use <b class="say">à</b>, for countries it depends on gender: <b class="say">en</b> for feminine ones, <b class="say">au</b> for masculine, <b class="say">aux</b> for plural. The same word means both "in" and "to".</div>
@@ -1177,7 +1177,7 @@ export const LESSONS = [
   {
     id: 'g20',
     emoji: '💪',
-    after: 'u22',
+    after: 'u15',
     title: { en: 'Can, want, must: pouvoir, vouloir, devoir, il faut', pl: 'Móc, chcieć, musieć: pouvoir, vouloir, devoir, il faut' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> After <b class="say">je peux, je veux, je dois</b> the next verb stays in the infinitive, as in Polish: <b class="say">Je peux venir.</b> — <i>Mogę przyjść.</i> For <i>trzeba</i> there is <b class="say">il faut</b>.</div>
@@ -1238,7 +1238,7 @@ export const LESSONS = [
   {
     id: 'g21',
     emoji: '🔮',
-    after: 'u21',
+    after: 'u31',
     title: { en: 'The future: futur simple', pl: 'Czas przyszły: futur simple' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> One word instead of two: "I will speak" is <b class="say">je parlerai</b>. Take the whole infinitive and add <b>-ai, -as, -a, -ons, -ez, -ont</b>, the same endings for every verb.</div>
@@ -1301,7 +1301,7 @@ export const LESSONS = [
   {
     id: 'g22',
     emoji: '⚖️',
-    after: 'u24',
+    after: 'u33',
     title: { en: 'Comparing: plus, moins, aussi, le meilleur', pl: 'Porównywanie: plus, moins, aussi, le meilleur' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> Put <b class="say">plus</b> (more), <b class="say">moins</b> (less) or <b class="say">aussi</b> (as) before the adjective and <b class="say">que</b> after it: <b class="say">plus grand que</b> — bigger than.</div>
@@ -1355,7 +1355,7 @@ export const LESSONS = [
   {
     id: 'g23',
     emoji: '🎯',
-    after: 'u25',
+    after: 'n12',
     title: { en: 'Little pronouns y and en', pl: 'Małe zaimki y i en' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> <b class="say">Y</b> stands for a place or for <b class="say">à</b> + a thing. <b class="say">En</b> stands for <b class="say">de</b> + a thing or for a quantity. Both go before the verb: <b class="say">j'y vais</b>, <b class="say">j'en veux</b>.</div>
@@ -1414,7 +1414,7 @@ export const LESSONS = [
   {
     id: 'g24',
     emoji: '📣',
-    after: 'u26',
+    after: 'n07',
     title: { en: 'Giving instructions: the imperative', pl: 'Polecenia: tryb rozkazujący' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> To give an order, take the present and drop the pronoun: <b class="say">tu viens</b> → <b class="say">viens&nbsp;!</b> There are three forms, as in Polish: to one friend, to "us", and to <b class="say">vous</b>.</div>
@@ -1469,7 +1469,7 @@ export const LESSONS = [
   {
     id: 'g25',
     emoji: '🔗',
-    after: 'u27',
+    after: 'u29',
     title: { en: 'Who, which, where: qui, que, où', pl: 'Który, która, gdzie: qui, que, où' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> To join two sentences, look at what comes <b>next</b>. A verb? <b class="say">Qui</b>. A person who does something? <b class="say">Que</b>. A place or a time? <b class="say">Où</b>.</div>
@@ -1522,7 +1522,7 @@ export const LESSONS = [
   {
     id: 'g26',
     emoji: '⏳',
-    after: 'u32',
+    after: 'n05',
     title: { en: 'Time: depuis, il y a, pendant, dans', pl: 'Czas: depuis, il y a, pendant, dans' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> <b class="say">Depuis</b>: since, and it still goes on. <b class="say">Pendant</b>: for, and it's over. <b class="say">Il y a</b>: ago. <b class="say">Dans</b>: in (from now). <b class="say">En</b>: how long it takes.</div>
@@ -1578,7 +1578,7 @@ export const LESSONS = [
   {
     id: 'g27',
     emoji: '🏃',
-    after: 'u33',
+    after: 'n18',
     title: { en: 'How: adverbs in -ment, bien and bon', pl: 'Jak: przysłówki na -ment, bien i bon' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> An <b>adverb</b> says how something is done. Take the feminine adjective and add <b>-ment</b>: <i>lent → lente →</i> <b class="say">lentement</b> — slowly.</div>
@@ -1637,7 +1637,7 @@ export const LESSONS = [
   {
     id: 'g28',
     emoji: '🌐',
-    after: 'u31',
+    after: 'n16',
     title: { en: 'All, every, some: tout, chaque, quelques', pl: 'Wszystko, każdy, kilka: tout, chaque, quelques' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> <b class="say">Tout</b> agrees with its noun and keeps the article after it. Singular means the <b>whole</b> of something, plural means <b>every</b>: <b class="say">toute la semaine</b> — all week, <b class="say">toutes les semaines</b> — every week.</div>

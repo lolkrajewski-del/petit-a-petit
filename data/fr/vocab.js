@@ -474,55 +474,8 @@ l'amour | love | miłość | m | ❤️ | {L'amour} est aveugle. | Love is blind
 `,
   },
   {
-    id: 'u16',
-    level: 'A2',
-    emoji: '🧳',
-    title: { en: 'Travel', pl: 'Podróże' },
-    items: `
-le voyage | trip; journey | podróż | m | 🧳 | Bon {voyage} ! | Have a good trip! | Szczęśliwej podróży! | Like "voyage". Masculine (-age).
-voyager | to travel | podróżować | v | 🌍 | J'adore {voyager}. | I love travelling. | Uwielbiam podróżować. | nous voyageons.
-le train | train | pociąg | m | 🚆 | Je prends le {train} pour Lyon. | I'm taking the train to Lyon. | Jadę pociągiem do Lyonu. | Nasal: [tʁɛ̃]. "en train de" = in the middle of (doing).
-le bus | bus | autobus | m | 🚌 | Le {bus} est en retard. | The bus is late. | Autobus jest spóźniony. | The s is pronounced: [bys]. A long-distance coach = le car.
-l'avion | plane | samolot | m | ✈️ | On y va en {avion}. | We're going by plane. | Lecimy samolotem. | Like "aviation". "en avion" = by plane.
-le métro | underground; metro | metro | m | 🚇 | On prend le {métro} ? | Shall we take the metro? | Jedziemy metrem? | Short for "chemin de fer métropolitain".
-le vélo | bike | rower | m | 🚲 | Je vais au travail à {vélo}. | I cycle to work. | Jeżdżę do pracy rowerem. | "à vélo", "à pied" — but "en voiture", "en train".
-le billet | ticket; banknote | bilet; banknot | m | 🎫 | Un {billet} pour Paris, s'il vous plaît. | A ticket to Paris, please. | Bilet do Paryża, poproszę. | Polish "bilet" comes from French "billet"! ll = [j]: [bijɛ].
-la valise | suitcase | walizka | f | 🧳 | Ma {valise} est trop lourde. | My suitcase is too heavy. | Moja walizka jest za ciężka. | Polish "walizka" comes from French "valise"!
-les bagages | luggage | bagaż | mpl | 🛄 | Où sont vos {bagages} ? | Where is your luggage? | Gdzie jest pana bagaż? | Polish "bagaż" comes from French "bagage". Plural in French.
-le passeport | passport | paszport | m | 🛂 | Votre {passeport}, s'il vous plaît. | Your passport, please. | Paszport proszę. | passe + port ("pass the port").
-l'aéroport | airport | lotnisko | m | 🛫 | On arrive à l'{aéroport} à midi. | We arrive at the airport at noon. | Przylatujemy na lotnisko w południe. | aéro (air) + port.
-la route | road; way | droga | f | 🛣️ | Bonne {route} ! | Have a safe drive! | Szerokiej drogi! | Like "route". "en route" = on the way.
-le plan | map (of a town); plan | plan (miasta) | m | 🗺️ | Vous avez un {plan} de la ville ? | Do you have a map of the town? | Ma pan plan miasta? | City map = le plan; road or country map = la carte.
-visiter | to visit (a place) | zwiedzać | v | 🏛️ | On {visite} le Louvre demain. | We're visiting the Louvre tomorrow. | Jutro zwiedzamy Luwr. | Only for places! Visiting people = rendre visite à quelqu'un.
-tourner | to turn | skręcać; obracać | v | ↪️ | {Tournez} à gauche. | Turn left. | Proszę skręcić w lewo. | Like "turn". Also "tourner un film" = to shoot a film.
-les vacances | holiday(s) | wakacje; urlop | fpl | 🏝️ | Bonnes {vacances} ! | Have a nice holiday! | Udanych wakacji! | Always plural, like Polish "wakacje" — both from Latin "vacare".
-le touriste / la touriste | tourist | turysta / turystka | m | 📸 | Il y a beaucoup de {touristes} ici. | There are lots of tourists here. | Jest tu dużo turystów. | -iste = -ist = -ysta.
-`,
-  },
-  {
-    id: 'u17',
-    level: 'A2',
-    emoji: '🫀',
-    title: { en: 'Body & health', pl: 'Ciało i zdrowie' },
-    items: `
-la tête | head | głowa | f | 🙂 | J'ai mal à la {tête}. | I have a headache. | Boli mnie głowa. | ê often marks a lost s: tête ← teste.
-le bras | arm | ręka; ramię | m | 💪 | Il s'est cassé le {bras}. | He broke his arm. | Złamał rękę. | The s is silent: [bʁa]. Not a "bra" (that's un soutien-gorge)!
-la main | hand | dłoń; ręka | f | ✋ | Lave-toi les {mains}. | Wash your hands. | Umyj ręce. | Like "manual". Nasal [mɛ̃].
-le pied | foot | stopa | m | 🦶 | J'ai mal au {pied}. | My foot hurts. | Boli mnie stopa. | à pied = pieszo (on foot). The d is silent: [pje]. Like "pedal".
-l'œil / les yeux | eye / eyes | oko / oczy | m | 👁️ | Elle a les {yeux} bleus. | She has blue eyes. | Ona ma niebieskie oczy. | The most irregular plural in French: un œil [œj], des yeux [jø].
-la bouche | mouth | usta | f | 👄 | Ouvre la {bouche}. | Open your mouth. | Otwórz usta. | ch = sz, ou = u: [buʃ]. Singular in French, plural in Polish.
-le nez | nose | nos | m | 👃 | J'ai le {nez} qui coule. | I have a runny nose. | Leci mi z nosa. | z silent: [ne]. nez ≈ nos ≈ nose.
-les dents | teeth | zęby | fpl | 🦷 | Je me brosse les {dents}. | I brush my teeth. | Myję zęby. | Like "dentist". une dent = a tooth.
-le cœur | heart | serce | m | ❤️ | Il a un grand {cœur}. | He has a big heart. | On ma wielkie serce. | Like "core", "courage" and "cordial". œu = [œ].
-le corps | body | ciało | m | 🧍 | Le {corps} humain. | The human body. | Ludzkie ciało. | ps silent: [kɔʁ]. Like "corpse" and Polish "korpus".
-malade | ill; sick | chory | adj | 🤒 | Je suis {malade} aujourd'hui. | I'm ill today. | Jestem dziś chora. | Like "malady". la maladie = illness.
-le médecin | doctor | lekarz | m | 🩺 | Il faut aller chez le {médecin}. | You need to go to the doctor. | Trzeba iść do lekarza. | Like "medicine". Informally: le docteur. chez le médecin = u lekarza / do lekarza.
-avoir mal (à) | to hurt; to have a pain | boleć | phr | 🤕 | J'{ai mal} au dos. | My back hurts. | Bolą mnie plecy. | Literally "to have bad at": j'ai mal à la tête = boli mnie głowa.
-`,
-  },
-  {
     id: 'u18',
-    level: 'A2',
+    level: 'A1',
     emoji: '👗',
     title: { en: 'Colours & clothes', pl: 'Kolory i ubrania' },
     items: `
@@ -549,7 +502,7 @@ porter | to wear; to carry | nosić | v | 🎒 | Elle {porte} une robe rouge. | 
   },
   {
     id: 'u19',
-    level: 'A2',
+    level: 'A1',
     emoji: '🌳',
     title: { en: 'Nature & weather', pl: 'Przyroda i pogoda' },
     items: `
@@ -572,7 +525,7 @@ l'automne | autumn | jesień | m | 🍂 | J'aime les couleurs de l'{automne}. | 
   },
   {
     id: 'u20',
-    level: 'A2',
+    level: 'A1',
     emoji: '💼',
     title: { en: 'Work & study', pl: 'Praca i nauka' },
     items: `
@@ -596,8 +549,55 @@ gagner | to win; to earn | wygrywać; zarabiać | v | 🏆 | Il {gagne} bien sa 
 `,
   },
   {
+    id: 'u16',
+    level: 'A1',
+    emoji: '🧳',
+    title: { en: 'Travel', pl: 'Podróże' },
+    items: `
+le voyage | trip; journey | podróż | m | 🧳 | Bon {voyage} ! | Have a good trip! | Szczęśliwej podróży! | Like "voyage". Masculine (-age).
+voyager | to travel | podróżować | v | 🌍 | J'adore {voyager}. | I love travelling. | Uwielbiam podróżować. | nous voyageons.
+le train | train | pociąg | m | 🚆 | Je prends le {train} pour Lyon. | I'm taking the train to Lyon. | Jadę pociągiem do Lyonu. | Nasal: [tʁɛ̃]. "en train de" = in the middle of (doing).
+le bus | bus | autobus | m | 🚌 | Le {bus} est en retard. | The bus is late. | Autobus jest spóźniony. | The s is pronounced: [bys]. A long-distance coach = le car.
+l'avion | plane | samolot | m | ✈️ | On y va en {avion}. | We're going by plane. | Lecimy samolotem. | Like "aviation". "en avion" = by plane.
+le métro | underground; metro | metro | m | 🚇 | On prend le {métro} ? | Shall we take the metro? | Jedziemy metrem? | Short for "chemin de fer métropolitain".
+le vélo | bike | rower | m | 🚲 | Je vais au travail à {vélo}. | I cycle to work. | Jeżdżę do pracy rowerem. | "à vélo", "à pied" — but "en voiture", "en train".
+le billet | ticket; banknote | bilet; banknot | m | 🎫 | Un {billet} pour Paris, s'il vous plaît. | A ticket to Paris, please. | Bilet do Paryża, poproszę. | Polish "bilet" comes from French "billet"! ll = [j]: [bijɛ].
+la valise | suitcase | walizka | f | 🧳 | Ma {valise} est trop lourde. | My suitcase is too heavy. | Moja walizka jest za ciężka. | Polish "walizka" comes from French "valise"!
+les bagages | luggage | bagaż | mpl | 🛄 | Où sont vos {bagages} ? | Where is your luggage? | Gdzie jest pana bagaż? | Polish "bagaż" comes from French "bagage". Plural in French.
+le passeport | passport | paszport | m | 🛂 | Votre {passeport}, s'il vous plaît. | Your passport, please. | Paszport proszę. | passe + port ("pass the port").
+l'aéroport | airport | lotnisko | m | 🛫 | On arrive à l'{aéroport} à midi. | We arrive at the airport at noon. | Przylatujemy na lotnisko w południe. | aéro (air) + port.
+la route | road; way | droga | f | 🛣️ | Bonne {route} ! | Have a safe drive! | Szerokiej drogi! | Like "route". "en route" = on the way.
+le plan | map (of a town); plan | plan (miasta) | m | 🗺️ | Vous avez un {plan} de la ville ? | Do you have a map of the town? | Ma pan plan miasta? | City map = le plan; road or country map = la carte.
+visiter | to visit (a place) | zwiedzać | v | 🏛️ | On {visite} le Louvre demain. | We're visiting the Louvre tomorrow. | Jutro zwiedzamy Luwr. | Only for places! Visiting people = rendre visite à quelqu'un.
+tourner | to turn | skręcać; obracać | v | ↪️ | {Tournez} à gauche. | Turn left. | Proszę skręcić w lewo. | Like "turn". Also "tourner un film" = to shoot a film.
+les vacances | holiday(s) | wakacje; urlop | fpl | 🏝️ | Bonnes {vacances} ! | Have a nice holiday! | Udanych wakacji! | Always plural, like Polish "wakacje" — both from Latin "vacare".
+le touriste / la touriste | tourist | turysta / turystka | m | 📸 | Il y a beaucoup de {touristes} ici. | There are lots of tourists here. | Jest tu dużo turystów. | -iste = -ist = -ysta.
+`,
+  },
+  {
+    id: 'u17',
+    level: 'A1',
+    emoji: '🫀',
+    title: { en: 'Body & health', pl: 'Ciało i zdrowie' },
+    items: `
+la tête | head | głowa | f | 🙂 | J'ai mal à la {tête}. | I have a headache. | Boli mnie głowa. | ê often marks a lost s: tête ← teste.
+le bras | arm | ręka; ramię | m | 💪 | Il s'est cassé le {bras}. | He broke his arm. | Złamał rękę. | The s is silent: [bʁa]. Not a "bra" (that's un soutien-gorge)!
+la main | hand | dłoń; ręka | f | ✋ | Lave-toi les {mains}. | Wash your hands. | Umyj ręce. | Like "manual". Nasal [mɛ̃].
+le pied | foot | stopa | m | 🦶 | J'ai mal au {pied}. | My foot hurts. | Boli mnie stopa. | à pied = pieszo (on foot). The d is silent: [pje]. Like "pedal".
+l'œil / les yeux | eye / eyes | oko / oczy | m | 👁️ | Elle a les {yeux} bleus. | She has blue eyes. | Ona ma niebieskie oczy. | The most irregular plural in French: un œil [œj], des yeux [jø].
+la bouche | mouth | usta | f | 👄 | Ouvre la {bouche}. | Open your mouth. | Otwórz usta. | ch = sz, ou = u: [buʃ]. Singular in French, plural in Polish.
+le nez | nose | nos | m | 👃 | J'ai le {nez} qui coule. | I have a runny nose. | Leci mi z nosa. | z silent: [ne]. nez ≈ nos ≈ nose.
+les dents | teeth | zęby | fpl | 🦷 | Je me brosse les {dents}. | I brush my teeth. | Myję zęby. | Like "dentist". une dent = a tooth.
+le cœur | heart | serce | m | ❤️ | Il a un grand {cœur}. | He has a big heart. | On ma wielkie serce. | Like "core", "courage" and "cordial". œu = [œ].
+le corps | body | ciało | m | 🧍 | Le {corps} humain. | The human body. | Ludzkie ciało. | ps silent: [kɔʁ]. Like "corpse" and Polish "korpus".
+malade | ill; sick | chory | adj | 🤒 | Je suis {malade} aujourd'hui. | I'm ill today. | Jestem dziś chora. | Like "malady". la maladie = illness.
+le médecin | doctor | lekarz | m | 🩺 | Il faut aller chez le {médecin}. | You need to go to the doctor. | Trzeba iść do lekarza. | Like "medicine". Informally: le docteur. chez le médecin = u lekarza / do lekarza.
+avoir mal (à) | to hurt; to have a pain | boleć | phr | 🤕 | J'{ai mal} au dos. | My back hurts. | Bolą mnie plecy. | Literally "to have bad at": j'ai mal à la tête = boli mnie głowa.
+`,
+  },
+  {
     id: 'u21',
-    level: 'A2',
+    level: 'A1',
     emoji: '🚀',
     title: { en: 'More useful verbs', pl: 'Więcej przydatnych czasowników' },
     items: `
@@ -630,7 +630,7 @@ utiliser | to use | używać | v | 🔧 | Tu peux {utiliser} mon ordinateur. | Y
   },
   {
     id: 'u22',
-    level: 'A2',
+    level: 'A1',
     emoji: '🛒',
     title: { en: 'Shopping & money', pl: 'Zakupy i pieniądze' },
     items: `
@@ -660,7 +660,7 @@ rendre | to give back | oddawać; zwracać | v | 🔁 | Je te {rends} ton livre 
   },
   {
     id: 'u23',
-    level: 'A2',
+    level: 'A1',
     emoji: '🍽️',
     title: { en: 'Restaurant & kitchen', pl: 'Restauracja i kuchnia' },
     items: `
@@ -692,7 +692,7 @@ cuire | to cook (with heat) | gotować (się); piec | v | 🍳 | Le riz doit {cu
   },
   {
     id: 'u24',
-    level: 'A2',
+    level: 'A1',
     emoji: '🏢',
     title: { en: 'Flat & neighbourhood', pl: 'Mieszkanie i okolica' },
     items: `
@@ -723,7 +723,7 @@ confortable | comfortable | wygodny | adj | 🛏️ | Ce lit est très {conforta
   },
   {
     id: 'u25',
-    level: 'A2',
+    level: 'A1',
     emoji: '🗺️',
     title: { en: 'Around town', pl: 'Po mieście' },
     items: `
@@ -754,7 +754,7 @@ jusqu'à | as far as; until | aż do | prep | 🏁 | Allez {jusqu'à} la place. 
   },
   {
     id: 'u26',
-    level: 'A2',
+    level: 'A1',
     emoji: '⚽',
     title: { en: 'Free time', pl: 'Czas wolny' },
     items: `
@@ -890,7 +890,6 @@ le CV | CV; résumé | CV | m | 📄 | Envoyez votre {CV}. | Send your CV. | Pro
 le contrat | contract | umowa | m | ✍️ | J'ai signé le {contrat}. | I've signed the contract. | Podpisałam umowę. | CDI = permanent contract; CDD = fixed-term contract.
 la retraite | retirement; pension | emerytura | f | 🏖️ | Mon père est à la {retraite}. | My dad is retired. | Mój tata jest na emeryturze. | A retired person = un retraité / une retraitée.
 l'avocat / l'avocate | lawyer | adwokat / adwokatka | m | ⚖️ | Elle est {avocate}. | She's a lawyer. | Jest adwokatką. | Also "avocado"! No article with jobs: elle est avocate.
-l'infirmier / l'infirmière | nurse | pielęgniarz / pielęgniarka | m | 👩‍⚕️ | Ma mère est {infirmière}. | My mum is a nurse. | Moja mama jest pielęgniarką. | -
 l'ingénieur / l'ingénieure | engineer | inżynier | m | 👷 | Il travaille comme {ingénieur}. | He works as an engineer. | Pracuje jako inżynier. | Polish "inżynier" comes from French.
 le cuisinier / la cuisinière | cook | kucharz / kucharka | m | 👨‍🍳 | Le {cuisinier} prépare le dîner. | The cook is making dinner. | Kucharz przygotowuje kolację. | "la cuisinière" is also a cooker (stove)!
 le policier / la policière | police officer | policjant / policjantka | m | 👮 | Demande au {policier}. | Ask the police officer. | Zapytaj policjanta. | The police = la police. Informal: un flic.
@@ -968,7 +967,6 @@ le siècle | century | wiek; stulecie | m | 🏰 | Nous vivons au XXIe {siècle}
     title: { en: 'Weather & countryside', pl: 'Pogoda i wieś' },
     items: `
 le vent | wind | wiatr | m | 💨 | Il y a beaucoup de {vent}. | It's very windy. | Bardzo wieje. | Silent t.
-le nuage | cloud | chmura | m | ☁️ | Il n'y a pas un {nuage}. | There isn't a cloud in the sky. | Nie ma ani jednej chmury. | Cloudy = nuageux.
 l'orage | thunderstorm | burza | m | ⛈️ | Il y a un {orage} ce soir. | There's a storm tonight. | Dziś wieczorem jest burza. | Masculine (-age).
 la température | temperature | temperatura | f | 🌡️ | La {température} baisse. | The temperature is dropping. | Temperatura spada. | -
 le degré | degree | stopień | m | 🔆 | Il fait trente {degrés}. | It's thirty degrees. | Jest trzydzieści stopni. | Always Celsius in France.
@@ -1044,7 +1042,6 @@ la crise | crisis | kryzys | f | 🌪️ | C'est la {crise} économique. | It's 
 l'économie | economy | gospodarka; ekonomia | f | 📈 | L'{économie} va mieux. | The economy is doing better. | Gospodarka ma się lepiej. | "les économies" = savings.
 le citoyen / la citoyenne | citizen | obywatel / obywatelka | m | 🪪 | Je suis {citoyenne} polonaise. | I'm a Polish citizen. | Jestem obywatelką polską. | From cité (city).
 la manifestation | demonstration (protest) | manifestacja | f | 📢 | Il y a une {manifestation} demain. | There's a demonstration tomorrow. | Jutro jest manifestacja. | Informal: une manif.
-la grève | strike | strajk | f | ✊ | Les cheminots sont en {grève}. | The railway workers are on strike. | Kolejarze strajkują. | Named after the Place de Grève in Paris, where workers looking for jobs gathered.
 la population | population | ludność | f | 🌐 | La {population} française augmente. | The French population is growing. | Ludność Francji rośnie. | -
 l'étranger / l'étrangère | foreigner; abroad | cudzoziemiec / cudzoziemka; zagranica | m | 🧳 | Elle vit à l'{étranger}. | She lives abroad. | Ona mieszka za granicą. | "à l'étranger" = abroad. As an adjective: étranger = foreign.
 la sécurité | safety; security | bezpieczeństwo | f | 🛡️ | Pour votre {sécurité}, attachez votre ceinture. | For your safety, fasten your seatbelt. | Dla własnego bezpieczeństwa zapnij pasy. | Social security = la Sécurité sociale, "la Sécu".
@@ -1066,7 +1063,6 @@ l'énergie | energy | energia | f | ⚡ | Il faut économiser l'{énergie}. | We
 l'électricité | electricity | elektryczność; prąd | f | 🔌 | L'{électricité} coûte de plus en plus cher. | Electricity is getting more and more expensive. | Prąd jest coraz droższy. | -
 les déchets | waste; rubbish | odpady; śmieci | mpl | 🗑️ | On trie les {déchets}. | We sort our rubbish. | Segregujemy śmieci. | trier les déchets = to sort waste.
 recycler | to recycle | oddawać do recyklingu | v | ♻️ | On {recycle} le verre et le papier. | We recycle glass and paper. | Oddajemy do recyklingu szkło i papier. | Recycling = le recyclage.
-la poubelle | bin | kosz na śmieci | f | 🚮 | Jette ça à la {poubelle}. | Throw that in the bin. | Wyrzuć to do kosza. | Named after Eugène Poubelle, who made bins compulsory in Paris in 1884.
 la planète | planet | planeta | f | 🪐 | Nous n'avons qu'une {planète}. | We only have one planet. | Mamy tylko jedną planetę. | -
 protéger | to protect | chronić | v | 🤲 | Il faut {protéger} les forêts. | We must protect forests. | Trzeba chronić lasy. | je protège, nous protégeons.
 gaspiller | to waste | marnować | v | 🚰 | Ne {gaspille} pas l'eau ! | Don't waste water! | Nie marnuj wody! | Waste = le gaspillage.
@@ -1118,11 +1114,9 @@ le congé | leave; time off | urlop | m | 🏝️ | Je suis en {congé} la semai
     emoji: '🎓',
     title: { en: 'Education & learning', pl: 'Edukacja i nauka' },
     items: `
-l'élève | pupil | uczeń / uczennica | m | 🧒 | Il y a vingt {élèves} dans la classe. | There are twenty pupils in the class. | W klasie jest dwudziestu uczniów. | Same form for boys and girls: un élève, une élève.
 la classe | class; classroom | klasa | f | 🏫 | On est dans la même {classe}. | We're in the same class. | Jesteśmy w tej samej klasie. | -
 le cours | lesson; course | lekcja; zajęcia | m | 📘 | J'ai un {cours} de français à six heures. | I have a French lesson at six. | Mam lekcję francuskiego o szóstej. | Silent s, even in the singular.
 l'examen | exam | egzamin | m | 📝 | Demain, j'ai un {examen}. | Tomorrow I have an exam. | Jutro mam egzamin. | "passer un examen" = to sit an exam (not to pass it!).
-réussir | to succeed; to pass | odnieść sukces; zdać | v | 🌟 | J'ai {réussi} mon examen ! | I passed my exam! | Zdałam egzamin! | réussir un examen = to pass it.
 échouer | to fail | ponieść porażkę; oblać | v | ❌ | Il a {échoué} à l'examen. | He failed the exam. | Oblał egzamin. | Informal: rater.
 les devoirs | homework | zadanie domowe | mpl | 📓 | Tu as fait tes {devoirs} ? | Have you done your homework? | Odrobiłaś lekcje? | Singular "le devoir" = duty. From devoir (must).
 la note | mark; grade; note | ocena; notatka | f | 💯 | J'ai eu une bonne {note}. | I got a good mark. | Dostałam dobrą ocenę. | French marks are out of 20; 10 is a pass.
@@ -1137,7 +1131,6 @@ la grammaire | grammar | gramatyka | f | 📐 | La {grammaire} française est lo
 le niveau | level | poziom | m | 📊 | Quel est ton {niveau} de français ? | What's your level of French? | Jaki masz poziom francuskiego? | A1, A2, B1… are "les niveaux du CECR". Plural: les niveaux.
 faire des progrès | to make progress | robić postępy | phr | 📈 | Tu {fais des progrès} ! | You're making progress! | Robisz postępy! | -
 réviser | to revise; to review | powtarzać (materiał) | v | 🗃️ | Je {révise} pour l'examen. | I'm revising for the exam. | Powtarzam materiał do egzaminu. | Also servicing a car: réviser la voiture.
-s'inscrire | to sign up; to enrol | zapisywać się | v | 🖊️ | Je me suis {inscrite} à un cours de danse. | I've signed up for a dance class. | Zapisałam się na kurs tańca. | Past participle: inscrit(e).
 par cœur | by heart | na pamięć | phr | ❤️ | J'ai appris le poème {par cœur}. | I learnt the poem by heart. | Nauczyłam się wiersza na pamięć. | Polish learns "by memory", French "by heart".
 la faute | mistake; fault | błąd; wina | f | 🖍️ | Il y a trois {fautes} dans ta phrase. | There are three mistakes in your sentence. | W twoim zdaniu są trzy błędy. | "C'est ma faute" = it's my fault. Also: une erreur.
 la phrase | sentence | zdanie | f | 🗒️ | Répète la {phrase}. | Repeat the sentence. | Powtórz zdanie. | False friend: an English "phrase" is usually une expression.
@@ -1150,7 +1143,6 @@ la phrase | sentence | zdanie | f | 🗒️ | Répète la {phrase}. | Repeat the
     title: { en: 'Feelings & thoughts', pl: 'Uczucia i myśli' },
     items: `
 le souvenir | memory; souvenir | wspomnienie; pamiątka | m | 🗝️ | C'est un bon {souvenir}. | It's a good memory. | To dobre wspomnienie. | From se souvenir. Memory as an ability = la mémoire.
-le rêve | dream | sen; marzenie | m | 💤 | J'ai fait un {rêve} bizarre. | I had a strange dream. | Miałam dziwny sen. | Covers both Polish "sen" and "marzenie".
 rêver | to dream | śnić; marzyć | v | 🌙 | Je {rêve} de voir Tokyo. | I dream of seeing Tokyo. | Marzę o tym, żeby zobaczyć Tokio. | rêver de = to dream of.
 l'espoir | hope | nadzieja | m | 🌅 | Il y a toujours de l'{espoir}. | There's always hope. | Zawsze jest nadzieja. | Masculine. From espérer.
 le doute | doubt | wątpliwość | m | 🤨 | J'ai un {doute}. | I'm not sure. | Mam wątpliwości. | "sans doute" = probably.
@@ -1218,7 +1210,6 @@ le retard | delay | opóźnienie | m | 🐢 | Le train a vingt minutes de {retar
 le départ | departure | odjazd; odlot | m | 🏃 | Le {départ} est à huit heures. | Departure is at eight. | Odjazd jest o ósmej. | -
 l'arrivée | arrival | przyjazd; przylot | f | 🛬 | L'{arrivée} est prévue à midi. | Arrival is scheduled for noon. | Przyjazd planowany jest na południe. | -
 le guichet | ticket office; counter | kasa; okienko | m | 🪟 | Achetez votre billet au {guichet}. | Buy your ticket at the ticket office. | Kup bilet w kasie. | -
-l'horaire | timetable; opening hours | rozkład jazdy; godziny otwarcia | m | 🕘 | Quels sont les {horaires} du musée ? | What are the museum's opening hours? | Jakie są godziny otwarcia muzeum? | From heure. Masculine.
 le séjour | stay | pobyt | m | 🏨 | Bon {séjour} à Paris ! | Enjoy your stay in Paris! | Miłego pobytu w Paryżu! | "la salle de séjour" = living room.
 l'accueil | reception; welcome | recepcja; powitanie | m | 🛎️ | Demandez à l'{accueil}. | Ask at reception. | Proszę zapytać w recepcji. | Spelt -ueil after c, to keep the c hard.
 la location | rental | wynajem | f | 🚗 | Une {location} de voiture, c'est combien ? | How much is a car rental? | Ile kosztuje wynajem samochodu? | False friend: a location = un endroit. From louer.
@@ -1313,7 +1304,6 @@ de toute façon | anyway; in any case | i tak; tak czy inaczej | adv | 🔁 | {D
 en tout cas | in any case | w każdym razie | adv | 📌 | {En tout cas}, merci pour tout. | In any case, thanks for everything. | W każdym razie dzięki za wszystko. | -
 c'est-à-dire | that is (to say) | to znaczy; czyli | phr | 🗨️ | Je pars demain, {c'est-à-dire} lundi. | I'm leaving tomorrow, that is, Monday. | Wyjeżdżam jutro, czyli w poniedziałek. | Written c.-à-d.
 par exemple | for example | na przykład | phr | 📝 | Des fruits, {par exemple} des pommes. | Fruit, for example apples. | Owoce, na przykład jabłka. | -
-surtout | above all; especially | zwłaszcza; przede wszystkim | adv | ⭐ | J'aime les fruits, {surtout} les fraises. | I like fruit, especially strawberries. | Lubię owoce, zwłaszcza truskawki. | "Surtout pas !" = Definitely not!
 ainsi | thus; this way | w ten sposób; tak | adv | ➰ | C'est {ainsi} qu'on fait. | That's how it's done. | Tak to się robi. | "ainsi que" = as well as.
 dès que | as soon as | jak tylko | conj | ⚡ | Appelle-moi {dès que} tu arrives. | Call me as soon as you arrive. | Zadzwoń, jak tylko dojedziesz. | -
 lorsque | when | kiedy; gdy | conj | ⏰ | Il pleuvait {lorsque} je suis sortie. | It was raining when I went out. | Padało, kiedy wyszłam. | A more formal "quand".
@@ -1372,7 +1362,6 @@ veuillez | please (formal request) | proszę (+ bezokolicznik) | phr | 📋 | {V
 la demande | request; application | prośba; wniosek | f | 🙋 | J'ai fait une {demande} de visa. | I've applied for a visa. | Złożyłam wniosek o wizę. | False friend: a demand = une exigence.
 le formulaire | form | formularz | m | 🗂️ | Remplissez ce {formulaire}. | Fill in this form. | Proszę wypełnić ten formularz. | -
 remplir | to fill (in) | wypełniać | v | 🖊️ | Il faut {remplir} le formulaire. | You have to fill in the form. | Trzeba wypełnić formularz. | Like finir: je remplis, nous remplissons.
-signer | to sign | podpisywać | v | ✍️ | {Signez} ici, s'il vous plaît. | Sign here, please. | Proszę podpisać tutaj. | A signature = une signature.
 l'adresse | address | adres | f | 🏠 | Quelle est votre {adresse} ? | What's your address? | Jaki jest pana adres? | One d in French. Email address = adresse mail.
 le dossier | file; folder | teczka; dokumentacja | m | 🗃️ | Votre {dossier} est complet. | Your file is complete. | Pańska dokumentacja jest kompletna. | -
 le document | document | dokument | m | 📄 | Apportez tous vos {documents}. | Bring all your documents. | Proszę przynieść wszystkie dokumenty. | -

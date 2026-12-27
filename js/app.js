@@ -19,6 +19,7 @@ import { renderSounds, renderSound } from './views/sounds.js';
 import { renderNumbers, renderNumberDrill } from './views/numbers.js';
 import { renderStories, renderStory } from './views/read.js';
 import { renderExtra, renderBeyond, renderGuide, renderSetPractice } from './views/extra.js';
+import { renderExams, renderExam, renderExamPart } from './views/exam.js';
 import { renderShadow } from './views/shadow.js';
 import { renderStats } from './views/stats.js';
 import { renderSettings } from './views/settings.js';
@@ -49,6 +50,9 @@ const ROUTES = [
   [/^\/extra\/([\w-]+)$/, (r, [id]) => renderSetPractice(r, { id }), 'practice', true],
   [/^\/beyond$/, (r) => renderBeyond(r), 'practice'],
   [/^\/beyond\/([\w-]+)$/, (r, [id]) => renderGuide(r, { id }), 'practice'],
+  [/^\/exam$/, (r) => renderExams(r), 'practice'],
+  [/^\/exam\/(\w+)$/, (r, [level]) => renderExam(r, { level }), 'practice'],
+  [/^\/exam\/(\w+)\/(\w+)$/, (r, [level, skill]) => renderExamPart(r, { level, skill }), 'practice', true],
   [/^\/shadow$/, (r) => renderShadow(r), 'practice'],
   [/^\/progress$/, (r) => renderStats(r), 'progress'],
   [/^\/settings$/, (r) => renderSettings(r), 'settings'],

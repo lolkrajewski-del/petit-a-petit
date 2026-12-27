@@ -144,7 +144,7 @@ export const EXTRA = [
   {
     id: 'ix08',
     emoji: '🚆',
-    after: 'u16',
+    after: 'u29',
     lessons: ['g11', 'g12'],
     title: { pl: 'Pojechałam, pojadę' },
     exercises: [
@@ -164,7 +164,7 @@ export const EXTRA = [
   {
     id: 'ix09',
     emoji: '👒',
-    after: 'u18',
+    after: 'u25',
     lessons: ['g14'],
     title: { pl: 'Biorę ją! Go, ją, je' },
     exercises: [
@@ -183,7 +183,7 @@ export const EXTRA = [
   {
     id: 'ix10',
     emoji: '🎞️',
-    after: 'u20',
+    after: 'u28',
     lessons: ['g13', 'g15'],
     title: { pl: 'Robiłam czy zrobiłam?' },
     exercises: [
@@ -203,7 +203,7 @@ export const EXTRA = [
   {
     id: 'ix11',
     emoji: '🍝',
-    after: 'u22',
+    after: 'n14',
     lessons: ['g16', 'g17'],
     title: { pl: 'Trochę sera, więcej, lepiej' },
     exercises: [
@@ -223,7 +223,7 @@ export const EXTRA = [
   {
     id: 'ix12',
     emoji: '📣',
-    after: 'u25',
+    after: 'n16',
     lessons: ['g18', 'g19'],
     title: { pl: 'Proszę skręcić! Powiedz jej!' },
     exercises: [
@@ -243,7 +243,7 @@ export const EXTRA = [
   {
     id: 'ix13',
     emoji: '⏳',
-    after: 'u27',
+    after: 'n15',
     lessons: ['g20', 'g21'],
     title: { pl: 'Mogę, muszę, umiem. Od kiedy?' },
     exercises: [
@@ -263,7 +263,7 @@ export const EXTRA = [
   {
     id: 'ix14',
     emoji: '🎂',
-    after: 'u28',
+    after: 'n18',
     lessons: ['g22'],
     title: { pl: 'Ta, która… i uszy na święta' },
     exercises: [

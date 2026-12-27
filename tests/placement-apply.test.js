@@ -7,7 +7,7 @@ import { load, getState } from '../js/store.js';
 import { State, DAY } from '../js/fsrs.js';
 import { grade, upcomingNew, dueCards, lessonForSession, markKnown, assumedKnown } from '../js/srs.js';
 import { levelStatus, takeNewlyReached } from '../js/levels.js';
-import { applyPlacement, suggestPlacement, stepBack, unmark, assumedByUnit, suggestStepBack } from '../js/placement.js';
+import { applyPlacement, suggestPlacement, stepBack, unmark, assumedByUnit, suggestStepBack, syncWithCourse } from '../js/placement.js';
 
 const open = async (id) => {
   const c = await loadCourse(id);
@@ -90,7 +90,7 @@ test('going back after a test that was too kind: only what was never practised i
 });
 
 test('a level that no longer holds is celebrated again when it is really reached', async () => {
-  await open('it');
+  await open('es');
   const now = Date.now();
   applyPlacement(UNIT_LIST.length, { now });
   assert.equal(levelStatus().finished, true);
@@ -101,8 +101,20 @@ test('a level that no longer holds is celebrated again when it is really reached
   assert.equal(levelStatus().reached, null);
 });
 
-test('a result near the end of a level is not celebrated as reaching it', async () => {
+test('in a course with practice exams, a placement result covers levels but does not make them reached', async () => {
   for (const id of ['fr', 'it']) {
+    await open(id);
+    applyPlacement(UNIT_LIST.length, { now: Date.now() });
+    const s = levelStatus();
+    assert.ok(s.levels.every((l) => l.covered && !l.reached), id);
+    assert.equal(s.finished, false);
+    assert.equal(s.examDue.id, 'C1', 'the exam is what is left to do');
+    assert.deepEqual(takeNewlyReached(), []);
+  }
+});
+
+test('a result near the end of a level is not celebrated as reaching it', async () => {
+  for (const id of ['es', 'el']) {
     await open(id);
     const last = UNIT_LIST.findLastIndex((u) => u.level === 'A2');
     applyPlacement(last, { now: Date.now() }); // everything but the last unit of A2
@@ -159,4 +171,39 @@ test('answers too old for the log never count as unpractised', async () => {
   grade(id, 3, { now: now - 40 * DAY });
   getState().log = [];
   assert.deepEqual(assumedKnown([id]), []);
+});
+
+test('a starting unit saved before the course grew is found again, and what was added before it counts as known', async () => {
+  await open('fr');
+  const now = Date.now();
+  // As it was saved then: only the number of the unit (u28 was the 28th).
+  getState().placement = { at: now, unit: 27, asked: 20, correct: 15 };
+  syncWithCourse(now);
+  const st = getState();
+  assert.equal(st.placement.uid, 'u28');
+  assert.equal(UNIT_LIST[st.placement.unit].id, 'u28');
+  const added = UNIT_LIST.slice(0, st.placement.unit).filter((u) => !/^u\d+$/.test(u.id));
+  assert.ok(added.length >= 8 && added.every((u) => u.items.every((v) => st.cards[v.id])), 'new units below the start');
+  assert.equal(dueCards(now).length, 0, 'their checks are spread out');
+  assert.ok(UNIT_LIST.slice(st.placement.unit).every((u) => u.items.every((v) => !st.cards[v.id])));
+  assert.equal(st.stricter, 'new', 'the home screen explains the stricter levels');
+  // Nothing more to do the next time.
+  const cards = Object.keys(st.cards).length;
+  syncWithCourse(now);
+  assert.equal(Object.keys(getState().cards).length, cards);
+});
+
+test('someone who studied without a placement test meets added units as new words', async () => {
+  await open('fr');
+  markKnown(UNIT_LIST.filter((u) => /^u(0\d|1[0-7])$/.test(u.id)).flatMap((u) => u.items.map((v) => v.id)));
+  const before = Object.keys(getState().cards).length;
+  syncWithCourse();
+  assert.equal(Object.keys(getState().cards).length, before);
+  assert.equal(upcomingNew(1)[0].unit, UNIT_LIST.find((u) => u.items.some((v) => !getState().cards[v.id])).id);
+});
+
+test('a first start is not told about stricter levels', async () => {
+  await open('fr');
+  syncWithCourse();
+  assert.equal(getState().stricter, undefined);
 });
