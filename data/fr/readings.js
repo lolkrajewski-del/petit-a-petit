@@ -264,7 +264,7 @@ export const READINGS = [
     kind: 'email',
     emoji: '🏨',
     level: 'A2',
-    after: 'u17',
+    after: 'u28',
     title: 'Une chambre avec vue',
     sentences: [
       ['¶ Bonjour,', 'Hello,', 'Dzień dobry,'],
@@ -300,7 +300,7 @@ export const READINGS = [
     kind: 'story',
     emoji: '🗝️',
     level: 'A2',
-    after: 'u18',
+    after: 'u29',
     episode: 1,
     title: 'La clé bleue (1) : Le manteau vert',
     sentences: [
@@ -334,7 +334,7 @@ export const READINGS = [
     kind: 'story',
     emoji: '🗝️',
     level: 'A2',
-    after: 'u20',
+    after: 'n11',
     episode: 2,
     title: 'La clé bleue (2) : Le numéro 27',
     sentences: [
@@ -371,7 +371,7 @@ export const READINGS = [
     kind: 'review',
     emoji: '⭐',
     level: 'A2',
-    after: 'u23',
+    after: 'n12',
     title: 'Trois avis, un restaurant',
     sentences: [
       ['¶ ★★★★★ Claire', '★★★★★ Claire', '★★★★★ Claire'],
@@ -407,7 +407,7 @@ export const READINGS = [
     kind: 'story',
     emoji: '🗝️',
     level: 'A2',
-    after: 'u24',
+    after: 'n14',
     episode: 3,
     title: 'La clé bleue (3) : Rue des Lilas',
     sentences: [
@@ -445,7 +445,7 @@ export const READINGS = [
     kind: 'recipe',
     emoji: '🍎',
     level: 'A2',
-    after: 'u26',
+    after: 'n15',
     title: 'La tarte aux pommes de mamie Suzanne',
     sentences: [
       ['¶ Ma grand-mère n’a jamais écrit cette recette.', 'My grandmother never wrote this recipe down.', 'Babcia nigdy nie zapisała tego przepisu.'],
@@ -478,7 +478,7 @@ export const READINGS = [
     kind: 'story',
     emoji: '🗝️',
     level: 'A2',
-    after: 'u27',
+    after: 'n16',
     episode: 4,
     title: 'La clé bleue (4) : Neuf lettres',
     sentences: [
@@ -519,7 +519,7 @@ export const READINGS = [
     kind: 'message',
     emoji: '👵',
     level: 'A2',
-    after: 'u28',
+    after: 'n17',
     title: 'Papi est en ligne',
     sentences: [
       ['¶ Groupe « Famille Roux »', 'Group “Roux Family”', 'Grupa „Rodzina Roux”'],
@@ -554,7 +554,7 @@ export const READINGS = [
     kind: 'story',
     emoji: '🗝️',
     level: 'A2',
-    after: 'u31',
+    after: 'n20',
     episode: 5,
     title: 'La clé bleue (5) : Odette et Louis',
     sentences: [
@@ -597,7 +597,7 @@ export const READINGS = [
     kind: 'diary',
     emoji: '🐄',
     level: 'A2',
-    after: 'u33',
+    after: 'n22',
     title: 'Une citadine à la ferme',
     sentences: [
       ['¶ Lundi. J’ai quitté Paris ce matin pour une semaine dans la ferme de mon oncle.', 'Monday. I left Paris this morning for a week on my uncle’s farm.', 'Poniedziałek. Dziś rano wyjechałam z Paryża na tydzień do gospodarstwa wujka.'],

@@ -1,12 +1,16 @@
 // CEFR levels (Council of Europe, 2001; Companion Volume, 2020): which level the learner is
 // working on and how far along it they are.
 //
-// Every unit belongs to a level, and a grammar lesson belongs to the level of the unit it
-// follows. A level counts as reached when DONE_AT of its words and grammar exercises have
-// passed at least one spaced review, i.e. made it into long-term memory, not just been seen.
+// Every unit belongs to a level, and a grammar lesson belongs to the level of the unit it follows.
+// A level is covered when DONE_AT of its words, and as much of its grammar, have passed at least one
+// spaced review, i.e. made it into long-term memory, not just been seen, and the levels below it are
+// covered too. It counts as reached when the learner could sit the level's exam: covered, and the
+// practice exam passed in every part (js/exam.js).
+// A course without practice exams can only say that the level is covered.
 import { State } from './fsrs.js';
 import { getState, save } from './store.js';
 import { UNIT_LIST, LESSONS, lessonExerciseIds } from './content.js';
+import { examProgress, hasExams } from './exam.js';
 
 export const DONE_AT = 0.9;
 
@@ -61,32 +65,52 @@ export function courseLevels() {
 
 const learned = (card) => !!card && (card.state === State.Review || card.state === State.Relearning);
 
+const EXAM_SHARE = 0.2; // of a level's progress, in a course with practice exams
+
 /** Progress through every level of the course. */
 export function levelProgress() {
   const cards = getState().cards;
-  return courseLevels().map((id) => {
+  const levels = courseLevels().map((id) => {
     const wordIds = UNIT_LIST.filter((u) => u.level === id).flatMap((u) => u.items.map((v) => v.id));
     const grammarIds = LESSONS.filter((l) => lessonLevel(l) === id).flatMap((l) => lessonExerciseIds(l.id));
     const words = { done: wordIds.filter((k) => learned(cards[k])).length, total: wordIds.length };
     const grammar = { done: grammarIds.filter((k) => learned(cards[k])).length, total: grammarIds.length };
     const total = words.total + grammar.total;
     const done = words.done + grammar.done;
-    const fraction = total ? done / total : 0;
-    return { id, info: LEVEL_INFO[id] ?? { name: { en: id, pl: id }, can: { en: '', pl: '' } }, words, grammar, done, total, fraction, reached: fraction >= DONE_AT };
+    // Each on its own: many words don't make up for grammar never practised.
+    const covered = [words, grammar].every((x) => x.done >= x.total * DONE_AT);
+    return { id, info: LEVEL_INFO[id] ?? { name: { en: id, pl: id }, can: { en: '', pl: '' } }, words, grammar, done, total, covered, exam: examProgress(id) };
   });
+  levels.forEach((l, i) => {
+    // An exam takes everything below its level for granted, so a level builds on the ones before it.
+    l.covered &&= levels[i - 1]?.covered ?? true;
+    // Whoever passes a higher level's exam has shown this one too.
+    l.examPassed = levels.slice(i).some((x) => x.exam?.done);
+    l.reached = l.covered && (l.examPassed || !l.exam);
+    const learnedPart = l.total ? l.done / l.total : 0;
+    l.fraction = l.reached || !l.exam ? learnedPart : learnedPart * (1 - EXAM_SHARE) + (l.examPassed ? 1 : l.exam.passed / l.exam.total) * EXAM_SHARE;
+  });
+  return levels;
 }
 
 /**
- * Where the learner stands: `current` is the first level not reached yet (the one being
- * worked on), `reached` the highest level reached so far, `finished` when all are reached.
+ * Where the learner stands: `current` is the first level not covered yet (the one being worked on),
+ * `reached` the highest level reached so far, `finished` when all are reached. `examDue`: the highest
+ * level that is covered but still waits for its exam.
  */
 export function levelStatus() {
   const levels = levelProgress();
-  const i = levels.findIndex((l) => !l.reached);
-  const finished = i === -1;
-  const current = finished ? levels[levels.length - 1] : levels[i];
-  const reached = finished ? current : i > 0 ? levels[i - 1] : null;
-  return { levels, current, reached, finished, next: finished ? null : levels[i + 1] ?? null };
+  const i = levels.findIndex((l) => !l.covered);
+  const finished = levels.every((l) => l.reached);
+  const current = i === -1 ? levels[levels.length - 1] : levels[i];
+  return {
+    levels,
+    current,
+    reached: levels.findLast((l) => l.reached) ?? null,
+    finished,
+    next: i === -1 ? null : levels[i + 1] ?? null,
+    examDue: hasExams() ? levels.findLast((l) => l.covered && !l.reached) ?? null : null,
+  };
 }
 
 /** Levels reached since they were last celebrated; records them so each is celebrated once. */

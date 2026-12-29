@@ -415,7 +415,7 @@ export const LESSONS = [
   {
     id: 'g51',
     emoji: '🪞',
-    after: 'u61',
+    after: 'n48',
     title: { en: 'Agreement of the past participle', pl: 'Uzgadnianie imiesłowu: les fleurs que j’ai achetées' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> After <b class="say">avoir</b> the participle normally doesn't change. It agrees only when the thing (the answer to "what?") stands <b>before</b> it: <b class="say">les fleurs que j'ai achetées</b>.</div>
@@ -581,7 +581,7 @@ export const LESSONS = [
   {
     id: 'g54',
     emoji: '🗞️',
-    after: 'u66',
+    after: 'n52',
     title: { en: 'Turning verbs into nouns', pl: 'Nominalizacja: z czasownika rzeczownik' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> Written French likes nouns. A whole sentence fits into one: <b class="say">les prix ont augmenté</b> → <b class="say">l'augmentation des prix</b> — the rise in prices.</div>

@@ -373,7 +373,7 @@ buon compleanno | wszystkiego najlepszego (z okazji urodzin) | phr | 🎂 | {Buo
   },
   {
     id: 'u14',
-    level: 'A2',
+    level: 'A1',
     emoji: '⏰',
     title: { pl: 'Mój dzień', en: 'My day' },
     items: `
@@ -401,7 +401,7 @@ di solito | zwykle | adv | 🔄 | {Di solito} bevo il tè. | Zwykle piję herbat
   },
   {
     id: 'u15',
-    level: 'A2',
+    level: 'A1',
     emoji: '🏠',
     title: { pl: 'Dom', en: 'Home' },
     items: `
@@ -428,7 +428,7 @@ lo specchio | lustro | m | 🪞 | Mi guardo allo {specchio}. | Przeglądam się 
   },
   {
     id: 'u16',
-    level: 'A2',
+    level: 'A1',
     emoji: '🧳',
     title: { pl: 'Podróże', en: 'Travel' },
     items: `
@@ -456,7 +456,7 @@ il sole | słońce | m | ☀️ | Oggi c'è il {sole}. | Dziś świeci słońce.
   },
   {
     id: 'u17',
-    level: 'A2',
+    level: 'A1',
     emoji: '🩺',
     title: { pl: 'Ciało i zdrowie', en: 'Body & health' },
     items: `
@@ -484,7 +484,7 @@ la salute | zdrowie | f | 💚 | La {salute} è importante. | Zdrowie jest ważn
   },
   {
     id: 'u18',
-    level: 'A2',
+    level: 'A1',
     emoji: '👗',
     title: { pl: 'Kolory i ubrania', en: 'Colours & clothes' },
     items: `
@@ -513,7 +513,7 @@ il regalo | prezent | m | 🎁 | Questo {regalo} è per te. | Ten prezent jest d
   },
   {
     id: 'u19',
-    level: 'A2',
+    level: 'A1',
     emoji: '🌿',
     title: { pl: 'Pogoda i przyroda', en: 'Weather & nature' },
     items: `
@@ -539,7 +539,7 @@ il mondo | świat | m | 🌍 | Voglio vedere il {mondo}. | Chcę zobaczyć świa
   },
   {
     id: 'u20',
-    level: 'A2',
+    level: 'A1',
     emoji: '🚀',
     title: { pl: 'Więcej czasowników', en: 'More verbs' },
     items: `
@@ -567,7 +567,7 @@ vivere | żyć; mieszkać | v | 🌱 | {Vivo} in Polonia. | Mieszkam w Polsce. |
   },
   {
     id: 'u21',
-    level: 'A2',
+    level: 'A1',
     emoji: '🍅',
     title: { pl: 'Jedzenie i gotowanie', en: 'Food & cooking' },
     items: `
@@ -600,7 +600,7 @@ salato / salata | słony / słona | adj | 🥨 | La minestra è un po' {salata}.
   },
   {
     id: 'u22',
-    level: 'A2',
+    level: 'A1',
     emoji: '🧾',
     title: { pl: 'Zakupy i restauracja', en: 'Shopping & eating out' },
     items: `
@@ -631,7 +631,7 @@ troppo | za; zbyt; za dużo | adv | 🚫 | È {troppo} caro per me. | To jest dl
   },
   {
     id: 'u23',
-    level: 'A2',
+    level: 'A1',
     emoji: '🚌',
     title: { pl: 'Po mieście', en: 'Getting around town' },
     items: `
@@ -662,7 +662,7 @@ accanto a | obok | prep | ↔️ | Siediti {accanto a} me. | Usiądź obok mnie.
   },
   {
     id: 'u24',
-    level: 'A2',
+    level: 'A1',
     emoji: '🎨',
     title: { pl: 'Czas wolny', en: 'Free time' },
     items: `
@@ -723,7 +723,7 @@ preoccuparsi | martwić się | v | 😰 | Non si {preoccupi}, signora. | Proszę
   },
   {
     id: 'u26',
-    level: 'A2',
+    level: 'A1',
     emoji: '💼',
     title: { pl: 'Praca i szkoła', en: 'Work & school' },
     items: `
@@ -755,7 +755,7 @@ la lingua | język | f | 👅 | L'italiano è una bella {lingua}. | Włoski to p
   },
   {
     id: 'u27',
-    level: 'A2',
+    level: 'A1',
     emoji: '⏳',
     title: { pl: 'Kiedy? Mówienie o czasie', en: 'Talking about time' },
     items: `
@@ -798,7 +798,6 @@ il fidanzato / la fidanzata | narzeczony / narzeczona; chłopak / dziewczyna | m
 il genero | zięć | m | 🤵 | Mio {genero} cucina benissimo. | Mój zięć świetnie gotuje. | Akcent: DŻE-ne-ro. Synowa = la nuora.
 la suocera | teściowa | f | 👵 | Mia {suocera} viene a pranzo domenica. | Moja teściowa przychodzi w niedzielę na obiad. | Teść = il suocero.
 l'uomo | mężczyzna; człowiek | m | 👨 | Chi è quell'{uomo}? | Kim jest ten mężczyzna? | Liczba mnoga: gli uomini.
-la donna | kobieta | f | 👩 | È una {donna} forte. | To silna kobieta. | -
 il ragazzo / la ragazza | chłopak / dziewczyna | m | 🧑 | I {ragazzi} giocano a calcio. | Chłopcy grają w piłkę. | -
 la gente | ludzie | f | 👥 | In piazza c'è molta {gente}. | Na placu jest dużo ludzi. | Liczba pojedyncza: „la gente è…”, a po polsku „ludzie są…”.
 il matrimonio | ślub; małżeństwo | m | 💒 | Il {matrimonio} è a giugno. | Ślub jest w czerwcu. | -
@@ -813,9 +812,7 @@ festeggiare | świętować | v | 🥂 | {Festeggiamo} insieme il tuo compleanno!
 il bacio | pocałunek; buziak | m | 😘 | Un {bacio} a tutti! | Buziaki dla wszystkich! | -
 abbracciare | przytulać; obejmować | v | 🤗 | Ti {abbraccio} forte! | Mocno cię ściskam! | Od „braccio” = ramię. Tak kończy się listy do bliskich.
 litigare | kłócić się | v | 😤 | I bambini {litigano} sempre. | Dzieci ciągle się kłócą. | Po włosku bez „się”.
-raccontare | opowiadać | v | 📖 | Mi {racconti} una storia? | Opowiesz mi historię? | -
 il ricordo | wspomnienie; pamiątka | m | 🖼️ | Ho un bel {ricordo} di quel viaggio. | Mam piękne wspomnienie z tej podróży. | -
-insieme | razem | adv | 🫶 | Ceniamo {insieme} ogni sera. | Codziennie jemy razem kolację. | -
 la vita | życie | f | 🌈 | La {vita} è bella! | Życie jest piękne! | Tytuł słynnego filmu Roberta Benigniego. „Vita” znaczy też „talia”.
 `,
   },
@@ -827,7 +824,6 @@ la vita | życie | f | 🌈 | La {vita} è bella! | Życie jest piękne! | Tytu�
     items: `
 il cellulare | telefon komórkowy | m | 📱 | Ho lasciato il {cellulare} a casa. | Zostawiłam komórkę w domu. | Mówi się też: il telefonino.
 il computer | komputer | m | 💻 | Il mio {computer} è lento. | Mój komputer jest wolny. | -
-il messaggio | wiadomość | m | 💬 | Ti mando un {messaggio}. | Wyślę ci wiadomość. | -
 lo schermo | ekran | m | 🖥️ | Lo {schermo} è troppo piccolo. | Ekran jest za mały. | „sch” = [sk].
 il sito | strona internetowa | m | 🌐 | L'orario è sul {sito}. | Rozkład jest na stronie internetowej. | Też: miejsce, np. „sito archeologico”.
 l'indirizzo | adres | m | 📍 | Mi dà il suo {indirizzo}? | Poda mi pani swój adres? | -
@@ -838,11 +834,9 @@ cancellare | usuwać; kasować | v | 🗑️ | Ho {cancellato} il messaggio per 
 scaricare | pobierać (z internetu) | v | ⬇️ | Ho {scaricato} una nuova app. | Pobrałam nową aplikację. | „Il telefono è scarico” = telefon jest rozładowany.
 accendere | włączać; zapalać | v | 💡 | Puoi {accendere} la luce? | Możesz zapalić światło? | Imiesłów: acceso.
 spegnere | wyłączać; gasić | v | 📴 | {Spegni} la televisione, per favore. | Wyłącz telewizor, proszę. | Imiesłów: spento. spengo, spegni, spegne…
-funzionare | działać | v | ⚙️ | Non {funziona} niente! | Nic nie działa! | -
 riparare | naprawiać | v | 🔧 | Mio marito sa {riparare} tutto. | Mój mąż umie wszystko naprawić. | -
 rotto / rotta | zepsuty / zepsuta; złamany | adj | 💔 | La lavatrice è {rotta}. | Pralka jest zepsuta. | -
 la batteria | bateria; perkusja | f | 🔋 | La {batteria} è quasi scarica. | Bateria jest prawie rozładowana. | -
-la luce | światło | f | 💡 | C'è ancora la {luce} in cucina. | W kuchni wciąż pali się światło. | Potocznie też „prąd”.
 utile | przydatny / przydatna | adj | 🧰 | È un'app molto {utile}. | To bardzo przydatna aplikacja. | Akcent: U-ti-le.
 semplice | prosty / prosta | adj | 👌 | È più {semplice} di quanto pensi. | To prostsze, niż myślisz. | -
 veloce | szybki / szybka | adj | 🚀 | Il treno è più {veloce} dell'autobus. | Pociąg jest szybszy niż autobus. | -
@@ -865,7 +859,6 @@ discutere | dyskutować; spierać się | v | 🗣️ | A tavola {discutiamo} sem
 la discussione | dyskusja; sprzeczka | f | 🗯️ | È stata una {discussione} interessante. | To była ciekawa dyskusja. | -
 convincere | przekonać | v | 🤝 | Mi hai {convinta}: vengo anch'io! | Przekonałaś mnie: też przyjdę! | Imiesłów: convinto.
 dubitare | wątpić | v | 🤨 | {Dubito} che venga stasera. | Wątpię, żeby dziś przyszedł. | Po „dubito che” zawsze congiuntivo.
-il dubbio | wątpliwość | m | ❔ | Non ho nessun {dubbio}. | Nie mam żadnych wątpliwości. | Senza dubbio = bez wątpienia.
 l'argomento | temat | m | 🧩 | Cambiamo {argomento}, per favore. | Zmieńmy temat, proszę. | Fałszywy przyjaciel: najczęściej to temat rozmowy, nie argument.
 sostenere | twierdzić; wspierać | v | 🏛️ | Marco {sostiene} che non è vero. | Marco twierdzi, że to nieprawda. | Odmienia się jak „tenere”: sostengo, sostieni, sostiene.
 giusto / giusta | słuszny / słuszna; właściwy | adj | 👍 | Hai preso la decisione {giusta}. | Podjęłaś słuszną decyzję. | -
@@ -886,7 +879,6 @@ dipende | to zależy | phr | ⚖️ | {Dipende} dal tempo. | To zależy od pogod
     emoji: '📰',
     title: { pl: 'Wiadomości i społeczeństwo', en: 'News & society' },
     items: `
-la notizia | wiadomość (nowina) | f | 📰 | Ho una bella {notizia} per te! | Mam dla ciebie dobrą nowinę! | Le notizie = wiadomości w telewizji. Wiadomość w telefonie to „messaggio”.
 il governo | rząd | m | 🏛️ | Il {governo} ha cambiato la legge. | Rząd zmienił ustawę. | -
 la legge | prawo; ustawa | f | 📜 | La {legge} è uguale per tutti. | Prawo jest równe dla wszystkich. | Napis w każdej włoskiej sali sądowej.
 il diritto | prawo (do czegoś) | m | ⚖️ | Votare è un {diritto} importante. | Głosowanie to ważne prawo. | Diritto = moje prawo, legge = przepis.
@@ -896,7 +888,6 @@ la guerra | wojna | f | 💣 | Mia nonna ricordava la {guerra}. | Moja babcia pa
 la pace | pokój (brak wojny); spokój | f | 🕊️ | Tutti vogliono la {pace}. | Wszyscy chcą pokoju. | „Lasciami in pace!” = Daj mi spokój!
 le elezioni | wybory | fpl | 🗳️ | Le {elezioni} sono in primavera. | Wybory są wiosną. | -
 votare | głosować | v | ✅ | Per chi hai {votato}? | Na kogo głosowałaś? | -
-il paese | kraj; miasteczko | m | 🗺️ | In quale {paese} sei nata? | W jakim kraju się urodziłaś? | Jedno słowo na kraj i na wioskę; małe miasteczko to też „paesino”.
 lo straniero / la straniera | cudzoziemiec / cudzoziemka | m | 🌍 | All'inizio mi sentivo una {straniera}. | Na początku czułam się tu cudzoziemką. | -
 all'estero | za granicą; za granicę | adv | 🛫 | Mia figlia vive {all'estero}. | Moja córka mieszka za granicą. | -
 la polizia | policja | f | 👮 | Abbiamo chiamato la {polizia}. | Zadzwoniliśmy na policję. | -
@@ -905,7 +896,6 @@ rubare | kraść | v | 👛 | Mi hanno {rubato} il portafoglio. | Ukradli mi por
 succedere | zdarzać się; dziać się | v | ⁉️ | Che cosa è {successo}? | Co się stało? | Z „essere”. Imiesłów: successo.
 l'incidente | wypadek | m | 🚑 | C'è stato un {incidente} in autostrada. | Na autostradzie był wypadek. | -
 il giornalista / la giornalista | dziennikarz / dziennikarka | m | 🎙️ | Una {giornalista} mi ha fatto delle domande. | Dziennikarka zadała mi kilka pytań. | Zawody na -ista mają jedną formę dla obu rodzajów.
-lo sciopero | strajk | m | 🪧 | Domani c'è lo {sciopero} dei treni. | Jutro jest strajk kolei. | Akcent: SZO-pe-ro. Przydatne słowo we Włoszech!
 il sindaco | burmistrz; prezydent miasta | m | 🎗️ | Il {sindaco} ha aperto la festa. | Burmistrz otworzył święto. | Akcent: SIN-da-ko.
 la sicurezza | bezpieczeństwo | f | 🦺 | La {sicurezza} prima di tutto. | Bezpieczeństwo przede wszystkim. | „Cintura di sicurezza” = pas bezpieczeństwa.
 la crisi | kryzys | f | 📉 | Il paese esce dalla {crisi}. | Kraj wychodzi z kryzysu. | Rodzaj żeński, w liczbie mnogiej bez zmian: le crisi.
@@ -928,7 +918,6 @@ risparmiare | oszczędzać | v | 🐖 | Così {risparmiamo} molta acqua. | W ten
 sprecare | marnować | v | 🚱 | Non {sprecare} il cibo! | Nie marnuj jedzenia! | -
 il cibo | jedzenie; żywność | m | 🥘 | Il {cibo} qui è ottimo. | Jedzenie tutaj jest świetne. | -
 l'energia | energia | f | 🔌 | Il sole ci dà molta {energia}. | Słońce daje nam dużo energii. | Akcent: e-ner-DŻI-a.
-il riscaldamento | ogrzewanie | m | 🌡️ | D'inverno il {riscaldamento} costa caro. | Zimą ogrzewanie jest drogie. | „Riscaldamento globale” = globalne ocieplenie.
 il cambiamento | zmiana | m | 🔄 | Ogni {cambiamento} richiede tempo. | Każda zmiana wymaga czasu. | Od „cambiare”.
 la siccità | susza | f | 🏜️ | Quest'estate c'è stata la {siccità}. | Tego lata była susza. | -
 l'alluvione | powódź | f | 🌊 | L'{alluvione} ha distrutto il ponte. | Powódź zniszczyła most. | Rodzaj żeński.
@@ -941,7 +930,6 @@ proteggere | chronić | v | 🛡️ | La crema {protegge} la pelle dal sole. | K
 distruggere | niszczyć | v | 🧨 | Il fuoco ha {distrutto} il bosco. | Ogień zniszczył las. | Imiesłów: distrutto.
 pericoloso / pericolosa | niebezpieczny / niebezpieczna | adj | ⚠️ | Quella strada è {pericolosa} di notte. | Ta droga jest niebezpieczna nocą. | -
 pulito / pulita | czysty / czysta | adj | 🧼 | Il mare qui è {pulito}. | Morze jest tu czyste. | -
-sporco / sporca | brudny / brudna | adj | 🧦 | La tovaglia è {sporca} di vino. | Obrus jest poplamiony winem. | -
 `,
   },
   {
@@ -959,20 +947,14 @@ la carriera | kariera | f | 🪜 | Ha fatto {carriera} in banca. | Zrobił karie
 la pensione | emerytura; pensjonat | f | 🏖️ | Con la {pensione} ho più tempo. | Na emeryturze mam więcej czasu. | Fałszywy przyjaciel: „pensja” to „lo stipendio”!
 andare in pensione | przejść na emeryturę | phr | 🎣 | Sono {andata in pensione} due anni fa. | Przeszłam na emeryturę dwa lata temu. | -
 l'azienda | firma | f | 🏢 | Lavora in un'{azienda} familiare. | Pracuje w firmie rodzinnej. | -
-il cliente / la cliente | klient / klientka | m | 🛎️ | Il {cliente} ha sempre ragione. | Klient ma zawsze rację. | -
 il progetto | projekt; plan | m | 📐 | Che {progetti} hai per l'estate? | Jakie masz plany na lato? | -
 raggiungere | osiągać; docierać do | v | 🏔️ | Abbiamo {raggiunto} il nostro obiettivo. | Osiągnęliśmy nasz cel. | Imiesłów: raggiunto.
 l'obiettivo | cel; obiektyw | m | 🎯 | Il mio {obiettivo} è parlare bene. | Moim celem jest dobrze mówić. | -
-il successo | sukces | m | 🏆 | Lo spettacolo ha avuto {successo}. | Przedstawienie odniosło sukces. | „È successo” = zdarzyło się — to samo słowo, inne znaczenie.
 la responsabilità | odpowiedzialność | f | 🎒 | È una grande {responsabilità}. | To duża odpowiedzialność. | -
 organizzare | organizować | v | 🗂️ | Chi {organizza} la festa? | Kto organizuje przyjęcie? | -
-guadagnare | zarabiać | v | 💶 | {Guadagna} bene, ma lavora troppo. | Dobrze zarabia, ale za dużo pracuje. | -
-l'orario | rozkład; godziny (otwarcia, pracy) | m | 🕘 | Qual è l'{orario} di apertura? | Jakie są godziny otwarcia? | „Essere in orario” = być punktualnie.
 disoccupato / disoccupata | bezrobotny / bezrobotna | adj | 📋 | Mio nipote è {disoccupato} da maggio. | Mój wnuk jest bezrobotny od maja. | -
 impegnato / impegnata | zajęty / zajęta | adj | 📅 | Mi dispiace, domani sono {impegnata}. | Przykro mi, jutro jestem zajęta. | -
 la scadenza | termin; data ważności | f | ⏰ | La {scadenza} è venerdì. | Termin mija w piątek. | Na jogurcie: „data di scadenza”.
-smettere | przestać; rzucić (nałóg) | v | 🚭 | Mio marito ha {smesso} di fumare. | Mój mąż rzucił palenie. | Smettere DI + bezokolicznik. Imiesłów: smesso.
-riuscire | udawać się; dawać radę | v | 💪 | Non {riesco} ad aprire la porta. | Nie udaje mi się otworzyć drzwi. | Odmienia się jak „uscire”: riesco, riesci, riesce. Riuscire A + bezokolicznik.
 `,
   },
   {
@@ -981,7 +963,6 @@ riuscire | udawać się; dawać radę | v | 💪 | Non {riesco} ad aprire la por
     emoji: '🎓',
     title: { pl: 'Nauka przez całe życie', en: 'Lifelong learning' },
     items: `
-il corso | kurs | m | 🎓 | Seguo un {corso} di italiano. | Chodzę na kurs włoskiego. | „Seguire un corso” = chodzić na kurs.
 iscriversi | zapisać się | v | 📝 | Mi sono {iscritta} in palestra. | Zapisałam się na siłownię. | Imiesłów: iscritto, iscritta.
 la conoscenza | wiedza; znajomość | f | 📚 | La {conoscenza} delle lingue apre molte porte. | Znajomość języków otwiera wiele drzwi. | -
 la ricerca | badania; poszukiwanie | f | 🔬 | La {ricerca} dura da dieci anni. | Badania trwają od dziesięciu lat. | Od „cercare” = szukać.
@@ -1015,7 +996,6 @@ la frase | zdanie | f | 💬 | Ripeti la {frase} ad alta voce. | Powtórz zdanie
 il sentimento | uczucie | m | 💗 | Non è facile parlare dei propri {sentimenti}. | Niełatwo mówić o swoich uczuciach. | -
 l'emozione | emocja; wzruszenie | f | 🥹 | Che {emozione} rivedere la mia vecchia scuola! | Cóż za wzruszenie zobaczyć znów moją starą szkołę! | -
 la nostalgia | tęsknota; nostalgia | f | 🌅 | Ho {nostalgia} di casa. | Tęsknię za domem. | „Avere nostalgia di” = tęsknić za.
-mancare | brakować | v | 💌 | Mi {manchi} tanto! | Bardzo za tobą tęsknię! | Jak „brakuje mi ciebie”: mi manchi = tęsknię za tobą, ti manco = ty tęsknisz za mną.
 la speranza | nadzieja | f | 🕯️ | La {speranza} è l'ultima a morire. | Nadzieja umiera ostatnia. | To samo przysłowie co po polsku!
 sperare | mieć nadzieję | v | 🤞 | {Spero} di rivederti presto. | Mam nadzieję, że wkrótce cię znów zobaczę. | Sperare di + bezokolicznik albo „spero che” + congiuntivo.
 il sogno | sen; marzenie | m | 💭 | Ho fatto un {sogno} strano. | Miałam dziwny sen. | „Fare un sogno” = mieć sen. Spanie to „il sonno”.
@@ -1050,7 +1030,6 @@ il dolore | ból | m | ⚡ | Sento un {dolore} alla spalla. | Czuję ból w rami
 la tosse | kaszel | f | 😷 | Ho la {tosse} da una settimana. | Mam kaszel od tygodnia. | -
 il raffreddore | przeziębienie; katar | m | 🤧 | Ho preso un brutto {raffreddore}. | Złapałam paskudne przeziębienie. | Od „freddo” = zimny.
 l'allergia | alergia | f | 🌼 | Ho un'{allergia} alle noci. | Mam alergię na orzechy. | „Sono allergica a…” = jestem uczulona na…
-l'appuntamento | umówiona wizyta; spotkanie; randka | m | 📆 | Vorrei prendere un {appuntamento}. | Chciałabym umówić się na wizytę. | U lekarza, fryzjera i na randkę.
 la visita | wizyta; badanie (u lekarza) | f | 🩺 | La {visita} è durata mezz'ora. | Badanie trwało pół godziny. | -
 il pronto soccorso | izba przyjęć; ostry dyżur | m | 🚑 | Siamo andati al {pronto soccorso}. | Pojechaliśmy na ostry dyżur. | Numer alarmowy we Włoszech i w Polsce: 112.
 la pressione | ciśnienie | f | 💓 | Ho la {pressione} alta. | Mam wysokie ciśnienie. | -
@@ -1079,7 +1058,6 @@ il volo | lot | m | ✈️ | Il {volo} è stato cancellato. | Lot został odwoł
 il ritardo | opóźnienie | m | ⏱️ | Il treno ha un {ritardo} di venti minuti. | Pociąg ma dwadzieścia minut opóźnienia. | -
 la coincidenza | przesiadka; zbieg okoliczności | f | 🔀 | Abbiamo perso la {coincidenza} a Roma. | Uciekła nam przesiadka w Rzymie. | -
 i bagagli | bagaż | mpl | 🧳 | Dove ritiriamo i {bagagli}? | Gdzie odbieramy bagaż? | -
-lo zaino | plecak | m | 🎒 | Ho tutto nello {zaino}. | Mam wszystko w plecaku. | „Lo”, bo słowo zaczyna się na z-.
 la dogana | cło; odprawa celna | f | 🛃 | Alla {dogana} hanno aperto la valigia. | Na odprawie celnej otworzyli walizkę. | -
 la prenotazione | rezerwacja | f | 📖 | Ho una {prenotazione} a nome Nowak. | Mam rezerwację na nazwisko Nowak. | -
 annullare | odwoływać; anulować | v | ❌ | Vorrei {annullare} la prenotazione. | Chciałabym odwołać rezerwację. | -
@@ -1089,7 +1067,6 @@ il rimborso | zwrot pieniędzy | m | 💶 | Ho diritto a un {rimborso}? | Czy pr
 il reclamo | reklamacja; skarga | m | 📣 | Vorrei fare un {reclamo}. | Chciałabym złożyć reklamację. | -
 l'alloggio | zakwaterowanie; nocleg | m | 🛏️ | Cerchiamo un {alloggio} per tre notti. | Szukamy noclegu na trzy noce. | -
 la guida | przewodnik; prowadzenie (auta) | f | 🗺️ | La {guida} parlava molto bene. | Przewodnik bardzo dobrze opowiadał. | Rodzaj żeński także o mężczyźnie; i o książce.
-la gita | wycieczka | f | 🥾 | Domenica facciamo una {gita} in montagna. | W niedzielę robimy wycieczkę w góry. | -
 il paesaggio | krajobraz | m | 🏞️ | Che {paesaggio} meraviglioso! | Co za cudowny krajobraz! | -
 il confine | granica (państwa) | m | 🚧 | Al {confine} non c'erano controlli. | Na granicy nie było kontroli. | -
 noleggiare | wypożyczać; wynajmować (auto) | v | 🚗 | Abbiamo {noleggiato} una macchina. | Wypożyczyliśmy samochód. | Mieszkanie się „affitta”, samochód „noleggia”.
@@ -1108,15 +1085,11 @@ compreso / compresa | wliczony / wliczona | adj | 🥐 | La colazione è {compre
     title: { pl: 'Kultura i sztuka', en: 'Culture & art' },
     items: `
 la cultura | kultura | f | 🎭 | Amo la {cultura} italiana. | Kocham włoską kulturę. | -
-l'arte | sztuka | f | 🖼️ | Firenze è la città dell'{arte}. | Florencja to miasto sztuki. | -
-il quadro | obraz | m | 🎨 | Questo {quadro} è di Caravaggio. | Ten obraz jest Caravaggia. | -
 il pittore / la pittrice | malarz / malarka | m | 🧑‍🎨 | Raffaello era un grande {pittore}. | Rafael był wielkim malarzem. | -tore = -arz (on), -trice = -arka (ona).
 lo scrittore / la scrittrice | pisarz / pisarka | m | ✒️ | La mia {scrittrice} preferita è Elena Ferrante. | Moja ulubiona pisarka to Elena Ferrante. | -
 il romanzo | powieść | m | 📕 | È un {romanzo} di cinquecento pagine. | To powieść na pięćset stron. | Fałszywy przyjaciel: romans (miłostka) to „una storia d'amore”.
 la poesia | wiersz; poezja | f | 🪶 | A scuola imparavamo le {poesie} a memoria. | W szkole uczyliśmy się wierszy na pamięć. | -
 il capolavoro | arcydzieło | m | 🏆 | Il «David» è un {capolavoro}. | „Dawid” to arcydzieło. | Capo + lavoro: „główna praca”.
-la mostra | wystawa | f | 🏛️ | Abbiamo visto una {mostra} su Leonardo. | Widzieliśmy wystawę o Leonardzie. | -
-lo spettacolo | przedstawienie; spektakl | m | 🎪 | Lo {spettacolo} comincia alle nove. | Przedstawienie zaczyna się o dziewiątej. | -
 l'attore / l'attrice | aktor / aktorka | m | 🎬 | Sofia Loren è un'{attrice} famosa. | Sofia Loren jest sławną aktorką. | -
 il regista / la regista | reżyser / reżyserka | m | 📽️ | Il {regista} ha vinto un Oscar. | Reżyser zdobył Oscara. | -
 il pubblico | publiczność | m | 👏 | Il {pubblico} ha applaudito a lungo. | Publiczność długo biła brawo. | -
@@ -1128,7 +1101,6 @@ la scultura | rzeźba | f | 🗿 | Nel giardino c'è una {scultura} moderna. | W
 l'opera | opera; dzieło | f | 🎶 | Siamo andati all'{opera} a Verona. | Byliśmy na operze w Weronie. | Akcent: O-pe-ra.
 il secolo | wiek (sto lat) | m | 📜 | La chiesa è del dodicesimo {secolo}. | Kościół jest z dwunastego wieku. | Wiek człowieka to „l'età”.
 famoso / famosa | sławny / sławna | adj | 🌟 | È una canzone molto {famosa}. | To bardzo znana piosenka. | -
-antico / antica | starożytny / starożytna; dawny | adj | 🏺 | Roma {antica} mi affascina. | Fascynuje mnie starożytny Rzym. | Kuzyn polskiego „antyku”.
 commovente | wzruszający / wzruszająca | adj | 🥹 | È un film {commovente}. | To wzruszający film. | -
 `,
   },
@@ -1138,9 +1110,7 @@ commovente | wzruszający / wzruszająca | adj | 🥹 | È un film {commovente}.
     emoji: '💶',
     title: { pl: 'Pieniądze na co dzień', en: 'Everyday money' },
     items: `
-i soldi | pieniądze | mpl | 💵 | Non ho abbastanza {soldi} con me. | Nie mam przy sobie dość pieniędzy. | Od rzymskiej monety „solidus”, z której wziął się też nasz „żołd”. Oficjalnie: il denaro.
 il portafoglio | portfel | m | 👛 | Ho perso il {portafoglio}! | Zgubiłam portfel! | -
-prestare | pożyczać (komuś) | v | 🤲 | Mi {presti} dieci euro? | Pożyczysz mi dziesięć euro? | Prestare = pożyczyć komuś; „prendere in prestito” = pożyczyć od kogoś.
 restituire | oddawać; zwracać | v | ↩️ | Devo {restituire} il libro in biblioteca. | Muszę oddać książkę do biblioteki. | -
 il debito | dług | m | 📉 | Ha pagato tutti i {debiti}. | Spłacił wszystkie długi. | -
 la bolletta | rachunek (za prąd, gaz) | f | 🧾 | È arrivata la {bolletta} della luce. | Przyszedł rachunek za prąd. | W restauracji rachunek to „il conto”.
@@ -1156,11 +1126,9 @@ la garanzia | gwarancja | f | 📜 | La {garanzia} è scaduta. | Gwarancja wygas
 la consegna | dostawa | f | 🚚 | La {consegna} è gratuita. | Dostawa jest bezpłatna. | -
 consegnare | dostarczać; oddawać | v | 📬 | Hanno {consegnato} il pacco stamattina. | Dziś rano dostarczyli paczkę. | -
 l'offerta | oferta; promocja | f | 🏷️ | Il caffè è in {offerta}. | Kawa jest w promocji. | -
-gratis | za darmo | adv | 🆓 | Il primo mese è {gratis}. | Pierwszy miesiąc jest za darmo. | -
 aumentare | wzrastać; zwiększać | v | ⬆️ | I prezzi {aumentano} ogni anno. | Ceny rosną co roku. | -
 diminuire | zmniejszać (się); maleć | v | ⬇️ | Il numero dei turisti è {diminuito}. | Liczba turystów zmalała. | -
 valere la pena | być wartym zachodu | phr | 🌄 | {Vale la pena} visitare Matera. | Warto odwiedzić Materę. | -
-scegliere | wybierać | v | 🛍️ | Non so quale {scegliere}. | Nie wiem, który wybrać. | scelgo, scegli, sceglie, scegliamo, scegliete, scelgono. Imiesłów: scelto.
 `,
   },
   {
@@ -1172,8 +1140,6 @@ scegliere | wybierać | v | 🛍️ | Non so quale {scegliere}. | Nie wiem, któ
 però | jednak; ale | conj | ↪️ | È bello, {però} costa troppo. | Jest ładne, ale za drogie. | Akcent na końcu. Mocniejsze niż „ma” i może stać też na końcu zdania.
 quindi | więc; zatem | conj | ➡️ | Piove, {quindi} restiamo a casa. | Pada, więc zostajemy w domu. | -
 infatti | rzeczywiście; bo przecież | conj | 👌 | È stanca: {infatti} dorme già. | Jest zmęczona: rzeczywiście, już śpi. | Potwierdza to, co powiedziano wcześniej.
-invece | natomiast; za to | adv | 🔄 | Io bevo il tè, lui {invece} il caffè. | Ja piję herbatę, on natomiast kawę. | „Invece di” = zamiast.
-mentre | podczas gdy; kiedy | conj | ⏳ | {Mentre} cucinavo, ascoltavo la radio. | Kiedy gotowałam, słuchałam radia. | O czynności w toku: z imperfetto.
 anche se | chociaż; nawet jeśli | conj | 🌧️ | Esco {anche se} piove. | Wychodzę, chociaż pada. | Ze zwykłym trybem.
 benché | chociaż; mimo że | conj | 🌦️ | {Benché} sia tardi, non ho sonno. | Chociaż jest późno, nie chce mi się spać. | Zawsze z congiuntivo. Tak samo „sebbene”.
 nonostante | mimo; pomimo | prep | ☔ | {Nonostante} la pioggia siamo usciti. | Mimo deszczu wyszliśmy. | -
@@ -1189,7 +1155,6 @@ altrimenti | w przeciwnym razie; bo inaczej | adv | ⛔ | Sbrigati, {altrimenti}
 né… né… | ani… ani… | conj | 🚫 | Non mangio {né carne né} pesce. | Nie jem ani mięsa, ani ryb. | -
 sia… sia… | zarówno… jak i… | conj | 🤝 | Parlo {sia italiano sia} inglese. | Mówię zarówno po włosku, jak i po angielsku. | Mówi się też: sia… che…
 soprattutto | przede wszystkim; zwłaszcza | adv | 🔝 | Amo {soprattutto} il gelato al pistacchio. | Uwielbiam zwłaszcza lody pistacjowe. | -
-almeno | przynajmniej | adv | 🤏 | Bevi {almeno} un bicchiere d'acqua! | Wypij przynajmniej szklankę wody! | -
 addirittura | wręcz; aż (tak) | adv | 😲 | Ha pianto {addirittura} mio padre. | Płakał nawet mój ojciec. | Samo „Addirittura!” = Aż tak?!
 ormai | już (nieodwołalnie) | adv | 🍂 | {Ormai} è troppo tardi. | Teraz już jest za późno. | „Già” to zwykłe już, „ormai” dodaje: i nic się nie da zrobić.
 comunque | w każdym razie; tak czy inaczej | adv | 🤷 | {Comunque}, ne parliamo domani. | W każdym razie porozmawiamy o tym jutro. | -
@@ -1238,7 +1203,6 @@ il modulo | formularz | m | 📋 | Deve compilare questo {modulo}. | Musi pani w
 compilare | wypełniać (formularz) | v | ✍️ | Mi aiuti a {compilare} la domanda? | Pomożesz mi wypełnić wniosek? | „Domanda” to też podanie, wniosek.
 la firma | podpis | f | 🖋️ | Qui manca la sua {firma}. | Tu brakuje pani podpisu. | Fałszywy przyjaciel: to nie firma! Firma to „l'azienda” albo „la ditta”.
 firmare | podpisywać | v | ✒️ | Dove devo {firmare}? | Gdzie mam podpisać? | -
-il documento | dokument | m | 📄 | Mi fa vedere un {documento}, per favore? | Czy mogę zobaczyć dokument? | -
 la carta d'identità | dowód osobisty | f | 🪪 | La mia {carta d'identità} è scaduta. | Mój dowód stracił ważność. | -
 il cognome | nazwisko | m | 📛 | Come si scrive il suo {cognome}? | Jak się pisze pani nazwisko? | Nome = imię, cognome = nazwisko.
 la data di nascita | data urodzenia | f | 👶 | Scriva qui la {data di nascita}. | Proszę tu wpisać datę urodzenia. | -
@@ -1247,7 +1211,6 @@ la fila | kolejka | f | 🧍‍♂️ | C'è una {fila} lunghissima. | Jest bard
 la lettera | list; litera | f | ✉️ | Ho scritto una {lettera} al sindaco. | Napisałam list do burmistrza. | -
 la busta | koperta; torebka (sklepowa) | f | 📩 | Metti la lettera nella {busta}. | Włóż list do koperty. | -
 il francobollo | znaczek pocztowy | m | 📮 | Un {francobollo} per la Polonia, per favore. | Znaczek do Polski poproszę. | -
-il pacco | paczka | m | 📦 | Il {pacco} non è ancora arrivato. | Paczka jeszcze nie doszła. | -
 spedire | wysyłać (pocztą); nadawać | v | 📫 | Vorrei {spedire} questo pacco in Polonia. | Chciałabym wysłać tę paczkę do Polski. | spedisco, spedisci, spedisce…
 distinti saluti | z poważaniem | phr | 🤵 | {Distinti saluti}, Anna Nowak. | Z poważaniem, Anna Nowak. | Koniec oficjalnego listu. Mniej oficjalnie: „Cordiali saluti”.
 la richiesta | prośba; wniosek | f | 🙏 | Ho una {richiesta} da farle. | Mam do pani prośbę. | -
@@ -1255,7 +1218,6 @@ il permesso | pozwolenie | m | 🛂 | Serve un {permesso} speciale. | Potrzebne 
 il certificato | zaświadczenie | m | 📜 | Mi serve un {certificato} medico. | Potrzebuję zaświadczenia lekarskiego. | -
 valido / valida | ważny / ważna (o dokumencie) | adj | 🟢 | Il biglietto è {valido} per due ore. | Bilet jest ważny przez dwie godziny. | Ważna sprawa = una cosa importante.
 scaduto / scaduta | przeterminowany / przeterminowana; nieważny | adj | 🔴 | Questo yogurt è {scaduto}. | Ten jogurt jest przeterminowany. | -
-obbligatorio / obbligatoria | obowiązkowy / obowiązkowa | adj | ❗ | La prenotazione è {obbligatoria}. | Rezerwacja jest obowiązkowa. | -
 restare in linea | nie rozłączać się | phr | ☎️ | {Resti in linea}, per favore. | Proszę się nie rozłączać. | -
 richiamare | oddzwaniać | v | 📞 | La {richiamo} tra cinque minuti. | Oddzwonię do pani za pięć minut. | „La” = panią: forma grzecznościowa.
 `,

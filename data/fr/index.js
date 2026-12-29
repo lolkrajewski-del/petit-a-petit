@@ -8,9 +8,14 @@ import * as C1 from './c1.js';
 import { READINGS } from './readings.js';
 import { EXTRA } from './extra.js';
 import { BEYOND } from './beyond.js';
+import { EXAM } from './exam.js';
+import * as MORE from './words.js';
 import { VERBS, TENSES, PERSONS, conjugate, pronounFor } from './verbs.js';
 import { NUMBER_LEVELS } from './numbers.js';
 import { explain, explainLesson, explainTense, explainNumber, explainSound, otherForm } from './explain.js';
+
+/** Units added later stand at the end of their level. */
+const byLevel = (units) => ['A1', 'A2', 'B1', 'B2', 'C1'].flatMap((level) => units.filter((u) => u.level === level));
 
 const SUBJ_CUES = ['que je', 'que tu', "qu'il / qu'elle", 'que nous', 'que vous', "qu'ils / qu'elles"];
 
@@ -361,8 +366,10 @@ export default {
   },
 
   glossary: GLOSSARY,
-  vocab: { UNITS: [...UNITS, ...B2.UNITS, ...C1.UNITS], FIELDS },
-  LESSONS: [...LESSONS, ...B2.LESSONS, ...C1.LESSONS],
+  vocab: { UNITS: byLevel([...UNITS, ...B2.UNITS, ...C1.UNITS, ...MORE.UNITS]), FIELDS },
+  LESSONS: [...LESSONS, ...B2.LESSONS, ...C1.LESSONS, ...MORE.LESSONS],
+  exam: EXAM, // what the real exam of each level asks for; the papers are only fetched when one is opened
+  loadPapers: () => import('./papers.js'),
   SOUNDS,
   STORIES: [...STORIES, ...B2.STORIES, ...C1.STORIES, ...READINGS],
   dailyReading: true, // a text to read in every daily session

@@ -1,7 +1,7 @@
 import { h, clear, fit } from '../ui.js';
 import { icon } from '../icons.js';
 import { t, tr, lang, TIPS } from '../i18n.js';
-import { settings, updateSettings, streak, getState, day, dayKey } from '../store.js';
+import { settings, updateSettings, streak, getState, day, dayKey, save } from '../store.js';
 import { DAY, dayStart } from '../fsrs.js';
 import { counts, vocabStats, coverage, upcomingNew, forecast, suggestedLesson, suggestedStory, suggestedSet } from '../srs.js';
 import { COURSE } from '../content.js';
@@ -24,7 +24,8 @@ export function renderHome(root) {
   const n = streak();
 
   const lv = courseLevels().length ? levelStatus() : null;
-  const ups = lv ? takeNewlyReached(lv.levels).map((l) => levelUpCard(l, lv.levels[lv.levels.indexOf(l) + 1] ?? null)) : [];
+  const up = lv ? takeNewlyReached(lv.levels).at(-1) : null; // one exam can bring several levels: the highest is announced
+  const ups = up ? [levelUpCard(up, lv.levels[lv.levels.indexOf(up) + 1] ?? null)] : [];
 
   // Today's session: the week is a staircase that grows out of the Start button
   const minutes = Math.max(1, Math.ceil((settings().quick ? c.due * 5 + c.newLeft * 30 : c.due * 8 + c.newLeft * 45) / 60));
@@ -56,6 +57,8 @@ export function renderHome(root) {
   const set = suggestedSet();
   if (set) nextItems.push(link(`#/extra/${set.id}`, set.emoji, t('p.extra'), tr(set.title)));
   nextItems.push(link('#/numbers', '🔢', t('home.numbers'), COURSE.numbersTeaser));
+  const due = lv?.examDue;
+  if (due) nextItems.unshift(link(`#/exam/${due.id}`, '🎓', due.exam.name, t('exam.next', { lvl: due.id })));
   if (suggestPlacement()) nextItems.unshift(link('#/placement', '🎯', t('plc.cardTitle'), t('plc.cardSub')));
   else if (suggestStepBack()) nextItems.unshift(link('#/placement/back', '↩️', t('plc.backCard'), t('plc.backTitle')));
 
@@ -79,6 +82,7 @@ export function renderHome(root) {
       'div',
       { class: 'home-rest' },
       ups,
+      lv && getState().stricter === 'new' ? stricterCard() : null,
       h('h2', { class: 'section-title' }, t('home.nextUp')),
       h('div', { class: 'link-list' }, nextItems),
       h('h2', { class: 'section-title' }, t('nav.progress')),
@@ -87,6 +91,26 @@ export function renderHome(root) {
       standalone ? null : h('p', { class: 'muted small' }, t('home.install')),
     ),
   );
+}
+
+/** Once, to those who had started before levels asked for an exam: why a level may have gone back. */
+function stricterCard() {
+  const el = h(
+    'section',
+    { class: 'level-up', role: 'status' },
+    h('h2', {}, t('lvl.stricter')),
+    h('p', {}, t('lvl.stricterSub')),
+    h('button', {
+      class: 'btn small',
+      type: 'button',
+      onclick: () => {
+        getState().stricter = 'seen';
+        save(true);
+        el.remove();
+      },
+    }, 'OK'),
+  );
+  return el;
 }
 
 /** The last seven days as seven steps, today last and highest: filled when there was some study. */

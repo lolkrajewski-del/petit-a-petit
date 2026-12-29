@@ -78,12 +78,9 @@ l'amende | fine | grzywna; mandat | f | 💸 | J'ai eu une {amende} dans le mét
 la peine | sentence; sorrow; trouble | kara; smutek; trud | f | ⛓️ | Il risque une {peine} de cinq ans. | He faces a five-year sentence. | Grozi mu kara pięciu lat. | "Ça me fait de la peine" = it makes me sad.
 condamner | to convict; to condemn | skazywać; potępiać | v | 🔒 | Il a été {condamné} à deux ans de prison. | He was sentenced to two years in prison. | Skazano go na dwa lata więzienia. | The m is silent: [kɔ̃dane].
 porter plainte | to press charges | złożyć skargę (na policji) | phr | 📝 | Tu devrais {porter plainte}. | You should go to the police. | Powinnaś to zgłosić na policję. | porter plainte contre quelqu'un.
-l'enquête | investigation; survey | śledztwo; ankieta | f | 🔎 | L'{enquête} n'est pas terminée. | The investigation isn't over. | Śledztwo się nie skończyło. | Both a police investigation and a survey.
 soupçonner | to suspect | podejrzewać | v | 🕵️ | La police le {soupçonne} de mentir. | The police suspect him of lying. | Policja podejrzewa, że kłamie. | soupçonner quelqu'un de + infinitive.
 avouer | to confess | wyznawać; przyznawać się | v | 😔 | Il a fini par tout {avouer}. | In the end he confessed everything. | W końcu przyznał się do wszystkiego. | -
-interdire | to forbid; to ban | zakazywać | v | 🚫 | La loi {interdit} de fumer ici. | The law forbids smoking here. | Prawo zabrania tu palić. | Sign: interdit de stationner.
 autoriser | to authorise; to allow | zezwalać | v | ✅ | Les chiens ne sont pas {autorisés}. | Dogs are not allowed. | Psy nie mają wstępu. | -
-respecter | to respect; to obey | szanować; przestrzegać | v | 🙏 | Il faut {respecter} les règles. | You have to follow the rules. | Trzeba przestrzegać zasad. | -
 la victime | victim | ofiara | f | 🕯️ | L'accident a fait deux {victimes}. | Two people were killed or hurt in the accident. | W wypadku były dwie ofiary. | Always feminine, also for a man, like Polish "ofiara".
 la norme | standard; norm | norma | f | 📐 | Ce jouet ne respecte pas les {normes}. | This toy doesn't meet the standards. | Ta zabawka nie spełnia norm. | -
 `,
@@ -123,22 +120,18 @@ le CDI | permanent contract | umowa na czas nieokreślony | m | 📄 | J'ai enfi
     emoji: '🔬',
     title: { en: 'Science & research', pl: 'Nauka i badania' },
     items: `
-le chercheur / la chercheuse | researcher | badacz; badaczka | m | 🧑‍🔬 | Les {chercheurs} ont publié leurs résultats. | The researchers have published their results. | Badacze opublikowali wyniki. | From chercher, to look for.
 la recherche | research; search | badania; poszukiwanie | f | 🔍 | Elle fait de la {recherche} sur le cerveau. | She does research on the brain. | Prowadzi badania nad mózgiem. | -
 la découverte | discovery | odkrycie | f | 💡 | C'est une {découverte} importante. | It's an important discovery. | To ważne odkrycie. | -
-découvrir | to discover | odkrywać | v | 🗺️ | On a {découvert} une nouvelle planète. | A new planet has been discovered. | Odkryto nową planetę. | Like ouvrir: découvert.
 le scientifique / la scientifique | scientist | naukowiec; naukowczyni | m | 🧪 | Les {scientifiques} restent prudents. | Scientists remain cautious. | Naukowcy pozostają ostrożni. | -
 l'expérience scientifique | scientific experiment | eksperyment naukowy | f | ⚗️ | Cette {expérience scientifique} a échoué. | This scientific experiment failed. | Ten eksperyment naukowy się nie udał. | "expérience" alone is either experience or an experiment.
 l'hypothèse | hypothesis | hipoteza | f | 🤔 | Ce n'est qu'une {hypothèse}. | It's only a hypothesis. | To tylko hipoteza. | -
 la théorie | theory | teoria | f | 📚 | En {théorie}, ça marche. | In theory, it works. | W teorii to działa. | -
-prouver | to prove | udowadniać | v | ✔️ | Rien ne {prouve} qu'il a menti. | Nothing proves that he lied. | Nic nie dowodzi, że skłamał. | -
 les données | data | dane | fpl | 💾 | Les {données} sont incomplètes. | The data is incomplete. | Dane są niekompletne. | From donner: "the given things", exactly like Polish "dane".
 le taux | rate | wskaźnik; stopa | m | 📊 | Le {taux} de chômage a baissé. | The unemployment rate has fallen. | Stopa bezrobocia spadła. | The x is silent: [to].
 le cerveau | brain | mózg | m | 🧠 | Le {cerveau} a besoin de sommeil. | The brain needs sleep. | Mózg potrzebuje snu. | -
 le vaccin | vaccine | szczepionka | m | 💉 | Le {vaccin} est gratuit pour les enfants. | The vaccine is free for children. | Szczepionka jest darmowa dla dzieci. | -
 l'intelligence artificielle | artificial intelligence | sztuczna inteligencja | f | 🤖 | L'{intelligence artificielle} change nos métiers. | Artificial intelligence is changing our jobs. | Sztuczna inteligencja zmienia nasze zawody. | IA in French, not AI.
 le robot | robot | robot | m | 🦾 | Un {robot} nettoie la gare la nuit. | A robot cleans the station at night. | Robot sprząta dworzec w nocy. | A Czech word; the t is silent in French.
-l'outil | tool | narzędzie | m | 🛠️ | C'est un {outil} très pratique. | It's a very handy tool. | To bardzo praktyczne narzędzie. | The l is silent: [uti].
 fiable | reliable | wiarygodny; niezawodny | adj | 🔩 | Cette source n'est pas {fiable}. | This source isn't reliable. | To źródło nie jest wiarygodne. | -
 précis / précise | precise; accurate | dokładny; precyzyjny | adj | 📍 | Sois plus {précis}, s'il te plaît. | Be more specific, please. | Wyrażaj się dokładniej, proszę. | -
 mesurer | to measure | mierzyć | v | 📏 | Comment {mesurer} le bonheur ? | How do you measure happiness? | Jak zmierzyć szczęście? | Also height: Je mesure 1 m 70.
@@ -162,9 +155,7 @@ la source | source; spring | źródło | f | 💧 | D'après une {source} proche
 la rumeur | rumour | plotka; pogłoska | f | 🤫 | Ce n'est qu'une {rumeur}. | It's just a rumour. | To tylko plotka. | -
 la fausse nouvelle | fake news story | fałszywa wiadomość | f | 🚨 | Cette {fausse nouvelle} a fait le tour du web. | This fake story went all round the web. | Ta fałszywa wiadomość obiegła cały internet. | Many people simply say "une fake news".
 diffuser | to broadcast; to spread | nadawać; rozpowszechniać | v | 📶 | L'interview sera {diffusée} ce soir. | The interview will be broadcast tonight. | Wywiad zostanie wyemitowany dziś wieczorem. | -
-publier | to publish; to post | publikować | v | 🖨️ | Elle {publie} une photo par jour. | She posts one photo a day. | Publikuje jedno zdjęcie dziennie. | -
 suivre l'actualité | to follow the news | śledzić wiadomości | phr | 🧐 | J'ai arrêté de {suivre l'actualité}. | I've stopped following the news. | Przestałam śledzić wiadomości. | -
-le lecteur / la lectrice | reader | czytelnik; czytelniczka | m | 👓 | Le journal a perdu des {lecteurs}. | The paper has lost readers. | Gazeta straciła czytelników. | -
 le commentaire | comment | komentarz | m | 💬 | Ne lis pas les {commentaires}. | Don't read the comments. | Nie czytaj komentarzy. | -
 le contenu | content | treść; zawartość | m | 📦 | Le {contenu} est réservé aux abonnés. | The content is for subscribers only. | Treść jest tylko dla abonentów. | -
 la vie privée | private life; privacy | życie prywatne; prywatność | f | 🔐 | Je tiens à ma {vie privée}. | I value my privacy. | Cenię swoją prywatność. | -
@@ -227,7 +218,6 @@ le lien de parenté | family tie | pokrewieństwo | m | 🧬 | Vous avez un {lie
 la belle-mère | mother-in-law; stepmother | teściowa; macocha | f | 👒 | Ma {belle-mère} cuisine très bien. | My mother-in-law is a very good cook. | Moja teściowa świetnie gotuje. | "Beautiful mother": polite, and used for both.
 élever | to raise; to bring up | wychowywać | v | 👶 | Elle a {élevé} trois enfants seule. | She raised three children alone. | Sama wychowała troje dzieci. | j'élève: è before a silent e.
 obéir (à) | to obey | słuchać się (kogoś) | v | 🐕 | Ce chien n'{obéit} à personne. | This dog doesn't obey anyone. | Ten pies nikogo nie słucha. | Like finir, + à.
-supporter | to bear; to stand | znosić; wytrzymywać | v | 😤 | Je ne {supporte} plus ce bruit. | I can't stand this noise any more. | Nie znoszę już tego hałasu. | False friend: to support = soutenir.
 s'éloigner (de) | to move away; to drift apart | oddalać się | v | 🛤️ | Avec le temps, nous {nous sommes éloignées}. | Over time we drifted apart. | Z czasem oddaliłyśmy się od siebie. | -
 la complicité | closeness; mutual understanding | porozumienie bez słów | f | 😉 | Il y a une vraie {complicité} entre eux. | There's a real bond between them. | Jest między nimi prawdziwe porozumienie. | Also legal complicity; here it's warm.
 faire la connaissance de | to meet; to get to know | poznać (kogoś) | phr | 👋 | J'ai {fait la connaissance de} son frère. | I met her brother. | Poznałam jej brata. | -
@@ -302,7 +292,6 @@ la pauvreté | poverty | bieda; ubóstwo | f | 🥣 | La {pauvreté} touche auss
 la richesse | wealth | bogactwo | f | 💎 | La {richesse} est mal répartie. | Wealth is badly distributed. | Bogactwo jest źle rozłożone. | -
 le sans-abri / la sans-abri | homeless person | osoba bezdomna | m | 🌃 | L'association aide les {sans-abri}. | The charity helps homeless people. | Stowarzyszenie pomaga bezdomnym. | "without shelter"; no s in the plural. Also: SDF.
 le bénévole / la bénévole | volunteer | wolontariusz; wolontariuszka | m | 🙋 | Nous cherchons des {bénévoles}. | We're looking for volunteers. | Szukamy wolontariuszy. | "un volontaire" is someone who steps forward.
-l'association | charity; club | stowarzyszenie | f | 🫱 | Je suis membre d'une {association} sportive. | I'm a member of a sports club. | Jestem członkinią stowarzyszenia sportowego. | -
 l'immigration | immigration | imigracja | f | 🧳 | L'{immigration} fait souvent débat. | Immigration is often debated. | Imigracja często budzi dyskusje. | -
 le réfugié / la réfugiée | refugee | uchodźca; uchodźczyni | m | ⛺ | La ville a accueilli des {réfugiés}. | The town took in refugees. | Miasto przyjęło uchodźców. | -
 accueillir | to welcome; to take in | przyjmować (gości) | v | 🚪 | Ils nous ont {accueillis} à bras ouverts. | They welcomed us with open arms. | Przyjęli nas z otwartymi ramionami. | j'accueille: watch the spelling, u before e.
@@ -460,7 +449,7 @@ export const LESSONS = [
   {
     id: 'g44',
     emoji: '🪝',
-    after: 'u51',
+    after: 'n47',
     title: { en: 'lequel, auquel, duquel: which after a preposition', pl: 'lequel, auquel, duquel: „który” po przyimku' },
     body: `
 <div class="callout tip">📌 <b>In short:</b> After a preposition, "which" is <b class="say">lequel</b>, and it agrees with its noun: <b class="say">la table <u>sur laquelle</u>…</b>. For people <b class="say">qui</b> is enough: <b class="say">l'ami <u>avec qui</u>…</b></div>

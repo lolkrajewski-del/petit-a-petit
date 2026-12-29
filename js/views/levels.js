@@ -40,20 +40,38 @@ export function levelUpCard(level, next) {
     'section',
     { class: 'level-up', role: 'status' },
     levelBadge(level.id, 'big done'),
-    h('h2', {}, t('lvl.up', { lvl: level.id })),
-    h('p', {}, t('lvl.upSub', { lvl: level.id })),
+    h('h2', {}, t(level.exam ? 'lvl.up' : 'lvl.upNoExam', { lvl: level.id })),
+    h('p', {}, t(level.exam ? 'lvl.upSub' : 'lvl.upSubNoExam')),
     next ? h('p', { class: 'muted' }, t('lvl.upNext', { lvl: next.id, name: tr(next.info.name) })) : '',
   );
 }
 
-/** Progress screen: every level with its words, grammar and what it lets you do. */
+const reachedNote = (l) => t(l.exam ? 'lvl.reached' : 'lvl.reachedNoExam', { lvl: l.id });
+
+/** The parts of a level's practice exam: a step for each, filled when it is passed. */
+const examLine = (l) =>
+  h(
+    'a',
+    { class: `exam-line ${l.covered && !l.reached ? 'due' : ''}`, href: `#/exam/${l.id}` },
+    h('span', {}, `${t('lvl.exam')} ${l.exam.name}`),
+    h('span', { class: 'exam-steps', 'aria-hidden': 'true' }, l.exam.parts.map((p) => h('span', { class: p.passed ? 'on' : '' }))),
+    h('span', {}, l.examPassed ? '✓' : `${l.exam.passed}/${l.exam.total}`),
+  );
+
+/** Progress screen: every level with its words, grammar, exam and what it lets you do. */
 export function levelList(status) {
   return h(
     'div',
     { class: 'card level-list' },
     status.levels.map((l) => {
       const isCurrent = l === status.current && !status.finished;
-      const state = l.reached ? h('span', { class: 'chip status-known' }, '✓ ', t('lvl.reached', { lvl: l.id })) : isCurrent ? h('span', { class: 'chip here' }, t('lvl.here')) : '';
+      const state = l.reached
+        ? h('span', { class: 'chip status-known' }, '✓ ', reachedNote(l))
+        : l.covered
+          ? h('span', { class: 'chip here' }, t('lvl.covered'))
+          : isCurrent
+            ? h('span', { class: 'chip here' }, t('lvl.here'))
+            : '';
       const can = h('p', { class: 'small' }, tr(l.info.can));
       return h(
         'div',
@@ -65,11 +83,12 @@ export function levelList(status) {
           h('div', { class: 'row gap' }, levelName(l, state), h('small', { class: 'muted' }, pct(l.fraction))),
           progressBar(l.fraction, 'thin'),
           h('small', { class: 'muted' }, `${t('lvl.words')} ${l.words.done}/${l.words.total} · ${t('lvl.grammar')} ${l.grammar.done}/${l.grammar.total}`),
+          l.exam ? examLine(l) : null,
           isCurrent ? h('div', {}, h('small', { class: 'stat-label' }, t('lvl.canDo')), can) : h('details', {}, h('summary', {}, t('lvl.canDo')), can),
         ),
       );
     }),
-    h('p', { class: 'muted small' }, t('lvl.note')),
+    h('p', { class: 'muted small' }, t(status.levels.some((l) => l.exam) ? 'lvl.note' : 'lvl.noteNoExam')),
   );
 }
 
@@ -80,7 +99,7 @@ export function levelHeading(level, status) {
     'div',
     { class: `level-heading ${isCurrent ? 'current' : ''}` },
     levelBadge(level.id, level.reached ? 'done small' : isCurrent ? 'small' : 'small muted'),
-    levelName(level, level.reached ? h('span', { class: 'chip status-known' }, '✓') : isCurrent ? h('span', { class: 'chip here' }, t('lvl.here')) : null),
+    levelName(level, level.reached ? h('span', { class: 'chip status-known' }, '✓') : level.covered ? h('span', { class: 'chip here' }, t('lvl.covered')) : isCurrent ? h('span', { class: 'chip here' }, t('lvl.here')) : null),
     h('small', { class: 'muted' }, pct(level.fraction)),
   );
 }

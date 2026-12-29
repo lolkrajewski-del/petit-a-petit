@@ -12,9 +12,10 @@ import { numberToItalian } from './numbers.js';
 import { NOTES_A } from './explain-a.js';
 import { NOTES_B } from './explain-b.js';
 import { NOTES_C } from './explain-c.js';
+import { NOTES_MORE } from './explain-more.js';
 import { SET_NOTES } from './explain-sets.js';
 
-export const LESSON_NOTES = { ...NOTES_A, ...NOTES_B, ...NOTES_C };
+export const LESSON_NOTES = { ...NOTES_A, ...NOTES_B, ...NOTES_C, ...NOTES_MORE };
 export { SET_NOTES };
 
 const PEOPLE = ['ja', 'ty', 'on, ona; pan, pani', 'my', 'wy', 'oni, one'];
@@ -382,9 +383,10 @@ const bare = (fr) => {
 };
 // The noun that decides, in names of two words where it isn't the first.
 const HEAD = { 'fine settimana': 'fine settimana', 'prima pagina': 'pagina', 'pronto soccorso': 'soccorso', 'libero arbitrio': 'arbitrio', 'dolce vita': 'vita', 'dolce far niente': 'dolce far niente' };
+const GREEK_MA = 'Słowa na -ma, które przyszły z greki, są męskie: *il problema, il tema, il clima, il programma*.';
 const GENDER_NOTES = {
   mano: '*Mano* kończy się na -o, a mimo to jest żeńska. To najsłynniejszy wyjątek: *la mano, le mani*.',
-  problema: 'Słowa na -ma, które przyszły z greki, są męskie: *il problema, il tema, il clima, il programma*.',
+  problema: GREEK_MA,
   pianeta: '*Pianeta* przyszło z greki i jest męskie mimo -a, jak *il poeta*.',
   crisi: 'Greckie słowa na -i są żeńskie i nie zmieniają się w liczbie mnogiej: *la crisi, le crisi*.',
   ipotesi: 'Greckie słowa na -i są żeńskie i nie zmieniają się w liczbie mnogiej: *l’ipotesi, le ipotesi*.',
@@ -402,9 +404,18 @@ const GENDER_NOTES = {
   euro: '*Euro* jest męskie i nie zmienia się w liczbie mnogiej: *un euro, due euro*.',
   gente: '*Gente* jest żeńskie i stoi w liczbie pojedynczej, choć znaczy „ludzie”: *la gente è simpatica*.',
   notte: 'Końcówka -e nic nie mówi. Pomaga powitanie: *buona notte*, więc żeński.',
+  foto: '*La foto* to skrót od *la fotografia*, więc zostaje żeńska mimo -o. W liczbie mnogiej się nie zmienia: *le foto*.',
+  moto: '*La moto* to skrót od *la motocicletta*, więc zostaje żeńska mimo -o. W liczbie mnogiej się nie zmienia: *le moto*.',
+  radio: '*La radio* to skrót od *la radiotelefonia*, więc jest żeńska mimo -o. W liczbie mnogiej się nie zmienia: *le radio*.',
+  cinema: '*Il cinema* to skrót od *il cinematografo*, więc jest męskie mimo -a. W liczbie mnogiej się nie zmienia: *i cinema*.',
+  milano: 'Nazwy miast są żeńskie, nawet te na -o, bo Włoch myśli przy nich o *la città*: *Milano è bella*.',
+  programma: GREEK_MA,
+  panorama: GREEK_MA,
+  diploma: GREEK_MA,
+  clima: GREEK_MA,
 };
 
-const ONE_FORM = new Set(['insegnante', 'utente', 'emigrante', 'testimone', 'giudice', 'collega', 'giornalista', 'regista', 'menefreghista']);
+const ONE_FORM = new Set(['insegnante', 'utente', 'emigrante', 'testimone', 'giudice', 'collega', 'giornalista', 'regista', 'menefreghista', 'autista', 'elettricista', 'opinionista']);
 
 /** Why a noun has its gender: the ending, or the exception to it. */
 export function genderReason(item) {
@@ -456,8 +467,17 @@ export function articleReason(item) {
     case 'le':
       return 'Kilka rzeczy rodzaju żeńskiego: zawsze *le*.';
     default:
-      return null;
+      return bareReason(rest);
   }
+}
+
+const MONTHS = /^(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)$/;
+
+/** Why some nouns stand without an article. */
+function bareReason(word) {
+  if (MONTHS.test(word)) return `Miesiące stoją bez rodzajnika i piszą się małą literą: *${word}*, a „w” to *a* albo *in*: *a ${word}*.`;
+  if (/^mezz(ogiorno|anotte)$/.test(word)) return `O godzinie mówi się bez rodzajnika: *è ${word}, a ${word}*.`;
+  return 'To nazwa własna. Imiona, nazwy miast i większość świąt stoją bez rodzajnika: *Roma, Natale, Pasqua*.';
 }
 
 // Masculine plurals in -co: only -ico softens to -ci (simpatico, economico), and antico doesn't.

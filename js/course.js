@@ -5,6 +5,7 @@ import { setArticleRules } from './check.js';
 import { setVoiceLanguage } from './speech.js';
 import { setCourseText } from './i18n.js';
 import { load } from './store.js';
+import { syncWithCourse } from './placement.js';
 
 const COURSE_KEY = 'petit-a-petit.course';
 
@@ -90,6 +91,7 @@ export async function activateCourse(id) {
   initContent(course);
   setCourseText(course);
   load(course);
+  syncWithCourse();
   document.title = course.app;
   document.documentElement.dataset.course = id; // the colour of its icon, for the main panels
   document.querySelector('link[rel="manifest"]')?.setAttribute('href', course.manifest);

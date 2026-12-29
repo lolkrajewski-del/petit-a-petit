@@ -8,9 +8,14 @@ import * as B2 from './b2.js';
 import * as C1 from './c1.js';
 import { EXTRA } from './extra.js';
 import { BEYOND } from './beyond.js';
+import { EXAM } from './exam.js';
+import * as MORE from './words.js';
 import { VERBS, TENSES, PERSONS, conj } from './verbs.js';
 import { NUMBER_LEVELS, numberToItalian } from './numbers.js';
 import { explain, explainRule, explainLesson, explainTense, explainNumber, explainSound, otherForm, withReasons } from './explain.js';
+
+/** Units added later stand at the end of their level. */
+const byLevel = (units) => ['A1', 'A2', 'B1', 'B2', 'C1'].flatMap((level) => units.filter((u) => u.level === level));
 
 const PRAISE = ['Perfetto!', 'Brava!', 'Ottimo!', 'Esatto!', 'Benissimo!', 'Giusto!', 'Fantastico!', 'Bravissima!'];
 
@@ -64,6 +69,50 @@ const GLOSSARY = {
   ci: 'nas, nam; tam; o tym',
   vi: 'was, wam',
   ne: 'tego, z tego; o tym',
+  allo: 'do, w (a + lo)',
+  agli: 'do, w (a + gli)',
+  dello: 'dopełniacz: czyj, czego (di + lo)',
+  degli: 'dopełniacz; kilka (di + gli)',
+  dallo: 'od, z, u (da + lo)',
+  dagli: 'od, z, u (da + gli)',
+  dai: 'od, z, u (da + i); dajesz (dare); no weź!',
+  dalle: 'od, z, u (da + le)',
+  nello: 'w (in + lo)',
+  nei: 'w (in + i)',
+  negli: 'w (in + gli)',
+  nelle: 'w (in + le)',
+  sullo: 'na (su + lo)',
+  sugli: 'na (su + gli)',
+  sulle: 'na (su + le)',
+  suoi: 'jego, jej; pana, pani (l. mnoga)',
+  sue: 'jego, jej; pana, pani (l. mnoga)',
+  tuoi: 'twoi, twoje',
+  tue: 'twoje',
+  mie: 'moje',
+  nostra: 'nasza',
+  nostri: 'nasi, nasze',
+  vostro: 'wasz',
+  vostra: 'wasza',
+  vostri: 'wasi, wasze',
+  questi: 'ci, te',
+  queste: 'te',
+  quel: 'tamten (quello przed spółgłoską)',
+  quei: 'tamci, tamte',
+  quegli: 'tamci, tamte',
+  quelli: 'tamci, tamte; ci, którzy',
+  quelle: 'tamte; te, które',
+  ed: 'i (e przed samogłoską)',
+  ben: 'dobrze; aż (skrócone bene)',
+  buon: 'dobry (skrócone buono)',
+  gran: 'wielki (skrócone grande)',
+  nessun: 'żaden (skrócone nessuno)',
+  alcun: 'żaden, jakiś (skrócone alcuno)',
+  aver: 'mieć (skrócone avere)',
+  poter: 'móc (skrócone potere)',
+  far: 'robić (skrócone fare)',
+  glielo: 'mu to, jej to, im to',
+  gliela: 'mu ją, jej ją, im ją',
+  gliene: 'mu o tym, jej tego trochę',
   me: 'mnie',
   te: 'ciebie, tobie',
   che: 'że; który; co',
@@ -200,8 +249,10 @@ export default {
   },
 
   glossary: GLOSSARY,
-  vocab: { UNITS: [...UNITS, ...B2.UNITS, ...C1.UNITS], FIELDS },
-  LESSONS: withReasons('lesson', [...LESSONS, ...B2.LESSONS, ...C1.LESSONS]),
+  vocab: { UNITS: byLevel([...UNITS, ...B2.UNITS, ...C1.UNITS, ...MORE.UNITS]), FIELDS },
+  LESSONS: withReasons('lesson', [...LESSONS, ...B2.LESSONS, ...C1.LESSONS, ...MORE.LESSONS]),
+  exam: EXAM, // what the real exam of each level asks for; the papers are only fetched when one is opened
+  loadPapers: () => import('./papers.js'),
   SOUNDS,
   STORIES: [...STORIES, ...B2.STORIES, ...C1.STORIES],
   EXTRA: withReasons('set', EXTRA),

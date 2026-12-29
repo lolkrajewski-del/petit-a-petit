@@ -525,7 +525,7 @@ export const LESSONS = [
   {
     id: 'g12',
     emoji: '🔮',
-    after: 'u16',
+    after: 'u29',
     title: { pl: 'Czas przyszły: farò, andrò', en: 'Future tense' },
     body: `
 <div class="callout tip">📌 <b>Najkrócej:</b> „Będę mówić” to po włosku jedno słowo: <b class="say">parlerò</b>. Bierzesz bezokolicznik bez ostatniego <b>-e</b> i dodajesz końcówkę, tę samą we wszystkich grupach.</div>
@@ -569,7 +569,7 @@ export const LESSONS = [
   {
     id: 'g13',
     emoji: '⏳',
-    after: 'u20',
+    after: 'u28',
     title: { pl: 'Imperfetto czy passato prossimo? (aspekt!)', en: 'Imperfetto vs passato prossimo' },
     body: `
 <div class="callout tip">📌 <b>Najkrócej:</b> Powiedz to po polsku. „Robiłam” → <b>imperfetto</b>: <b class="say">leggevo</b> — czytałam. „Zrobiłam” → <b>passato prossimo</b>: <b class="say">ho letto</b> — przeczytałam.</div>
@@ -609,7 +609,7 @@ export const LESSONS = [
   {
     id: 'g14',
     emoji: '👉',
-    after: 'u18',
+    after: 'u25',
     title: { pl: 'Go, ją, je: lo, la, li, le', en: 'Direct object pronouns' },
     body: `
 <div class="callout tip">📌 <b>Najkrócej:</b> Nie powtarzaj rzeczy, o której już mowa. Wstaw <b class="say">lo, la, li</b> albo <b class="say">le</b> <b>przed</b> czasownik: <b class="say">La gonna? La compro.</b> — Spódnica? Kupuję ją.</div>
@@ -648,7 +648,7 @@ export const LESSONS = [
   {
     id: 'g15',
     emoji: '🎬',
-    after: 'u19',
+    after: 'n11',
     title: { pl: 'Właśnie teraz: sto mangiando', en: 'Happening now: stare + gerundio' },
     body: `
 <div class="callout tip">📌 <b>Najkrócej:</b> „Właśnie jem” to <b class="say">sto mangiando</b>. Odmieniasz <b class="say">stare</b>, a drugi czasownik dostaje <b>-ando</b> albo <b>-endo</b>.</div>
@@ -693,7 +693,7 @@ export const LESSONS = [
   {
     id: 'g16',
     emoji: '🥖',
-    after: 'u21',
+    after: 'n13',
     title: { pl: 'Trochę chleba: del, della, ne', en: 'Some & of it: del, della, ne' },
     body: `
 <div class="callout tip">📌 <b>Najkrócej:</b> „Poproszę chleba” to po włosku jakby „z tego chleba”: <b class="say">del pane</b>. A gdy mówisz już tylko, <b>ile</b>, nazwę rzeczy zastępuje <b class="say">ne</b>.</div>
@@ -743,7 +743,7 @@ export const LESSONS = [
   {
     id: 'g17',
     emoji: '⚖️',
-    after: 'u22',
+    after: 'n14',
     title: { pl: 'Porównania: più, meno, meglio', en: 'Comparisons' },
     body: `
 <div class="callout tip">📌 <b>Najkrócej:</b> Zamiast końcówki „-szy” stawiasz przed przymiotnikiem <b class="say">più</b>: <b class="say">più grande</b> — większy. „Niż” to zwykle <b class="say">di</b>.</div>
@@ -789,7 +789,7 @@ export const LESSONS = [
   {
     id: 'g18',
     emoji: '📣',
-    after: 'u23',
+    after: 'n16',
     title: { pl: 'Polecenia: gira! / giri!', en: 'Commands: tu & Lei' },
     body: `
 <div class="callout tip">📌 <b>Najkrócej:</b> Do kogoś bliskiego <b class="say">gira!</b>, do pani i pana <b class="say">giri!</b>. Samogłoski zamieniają się miejscami: gdzie „ty” ma <b>-a</b>, tam „pani” ma <b>-i</b>, i na odwrót.</div>
@@ -836,7 +836,7 @@ export const LESSONS = [
   {
     id: 'g19',
     emoji: '💌',
-    after: 'u25',
+    after: 'n12',
     title: { pl: 'Mu, jej, nam: gli, le, ci', en: 'Indirect object pronouns' },
     body: `
 <div class="callout tip">📌 <b>Najkrócej:</b> Pytanie „komu?” ma własne zaimki: <b class="say">gli</b> — jemu, <b class="say">le</b> — jej, pani, panu. Znasz je już z „mi piace”. Stoją przed czasownikiem.</div>
@@ -884,7 +884,7 @@ export const LESSONS = [
   {
     id: 'g20',
     emoji: '🔑',
-    after: 'u26',
+    after: 'u15',
     title: { pl: 'Móc, musieć, umieć: posso, devo, so', en: 'Can, must, know how to' },
     body: `
 <div class="callout tip">📌 <b>Najkrócej:</b> Po <b class="say">posso, devo, voglio, so</b> stoi zwykły bezokolicznik, tak jak po polsku: <b class="say">Posso entrare?</b> — Mogę wejść?</div>
@@ -930,7 +930,7 @@ export const LESSONS = [
   {
     id: 'g21',
     emoji: '🕰️',
-    after: 'u27',
+    after: 'n15',
     title: { pl: 'Od, temu, przez, za: da, fa, per, tra', en: 'Since, ago, for, in' },
     body: `
 <div class="callout tip">📌 <b>Najkrócej:</b> <b class="say">Da</b> — od (i trwa dalej). <b class="say">Per</b> — przez jakiś czas (i koniec). <b class="say">Fa</b> — temu. <b class="say">Tra</b> albo <b class="say">fra</b> — za.</div>
@@ -975,7 +975,7 @@ export const LESSONS = [
   {
     id: 'g22',
     emoji: '🧷',
-    after: 'u28',
+    after: 'n18',
     title: { pl: 'Który, gdzie, kto: che, dove, chi', en: 'Relative words: che, dove, chi' },
     body: `
 <div class="callout tip">📌 <b>Najkrócej:</b> „Który, która, które, których, którą…” to po włosku jedno słowo: <b class="say">che</b>. Nigdy się nie odmienia!</div>

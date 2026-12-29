@@ -9,7 +9,7 @@ import { COURSE } from '../content.js';
 import { COURSES, switchCourse } from '../course.js';
 import { applyTheme } from '../theme.js';
 import { navigate } from '../router.js';
-import { assumedByUnit } from '../placement.js';
+import { assumedByUnit, syncWithCourse } from '../placement.js';
 
 export function renderSettings(root) {
   clear(root);
@@ -50,6 +50,7 @@ export function renderSettings(root) {
       if (!file) return;
       try {
         importData(await file.text());
+        syncWithCourse(); // the backup may be from before the course grew
         applyTheme();
         toast(t('set.imported'));
         rerender();

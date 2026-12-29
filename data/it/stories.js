@@ -109,7 +109,7 @@ export const STORIES = [
   {
     id: 'st03',
     emoji: '⏰',
-    level: 'A2',
+    level: 'A1',
     after: 'u14',
     title: 'La giornata di Marco',
     sentences: [
@@ -145,7 +145,7 @@ export const STORIES = [
   {
     id: 'st04',
     emoji: '🚆',
-    level: 'A2',
+    level: 'A1',
     after: 'u16',
     title: 'Alla stazione',
     sentences: [
@@ -187,7 +187,7 @@ export const STORIES = [
     id: 'st05',
     emoji: '🤒',
     level: 'A2',
-    after: 'u17',
+    after: 'u25',
     title: 'Dal medico',
     sentences: [
       ['Stamattina Sofia non sta bene.', 'Dziś rano Sofia źle się czuje.'],
@@ -224,7 +224,7 @@ export const STORIES = [
     id: 'st06',
     emoji: '🍅',
     level: 'A2',
-    after: 'u18',
+    after: 'u28',
     title: 'Al mercato',
     sentences: [
       ['Il sabato mattina c’è il mercato in piazza.', 'W sobotę rano na placu jest targ.'],
@@ -262,7 +262,7 @@ export const STORIES = [
     id: 'st07',
     emoji: '🐕',
     level: 'A2',
-    after: 'u20',
+    after: 'u29',
     title: 'Quando ero bambina',
     sentences: [
       ['— Nonna, com’era la tua vita da bambina?', '— Babciu, jakie było twoje życie, kiedy byłaś mała?'],
@@ -309,7 +309,7 @@ export const STORIES = [
     id: 'st09',
     emoji: '🧭',
     level: 'A2',
-    after: 'u23',
+    after: 'n13',
     title: 'Persa sotto i portici',
     sentences: [
       ['Ieri Anna è uscita da sola per la prima volta.', 'Wczoraj Anna po raz pierwszy wyszła sama.'],
@@ -351,7 +351,7 @@ export const STORIES = [
     id: 'st10',
     emoji: '🎂',
     level: 'A2',
-    after: 'u28',
+    after: 'n16',
     title: 'La torta di compleanno',
     sentences: [
       ['Domenica era il compleanno di Marco.', 'W niedzielę były urodziny Marca.'],

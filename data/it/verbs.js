@@ -15,7 +15,7 @@ const SUBJ = ['io', 'tu', 'lui', 'noi', 'voi', 'loro'];
 
 export const TENSES = [
   { id: 'pres', level: 'A1', pl: 'Teraźniejszy (presente)', en: 'Present (presente)' },
-  { id: 'pc', level: 'A2', pl: 'Przeszły (passato prossimo)', en: 'Past (passato prossimo)' },
+  { id: 'pc', level: 'A1', pl: 'Przeszły (passato prossimo)', en: 'Past (passato prossimo)' },
   { id: 'imp', level: 'A2', pl: 'Przeszły ciągły (imperfetto)', en: 'Past habits (imperfetto)' },
   { id: 'fut', level: 'A2', pl: 'Przyszły (futuro)', en: 'Future (futuro semplice)' },
   { id: 'cond', level: 'B1', pl: 'Przypuszczający (condizionale)', en: 'Conditional (condizionale)' },
