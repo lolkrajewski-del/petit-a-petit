@@ -77,7 +77,7 @@ const UI = {
   en: {
     'home.coverage': 'of everyday Spanish',
     'ob.intro': 'A short-session, science-based Spanish course built for someone who speaks Polish and English.',
-    'ob.known': 'Already know some Spanish? Mark whole units as known in the Course tab.',
+    'ob.known': 'Already know some Spanish? Take the test, or tick the words you know one by one in the Course tab.',
     'ob.start': "¡Empecemos! (Let's start)",
     's.chooseFr': 'How do you say it in Spanish?',
     's.typeFr': 'Type it in Spanish',
@@ -97,7 +97,7 @@ const UI = {
   pl: {
     'home.coverage': 'codziennego hiszpańskiego',
     'ob.intro': 'Kurs hiszpańskiego oparty na badaniach naukowych, w krótkich sesjach, stworzony dla osoby mówiącej po polsku i angielsku.',
-    'ob.known': 'Znasz już trochę hiszpańskiego? W zakładce Kurs możesz oznaczyć całe rozdziały jako znane.',
+    'ob.known': 'Znasz już trochę hiszpańskiego? Zrób test albo w zakładce Kurs zaznacz pojedyncze słowa, które znasz.',
     'ob.start': '¡Empecemos! (Zaczynajmy)',
     's.chooseFr': 'Jak to powiedzieć po hiszpańsku?',
     's.typeFr': 'Napisz po hiszpańsku',

@@ -58,6 +58,7 @@ const CORE = [
   'js/views/extra.js',
   'js/views/grammar.js',
   'js/views/home.js',
+  'js/views/known.js',
   'js/views/levels.js',
   'js/views/numbers.js',
   'js/views/placement.js',

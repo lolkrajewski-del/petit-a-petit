@@ -2,9 +2,9 @@
 import { h, clear, speakBtn, frWord, meaningEl, progressBar, pageHeader, toast, confirmDialog } from '../ui.js';
 import { t, tr } from '../i18n.js';
 import { UNIT_LIST, VOCAB, isNoun } from '../content.js';
-import { statusOf, markKnown, prioritize, currentUnitIndex } from '../srs.js';
+import { statusOf, prioritize, currentUnitIndex, neverAnswered } from '../srs.js';
 import { normalize, stripAccents } from '../check.js';
-import { assumedByUnit, unmark } from '../placement.js';
+import { assumedByUnit, unmark, setKnown } from '../placement.js';
 import { posTag, exampleBlock } from './session.js';
 import { courseLevels, levelStatus } from '../levels.js';
 import { levelHeading } from './levels.js';
@@ -43,7 +43,7 @@ export function renderCourse(root) {
       if (!q) return;
       const hits = searchVocab(q);
       if (!hits.length) results.append(h('p', { class: 'muted center' }, t('c.noResults')));
-      results.append(...hits.slice(0, 50).map(wordRow));
+      results.append(...hits.slice(0, 50).map((v) => wordRow(v)));
     },
   });
 
@@ -84,6 +84,12 @@ export function renderCourse(root) {
     else units.append(h('div', { class: 'unit-list' }, list));
   }
 
+  const pick =
+    now < UNIT_LIST.length
+      ? h('a', { class: 'link-card', href: '#/known' }, h('span', { class: 'emoji' }, '✅'), h('span', {}, h('small', {}, t('c.pickTitle')), h('b', {}, t('c.pick'))), h('span', { class: 'chev' }, '›'))
+      : null;
+  if (pick) units.prepend(h('div', { class: 'link-list pick-link' }, pick));
+
   root.append(pageHeader(t('c.title')), courseTabs('words'), search, results, units);
 }
 
@@ -107,11 +113,38 @@ function statusChip(id) {
   return h('span', { class: `chip status-${s}` }, t(`status.${s}`));
 }
 
-/** A word row that expands to show its example and note. */
-function wordRow(item) {
+/** "I already know this" for one word, or taking that back. Nothing for a word that was really practised. */
+function knowButton(item, onChange) {
+  if (!neverAnswered([item.id]).length) return null;
+  const known = () => statusOf(item.id) !== 'new';
+  const label = () => t(known() ? 'c.unmark' : 's.known');
+  const button = h('button', {
+    class: 'btn small',
+    type: 'button',
+    onclick: () => {
+      setKnown([item.id], !known());
+      button.textContent = label();
+      onChange();
+    },
+  }, label());
+  return button;
+}
+
+/** A word row that expands to show its example and note. `onChange`: the word was marked as known, or unmarked. */
+function wordRow(item, onChange = null) {
+  let opened = false;
   const toggle = (e) => {
+    if (!opened) details.append(knowButton(item, changed) ?? '');
+    opened = true;
     details.hidden = !details.hidden;
     e.currentTarget.setAttribute('aria-expanded', String(!details.hidden));
+  };
+  let chip = statusChip(item.id);
+  const changed = () => {
+    const now = statusChip(item.id);
+    chip.replaceWith(now);
+    chip = now;
+    onChange?.();
   };
   const details = h('div', { class: 'word-details', hidden: true }, isNoun(item) ? null : posTag(item), exampleBlock(item), item.note ? h('p', { class: 'note' }, item.note) : null);
   return h(
@@ -133,7 +166,7 @@ function wordRow(item) {
       },
       h('span', { class: 'emoji' }, item.emoji),
       h('span', { class: 'grow' }, h('span', { class: 'row gap-s' }, frWord(item), isNoun(item) ? posTag(item) : null), meaningEl(item, 'small')),
-      statusChip(item.id),
+      chip,
       speakBtn(item.fr.split(' / ')[0]),
     ),
     details,
@@ -145,71 +178,55 @@ export function renderUnit(root, { id }) {
   const idx = UNIT_LIST.findIndex((u) => u.id === id);
   const unit = UNIT_LIST[idx];
   if (!unit) return root.append(pageHeader('?', { back: '#/course' }));
-  const newIds = () => unit.items.filter((v) => statusOf(v.id) === 'new').map((v) => v.id);
-  const learned = unit.items.length - newIds().length;
-  const assumed = assumedByUnit()[idx];
-
-  root.append(
-    pageHeader(`${unit.emoji} ${tr(unit.title)}`, { back: '#/course' }),
-    h('p', { class: 'muted' }, t('c.unit', { n: idx + 1 }), ' · ', t('c.learned', { a: learned, b: unit.items.length })),
-    progressBar(learned / unit.items.length),
-  );
-
-  if (newIds().length) {
-    root.append(
+  const words = unit.items.map((v) => v.id);
+  const summary = h('div'); // figures and buttons: they change when a word below is marked
+  const draw = () => {
+    const newIds = words.filter((w) => statusOf(w) === 'new');
+    const learned = words.length - newIds.length;
+    const assumed = assumedByUnit()[idx];
+    clear(summary).append(
+      h('p', { class: 'muted' }, t('c.unit', { n: idx + 1 }), ' · ', t('c.learned', { a: learned, b: words.length })),
+      progressBar(learned / words.length),
       h(
         'div',
         { class: 'row gap wrap actions' },
+        newIds.length
+          ? h(
+              'button',
+              {
+                class: 'btn',
+                type: 'button',
+                onclick: () => {
+                  prioritize(newIds);
+                  toast(t('c.prioritized'));
+                },
+              },
+              t('c.studyNext'),
+            )
+          : null,
+        neverAnswered(words).length ? h('a', { class: 'btn ghost', href: `#/known/${id}` }, '✓ ', t('c.pick')) : null,
+      ),
+    );
+    // Marked as known by the test or by hand, but never practised: that can be taken back.
+    if (assumed.length) {
+      summary.append(
+        h('p', { class: 'muted small' }, t('c.assumedHint', { n: assumed.length })),
         h(
           'button',
           {
             class: 'btn',
             type: 'button',
-            onclick: () => {
-              prioritize(newIds());
-              toast(t('c.prioritized'));
-            },
-          },
-          t('c.studyNext'),
-        ),
-        h(
-          'button',
-          {
-            class: 'btn ghost',
-            type: 'button',
             onclick: async () => {
-              const ids = newIds();
-              if (!(await confirmDialog(t('c.knowAllConfirm', { n: ids.length }), { ok: t('c.knowAll') }))) return;
-              markKnown(ids);
+              if (!(await confirmDialog(t('c.unmarkConfirm', { n: assumed.length }), { ok: t('c.unmark') }))) return;
+              unmark(assumed);
               renderUnit(root, { id });
             },
           },
-          '✓ ',
-          t('c.knowAll'),
+          t('c.unmark'),
         ),
-      ),
-    );
-  }
-
-  // Marked as known by the test or by hand, but never practised: that can be taken back.
-  if (assumed.length) {
-    root.append(
-      h('p', { class: 'muted small' }, t('c.assumedHint', { n: assumed.length })),
-      h(
-        'button',
-        {
-          class: 'btn',
-          type: 'button',
-          onclick: async () => {
-            if (!(await confirmDialog(t('c.unmarkConfirm', { n: assumed.length }), { ok: t('c.unmark') }))) return;
-            unmark(assumed);
-            renderUnit(root, { id });
-          },
-        },
-        t('c.unmark'),
-      ),
-    );
-  }
-
-  root.append(h('div', { class: 'word-list' }, unit.items.map(wordRow)));
+      );
+    }
+  };
+  draw();
+  root.append(pageHeader(`${unit.emoji} ${tr(unit.title)}`, { back: '#/course' }), summary, h('div', { class: 'word-list' }, unit.items.map((v) => wordRow(v, draw))));
 }
