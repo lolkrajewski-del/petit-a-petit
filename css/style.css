@@ -972,6 +972,9 @@ select optgroup {
 .word-details {
   padding: 0 var(--side) 14px;
 }
+.word-details > .btn {
+  margin-top: 10px;
+}
 .meaning,
 .meaning small {
   display: block;
@@ -2721,6 +2724,67 @@ output {
 .word-check-word[aria-pressed='true']::after {
   content: '✓' / '';
   flex: none;
+}
+/* Ticking known words: the meaning has its place from the start, so nothing moves when it appears */
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  margin: 10px var(--bleed) 14px;
+}
+.pick-head p {
+  margin: 0;
+}
+.pick-word {
+  display: grid;
+  grid-template-columns: minmax(min-content, 1.1fr) minmax(0, 1fr) 26px; /* a long word takes room from its meaning */
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 8px var(--side);
+  border: 0;
+  background: var(--strip);
+  color: var(--ink);
+  text-align: left;
+}
+.pick-word b {
+  font: 900 1.55rem/1 var(--display);
+}
+.pick-word .meaning {
+  visibility: hidden;
+}
+.pick-word .meaning.seen {
+  visibility: visible;
+}
+.pick-word::after {
+  content: '';
+  display: grid;
+  place-items: center;
+  height: 26px;
+  box-shadow: inset 0 0 0 3px var(--ink);
+  font: 900 1.4rem/1 var(--display);
+}
+.pick-word[aria-pressed='true'] {
+  --ink-2: var(--paper);
+  background: var(--ink);
+  color: var(--paper);
+}
+.pick-word[aria-pressed='true']::after {
+  content: '✓' / '';
+  background: var(--pop);
+  box-shadow: none;
+  color: var(--deep);
+}
+.view:has(> .pick-bar) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.pick-bar {
+  margin-top: auto;
+}
+.pick-link {
+  margin-bottom: 20px;
 }
 .plc-choose {
   margin: 0;

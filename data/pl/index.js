@@ -200,7 +200,7 @@ const UI = {
     'ob.intro': 'A short-session, science-based Polish course built for someone who speaks Greek and English.',
     'ob.how3': '🇬🇷 It builds on what you know: words Polish shares with Greek and English, Greek grammar parallels (cases, aspect, three genders), and false friends.',
     'ob.how4': '👂 Listening and pronunciation from day one, explained with the sounds of Greek and English.',
-    'ob.known': 'Already know some Polish? Mark whole units as known in the Course tab.',
+    'ob.known': 'Already know some Polish? Take the test, or tick the words you know one by one in the Course tab.',
     'ob.start': "Zaczynamy! (Let's go)",
     's.chooseFr': 'How do you say it in Polish?',
     's.typeFr': 'Type it in Polish',

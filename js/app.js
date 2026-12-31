@@ -11,6 +11,7 @@ import { applyTheme, tintBrowser } from './theme.js';
 import { renderHome } from './views/home.js';
 import { renderSession } from './views/session.js';
 import { renderCourse, renderUnit } from './views/course.js';
+import { renderKnown } from './views/known.js';
 import { renderGrammarList, renderLesson, renderLessonPractice } from './views/grammar.js';
 import { renderVerbs, renderVerb, renderVerbPractice } from './views/verbs.js';
 import { renderPractice } from './views/practice.js';
@@ -31,6 +32,7 @@ const ROUTES = [
   [/^\/session(?:\/(\d+))?$/, (r, [extra]) => renderSession(r, { extra }), 'today', true],
   [/^\/course$/, (r) => renderCourse(r), 'course'],
   [/^\/unit\/([\w-]+)$/, (r, [id]) => renderUnit(r, { id }), 'course'],
+  [/^\/known(?:\/([\w-]+))?$/, (r, [id]) => renderKnown(r, { id }), 'course', true],
   [/^\/grammar$/, (r) => renderGrammarList(r), 'course'],
   [/^\/grammar\/([\w-]+)$/, (r, [id]) => renderLesson(r, { id }), 'course'],
   [/^\/lesson-practice\/([\w-]+)$/, (r, [id]) => renderLessonPractice(r, { id }), 'course', true],

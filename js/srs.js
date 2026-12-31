@@ -124,6 +124,19 @@ export function grade(id, rating, { ms = 0, now = Date.now() } = {}) {
 }
 
 /**
+ * The day (counted from today) for a check that would fall `ivl` days from now: near it, but on a
+ * quieter day when many are waiting already. Someone who ticks hundreds of words in one evening
+ * would otherwise get them all back on the same two or three days.
+ */
+function quietDay(ivl, load) {
+  const cost = (d) => (load[d] ?? 0) + Math.abs(d - ivl);
+  let best = ivl;
+  for (let d = Math.ceil(ivl / 2); d <= ivl * 1.75; d++) if (cost(d) < cost(best)) best = d;
+  load[best] = (load[best] ?? 0) + 1;
+  return best;
+}
+
+/**
  * Mark items as already known: scheduled as if answered "Easy", to be confirmed later.
  * `spread` (many items at once, after the placement test) shares the checks out over about
  * four weeks from the day after tomorrow, in the order given, instead of all on one day.
@@ -135,17 +148,27 @@ export function markKnown(ids, now = Date.now(), { spread = false, refresh = fal
   const stale = (c) => refresh && (c.state !== State.Review || c.due <= now);
   const fresh = ids.filter((id) => !st.cards[id] || stale(st.cards[id]));
   const perDay = Math.max(8, Math.ceil(fresh.length / 26));
+  const load = spread ? null : forecast(120, now);
   fresh.forEach((id, i) => {
     const old = st.cards[id];
     const card = review(createCard(id), Rating.Easy, now, fsrsOpts());
     if (old) Object.assign(card, { reps: old.reps, lapses: old.lapses, s: Math.max(card.s, old.s) });
-    if (spread) {
-      card.ivl = 2 + Math.floor(i / perDay);
-      card.due = dayStart(now) + card.ivl * DAY;
-    }
+    card.ivl = spread ? 2 + Math.floor(i / perDay) : quietDay(card.ivl, load);
+    card.due = dayStart(now) + card.ivl * DAY;
     st.cards[id] = card;
   });
   save(true);
+}
+
+/**
+ * Which of `ids` were never answered in a session, be they new or only said to be known: the ones
+ * the learner can tick as known, and untick again, without touching any real progress.
+ */
+export function neverAnswered(ids) {
+  const st = getState();
+  const answered = new Set(st.log.map(([, id]) => id));
+  // More than one answer but none in the (capped) log: answered long ago.
+  return ids.filter((id) => !answered.has(id) && (st.cards[id]?.reps ?? 0) <= 1);
 }
 
 /**

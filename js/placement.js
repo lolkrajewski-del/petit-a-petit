@@ -304,6 +304,12 @@ export function unmark(ids, now = Date.now()) {
   return changed.length;
 }
 
+/** The learner says which words they know, one by one: `known` ticks them, otherwise they are new again. */
+export function setKnown(ids, known, now = Date.now()) {
+  if (known) markKnown(ids, now);
+  else unmark(ids, now);
+}
+
 /** The test was too kind: go back to unit number `k` (0-based). */
 export function stepBack(k, now = Date.now()) {
   const st = getState();

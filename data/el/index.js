@@ -159,7 +159,7 @@ const UI = {
   en: {
     'home.coverage': 'of everyday Greek',
     'ob.intro': 'A short-session, science-based Greek course built for someone who speaks Polish and English. It starts from the alphabet.',
-    'ob.known': 'Already know some Greek? Mark whole units as known in the Course tab.',
+    'ob.known': 'Already know some Greek? Take the test, or tick the words you know one by one in the Course tab.',
     'ob.start': "Πάμε! (Let's go)",
     's.chooseFr': 'How do you say it in Greek?',
     's.typeFr': 'Type it in Greek',
@@ -180,7 +180,7 @@ const UI = {
   pl: {
     'home.coverage': 'codziennego greckiego',
     'ob.intro': 'Kurs greckiego oparty na badaniach naukowych, w krótkich sesjach, stworzony dla osoby mówiącej po polsku i angielsku. Zaczyna się od alfabetu.',
-    'ob.known': 'Znasz już trochę greckiego? W zakładce Kurs możesz oznaczyć całe rozdziały jako znane.',
+    'ob.known': 'Znasz już trochę greckiego? Zrób test albo w zakładce Kurs zaznacz pojedyncze słowa, które znasz.',
     'ob.start': 'Πάμε! (Zaczynajmy)',
     's.chooseFr': 'Jak to powiedzieć po grecku?',
     's.typeFr': 'Napisz po grecku',

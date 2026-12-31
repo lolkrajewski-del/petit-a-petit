@@ -163,7 +163,7 @@ const UI_PL = {
   'home.coverage': 'codziennego włoskiego',
   'ob.intro': 'Kurs włoskiego oparty na badaniach naukowych, w krótkich sesjach. Wszystkie wyjaśnienia są po polsku.',
   'ob.how3': '🇵🇱 Kurs wykorzystuje to, co już wiesz: słowa podobne do polskich, podobieństwa do polskiej gramatyki (rodzaj w czasie przeszłym, aspekt, podwójne przeczenie) i „fałszywych przyjaciół”.',
-  'ob.known': 'Znasz już trochę włoskiego? W zakładce Kurs możesz oznaczyć całe rozdziały jako znane.',
+  'ob.known': 'Znasz już trochę włoskiego? Zrób test albo w zakładce Kurs zaznacz pojedyncze słowa, które znasz.',
   'ob.start': 'Cominciamo! (Zaczynajmy)',
   's.chooseFr': 'Jak to powiedzieć po włosku?',
   's.typeFr': 'Napisz po włosku',
